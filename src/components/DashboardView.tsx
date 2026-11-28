@@ -18,7 +18,7 @@ import type { GradeCurriculumPack, MissionNode } from '../data/curriculum';
 import { getLoadedGrade, gradesInMissionIds } from '../data/curriculum/loader';
 import { useGradeCurricula } from '../hooks/useGradeCurricula';
 import { countCompletedMissions, getSuggestedMission } from '../data/milestones';
-import { getVictoryNextStep, VictoryNextStep } from '../data/victoryNextStep';
+import { DAILY_STOP_MISSIONS, getVictoryNextStep, VictoryNextStep } from '../data/victoryNextStep';
 import { REWARD_SHOP_ITEMS, RewardShopItem } from '../data/rewardShop';
 import { DailyQuestDefinition, getDailyQuests } from '../data/dailyQuests';
 import { MYSTERY_BOX_TIER_BY_ID, rollMysteryBox } from '../data/mysteryBox';
@@ -278,6 +278,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
     bossGate: todaysBossGate,
     missionsToday: dailyCounters.missionsCompletedToday,
     isFirstMission: missionsCompletedCount === 0,
+    isDailyGoalDone: dailyCounters.missionsCompletedToday >= DAILY_STOP_MISSIONS,
   });
 
   // Read-aloud: a rendered clip, the online voice or the device voice (services/tts)

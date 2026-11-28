@@ -20,6 +20,7 @@ import { Button } from '../ui/Button';
 import { VIBE_CHEER_HE } from '../../config/appInfo';
 import { VibeAmount } from '../ui/VibeAmount';
 import type { VictoryNextStep } from '../../data/victoryNextStep';
+import { inflectHebrew } from '../../utils/hebrewGender';
 
 interface MissionVictoryProps {
   mission: MissionNode;
@@ -141,6 +142,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
     launchDiamondFlight(diamondsEarned, getElementCenter(gemTileRef.current));
     onCollect();
   };
+  const learnerGender = isGirl ? 'girl' : 'boy';
   const nextMission = nextStep.kind === 'next' && onPlayNext ? nextStep.mission : null;
   const handlePlayNext = (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -346,7 +348,18 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
 
         {/* Pinned to the bottom of the screen when a level-up and a room item make the card too tall */}
         {nextStep.kind === 'rest' && (
-          <p className="text-sm font-bold text-center">סיימת את היעד של היום! 🌙 מחר מחכה הרפתקה חדשה</p>
+          <div className="text-center space-y-1">
+            <p className="text-sm font-bold">סיימת את היעד של היום! 🌙 מחר מחכה הרפתקה חדשה</p>
+            {nextStep.tomorrow && (
+              <div className={`rounded-2xl px-3 py-2 text-right ${theme.badgeClass}`}>
+                <p className="text-xs font-extrabold">
+                  מחר: משימה {nextStep.tomorrow.unitNumber}.{nextStep.tomorrow.missionNumber} ·{' '}
+                  {inflectHebrew(nextStep.tomorrow.titleHe, learnerGender)}
+                </p>
+                <p className="text-xs">{inflectHebrew(nextStep.tomorrow.storyHookHe, learnerGender)}</p>
+              </div>
+            )}
+          </div>
         )}
         <div className="sticky bottom-2 z-10 space-y-2">
           {nextMission && (

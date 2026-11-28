@@ -9,7 +9,8 @@ export const DAILY_STOP_MISSIONS = 3;
 
 export type VictoryNextStep =
   | { kind: 'next'; mission: MissionNode; isReplay: boolean }
-  | { kind: 'rest' }
+  /** "Done for today", naming the mission waiting tomorrow (null when every mission has stars) */
+  | { kind: 'rest'; tomorrow: MissionNode | null }
   | { kind: 'none' };
 
 export interface VictoryNextStepInput {
@@ -27,12 +28,13 @@ export interface VictoryNextStepInput {
 export function getVictoryNextStep(input: VictoryNextStepInput): VictoryNextStep {
   const { units, progressAfter, missionsTodayAfter, isFirstMission } = input;
   if (isFirstMission) return { kind: 'none' };
-  if (missionsTodayAfter >= DAILY_STOP_MISSIONS) return { kind: 'rest' };
 
   const allMissions = units.flatMap((unit) => unit.missions);
   const hasUnstarted = allMissions.some((mission) => (progressAfter[mission.id] || 0) === 0);
-  if (!hasUnstarted) return { kind: 'none' };
+  const suggested = hasUnstarted ? getSuggestedMission(units, progressAfter).mission : null;
 
-  const { mission } = getSuggestedMission(units, progressAfter);
-  return { kind: 'next', mission, isReplay: (progressAfter[mission.id] || 0) > 0 };
+  // The stop names tomorrow's mission: something to look forward to, never a push to play today
+  if (missionsTodayAfter >= DAILY_STOP_MISSIONS) return { kind: 'rest', tomorrow: suggested };
+  if (!suggested) return { kind: 'none' };
+  return { kind: 'next', mission: suggested, isReplay: (progressAfter[suggested.id] || 0) > 0 };
 }

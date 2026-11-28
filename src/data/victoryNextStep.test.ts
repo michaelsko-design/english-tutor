@@ -39,7 +39,14 @@ describe('getVictoryNextStep', () => {
       missionsTodayAfter: DAILY_STOP_MISSIONS,
     });
 
-    expect(step).toEqual({ kind: 'rest' });
+    expect(step).toEqual({ kind: 'rest', tomorrow: UNITS[0].missions[1] });
+  });
+
+  it('names no mission for tomorrow when every playable mission already has stars', () => {
+    const allStarred = Object.fromEntries(UNITS.flatMap((u) => u.missions).map((m) => [m.id, 3]));
+    const step = getVictoryNextStep({ ...BASE, progressAfter: allStarred, missionsTodayAfter: DAILY_STOP_MISSIONS });
+
+    expect(step).toEqual({ kind: 'rest', tomorrow: null });
   });
 
   it('offers nothing after the very first mission (the first-win screen comes next)', () => {

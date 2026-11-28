@@ -73,6 +73,8 @@ export interface HomeGreetingInput {
   missionsToday: number;
   /** No mission of any grade has a star yet */
   isFirstMission: boolean;
+  /** Today's mission goal is met (`DAILY_STOP_MISSIONS`): no "one more mission?" */
+  isDailyGoalDone: boolean;
 }
 
 /** The companion's speech bubble on the home scene, in gendered Hebrew. */
@@ -82,6 +84,7 @@ export function getHomeGreetingHe({
   bossGate,
   missionsToday,
   isFirstMission,
+  isDailyGoalDone,
 }: HomeGreetingInput): string {
   const isGirl = gender === 'girl';
   const cleanName = name.trim() || (isGirl ? 'אלופה' : 'אלוף');
@@ -90,6 +93,8 @@ export function getHomeGreetingHe({
       ? `היי ${cleanName}! בואי נתחיל את ההרפתקה הראשונה שלנו 🚀`
       : `היי ${cleanName}! בוא נתחיל את ההרפתקה הראשונה שלנו 🚀`;
   }
+  // Same words for a girl and a boy; matches the victory screen's "done for today"
+  if (isDailyGoalDone) return `כל הכבוד ${cleanName}! סיימת את היעד של היום 🌙 נתראה מחר!`;
   if (bossGate) {
     return isGirl
       ? `${cleanName}, עוד ${bossGate.missing} ⭐ והבוס נפתח! ננסה לשפר משימה?`
