@@ -21,6 +21,7 @@ import { VIBE_CHEER_HE } from '../../config/appInfo';
 import { VibeAmount } from '../ui/VibeAmount';
 import type { VictoryNextStep } from '../../data/victoryNextStep';
 import { inflectHebrew } from '../../utils/hebrewGender';
+import { isolateEnglishRuns } from '../../utils/bidi';
 
 interface MissionVictoryProps {
   mission: MissionNode;
@@ -354,9 +355,9 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
               <div className={`rounded-2xl px-3 py-2 text-right ${theme.badgeClass}`}>
                 <p className="text-xs font-extrabold">
                   מחר: משימה {nextStep.tomorrow.unitNumber}.{nextStep.tomorrow.missionNumber} ·{' '}
-                  {inflectHebrew(nextStep.tomorrow.titleHe, learnerGender)}
+                  {isolateEnglishRuns(inflectHebrew(nextStep.tomorrow.titleHe, learnerGender))}
                 </p>
-                <p className="text-xs">{inflectHebrew(nextStep.tomorrow.storyHookHe, learnerGender)}</p>
+                <p className="text-xs">{isolateEnglishRuns(inflectHebrew(nextStep.tomorrow.storyHookHe, learnerGender))}</p>
               </div>
             )}
           </div>
