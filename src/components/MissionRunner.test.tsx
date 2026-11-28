@@ -205,12 +205,24 @@ describe('MissionRunner', () => {
     it('after the daily goal it closes the day kindly, with no next-mission button', async () => {
       const user = userEvent.setup();
       const mission = firstMission('grade-1');
-      renderRunner(mission, 'challenger', () => ({ kind: 'rest' }));
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow: null }));
 
       await playToVictory(user, mission);
 
       expect(await screen.findByText(/סיימת את היעד של היום/)).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /למשימה הבאה/ })).not.toBeInTheDocument();
+    });
+
+    it("after the daily goal it names tomorrow's mission and its story", async () => {
+      const user = userEvent.setup();
+      const mission = firstMission('grade-1');
+      const tomorrow = { ...mission, id: 'tomorrow', unitNumber: 2, missionNumber: 3, titleHe: 'מסיבת האותיות', storyHookHe: 'כל האותיות הגיעו למסיבה!' };
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow }));
+
+      await playToVictory(user, mission);
+
+      expect(await screen.findByText(/מחר: משימה 2\.3 · מסיבת האותיות/)).toBeInTheDocument();
+      expect(screen.getByText('כל האותיות הגיעו למסיבה!')).toBeInTheDocument();
     });
   });
 

@@ -85,7 +85,7 @@ describe('getRingDash', () => {
 });
 
 describe('getHomeGreetingHe', () => {
-  const base = { name: 'נועה', bossGate: null, missionsToday: 0, isFirstMission: false };
+  const base = { name: 'נועה', bossGate: null, missionsToday: 0, isFirstMission: false, isDailyGoalDone: false };
 
   it('greets by name in gendered Hebrew', () => {
     expect(getHomeGreetingHe({ ...base, gender: 'girl' })).toBe('היי נועה! מוכנה למשימה של היום?');
@@ -109,6 +109,14 @@ describe('getHomeGreetingHe', () => {
 
   it('cheers after a mission today', () => {
     expect(getHomeGreetingHe({ ...base, gender: 'girl', missionsToday: 2 })).toContain('כל הכבוד נועה');
+  });
+
+  it('closes the day kindly after the daily goal, without asking for one more mission', () => {
+    const bossGate = { required: 4, earned: 1, missing: 3, isMet: false };
+    const greeting = getHomeGreetingHe({ ...base, gender: 'boy', missionsToday: 3, isDailyGoalDone: true, bossGate });
+
+    expect(greeting).toBe('כל הכבוד נועה! סיימת את היעד של היום 🌙 נתראה מחר!');
+    expect(greeting).not.toContain('עוד משימה');
   });
 });
 
