@@ -14,6 +14,8 @@ export const HOME_CARD_PRIORITY = [
   // One-time gifts and rewards the learner already earned
   'welcome-back',
   'streak-reward',
+  // A learner back after a few days: their best streak and a new start (data/comeback.ts)
+  'comeback',
   // Something to play: a newly released pack, missed words to review
   'new-pack',
   'quick-review',

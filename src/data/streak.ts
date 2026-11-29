@@ -97,6 +97,11 @@ export function getCurrentStreak(profile: LearnerProfile, todayStr: string): num
   return missed <= state.shieldsBought - state.shieldsUsed ? state.days : 0;
 }
 
+/** The longest streak so far. Profiles from before `bestStreak` was kept fall back to the last streak's length. */
+export function getBestStreak(profile: LearnerProfile): number {
+  return Math.max(profile.stats.bestStreak ?? 0, profile.stats.streakDays);
+}
+
 /** The stats after the first finished session of `todayStr`. */
 export function advanceStreak(profile: LearnerProfile, todayStr: string): LearnerStats {
   const state = getStreakState(profile, todayStr);
@@ -121,6 +126,8 @@ export function advanceStreak(profile: LearnerProfile, todayStr: string): Learne
     streakShieldsBought: state.shieldsBought,
     streakShieldsUsed: shieldsUsed,
     totalActiveDays: state.totalActiveDays + 1,
+    // The run that just ended (state.days) counts too: a break resets streakDays to 1
+    bestStreak: Math.max(profile.stats.bestStreak ?? 0, state.days, days),
   };
 }
 
@@ -140,7 +147,10 @@ const maxOf = (a: number | undefined, b: number | undefined): number | undefined
 export function mergeStreakStats(
   local: Partial<LearnerStats> | undefined,
   cloud: Partial<LearnerStats> | undefined
-): Pick<LearnerStats, 'streakDays' | 'streakLastDateStr' | 'streakShieldsBought' | 'streakShieldsUsed' | 'totalActiveDays'> {
+): Pick<
+  LearnerStats,
+  'streakDays' | 'streakLastDateStr' | 'streakShieldsBought' | 'streakShieldsUsed' | 'totalActiveDays' | 'bestStreak'
+> {
   const localDate = local?.streakLastDateStr;
   const cloudDate = cloud?.streakLastDateStr;
   let streakDays: number;
@@ -164,6 +174,7 @@ export function mergeStreakStats(
     streakShieldsBought: maxOf(local?.streakShieldsBought, cloud?.streakShieldsBought),
     streakShieldsUsed: maxOf(local?.streakShieldsUsed, cloud?.streakShieldsUsed),
     totalActiveDays: maxOf(local?.totalActiveDays, cloud?.totalActiveDays),
+    bestStreak: maxOf(local?.bestStreak, cloud?.bestStreak),
   };
   // Leave out unknown values so Firestore doesn't store undefined
   return Object.fromEntries(Object.entries(merged).filter(([, v]) => v !== undefined)) as ReturnType<

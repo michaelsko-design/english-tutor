@@ -61,6 +61,8 @@ export interface LearnerStats {
   streakShieldsUsed?: number;
   /** Days with at least one finished session, ever (the old streak number became this) */
   totalActiveDays?: number;
+  /** The longest streak so far (only grows); read it with getBestStreak (data/streak.ts), which covers older profiles */
+  bestStreak?: number;
   shabbatShieldActive: boolean;
   /** Lifetime counter (counts replays and Vault practice); stored but not shown, see countMasteredWords */
   wordsMastered: number;
