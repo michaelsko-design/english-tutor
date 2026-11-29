@@ -11,6 +11,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { Companion } from '../companion/Companion';
 import { Button } from '../ui/Button';
 import { VibeAmount } from '../ui/VibeAmount';
+import { isolateEnglishRuns } from '../../utils/bidi';
 
 interface HomeHeroProps {
   theme: ThemeDefinition;
@@ -92,7 +93,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
           </div>
 
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold leading-tight">{inflectHebrew(mission.titleHe, gender)}</h2>
+            <h2 className="text-lg sm:text-xl font-extrabold leading-tight">{isolateEnglishRuns(inflectHebrew(mission.titleHe, gender))}</h2>
             <p className={`text-xs sm:text-sm font-bold text-right ${theme.accentTextClass}`} dir="ltr" lang="en">
               Mission {mission.unitNumber}.{mission.missionNumber}: {mission.titleEn}
             </p>
