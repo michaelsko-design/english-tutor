@@ -19,6 +19,7 @@ import { SHEET_OVERLAY_CLASS, SHEET_PANEL_WIDE_CLASS } from '../ui/sheetLayout';
 import { PARENTS_AREA_LABEL_HE } from '../../data/proAsk';
 import { EmojiIcon } from '../art/EmojiIcon';
 import { getMissionPictureId } from '../art/mapPictures';
+import { isolateEnglishRuns } from '../../utils/bidi';
 
 interface MissionSheetProps {
   stop: MapStop;
@@ -132,14 +133,14 @@ export const MissionSheet: React.FC<MissionSheetProps> = ({
               <span className="me-1.5" aria-hidden="true">
                 <EmojiIcon emoji={mission.icon} pictureId={getMissionPictureId(mission.id)} size="1.6em" isInline />
               </span>
-              {inflectHebrew(mission.titleHe, gender)}
+              {isolateEnglishRuns(inflectHebrew(mission.titleHe, gender))}
             </h3>
             <p className="text-sm font-bold opacity-80" dir="ltr" lang="en">
               {mission.titleEn}
             </p>
           </header>
 
-          <p className="text-sm font-semibold leading-relaxed">{inflectHebrew(mission.storyHookHe, gender)}</p>
+          <p className="text-sm font-semibold leading-relaxed">{isolateEnglishRuns(inflectHebrew(mission.storyHookHe, gender))}</p>
 
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span className={`flex items-center gap-1 px-2.5 py-1 rounded-full ${style.sheetChipClass}`}>

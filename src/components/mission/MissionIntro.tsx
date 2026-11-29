@@ -14,6 +14,7 @@ import type { MissionLadder } from '../../data/tierProgress';
 import { Button } from '../ui/Button';
 import { EmojiIcon } from '../art/EmojiIcon';
 import { getMissionPictureId } from '../art/mapPictures';
+import { isolateEnglishRuns } from '../../utils/bidi';
 
 /**
  * The mission's mini-lesson (Feature 42): it opens by itself after Start on a first play ('auto'),
@@ -100,14 +101,14 @@ export const MissionIntro: React.FC<MissionIntroProps> = ({
           <span className="me-1.5" aria-hidden="true">
             <EmojiIcon emoji={mission.icon} pictureId={getMissionPictureId(mission.id)} size="1.5em" isInline />
           </span>
-          {titleHe}
+          {isolateEnglishRuns(titleHe)}
           <HebrewSpeakButton text={titleHe} label="הקשבה לכותרת המשימה" className="ms-2 align-middle" />
         </h2>
         <p className={`text-sm font-bold ${theme.mutedTextClass}`} dir="ltr" lang="en">
           {mission.titleEn}
         </p>
         <div className="flex items-center justify-center gap-2 max-w-md">
-          <p className="text-sm font-bold">{storyHookHe}</p>
+          <p className="text-sm font-bold">{isolateEnglishRuns(storyHookHe)}</p>
           <HebrewSpeakButton text={storyHookHe} label="הקשבה לסיפור" />
         </div>
         <p className={`text-xs font-bold flex items-center gap-1.5 ${theme.mutedTextClass}`}>

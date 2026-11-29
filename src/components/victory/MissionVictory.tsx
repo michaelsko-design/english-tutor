@@ -209,7 +209,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
             {isGirl ? `כל הכבוד, ${learnerName}! את אלופה! 🎉` : `כל הכבוד, ${learnerName}! אתה אלוף! 🎉`}
           </h2>
           <p className={`text-sm ${theme.mutedTextClass}`}>
-            סיימת את משימה {mission.unitNumber}.{mission.missionNumber}: <b>{mission.titleHe}</b> ברמת {tierLabelEn}
+            סיימת את משימה {mission.unitNumber}.{mission.missionNumber}: <b>{isolateEnglishRuns(mission.titleHe)}</b> ברמת {tierLabelEn}
           </p>
         </div>
 
@@ -365,7 +365,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
         <div className="sticky bottom-2 z-10 space-y-2">
           {nextMission && (
             <p className={`text-xs ${theme.mutedTextClass}`}>
-              הבאה: משימה {nextMission.unitNumber}.{nextMission.missionNumber} · {nextMission.titleHe}
+              הבאה: משימה {nextMission.unitNumber}.{nextMission.missionNumber} · {isolateEnglishRuns(nextMission.titleHe)}
             </p>
           )}
           {isNextPrimary ? nextButton : collectButton}

@@ -1,5 +1,7 @@
 import type { LearnerGender } from '../types/learner';
 import type { ReminderHint } from './reminderSchedule';
+// Explicit .js: api/streak-reminder.ts runs this file under Node ESM
+import { isolateEnglishRuns } from '../utils/bidi.js';
 
 /** What a reminder can name: a hint the app stored, or a friend's contest the cron found */
 export type ReminderTopic = ReminderHint | 'friend-contest';
@@ -44,7 +46,9 @@ function buildHintBody(hint: ReminderTopic, isGirl: boolean, facts: ReminderMess
       ? `חדש באפליקציה: ${facts.newPackTitleHe}! ${come} לראות את המשימות החדשות.`
       : `משימות חדשות נוספו למפה שלך. ${come} לראות!`;
   }
-  return facts.nextMissionHookHe ?? `המשימה הבאה שלך מחכה. ${come} נצא לדרך!`;
+  // The hook's English with its "?" or brackets on the right side, as in the app
+  if (facts.nextMissionHookHe) return isolateEnglishRuns(facts.nextMissionHookHe);
+  return `המשימה הבאה שלך מחכה. ${come} נצא לדרך!`;
 }
 
 /** Gender-aware Hebrew text; the streak count is only a number so there is no English to isolate. */

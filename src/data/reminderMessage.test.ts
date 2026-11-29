@@ -24,6 +24,12 @@ describe('buildReminderMessage', () => {
     expect(buildReminderMessage({ streakDays: 2, gender: 'boy' }, 'comeback').body).toContain('בוא ');
   });
 
+  it("keeps the next mission's English in order on the lock screen", () => {
+    const hook = 'ארוחת בוקר בריאה! בואו נשאל: What do you eat?';
+    const body = buildReminderMessage({ streakDays: 2, gender: 'girl', hint: 'next-mission', nextMissionHookHe: hook }, 'streak').body;
+    expect(body).toBe('ארוחת בוקר בריאה! בואו נשאל: ⁦What do you eat?⁩');
+  });
+
   it('girl text is already inflected for a girl', () => {
     const body = buildReminderMessage({ streakDays: 3, gender: 'girl' }, 'streak').body;
     expect(inflectHebrew(body, 'girl')).toBe(body);
