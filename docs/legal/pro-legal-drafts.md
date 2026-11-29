@@ -13,7 +13,7 @@
 
 ## 1. תנאי שימוש ומנוי EnglishVibe Pro
 
-**עודכן לאחרונה:** 20 בנובמבר 2026
+**עודכן לאחרונה:** 29 בנובמבר 2026
 
 ### 1. מי אנחנו
 EnglishVibe ("האפליקציה") מופעלת על ידי מיכאל שקולניק, בעל העסק "SHK טכנולוגיות", עוסק פטור מס׳ 310720370, מרחוב החיטה 323, מאור ("אנחנו").
@@ -66,7 +66,7 @@ EnglishVibe ("האפליקציה") מופעלת על ידי מיכאל שקול�
 - התשלום נעשה בעמוד התשלום המאובטח של גרואו פיימנטס בע״מ (Grow, לשעבר משולם). פרטי הכרטיס לא מגיעים אלינו.
 - **מנוי חודשי:** בכרטיס אשראי בלבד, בהוראת קבע. Bit, Apple Pay ו-Google Pay לא תומכים בחיוב חודשי חוזר.
 - **מנוי שנתי:** בכרטיס אשראי, Bit, Apple Pay או Google Pay.
-- בפירוט החיובים של הכרטיס יופיע שם העסק (SHK טכנולוגיות / EnglishVibe) כפי שחברת התשלומים מציגה אותו.
+- בפירוט החיובים של כרטיס האשראי יופיע שם העסק "אנגליש וייב".
 - כתובת אימייל היא שדה חובה בתשלום. אליה נשלחת קבלה כחוק על כל תשלום, ובעמוד שאחרי התשלום מוצג סיכום העסקה ופרטי הביטול, שאפשר לשמור או להדפיס.
 
 ### 7. חידוש ותקופת המנוי
@@ -138,7 +138,7 @@ Above "המשך לתשלום" in `ProCheckoutPanel`, after the price:
 > **שורת תנאים** (`text-xs`, under the total):
 > - חודשי: "₪{סכום} לחודש, מתחדש כל חודש עד שמבטלים. אפשר לבטל בכל עת כאן בפורטל. תשלום בכרטיס אשראי בלבד."
 > - שנתי: "₪{סכום} לשנה, תשלום אחד. לא מתחדש מעצמו. אפשר לשלם בכרטיס אשראי, Bit, Apple Pay או Google Pay."
-> - שורה לשניהם: "בפירוט החיובים יופיע: [שם החיוב]."
+> - שורה לשניהם: "בפירוט חיובי כרטיס האשראי יופיע: אנגליש וייב."
 
 > **תיבת הסכמה** (required, unticked by default):
 > "קראתי ואני מסכים/ה ל[תנאי השימוש והמנוי] ול[מדיניות הפרטיות], ואני מעל גיל 18."
@@ -174,6 +174,7 @@ Built 2026-11-17, from the drafts as they stand; the lawyer's changes go into th
 - **Terms:** no separate dialog. The site's `/terms/` page is built from section 1 of this file, so the app links to it (`TERMS_PAGE_PATH`, new tab) from the sign-in screen ("תנאי שימוש", next to privacy), the settings' account card ("תנאי שימוש ומנוי") and the checkout's consent box. One text, nothing to keep in sync.
 - **Privacy, payments section:** "תשלום על Pro" in `PRIVACY_NOTICE_SECTIONS`, after "מה הורים רואים", without the draft's retention bracket (question 12 above stays open). The /privacy/ page always shows it; the app's dialog shows it only where Pro can be bought (`privacyNoticeSections(IS_PRO_PLAN_VISIBLE)`).
 - **Checkout:** under the total, the renewal line ("מתחדש כל חודש עד שמבטלים…" / "תשלום אחד לשנה. לא מתחדש מעצמו."); the consent box (unticked, "המשך לתשלום" disabled until it's ticked) with links to /terms/ and /privacy/, and the 10-day retry sentence on monthly plans only. `api/checkout.ts` refuses a payment page without `acceptedTerms: true` (400) and saves `termsVersion` (`TERMS_VERSION` in `config/appInfo.ts`, the terms' "עודכן לאחרונה" date: change it with the text) and `acceptedAt` on the checkout.
-- **Not yet:** the line "בפירוט החיובים יופיע: …" waits for Grow to confirm the charge name; the "מה נשמר" section doesn't mention the Pro status (the payments section does).
+- **Charge name (Stage B, 2026-11-29):** the first real charge showed "אנגליש וייב" in the card app, so the terms and the checkout (`CHARGE_NAME_HE`, under the payment methods) say so; `TERMS_VERSION` 2026-11-29.
+- **Not yet:** the "מה נשמר" section doesn't mention the Pro status (the payments section does).
 - **Business details** were already in `src/site/siteContent.ts` (`BUSINESS`, `CONTACT`) and in the terms text.
 - Grow's site clearing approval (Site_check.pdf; Grow said on 2026-11-24 that the site needs no check, but the site keeps all of this) also needs: the terms linked from the site's home page and next to the checkout box, the phone shown on the home or contact page, and every plan and price shown on the site.

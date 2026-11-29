@@ -112,6 +112,11 @@ describe('ProCheckoutPanel plan and price', () => {
     expect(priceBox()).toHaveTextContent('מתחדש כל חודש עד שמבטלים');
   });
 
+  it('names the business as it shows on the card statement', () => {
+    renderPanel();
+    expect(priceBox()).toHaveTextContent('בפירוט חיובי כרטיס האשראי יופיע: אנגליש וייב');
+  });
+
   it('allows up to 4 children and offers our email to a parent with more', async () => {
     const { user } = renderPanel({ initialChildUids: ['kid1', 'kid2', 'kid3', 'kid4', 'kid5'], children: FIVE_CHILDREN });
     expect(screen.getByRole('checkbox', { name: /שירה/ })).not.toBeChecked();
