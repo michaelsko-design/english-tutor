@@ -29,6 +29,9 @@ export const PaymentMethodsNote: React.FC<{ period: BillingPeriod; className?: s
   </p>
 );
 
+/** The business name on the parent's card statement, as the first real charge showed it (2026-11-28) */
+export const CHARGE_NAME_HE = 'אנגליש וייב';
+
 /** How each plan renews, under the total */
 export const RENEWAL_LINE_HE: Readonly<Record<BillingPeriod, string>> = {
   monthly: 'מתחדש כל חודש עד שמבטלים. אפשר לבטל בכל עת כאן בפורטל.',
@@ -72,5 +75,6 @@ export const ProPriceBox: React.FC<ProPriceBoxProps> = ({ theme, period, childCo
       </p>
     )}
     <PaymentMethodsNote period={period} className={theme.mutedTextClass} />
+    <p className={`text-xs font-bold ${theme.mutedTextClass}`}>בפירוט חיובי כרטיס האשראי יופיע: {CHARGE_NAME_HE}</p>
   </div>
 );

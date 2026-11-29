@@ -9,7 +9,7 @@ import {
 } from '../../config/appInfo';
 import { proPriceAgorot, type BillingPeriod } from '../../config/proTier';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
-import { formatShekels } from './proPlanParts';
+import { CHARGE_NAME_HE, formatShekels } from './proPlanParts';
 
 /** The plan just bought, as the portal sees it on the children's entitlements */
 export interface PaidPlan {
@@ -77,7 +77,7 @@ export const TransactionSummary: React.FC<TransactionSummaryProps> = ({ plan, ch
       <a href={TERMS_PAGE_PATH} target="_blank" rel="noopener" className="underline">
         תנאי השימוש והמנוי
       </a>
-      . הקבלה נשלחת לאימייל שמסרתם בתשלום.
+      . הקבלה נשלחת לאימייל שמסרתם בתשלום. בפירוט חיובי כרטיס האשראי יופיע: {CHARGE_NAME_HE}.
     </p>
     <button type="button" onClick={() => window.print()} className={`min-h-11 px-4 rounded-2xl text-sm font-extrabold print:hidden ${theme.secondaryBtnClass}`}>
       שמירה או הדפסה

@@ -103,6 +103,7 @@ describe('ProPaymentReturn', () => {
     expect(summary).toHaveTextContent('סיכום עסקה ופרטי ביטול');
     expect(summary).toHaveTextContent('39');
     expect(summary).toHaveTextContent('מתחדש כל חודש');
+    expect(summary).toHaveTextContent('בפירוט חיובי כרטיס האשראי יופיע: אנגליש וייב');
     expect(summary).toHaveTextContent('ביטול בתוך 14 יום מהיום: החזר מלא');
     expect(summary).toHaveTextContent('310720370');
     expect(screen.getByRole('link', { name: 'ביטול עסקה' })).toHaveAttribute('href', '/refunds/#cancel');
