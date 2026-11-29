@@ -54,6 +54,7 @@ import { DiamondFlightLayer } from './hud/DiamondFlightLayer';
 import { HomeHud } from './home/HomeHud';
 import { HomeHero } from './home/HomeHero';
 import { HomeCardSlot } from './home/HomeCardSlot';
+import { ComebackCard } from './home/ComebackCard';
 import { QuestRings } from './home/QuestRings';
 import { MapPeek } from './home/MapPeek';
 import { NewPackCard } from './home/NewPackCard';
@@ -667,6 +668,21 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
 
         {/* A ONE-TIME GIFT FOR A NEW LEARNER COMING BACK AFTER THEIR FIRST DAY */}
         <WelcomeBackCard profile={profile} theme={theme} todayStr={todayStr} onUpdateProfile={onUpdateProfile} />
+
+        {/* BACK AFTER A FEW DAYS: THE BEST STREAK AND A NEW START (data/comeback.ts) */}
+        <ComebackCard
+          profile={profile}
+          accountKey={authUser?.uid ?? 'guest'}
+          theme={theme}
+          todayStr={todayStr}
+          readsHebrewAloud={playsHebrewAloud(profile)}
+          hasQuickReview={quickReviewWords.length > 0}
+          onStart={() =>
+            quickReviewWords.length > 0
+              ? setQuickReviewRun({ words: quickReviewWords, runId: Date.now() })
+              : handleLaunchMission(todaysMission)
+          }
+        />
 
         {/* A SHORT REVIEW OF WORDS MISSED ON THE FIRST TRY, ONCE A DAY (data/missedWords.ts) */}
         <QuickReviewCard

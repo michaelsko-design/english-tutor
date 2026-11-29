@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceStreak, getCurrentStreak, getStreakShieldsLeft, mergeStreakStats } from './streak';
+import { advanceStreak, getBestStreak, getCurrentStreak, getStreakShieldsLeft, mergeStreakStats } from './streak';
 import { ActivityLogEntry, LearnerProfile, LearnerStats } from '../types/learner';
 
 // 2026-10-15 is a Thursday, 10-16 Friday, 10-17 Shabbat, 10-18 Sunday, 10-19 Monday.
@@ -206,5 +206,29 @@ describe('mergeStreakStats', () => {
     const merged = mergeStreakStats({ ...baseStats, streakDays: 3 }, { ...baseStats, streakDays: 7 });
     expect(merged.streakDays).toBe(7);
     expect(merged.streakLastDateStr).toBeUndefined();
+  });
+});
+
+// Habit audit 2026-11-28, task 3: the best streak is kept so a broken one isn't just a 0
+describe('best streak', () => {
+  it('keeps the length of a streak that ended when a new one starts', () => {
+    const stats = advanceStreak(withStreak({ streakDays: 6, streakLastDateStr: '2026-10-12' }), '2026-10-19');
+    expect(stats.streakDays).toBe(1);
+    expect(stats.bestStreak).toBe(6);
+  });
+
+  it('grows with a streak that passes the best', () => {
+    const stats = advanceStreak(withStreak({ streakDays: 4, streakLastDateStr: '2026-10-18', bestStreak: 4 }), '2026-10-19');
+    expect(stats.bestStreak).toBe(5);
+  });
+
+  it('reads an old profile with no best from its last streak', () => {
+    expect(getBestStreak(withStreak({ streakDays: 7, streakLastDateStr: '2026-10-01' }))).toBe(7);
+    expect(getBestStreak(withStreak({ streakDays: 2, bestStreak: 9 }))).toBe(9);
+  });
+
+  it('keeps the higher best when two devices merge', () => {
+    expect(mergeStreakStats({ ...baseStats, bestStreak: 3 }, { ...baseStats, bestStreak: 8 }).bestStreak).toBe(8);
+    expect(mergeStreakStats({ ...baseStats }, { ...baseStats }).bestStreak).toBeUndefined();
   });
 });
