@@ -54,3 +54,6 @@ docs/ministry-sources/raw/
 .wrangler/
 scripts/tts/reviewWorker/.dev.vars
 scripts/tts/hebrewReview.before-sync.json.bak
+
+# Azure's raw English clips (scripts/tts/englishSound.ts), kept so the mastering can change without new Azure characters
+.tts-raw/

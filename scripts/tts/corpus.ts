@@ -9,7 +9,11 @@ import {
   ALL_EXAM_BANKS_WITH_PACKS as ALL_EXAM_BANKS,
   ALL_LESSON_PACKS_WITH_PACKS as ALL_LESSON_PACKS,
   CURRICULUM_WITH_ALL_PACKS as CURRICULUM_BY_GRADE,
+  getContentWithPacks,
+  type ContentWithPacks,
 } from '../../src/data/curriculum/packs/all';
+import { RELEASED_CONTENT_PACKS } from '../../src/data/curriculum/packs/registry';
+import type { WordDeck } from '../../src/data/wordDecks/types';
 import { buildBankSteps } from '../../src/data/examBank';
 import type { MissionExerciseStep } from '../../src/data/missionExercises';
 import type { ExamSkill, GradeId } from '../../src/types/learner';
@@ -39,8 +43,31 @@ import type { ProficiencyTier } from '../../src/types/learner';
 
 const TIERS: ProficiencyTier[] = ['explorer', 'challenger', 'master'];
 
-function addCurriculum(corpus: CorpusBuilder): void {
-  for (const pack of Object.values(CURRICULUM_BY_GRADE)) {
+/** The content the English corpus reads: every pack (the default) or only the released ones. */
+interface EnglishContent extends ContentWithPacks {
+  decks: readonly WordDeck[];
+}
+
+const ALL_CONTENT: EnglishContent = {
+  curriculum: CURRICULUM_BY_GRADE,
+  lessons: ALL_LESSON_PACKS,
+  examBanks: ALL_EXAM_BANKS,
+  // The Ministry word decks of every grade, released or not
+  decks: Object.values(ALL_WORD_DECKS).flat(),
+};
+
+function getReleasedContent(): EnglishContent {
+  const packIds = RELEASED_CONTENT_PACKS.map((pack) => pack.id);
+  return {
+    ...getContentWithPacks(packIds),
+    decks: Object.values(ALL_WORD_DECKS)
+      .flat()
+      .filter((deck) => packIds.includes(deck.packId)),
+  };
+}
+
+function addCurriculum(corpus: CorpusBuilder, curriculum: ContentWithPacks['curriculum']): void {
+  for (const pack of Object.values(curriculum)) {
     for (const unit of pack.units) {
       for (const mission of unit.missions) {
         corpus.add(mission.sampleSentenceEn);
@@ -75,8 +102,8 @@ function addStep(corpus: CorpusBuilder, step: MissionExerciseStep): void {
 const EXAM_SKILLS: ExamSkill[] = ['vocabulary', 'grammar', 'sentences', 'unseen'];
 
 /** Exam question bank steps (Feature 43), practice and mock items, every tier. */
-function addExamBanks(corpus: CorpusBuilder): void {
-  for (const [grade, bank] of Object.entries(ALL_EXAM_BANKS)) {
+function addExamBanks(corpus: CorpusBuilder, examBanks: ContentWithPacks['examBanks']): void {
+  for (const [grade, bank] of Object.entries(examBanks)) {
     for (const [unitNumber, unitBank] of Object.entries(bank ?? {})) {
       for (const tier of TIERS) {
         for (const skill of EXAM_SKILLS) {
@@ -99,8 +126,8 @@ function addExamBanks(corpus: CorpusBuilder): void {
 }
 
 /** Mini-lesson examples and quick-try answers (Feature 42); Boss recaps reuse these examples. */
-function addMiniLessons(corpus: CorpusBuilder): void {
-  for (const pack of Object.values(ALL_LESSON_PACKS)) {
+function addMiniLessons(corpus: CorpusBuilder, lessons: ContentWithPacks['lessons']): void {
+  for (const pack of Object.values(lessons)) {
     for (const lesson of Object.values(pack)) {
       lesson.examples.forEach((example) => corpus.add(example.en));
       if (lesson.quickTry) {
@@ -148,19 +175,24 @@ function addEnglishOpenerRests(corpus: CorpusBuilder): void {
   }
 }
 
-function buildEnglishCorpus(): CorpusBuilder {
+function buildEnglishCorpus(content: EnglishContent = ALL_CONTENT): CorpusBuilder {
   // Letter tokens ([letter:b]) are rendered with their own SSML
   const corpus = new CorpusBuilder((text, maxChars) => parseLetterToken(text) !== null || isCloudSpeakable(text, maxChars));
-  addCurriculum(corpus);
-  addMiniLessons(corpus);
-  addExamBanks(corpus);
+  addCurriculum(corpus, content.curriculum);
+  addMiniLessons(corpus, content.lessons);
+  addExamBanks(corpus, content.examBanks);
   addRoom(corpus);
   addPhonics(corpus);
-  // The Ministry word decks of every grade, released or not
-  addDeckEnglish(corpus, Object.values(ALL_WORD_DECKS).flat());
+  addDeckEnglish(corpus, content.decks);
   corpus.add(DEMO_SENTENCE, DEMO_SENTENCE_RATE);
+  // The Hebrew corpus reads every pack, so a few rests of unreleased packs' lines come along (short sentences)
   addEnglishOpenerRests(corpus);
   return corpus;
+}
+
+/** The English phrases of what learners see today: the base content and the released packs and decks. */
+export function collectReleasedEnglishCorpus(): CorpusPhrase[] {
+  return buildEnglishCorpus(getReleasedContent()).list();
 }
 
 function buildCorpus(voice: ClipVoice): CorpusBuilder {

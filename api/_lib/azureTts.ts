@@ -127,7 +127,13 @@ function withEnglishPronunciations(escaped: string): string {
   );
 }
 
-export function buildSsml(text: string, voice: TtsVoiceId, speed: TtsSpeed): string {
+/** A render that differs from the live voice: the clip render's new English sound (scripts/tts/englishSound.ts). */
+export interface SynthesizeOptions {
+  voiceName?: string;
+  outputFormat?: string;
+}
+
+export function buildSsml(text: string, voice: TtsVoiceId, speed: TtsSpeed, voiceName: string = AZURE_VOICE_NAMES[voice]): string {
   const isHebrew = voice === 'he-female';
   const letters = parseLetterToken(text);
   const letterName = letters && LETTER_NAME_IPA[letters] ? sayLetterName(letters) : null;
@@ -137,7 +143,7 @@ export function buildSsml(text: string, voice: TtsVoiceId, speed: TtsSpeed): str
   const body = isHebrew ? buildHebrewBody(text, speed) : english;
   return (
     `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${isHebrew ? XML_LANG.he : XML_LANG.en}">` +
-    `<voice name="${AZURE_VOICE_NAMES[voice]}">` +
+    `<voice name="${voiceName}">` +
     `<break time="${LEADING_BREAK_MS}ms"/>` +
     body +
     `</voice></speak>`
@@ -160,16 +166,17 @@ export async function synthesize(
   config: AzureConfig,
   timeoutMs: number,
   fetchImpl: typeof fetch = fetch,
+  options: SynthesizeOptions = {},
 ): Promise<ArrayBuffer> {
   const response = await fetchImpl(`https://${config.region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
       'Ocp-Apim-Subscription-Key': config.key,
       'Content-Type': 'application/ssml+xml',
-      'X-Microsoft-OutputFormat': AZURE_OUTPUT_FORMAT,
+      'X-Microsoft-OutputFormat': options.outputFormat ?? AZURE_OUTPUT_FORMAT,
       'User-Agent': 'englishvibe-tts',
     },
-    body: buildSsml(text, voice, speed),
+    body: buildSsml(text, voice, speed, options.voiceName),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) {
