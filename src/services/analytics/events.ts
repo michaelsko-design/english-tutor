@@ -13,6 +13,8 @@ export const ANALYTICS_EVENTS = [
   'first_lesson_done',
   'reminder_opt_in',
   'welcome_back_claimed',
+  // The comeback card's button (a learner back after a broken streak, data/comeback.ts)
+  'comeback_started',
   'week_one_seen',
   'tour_done',
   'tour_skipped',
