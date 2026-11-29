@@ -17,6 +17,7 @@ const FUNNEL_STEPS: Array<{ key: keyof Usage['funnel']; label: string }> = [
   { key: 'tourSkipped', label: 'Left the app tour early' },
   { key: 'reminderOn', label: 'Turned on the daily reminder' },
   { key: 'welcomeBack', label: 'Came back and claimed the day-2 gift' },
+  { key: 'comebackStarted', label: 'Back after a broken streak: started from the comeback card' },
   { key: 'weekOne', label: 'Saw the first-week summary (day 7+)' },
   { key: 'placed', label: 'Took the placement test' },
   { key: 'firstMission', label: 'Finished a mission' },

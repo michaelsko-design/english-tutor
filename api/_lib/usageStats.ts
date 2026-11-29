@@ -62,6 +62,7 @@ export interface UsageStats {
     tourSkipped: number;
     reminderOn: number;
     welcomeBack: number;
+    comebackStarted: number;
     weekOne: number;
     placed: number;
     firstMission: number;
@@ -269,6 +270,7 @@ export function computeUsageStats(
     tourSkipped: new Set<string>(),
     reminderOn: new Set<string>(),
     welcomeBack: new Set<string>(),
+    comebackStarted: new Set<string>(),
     weekOne: new Set<string>(),
     placed: new Set<string>(),
     firstMission: new Set<string>(),
@@ -307,6 +309,7 @@ export function computeUsageStats(
     if (counts.tour_skipped) reached.tourSkipped.add(uid);
     if (counts.reminder_opt_in) reached.reminderOn.add(uid);
     if (counts.welcome_back_claimed) reached.welcomeBack.add(uid);
+    if (counts.comeback_started) reached.comebackStarted.add(uid);
     if (counts.week_one_seen) reached.weekOne.add(uid);
     if (counts.placement_done) reached.placed.add(uid);
     if (counts.mission_finish) reached.firstMission.add(uid);
@@ -362,6 +365,7 @@ export function computeUsageStats(
       tourSkipped: reached.tourSkipped.size,
       reminderOn: reached.reminderOn.size,
       welcomeBack: reached.welcomeBack.size,
+      comebackStarted: reached.comebackStarted.size,
       weekOne: reached.weekOne.size,
       placed: reached.placed.size,
       firstMission: reached.firstMission.size,

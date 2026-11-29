@@ -5,6 +5,9 @@ import { TEST_THEME } from '../../test/fixtures';
 import { DEFAULT_PROFILE } from '../../data/defaultProfile';
 import { ComebackCard } from './ComebackCard';
 
+const analytics = vi.hoisted(() => ({ trackEvent: vi.fn() }));
+vi.mock('../../services/analytics', () => analytics);
+
 // Last practice Thursday 2026-10-15 after a 5-day streak; back on Monday 10-19
 const PROFILE = {
   ...DEFAULT_PROFILE,
@@ -24,6 +27,7 @@ describe('ComebackCard', () => {
     expect(screen.getByRole('region', { name: 'מתחילים רצף חדש' })).toHaveTextContent('השיא שלכם: 5 ימים ברצף');
     await user.click(screen.getByRole('button', { name: 'חזרה של דקה' }));
     expect(onStart).toHaveBeenCalledTimes(1);
+    expect(analytics.trackEvent).toHaveBeenCalledWith('comeback_started');
   });
 
   it('offers the mission when no review waits', () => {

@@ -14,6 +14,7 @@ import { HebrewAudioContext } from '../../data/hebrewAudio';
 import { HebrewSpeakButton } from '../drills/HebrewSpeakButton';
 import { Button } from '../ui/Button';
 import { useHomeCardTurn } from './HomeCardSlot';
+import { trackEvent } from '../../services/analytics';
 
 interface ComebackCardProps {
   profile: LearnerProfile;
@@ -49,6 +50,11 @@ export const ComebackCard: React.FC<ComebackCardProps> = ({
   const isMyTurn = useHomeCardTurn('comeback', isComebackDue(profile, todayStr) && closedFor !== lastDateStr);
   if (!isMyTurn) return null;
 
+  const start = () => {
+    trackEvent('comeback_started');
+    onStart();
+  };
+
   const close = () => {
     dismissComeback(accountKey, lastDateStr);
     setClosedFor(lastDateStr);
@@ -69,7 +75,7 @@ export const ComebackCard: React.FC<ComebackCardProps> = ({
       <HebrewAudioContext.Provider value={readsHebrewAloud}>
         <HebrewSpeakButton text={COMEBACK_SPOKEN_HE} label="הקשבה" />
       </HebrewAudioContext.Provider>
-      <Button theme={theme} size="sm" className="shrink-0" onClick={onStart}>
+      <Button theme={theme} size="sm" className="shrink-0" onClick={start}>
         {hasQuickReview ? 'חזרה של דקה' : 'למשימה'}
       </Button>
       <button
