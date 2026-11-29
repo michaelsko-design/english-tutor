@@ -15,6 +15,12 @@ describe('buildSsml', () => {
     expect(ssml).toContain('<prosody rate="-30%">Hi &amp; bye</prosody>');
   });
 
+  it('uses a render voice in place of the live one when given', () => {
+    const ssml = buildSsml('cat', 'female', 'normal', 'en-US-AvaNeural');
+    expect(ssml).toContain('<voice name="en-US-AvaNeural">');
+    expect(ssml).toContain('<prosody rate="-8%">cat</prosody>');
+  });
+
   it('reads a letter token as the letter name', () => {
     expect(buildSsml('[letter:a]', 'female', 'normal')).toContain('<say-as interpret-as="characters">A</say-as>');
   });

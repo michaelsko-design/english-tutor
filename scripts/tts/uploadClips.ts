@@ -1,12 +1,16 @@
 /**
  * Uploads the clips the manifest lists (public/tts/v<N>/<voice>/<key>.mp3) to the Cloudflare R2 bucket that
- * serves them: `npm run tts:upload -- [--force | --revised] [--voice <voice>] [--dry-run]` (`--voice` sends only that voice's clips). The object key equals the URL path
+ * serves them: `npm run tts:upload -- [--force | --revised] [--voice <voice>] [--dry-run] [--english-next]` (`--voice` sends only that voice's clips;
+ * `--english-next` sends the English clips in the new sound, public/tts/v2/female, before the app plays them). The object key equals the URL path
  * (`tts/v1/female/<key>.mp3`), so the app only needs the bucket's public base URL
  * (VITE_TTS_CLIP_BASE_URL). Clips already in the bucket are skipped unless --force (a `redo`
  * re-render needs --force, or --revised to replace only the clips listed in clipRevisions.ts). Needs R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and
  * R2_BUCKET in .env.local.
  */
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { collectCorpus } from './corpus';
+import { ENGLISH_SOUND, NEXT_CLIP_DIR, listMp3Keys } from './englishSound';
 import { PutObjectCommand, type S3Client } from '@aws-sdk/client-s3';
 import { CLIP_REVISIONS } from '../../src/services/tts/clipRevisions';
 import { listManifestClips, readManifest } from './clipManifest';
@@ -21,8 +25,23 @@ interface LocalClip {
   file: string;
 }
 
+/**
+ * `--english-next`: the English clips in the new sound (englishSound.ts), before the app plays them.
+ * Only phrases still in the corpus are sent; the app keeps reading v1 until the switch.
+ */
+function listNextEnglishClips(): LocalClip[] {
+  const corpusKeys = new Set(collectCorpus('female').map((phrase) => phrase.key));
+  return [...listMp3Keys(NEXT_CLIP_DIR)]
+    .filter((key) => corpusKeys.has(key))
+    .map((key) => ({
+      key: `tts/v${ENGLISH_SOUND.version}/${ENGLISH_SOUND.voice}/${key}.mp3`,
+      file: join(NEXT_CLIP_DIR, `${key}.mp3`),
+    }));
+}
+
 /** The clips the manifest lists, so clips that are not in it never reach the bucket. */
 function listLocalClips(): LocalClip[] {
+  if (process.argv.includes('--english-next')) return listNextEnglishClips();
   const manifest = readManifest();
   if (!manifest) throw new Error('No public/tts/manifest.json: run tts:render (or tts:render:he -- collect) first.');
   const clips = listManifestClips(manifest);

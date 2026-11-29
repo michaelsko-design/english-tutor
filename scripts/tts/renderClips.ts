@@ -1,27 +1,38 @@
 /**
- * Renders the read-aloud clips with Azure Neural voices into public/tts/<voice>/<key>.mp3 and
- * writes public/tts/manifest.json: `npm run tts:render -- [--voice female|male] [--limit N]`. The Hebrew
- * voice is rendered with Gemini instead: `npm run tts:render:he` (renderGeminiBatch.ts).
- * It skips clips already on disk, so a stopped run continues where it left off. `--redo <word>`
- * renders again every clip with that word (after a pronunciation change in azureTts.ts) and bumps
- * their revisions in src/services/tts/clipRevisions.ts; then `npm run tts:upload -- --force`. Needs
- * AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in .env.local.
+ * Renders the English read-aloud clips in the new sound (englishSound.ts: Azure Ava at 48 kHz, then
+ * mastered with ffmpeg) into public/tts/v2/female/<key>.mp3. The Hebrew voice is rendered with Gemini
+ * instead: `npm run tts:render:he` (renderGeminiBatch.ts).
+ *
+ *   npm run tts:render                          plan only: what is missing and how many characters
+ *   npm run tts:render -- --max-chars 400000    render up to 400,000 Azure characters (the owner approves each batch)
+ *   npm run tts:render -- --scope all ...       also the unreleased packs (default: only what learners see today)
+ *   npm run tts:render -- --remaster            master the kept raw clips again (no Azure call)
+ *   npm run tts:render -- --redo <word> --max-chars N   render again every clip with that word
+ *
+ * It skips clips already rendered, so a stopped run continues where it left off. Before the switch
+ * (TTS_AUDIO_VERSION still 1) it leaves public/tts/manifest.json alone, since the app plays v1; after
+ * it, it rewrites the manifest and `--redo` bumps the revisions in clipRevisions.ts. Needs
+ * AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in .env.local, and ffmpeg on PATH.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadEnv } from 'vite';
 import { AzureTtsError, readAzureConfig, synthesize, type AzureConfig } from '../../api/_lib/azureTts';
-import { HEBREW_VOICE, isTtsVoice, type ClipVoice } from '../../src/services/tts/ttsText';
-import { collectCorpus, type CorpusPhrase } from './corpus';
-import { getVoiceDir, listRenderedKeys, writeManifest } from './clipManifest';
+import type { ClipVoice } from '../../src/services/tts/ttsText';
+import { collectCorpus, collectReleasedEnglishCorpus, type CorpusPhrase } from './corpus';
+import { writeManifest } from './clipManifest';
 import { bumpClipRevisions } from './clipRevisions';
+import { ENGLISH_SOUND, NEXT_CLIP_DIR, RAW_DIR, assertFfmpeg, isEnglishSoundLive, listMp3Keys, masterClip } from './englishSound';
+import { parseMaxChars, planBatch } from './englishRenderPlan';
 
 const CONCURRENCY = 2;
 const REQUEST_TIMEOUT_MS = 20_000;
 const MAX_ATTEMPTS = 6;
 const FIRST_BACKOFF_MS = 5_000;
 const MAX_BACKOFF_MS = 120_000;
-const MANIFEST_EVERY = 200;
+/** This many clips failing in a row (Azure's quota or an outage) stops the run instead of trying every clip. */
+const MAX_FAILURES_IN_A_ROW = 5;
+const PROGRESS_EVERY = 200;
 
 function readArg(name: string): string | undefined {
   const index = process.argv.indexOf(`--${name}`);
@@ -29,13 +40,25 @@ function readArg(name: string): string | undefined {
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const rawFile = (key: string) => join(RAW_DIR, `${key}.mp3`);
+const clipFile = (key: string) => join(NEXT_CLIP_DIR, `${key}.mp3`);
 
-async function renderOne(phrase: CorpusPhrase, voice: ClipVoice, config: AzureConfig): Promise<boolean> {
+/** A raw clip kept from an earlier run (a redo excepted) is mastered again without asking Azure. */
+async function renderOne(phrase: CorpusPhrase, config: AzureConfig, isRedo: boolean): Promise<boolean> {
+  if (isRedo || !existsSync(rawFile(phrase.key))) {
+    if (!(await fetchRaw(phrase, config))) return false;
+  }
+  masterClip(rawFile(phrase.key), clipFile(phrase.key));
+  return true;
+}
+
+async function fetchRaw(phrase: CorpusPhrase, config: AzureConfig): Promise<boolean> {
   let backoff = FIRST_BACKOFF_MS;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     try {
-      const audio = await synthesize(phrase.text, voice, phrase.speed, config, REQUEST_TIMEOUT_MS);
-      writeFileSync(join(getVoiceDir(voice), `${phrase.key}.mp3`), Buffer.from(audio));
+      const voice = ENGLISH_SOUND.voice as ClipVoice;
+      const audio = await synthesize(phrase.text, voice, phrase.speed, config, REQUEST_TIMEOUT_MS, fetch, ENGLISH_SOUND.azure);
+      writeFileSync(rawFile(phrase.key), Buffer.from(audio));
       return true;
     } catch (error) {
       const status = error instanceof AzureTtsError ? error.status : 0;
@@ -51,61 +74,80 @@ async function renderOne(phrase: CorpusPhrase, voice: ClipVoice, config: AzureCo
   return false;
 }
 
-async function main(): Promise<void> {
-  const voiceArg = readArg('voice') ?? 'female';
-  if (!isTtsVoice(voiceArg)) throw new Error(`Unknown voice "${voiceArg}"; use female, male or he-female.`);
-  const voice: ClipVoice = voiceArg;
-  if (voice === HEBREW_VOICE) throw new Error('Hebrew clips are rendered with Gemini: npm run tts:render:he -- submit, then -- collect.');
-  const limit = Number(readArg('limit') ?? Infinity);
-  const config = readAzureConfig(loadEnv('development', process.cwd(), 'AZURE_'));
-  if (!config) throw new Error('Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in .env.local.');
+function remasterAll(): void {
+  const raws = [...listMp3Keys(RAW_DIR)];
+  raws.forEach((key, index) => {
+    masterClip(rawFile(key), clipFile(key));
+    if ((index + 1) % PROGRESS_EVERY === 0) console.log(`  ${index + 1}/${raws.length}`);
+  });
+  console.log(`Mastered ${raws.length} clips again from ${RAW_DIR}; no Azure characters used.`);
+}
 
-  const corpus = collectCorpus(voice);
-  const keyCache = new Map<ClipVoice, Set<string>>([[voice, new Set(corpus.map((phrase) => phrase.key))]]);
-  const corpusKeys = (v: ClipVoice) => {
-    if (!keyCache.has(v)) keyCache.set(v, new Set(collectCorpus(v).map((phrase) => phrase.key)));
-    return keyCache.get(v) as Set<string>;
-  };
-  mkdirSync(getVoiceDir(voice), { recursive: true });
-  const existing = listRenderedKeys(voice);
-  const redoWord = readArg('redo');
-  const redoPattern = redoWord ? new RegExp(`\\b${redoWord.replace(/[^a-z]/gi, '')}\\b`, 'i') : null;
-  const todo = corpus
-    .filter((phrase) => (redoPattern ? redoPattern.test(phrase.text) : !existing.has(phrase.key)))
-    .slice(0, limit);
-  const redone: string[] = [];
-  const todoChars = todo.reduce((sum, phrase) => sum + phrase.text.length, 0);
-  console.log(`${voice}: ${existing.size} clips on disk, rendering ${todo.length} (${todoChars} characters).`);
-
-  let done = 0;
+async function renderBatch(todo: CorpusPhrase[], config: AzureConfig, isRedo: boolean): Promise<{ done: string[]; failed: number; chars: number }> {
+  const done: string[] = [];
   let failed = 0;
+  let failedInARow = 0;
   let chars = 0;
   let next = 0;
-  const worker = async () => {
-    while (next < todo.length) {
+  const worker = async (): Promise<void> => {
+    while (next < todo.length && failedInARow < MAX_FAILURES_IN_A_ROW) {
       const phrase = todo[next];
       next += 1;
-      if (await renderOne(phrase, voice, config)) {
-        done += 1;
-        if (redoPattern) redone.push(phrase.key);
+      if (await renderOne(phrase, config, isRedo)) {
+        done.push(phrase.key);
         chars += phrase.text.length;
+        failedInARow = 0;
       } else {
         failed += 1;
+        failedInARow += 1;
       }
-      if ((done + failed) % MANIFEST_EVERY === 0) {
-        writeManifest(corpusKeys);
-        console.log(`  ${done + failed}/${todo.length} (${chars} characters so far)`);
-      }
+      if ((done.length + failed) % PROGRESS_EVERY === 0) console.log(`  ${done.length + failed}/${todo.length} (${chars} characters so far)`);
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  if (failedInARow >= MAX_FAILURES_IN_A_ROW) console.error(`Stopped after ${MAX_FAILURES_IN_A_ROW} failures in a row (Azure quota or outage?). Run again later; it continues.`);
+  return { done, failed, chars };
+}
 
-  if (redone.length > 0) {
-    bumpClipRevisions(voice, redone);
-    console.log(`Bumped ${redone.length} clip revisions; upload them with npm run tts:upload -- --force.`);
+async function main(): Promise<void> {
+  if (readArg('voice') && readArg('voice') !== ENGLISH_SOUND.voice) {
+    throw new Error(`Only the ${ENGLISH_SOUND.voice} English voice is rendered (the boy voice was retired); Hebrew uses npm run tts:render:he.`);
   }
-  const manifest = writeManifest(corpusKeys);
-  console.log(`Rendered ${done}, failed ${failed}, ${chars} characters used.`);
+  assertFfmpeg();
+  mkdirSync(RAW_DIR, { recursive: true });
+  mkdirSync(NEXT_CLIP_DIR, { recursive: true });
+  if (process.argv.includes('--remaster')) return remasterAll();
+
+  const scope = readArg('scope') ?? 'live';
+  if (scope !== 'live' && scope !== 'all') throw new Error('--scope is live (what learners see today) or all.');
+  const corpus = scope === 'live' ? collectReleasedEnglishCorpus() : collectCorpus('female');
+  const redoWord = readArg('redo');
+  const redoPattern = redoWord ? new RegExp(`\\b${redoWord.replace(/[^a-z]/gi, '')}\\b`, 'i') : null;
+  const rendered = redoPattern ? new Set<string>() : listMp3Keys(NEXT_CLIP_DIR);
+  const candidates = redoPattern ? corpus.filter((phrase) => redoPattern.test(phrase.text)) : corpus;
+  const maxChars = parseMaxChars(readArg('max-chars'));
+  const plan = planBatch(candidates, rendered, maxChars ?? Infinity);
+  console.log(`English v${ENGLISH_SOUND.version} (${ENGLISH_SOUND.azure.voiceName}), scope ${scope}: ${corpus.length} phrases, ${rendered.size} clips rendered.`);
+  console.log(`To render: ${plan.todo.length} clips, ${plan.todoChars} characters; left after this batch: ${plan.leftAfter} (${plan.leftAfterChars} characters).`);
+  if (maxChars === null) {
+    console.log('Plan only. To render, pass the approved budget: npm run tts:render -- --max-chars <characters>');
+    return;
+  }
+
+  const config = readAzureConfig(loadEnv('development', process.cwd(), 'AZURE_'));
+  if (!config) throw new Error('Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in .env.local.');
+  const { done, failed, chars } = await renderBatch(plan.todo, config, redoPattern !== null);
+  console.log(`Rendered ${done.length}, failed ${failed}, ${chars} characters used.`);
+
+  if (!isEnglishSoundLive()) {
+    console.log('The app still plays v1: manifest.json left as it is. Upload with npm run tts:upload -- --english-next.');
+    return;
+  }
+  if (redoPattern && done.length > 0) {
+    bumpClipRevisions('female', done);
+    console.log(`Bumped ${done.length} clip revisions; upload them with npm run tts:upload -- --revised --voice female.`);
+  }
+  const manifest = writeManifest((voice) => new Set(collectCorpus(voice).map((phrase) => phrase.key)));
   console.log(`Manifest: ${Object.entries(manifest.voices).map(([v, keys]) => `${v} ${keys?.length ?? 0}`).join(', ')}`);
 }
 
