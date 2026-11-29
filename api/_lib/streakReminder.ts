@@ -3,7 +3,7 @@
  * clock or a network. Times are Israel time: the learner's timezone is not stored.
  */
 import { isStreakProtectedDay } from '../../src/data/streak.js';
-import { addDays } from '../../src/utils/dates.js';
+import { addDays, daysBetween } from '../../src/utils/dates.js';
 import type { ReminderKind } from '../../src/data/reminderMessage.js';
 import { DEFAULT_REMINDER_HOUR, type ReminderHint } from '../../src/data/reminderSchedule.js';
 import { CONTENT_PACKS, RELEASED_CONTENT_PACKS } from '../../src/data/curriculum/packs/registry.js';
@@ -117,10 +117,23 @@ function isStreakAlive(lastDateStr: string, todayStr: string, isShabbatObserver:
   return true;
 }
 
-/** A reminder goes out every day, unless the learner already practised today or it is Friday/Shabbat for an observer. */
+/**
+ * The days after the last practice on which a reminder goes out (habit audit 2026-11-28): every day while a
+ * streak can still be saved, then less and less, then none, so a family that stopped isn't nagged into
+ * turning notifications off. A day that falls on Friday/Shabbat for an observer is skipped, not moved.
+ */
+export const REMINDER_DAYS_AFTER_LAST_PRACTICE: readonly number[] = [1, 2, 3, 5, 7, 14];
+
+/**
+ * True on a back-off day after the last practice (or, for a learner who never practised, after the app last
+ * wrote the document), unless it is Friday/Shabbat for an observer. With neither date, every day.
+ */
 export function isReminderDue(subscriber: ReminderSubscriber, todayStr: string): boolean {
-  if (subscriber.streakLastDateStr && subscriber.streakLastDateStr >= todayStr) return false;
-  return !isStreakProtectedDay(todayStr, subscriber.isShabbatObserver);
+  if (isStreakProtectedDay(todayStr, subscriber.isShabbatObserver)) return false;
+  const updatedMs = subscriber.updatedAt ? Date.parse(subscriber.updatedAt) : NaN;
+  const lastActiveDay = subscriber.streakLastDateStr ?? (Number.isNaN(updatedMs) ? undefined : getIsraelToday(updatedMs));
+  if (!lastActiveDay) return true;
+  return REMINDER_DAYS_AFTER_LAST_PRACTICE.includes(daysBetween(lastActiveDay, todayStr));
 }
 
 /** 'streak' while the streak is alive and can still be saved today, otherwise 'comeback'. */

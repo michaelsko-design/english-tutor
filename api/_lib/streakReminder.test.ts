@@ -9,6 +9,7 @@ import {
   isReminderDue,
   type ReminderSubscriber,
 } from './streakReminder';
+import { addDays } from '../../src/utils/dates';
 
 const base: ReminderSubscriber = {
   id: 'u1',
@@ -39,9 +40,26 @@ describe('isReminderDue', () => {
   });
 
   it('still reminds a broken streak, a learner with no streak and one who never practised', () => {
-    expect(isReminderDue({ ...base, streakLastDateStr: '2026-10-20' }, tuesday)).toBe(true);
+    expect(isReminderDue({ ...base, streakLastDateStr: '2026-10-24' }, tuesday)).toBe(true);
     expect(isReminderDue({ ...base, streakDays: 0 }, tuesday)).toBe(true);
     expect(isReminderDue({ ...base, streakDays: 0, streakLastDateStr: undefined }, tuesday)).toBe(true);
+  });
+
+  // Habit audit 2026-11-28, task 2: a learner who stopped is reminded less and less, then left alone
+  it('backs off after the last practice: days 1, 2, 3, 5, 7 and 14, then stops', () => {
+    const last = '2026-10-01';
+    const dueDays = Array.from({ length: 40 }, (_, i) => i + 1).filter((n) =>
+      isReminderDue({ ...base, streakLastDateStr: last }, addDays(last, n))
+    );
+    expect(dueDays).toEqual([1, 2, 3, 5, 7, 14]);
+  });
+
+  it('counts the back-off from the last app write for a learner who never practised', () => {
+    const never = { ...base, streakDays: 0, streakLastDateStr: undefined, updatedAt: '2026-10-01T15:00:00.000Z' };
+    expect(isReminderDue(never, '2026-10-05')).toBe(false);
+    expect(isReminderDue(never, '2026-10-07')).toBe(false);
+    expect(isReminderDue(never, '2026-10-08')).toBe(true);
+    expect(isReminderDue(never, '2026-10-20')).toBe(false);
   });
 
   it('skips a learner who already practised today', () => {
