@@ -27,7 +27,7 @@ const LESSON: MiniLessonData = {
 
 const fns = { onSpeakEnglish: vi.fn(), onDone: vi.fn(), onClose: vi.fn() };
 
-function setup(props: { lesson?: MiniLessonData; isReview?: boolean; readsAloud?: boolean; readsHebrewAloud?: boolean } = {}) {
+function setup(props: { lesson?: MiniLessonData; isReview?: boolean; readsAloud?: boolean; readsHebrewAloud?: boolean; isFirstRun?: boolean } = {}) {
   render(
     <MiniLesson
       lesson={props.lesson ?? LESSON}
@@ -36,6 +36,7 @@ function setup(props: { lesson?: MiniLessonData; isReview?: boolean; readsAloud?
       isReview={props.isReview}
       readsAloud={props.readsAloud}
       readsHebrewAloud={props.readsHebrewAloud}
+      isFirstRun={props.isFirstRun}
       doneLabel="מתחילים לתרגל"
       closeLabel="סגירת השיעור"
       {...fns}
@@ -193,6 +194,16 @@ describe('MiniLesson', () => {
       const user = setup({ lesson: letters });
       await user.click(next());
       expect(screen.getAllByRole('button').length).toBeGreaterThan(2);
+    });
+
+    it("opens straight on the letter cards on a learner's very first run: no idea card, no quick try", async () => {
+      const user = setup({ lesson: letters, isFirstRun: true, readsHebrewAloud: true });
+      expect(screen.queryByRole('heading', { name: letters!.titleHe })).not.toBeInTheDocument();
+      expect(screen.getByRole('img', { name: 'כרטיס 1 מתוך 1' })).toBeInTheDocument();
+      // The idea is not read aloud either, since it is not shown
+      expect(speakHebrewMock).not.toHaveBeenCalledWith(letters!.ideaHe);
+      await user.click(screen.getByRole('button', { name: 'מתחילים לתרגל' }));
+      expect(fns.onDone).toHaveBeenCalledTimes(1);
     });
 
     it('shows blending cards on the examples card', async () => {

@@ -5,7 +5,6 @@ import { ThemeDefinition } from '../../themes/themeRegistry';
 import { auth } from '../../services/firebase';
 import { trackEvent } from '../../services/analytics';
 import { applyShowOffReward, buildFirstWinSummaryHe, SHOW_OFF_DIAMONDS } from '../../data/showOff';
-import { startsWithLettersLesson } from '../../data/hebrewAudio';
 import { WELCOME_BACK_DIAMONDS } from '../../data/welcomeBack';
 import { Companion } from '../companion/Companion';
 import { ParentShareBlock } from '../parent/ParentShareBlock';
@@ -27,14 +26,14 @@ type FirstWinStep = 'celebrate' | 'reminder' | 'showOff';
 
 const MAX_STARS = 3;
 
-/** The stars of the first win: the best mission so far (0 after a lesson, which scores nothing) */
+/** The stars of the first win: the best mission so far */
 function getFirstWinStars(profile: LearnerProfile): number {
   const best = Math.max(0, ...Object.values(profile.missionProgress ?? {}));
   return Math.min(MAX_STARS, Math.floor(best));
 }
 
 /**
- * The first win (the first lesson or mission done), while the learner is happiest:
+ * The first win (the first mission done), while the learner is happiest:
  * 1. a short celebration and the first streak day;
  * 2. ask 1 for the daily reminder: the same full-screen ReminderAskScreen as asks 2 and 3
  *    (data/reminderAsk.ts). It closes by itself where it cannot work (unsupported or blocked browser,
@@ -112,7 +111,7 @@ const ShowOffStep: React.FC<ShowOffStepProps> = ({ uid, profile, theme, streakDa
     name: profile.name,
     gender: profile.gender,
     streakDays,
-    isLesson: startsWithLettersLesson(profile.gradeId),
+    stars: getFirstWinStars(profile),
   });
 
   const handleShared = () => {

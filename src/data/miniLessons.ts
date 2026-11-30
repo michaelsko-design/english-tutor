@@ -118,8 +118,12 @@ export async function loadMiniLesson(mission: Pick<MissionNode, 'id' | 'isBoss'>
 
 export type LessonCardKind = 'idea' | 'examples' | 'try';
 
-/** The idea, the examples and, when the lesson has one, the quick try. */
-export function getLessonCards(lesson: MiniLesson): LessonCardKind[] {
+/**
+ * The idea, the examples and, when the lesson has one, the quick try. A learner's very first run
+ * (data/firstMission.ts) opens straight on the examples (the letter cards) and has no quick try.
+ */
+export function getLessonCards(lesson: MiniLesson, options: { isFirstRun?: boolean } = {}): LessonCardKind[] {
+  if (options.isFirstRun) return ['examples'];
   return lesson.quickTry ? ['idea', 'examples', 'try'] : ['idea', 'examples'];
 }
 

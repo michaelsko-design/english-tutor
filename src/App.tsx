@@ -44,7 +44,7 @@ import { trackFunnel } from './services/analytics/funnel';
 import { currentNewAccount, recordSignup } from './services/signupService';
 import { getStoredAttribution } from './data/attribution';
 import { clearSignupDraft, takeSignupDraft } from './data/signupDraft';
-import { advanceStreak, getCurrentStreak } from './data/streak';
+import { getCurrentStreak } from './data/streak';
 import { toLocalDateStr } from './utils/dates';
 import { applyBasicsToProfile } from './utils/applyBasicsToProfile';
 import { isUnreadableProfile, parseStoredProfile } from './services/localProfile';
@@ -53,7 +53,6 @@ import { isUnreadableProfile, parseStoredProfile } from './services/localProfile
 const OnboardingView = lazyNamed(() => import('./components/OnboardingView'), 'OnboardingView');
 const SettingsView = lazyNamed(() => import('./components/settings/SettingsView'), 'SettingsView');
 const FirstLaunchGreeting = lazyNamed(() => import('./components/home/FirstLaunchGreeting'), 'FirstLaunchGreeting');
-const FirstLesson = lazyNamed(() => import('./components/FirstLesson'), 'FirstLesson');
 const FirstWinScreen = lazyNamed(() => import('./components/home/FirstWinScreen'), 'FirstWinScreen');
 
 const STORAGE_KEY = 'english_tutor_learner_profile_v2';
@@ -78,11 +77,9 @@ export function App() {
   });
 
   const [isEditingOnboarding, setIsEditingOnboarding] = useState<boolean>(false);
-  /** Grades 1–2: the letters lesson that follows the welcome chest (this session only) */
-  const [isOfferingFirstLesson, setIsOfferingFirstLesson] = useState<boolean>(false);
-  /** Grade 3 and up: the first mission that opens by itself after the welcome chest (this session only) */
+  /** The first mission that opens by itself after the welcome chest (this session only); grades 1–3 get the letters mission, cut short */
   const [isOfferingFirstMission, setIsOfferingFirstMission] = useState<boolean>(false);
-  /** After that lesson or mission is finished: the celebration and the reminder ask (this session only) */
+  /** After that mission is finished: the celebration and the reminder ask (this session only) */
   const [isOfferingFirstWin, setIsOfferingFirstWin] = useState<boolean>(false);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [isAuthInitializing, setIsAuthInitializing] = useState<boolean>(isFirebaseConfigured);
@@ -495,11 +492,10 @@ export function App() {
   }
 
   // First launch, one screen after another: the companion's greeting with the welcome chest, then the
-  // first lesson (grades 1–2) or first mission (grade 3+), then the first win. The app tour and the
+  // first mission (grades 1–3: the A, B, C letters mission cut short, data/firstMission.ts), then the first win. The app tour and the
   // placement test are home-screen tips now (data/homeTips.ts).
   const firstLaunchSteps = getFirstLaunchSteps({
     hasSeenWelcomeGift: Boolean(profile.hasSeenWelcomeGiftModal),
-    isOfferingFirstLesson,
     isOfferingFirstMission,
     isOfferingFirstWin,
   });
@@ -513,47 +509,21 @@ export function App() {
         name={profile.name}
         welcomeGems={WELCOME_GIFT_DIAMONDS}
         nextStep={
-          startsWithLettersLesson(profile.gradeId)
+          Object.keys(profile.missionProgress ?? {}).length > 0
+            ? 'start'
+            : startsWithLettersLesson(profile.gradeId)
             ? 'lesson'
-            : Object.keys(profile.missionProgress ?? {}).length === 0
-            ? 'mission'
-            : 'start'
+            : 'mission'
         }
         onDone={() => {
           handleUpdateProfile({ ...profileRef.current, hasSeenWelcomeGiftModal: true });
           trackEvent('greeting_done');
-          // Grades 1–2 are not expected to know the English letters: they start with a letters lesson.
-          // Everyone else who has not played yet starts on their first mission.
+          // Everyone who has not played yet starts on their first mission (grades 1–3: the first letters)
           const isNewPlayer = Object.keys(profileRef.current.missionProgress ?? {}).length === 0;
-          const isEarlyGrade = startsWithLettersLesson(profileRef.current.gradeId);
-          setIsOfferingFirstLesson(isEarlyGrade);
-          setIsOfferingFirstMission(!isEarlyGrade && isNewPlayer);
+          setIsOfferingFirstMission(isNewPlayer);
         }}
       />
       </Suspense>
-    );
-  }
-
-  if (firstLaunchSteps[0] === 'firstLesson') {
-    return (
-      <HebrewAudioContext.Provider value={playsHebrewAloud(profile)}>
-        <Suspense fallback={<ScreenLoading />}>
-          <FirstLesson
-            theme={activeTheme}
-            readsHebrewAloud={playsHebrewAloud(profile)}
-            onDone={(isFinished) => {
-              if (isFinished) {
-                // Finishing the lesson is the first win: it starts the streak
-                const current = profileRef.current;
-                handleUpdateProfile({ ...current, stats: advanceStreak(current, toLocalDateStr(new Date())) });
-                trackEvent('first_lesson_done');
-                setIsOfferingFirstWin(true);
-              }
-              setIsOfferingFirstLesson(false);
-            }}
-          />
-        </Suspense>
-      </HebrewAudioContext.Provider>
     );
   }
 

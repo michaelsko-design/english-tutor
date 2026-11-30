@@ -184,33 +184,15 @@ for (const path of PATHS) {
     await signUp(page, track, learner.username, learner.pin, path.gradeIndex);
     const label = await openChest(page, track);
 
-    if (/אותיות/.test(label)) {
-      const lesson = page.getByRole('dialog', { name: 'השיעור הראשון' });
-      await expect(lesson).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
-      await track.mark('first letters lesson (read only)');
-      await lesson.getByRole('button', { name: 'הבא' }).click();
-      await lesson.getByRole('button', { name: /סיימנו/ }).click();
-      await passFirstWin(page, track);
-      await expectDashboard(page);
-      await track.mark('home (no mission played yet)');
-      await page.getByRole('button', { name: /בואי נשחק!/ }).first().click();
-      const mission = missionDialog(page);
-      await mission.getByRole('button', { name: /יאללה, בואי נתחיל/ }).click();
-      await track.mark('mission intro passed');
-      await walkMiniLesson(mission, track, 'mini-lesson (same letters again)');
-      await playSteps(page, mission, track);
-      await expectDashboard(page);
-      await track.mark('home after the first mission');
-    } else {
-      const mission = missionDialog(page);
-      await expect(mission).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
-      await track.mark('first mission opened by itself');
-      await walkMiniLesson(mission, track, 'mini-lesson');
-      await playSteps(page, mission, track);
-      await passFirstWin(page, track);
-      await expectDashboard(page);
-      await track.mark('home after the first mission');
-    }
+    // Every grade: the first mission opens by itself (grades 1–3: the A, B, C letters, cut to three steps)
+    const mission = missionDialog(page);
+    await expect(mission).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
+    await track.mark('first mission opened by itself');
+    await walkMiniLesson(mission, track, /אותיות/.test(label) ? 'mini-lesson (letter cards only)' : 'mini-lesson');
+    await playSteps(page, mission, track);
+    await passFirstWin(page, track);
+    await expectDashboard(page);
+    await track.mark('home after the first mission');
 
     report(path.title, track.marks);
   });

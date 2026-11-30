@@ -12,7 +12,7 @@ const FUNNEL_STEPS: Array<{ key: keyof Usage['funnel']; label: string }> = [
   { key: 'onboardingViewed', label: 'Saw the onboarding form' },
   { key: 'onboarded', label: 'Finished onboarding' },
   { key: 'greeted', label: 'Opened the welcome chest' },
-  { key: 'firstLesson', label: 'Finished the first letters lesson (grades 1-2)' },
+  { key: 'firstLesson', label: 'Finished the first letters lesson (old flow, until 30 Nov 2026; grades 1-3 now play a first mission)' },
   { key: 'toured', label: 'Finished the app tour (opened later from the ? button)' },
   { key: 'tourSkipped', label: 'Left the app tour early' },
   { key: 'reminderOn', label: 'Turned on the daily reminder' },

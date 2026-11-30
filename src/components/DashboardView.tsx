@@ -305,8 +305,11 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   // A new run id remounts the runner, so a next mission (even the same one) starts fresh
   const [missionRunId, setMissionRunId] = useState(0);
   const isFirstMissionRunRef = useRef(false);
-  const handleLaunchMission = (mission: MissionNode, isFromMap = false) => {
+  // The mission that opens by itself on first launch: a grade 1–3 letters mission is cut short (data/firstMission.ts)
+  const [isFirstLaunchRun, setIsFirstLaunchRun] = useState(false);
+  const handleLaunchMission = (mission: MissionNode, isFromMap = false, isFirstLaunch = false) => {
     setIsMissionFromMap(isFromMap);
+    setIsFirstLaunchRun(isFirstLaunch);
     setActivePracticeMission(mission);
     setMissionRunId((id) => id + 1);
     isMissionFinishedRef.current = false;
@@ -343,7 +346,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   useLayoutEffect(() => {
     if (!isFirstMissionPendingRef.current || hasAutoLaunchedRef.current) return;
     hasAutoLaunchedRef.current = true;
-    handleLaunchMission(todaysMission, true);
+    handleLaunchMission(todaysMission, true, true);
     // Once, on the first render of this screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -899,6 +902,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             startLevel={profile.stats.level}
             previousStars={profile.missionProgress?.[activePracticeMission.id] || 0}
           isTierChosen={isMissionFromMap}
+          isFirstRun={isFirstLaunchRun}
           readsQuestionsAloud={EARLY_READER_GRADES.includes(profile.gradeId)}
           readsHebrewAloud={playsHebrewAloud(profile)}
           onSpeakParts={speakParts}

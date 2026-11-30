@@ -39,6 +39,7 @@ import { useWordReveal } from '../hooks/useWordReveal';
 import { getWordGlossKey } from '../utils/hints';
 import { speakHebrew } from '../services/tts';
 import { shouldAutoShowLesson } from '../data/miniLessons';
+import { getFirstRunSteps, hasVoiceStep, isShortFirstRun } from '../data/firstMission';
 import { TrailProgress } from './mission/TrailProgress';
 import { StoryPassage } from './mission/StoryPassage';
 import { getStoryArt } from '../themes/themeArt';
@@ -115,6 +116,8 @@ interface MissionRunnerProps {
   getSurpriseDiamonds?: (isFullReward: boolean) => number;
   /** The tier was already chosen (on the map's mission sheet): start without the intro */
   isTierChosen?: boolean;
+  /** A new learner's very first mission, opened by itself after the welcome chest (data/firstMission.ts) */
+  isFirstRun?: boolean;
   /** Read each question aloud when it opens (grades 1–3, who may not read yet) */
   readsQuestionsAloud?: boolean;
   /** Grades 1–2 also hear the Hebrew instruction, hint and feedback (Feature 47) */
@@ -156,6 +159,7 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   previousStars,
   lastRewardDateStr,
   isTierChosen = false,
+  isFirstRun = false,
   readsQuestionsAloud = false,
   readsHebrewAloud = false,
   onSpeakParts,
@@ -164,10 +168,12 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   // Random salt per mission attempt: shuffles answer options differently on every attempt,
   // but keeps them stable across re-renders while a question is being answered.
   const [shuffleSalt] = useState(() => Math.floor(Math.random() * 1_000_000_000));
-  const steps = useMemo(
-    () => getExercisesForMission(mission, tier, gender, shuffleSalt),
-    [mission, tier, gender, shuffleSalt]
-  );
+  // A grade 1–3 learner's very first run is the letters mission cut short (data/firstMission.ts)
+  const isShortRun = isShortFirstRun(mission, isFirstRun);
+  const steps = useMemo(() => {
+    const allSteps = getExercisesForMission(mission, tier, gender, shuffleSalt);
+    return isShortRun ? getFirstRunSteps(allSteps) : allSteps;
+  }, [mission, tier, gender, shuffleSalt, isShortRun]);
   // The tier is chosen on the intro screen (Feature 25); a first play then opens the mini-lesson (Feature 42).
   const isLessonFirst = shouldAutoShowLesson(previousStars);
   const startPhase: MissionPhase = isLessonFirst ? 'lesson' : 'steps';
@@ -463,7 +469,8 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
       surpriseDiamonds,
       wordsLearnedCount: mission.vocabulary.length,
       isFullReward,
-      isVoiceSkipped: skippedStepCount > 0,
+      // A run with nothing said aloud (skipped, or a short first run) earns no voice-word credit
+      isVoiceSkipped: skippedStepCount > 0 || !hasVoiceStep(steps),
       missedWords: getMissionMissedWords(
         mission.vocabulary,
         steps.filter((step) => missedStepIds.has(step.id))
@@ -545,6 +552,7 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                 onSpeakEnglish={onSpeakEnglish}
                 readsAloud={readsQuestionsAloud}
                 readsHebrewAloud={readsHebrewAloud}
+                isFirstRun={isShortRun}
                 doneLabel="יאללה לתרגול! 🚀"
                 onDone={() => setPhase('steps')}
                 onSkip={() => {
