@@ -129,11 +129,11 @@ describe('ParentHome', () => {
     renderHome();
 
     await user.click(await screen.findByRole('button', { name: 'החלפת קוד סודי' }));
-    await user.type(screen.getByLabelText('הקוד החדש:'), '246810');
-    await user.type(screen.getByLabelText('שוב, לאישור:'), '246810');
+    await user.type(screen.getByLabelText('הקוד החדש:'), '2468');
+    await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
     await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
 
-    expect(parentService.resetChildPin).toHaveBeenCalledWith('child-1', '246810');
+    expect(parentService.resetChildPin).toHaveBeenCalledWith('child-1', '2468');
     expect(await screen.findByRole('status')).toHaveTextContent('הקוד הסודי של נועה הוחלף');
   });
 });

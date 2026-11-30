@@ -10,22 +10,42 @@ import { Button } from './ui/Button';
 import { GradeChips } from './settings/GradeChips';
 import { GenderField, NameField } from './settings/ProfileFields';
 
+/**
+ * Where the form starts. A new learner starts with no gender and no grade picked (null), so a child
+ * who just taps on never lands on a preselected grade 4 (onboarding audit 2026-11-30).
+ */
+export interface LearnerBasicsStart {
+  readonly name: string;
+  readonly gender: LearnerGender | null;
+  readonly gradeId: GradeId | null;
+  readonly hasParentConsent: boolean;
+}
+
+/** A new learner: nothing filled in or picked */
+export const EMPTY_LEARNER_BASICS: LearnerBasicsStart = { name: '', gender: null, gradeId: null, hasParentConsent: false };
+
 interface LearnerBasicsFormProps {
   theme: ThemeDefinition;
-  initial: SignupDraft;
+  initial: LearnerBasicsStart;
   submitLabel: React.ReactNode;
   /** Classes for the form's layout: a column by default, a two-column grid on the wide first-run page */
   layoutClassName?: string;
   /** Called as the name or gender changes, so a heading can greet the learner by name */
-  onPreviewChange?: (preview: { name: string; gender: LearnerGender }) => void;
+  onPreviewChange?: (preview: { name: string; gender: LearnerGender | null }) => void;
   onSubmit: (basics: SignupDraft) => void;
 }
 
 const CONSENT_MISSING_CHILD_HE = 'מתחת לגיל 13 צריך שהורה יאשר את תנאי השימוש ואת מדיניות הפרטיות (סמנו את התיבה למטה).';
 const CONSENT_MISSING_TEEN_HE = 'כדי להמשיך צריך לאשר את תנאי השימוש ואת מדיניות הפרטיות (סמנו את התיבה למטה).';
 
-const nameMissingHe = (gender: LearnerGender): string =>
-  gender === 'girl' ? 'כתבי את השם שלך כדי שנוכל להתחיל 😊' : 'כתוב את השם שלך כדי שנוכל להתחיל 😊';
+const GENDER_MISSING_HE = 'בחרו: בת או בן 🙂';
+const GRADE_MISSING_HE = 'בחרו כיתה 🙂';
+
+const nameMissingHe = (gender: LearnerGender | null): string => {
+  if (gender === 'girl') return 'כתבי את השם שלך כדי שנוכל להתחיל 😊';
+  if (gender === 'boy') return 'כתוב את השם שלך כדי שנוכל להתחיל 😊';
+  return 'כתבו את השם כדי שנוכל להתחיל 😊';
+};
 
 /**
  * Who is learning: name, girl or boy, and school grade, plus the agreement to the terms and the
@@ -42,12 +62,13 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
   onSubmit,
 }) => {
   const [name, setName] = useState(initial.name);
-  const [gender, setGender] = useState<LearnerGender>(initial.gender);
-  const [gradeId, setGradeId] = useState<GradeId>(initial.gradeId);
+  const [gender, setGender] = useState<LearnerGender | null>(initial.gender);
+  const [gradeId, setGradeId] = useState<GradeId | null>(initial.gradeId);
   const [hasParentConsent, setHasParentConsent] = useState(initial.hasParentConsent);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const isChild = getAgeForGrade(gradeId) < PARENT_APPROVAL_AGE;
+  // No grade yet: the parent wording, the safe default for a children's app
+  const isChild = gradeId === null || getAgeForGrade(gradeId) < PARENT_APPROVAL_AGE;
 
   useEffect(() => {
     onPreviewChange?.({ name, gender });
@@ -57,6 +78,14 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
     e.preventDefault();
     if (!name.trim()) {
       setErrorMsg(nameMissingHe(gender));
+      return;
+    }
+    if (!gender) {
+      setErrorMsg(GENDER_MISSING_HE);
+      return;
+    }
+    if (!gradeId) {
+      setErrorMsg(GRADE_MISSING_HE);
       return;
     }
     if (!hasParentConsent) {
@@ -80,7 +109,14 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
             setErrorMsg('');
           }}
         />
-        <GenderField gender={gender} theme={theme} onGenderChange={setGender} />
+        <GenderField
+          gender={gender}
+          theme={theme}
+          onGenderChange={(nextGender) => {
+            setGender(nextGender);
+            setErrorMsg('');
+          }}
+        />
         <GradeChips
           gradeId={gradeId}
           theme={theme}
@@ -89,6 +125,7 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
             const isNextChild = getAgeForGrade(nextGradeId) < PARENT_APPROVAL_AGE;
             if (isNextChild !== isChild) setHasParentConsent(false);
             setGradeId(nextGradeId);
+            setErrorMsg('');
           }}
         />
 

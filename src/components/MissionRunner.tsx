@@ -407,7 +407,10 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
           );
         }
       },
-      onError: (kind) => session.setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender), xpGain: 0 }),
+      onError: (kind) => {
+        if (kind === 'not-allowed') trackEvent('mic_denied');
+        session.setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender), xpGain: 0 });
+      },
     });
   };
 
@@ -544,6 +547,10 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                 readsHebrewAloud={readsHebrewAloud}
                 doneLabel="יאללה לתרגול! 🚀"
                 onDone={() => setPhase('steps')}
+                onSkip={() => {
+                  trackEvent('mini_lesson_skipped');
+                  setPhase('steps');
+                }}
                 onClose={onClose}
                 closeLabel="יציאה מהמשימה"
               />
@@ -690,7 +697,10 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                         theme={theme}
                         onSpeakEnglish={onSpeakEnglish}
                         onStartListening={handleStartSpeechRecognition}
-                        onSkip={() => registerSkippedStep(getVoiceSkippedHe(gender))}
+                        onSkip={() => {
+                          trackEvent('voice_step_skipped');
+                          registerSkippedStep(getVoiceSkippedHe(gender));
+                        }}
                         hideText={currentStep.hideText}
                       />
                     )

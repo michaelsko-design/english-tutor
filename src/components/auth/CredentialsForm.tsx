@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import { Eye, EyeOff, RefreshCw } from 'lucide-react';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
-import { MIN_PIN_LENGTH } from '../../utils/username';
+import { NEW_PIN_LENGTH } from '../../utils/username';
 import { Button } from '../ui/Button';
 import type { CredentialMode } from './credentialValidation';
 import { SCREEN_PICTURE_IDS } from '../art/mapPictureIds';
@@ -87,7 +87,7 @@ export function CredentialsForm({
 
       <div>
         <label htmlFor={passwordId} className="block text-xs font-bold mb-1">
-          {isNew ? `בחר קוד סודי (${MIN_PIN_LENGTH} תווים לפחות)` : 'קוד סודי'}
+          {isNew ? `בחר קוד סודי (${NEW_PIN_LENGTH} ספרות)` : 'קוד סודי'}
         </label>
         <div className="relative">
           <input
@@ -96,6 +96,9 @@ export function CredentialsForm({
             dir="ltr"
             lang="en"
             autoComplete={isNew ? 'new-password' : 'current-password'}
+            // A new PIN is four digits: the phone shows its number pad. Signing in stays open for older, longer PINs
+            inputMode={isNew ? 'numeric' : undefined}
+            maxLength={isNew ? NEW_PIN_LENGTH : undefined}
             value={password}
             onChange={(e) => onPasswordChange(e.target.value)}
             className={`w-full ps-3.5 pe-12 py-2.5 rounded-xl text-base font-bold outline-none ${theme.inputBgClass}`}

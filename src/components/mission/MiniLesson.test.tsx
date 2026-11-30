@@ -121,6 +121,16 @@ describe('MiniLesson', () => {
     expect(fns.onDone).toHaveBeenCalledTimes(1);
   });
 
+  it('tells a skip apart from finishing when asked to (the mission counts skips)', async () => {
+    const onSkip = vi.fn();
+    render(
+      <MiniLesson lesson={LESSON} seed="seed-1" theme={TEST_THEME} doneLabel="מתחילים לתרגל" closeLabel="סגירת השיעור" {...fns} onSkip={onSkip} />
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: /דילוג/ }));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(fns.onDone).not.toHaveBeenCalled();
+  });
+
   it('has no skip link in review, and closes with the X', async () => {
     const user = setup({ isReview: true });
     expect(screen.queryByRole('button', { name: /דילוג/ })).not.toBeInTheDocument();

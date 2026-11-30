@@ -17,7 +17,7 @@ const submit = () => screen.getByRole('button', { name: /יאללה|שמירה �
 const gradeChip = (label: string) => screen.getByRole('button', { name: label });
 
 describe('OnboardingView', () => {
-  it('greets without a gender, since the gender buttons only start on a default', async () => {
+  it('greets without a gender, since none is picked yet', async () => {
     const { user } = setup();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('שלום! ברוכים הבאים');
     expect(screen.queryByText(/ברוכה הבאה|ברוך הבא|בואי נכיר/)).not.toBeInTheDocument();
@@ -28,7 +28,7 @@ describe('OnboardingView', () => {
   it('asks for a name before starting', async () => {
     const { onComplete, user } = setup();
     await user.click(submit());
-    expect(screen.getByText(/כתבי את השם שלך/)).toBeInTheDocument();
+    expect(screen.getByText(/כתבו את השם/)).toBeInTheDocument();
     expect(onComplete).not.toHaveBeenCalled();
   });
 
@@ -41,9 +41,24 @@ describe('OnboardingView', () => {
     expect(screen.getAllByRole('button', { pressed: undefined }).length).toBeGreaterThan(12);
   });
 
+  it('starts with no gender or grade picked, even when the stored profile holds defaults', async () => {
+    const { onComplete, user } = setup({ ...DEFAULT_PROFILE, name: '', gender: 'girl', gradeId: 'grade-4' });
+    expect(screen.getByRole('button', { name: /בת/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(gradeChip('כיתה ד׳')).toHaveAttribute('aria-pressed', 'false');
+    await user.type(screen.getByPlaceholderText('למשל: נועה'), 'מיה');
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(submit());
+    expect(screen.getByText(/בת או בן/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /בת/ }));
+    await user.click(submit());
+    expect(screen.getByText(/בחרו כיתה/)).toBeInTheDocument();
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
   it('saves the chosen grade and derives the age from it', async () => {
     const { onComplete, user } = setup({ ...DEFAULT_PROFILE, name: '' });
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'מיה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(gradeChip('כיתה י׳'));
     await user.click(screen.getByRole('checkbox'));
     await user.click(submit());
@@ -69,6 +84,7 @@ describe('OnboardingView', () => {
   it('needs a parent to agree to the privacy notice in grades 1-7 (under 13)', async () => {
     const { onComplete, user } = setup();
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'מיה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(gradeChip('כיתה ד׳'));
     await user.click(submit());
     expect(screen.getByText(/מתחת לגיל 13/)).toBeInTheDocument();
@@ -101,6 +117,7 @@ describe('OnboardingView', () => {
 
   it("from grade 8 (age 13) asks the learner to agree, with the parents' knowledge, and records it", async () => {
     const { onComplete, user } = setup({ ...DEFAULT_PROFILE, name: 'דן' });
+    await user.click(screen.getByRole('button', { name: /בן/ }));
     await user.click(gradeChip('כיתה ח׳'));
     expect(screen.getByRole('checkbox').closest('label')).toHaveTextContent('בידיעת ההורים שלי ובהסכמתם');
     expect(screen.getByRole('link', { name: 'תנאי השימוש' })).toHaveAttribute('href', '/terms/');

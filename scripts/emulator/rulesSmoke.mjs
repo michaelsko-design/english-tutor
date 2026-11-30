@@ -376,6 +376,11 @@ await expect('a learner can count the growth asks (reminder by place, declines, 
     reminder_ask_shown: increment(1),
     show_off_shared: increment(1), placement_shared: increment(1), pro_ask_resent: increment(1),
   }), { merge: true }));
+await expect('a learner can count the onboarding drop-off steps', true, () =>
+  setDoc(dayDoc(ua.uid), dayData(ua.uid, {
+    first_mission_start: increment(1), first_mission_abandon: increment(1), first_win_shown: increment(1),
+    show_off_skipped: increment(1), mini_lesson_skipped: increment(1), voice_step_skipped: increment(1), mic_denied: increment(1),
+  }), { merge: true }));
 // Where a new account came from (the `?src=` tag): written once, never read or changed
 const signup = (uid, extra = {}) => ({ uid, day: today, src: 'wa-family', ...extra });
 await expect('a sign-up source outside the list is rejected', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'made-up' })));

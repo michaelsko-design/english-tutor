@@ -96,10 +96,10 @@ describe('AccountPrivacyCard: changing the PIN', () => {
     const save = screen.getByRole('button', { name: 'שמירת הקוד החדש' });
     expect(save).toBeDisabled();
     await user.type(screen.getByLabelText(/הקוד הסודי הנוכחי/), PIN);
-    await user.type(screen.getByLabelText(/הקוד הסודי החדש/), '135790');
+    await user.type(screen.getByLabelText(/הקוד הסודי החדש/), '1357');
     await user.click(save);
 
-    expect(changePin).toHaveBeenCalledWith(PIN, '135790');
+    expect(changePin).toHaveBeenCalledWith(PIN, '1357');
     expect(await screen.findByRole('status')).toHaveTextContent('הקוד הסודי הוחלף.');
   });
 
@@ -110,7 +110,7 @@ describe('AccountPrivacyCard: changing the PIN', () => {
 
     await user.click(screen.getByRole('button', { name: 'החלפת קוד סודי' }));
     await user.type(screen.getByLabelText(/הקוד הסודי הנוכחי/), PIN);
-    await user.type(screen.getByLabelText(/הקוד הסודי החדש/), '135790');
+    await user.type(screen.getByLabelText(/הקוד הסודי החדש/), '1357');
     await user.click(screen.getByRole('button', { name: 'שמירת הקוד החדש' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('הקוד הסודי לא נכון.');
@@ -122,7 +122,7 @@ describe('AccountPrivacyCard: deleting the account', () => {
     deleteAccount.mockReset();
   });
 
-  it('stays disabled until the confirm word and a 6-character PIN are typed', async () => {
+  it('stays disabled until the confirm word and a PIN of at least 4 characters are typed', async () => {
     const user = userEvent.setup();
     renderCard();
     const confirm = await openDelete(user);
@@ -130,9 +130,9 @@ describe('AccountPrivacyCard: deleting the account', () => {
     expect(confirm).toBeDisabled();
     await user.type(screen.getByRole('textbox', { name: /כדי לאשר/ }), 'מחיקה');
     expect(confirm).toBeDisabled();
-    await user.type(screen.getByLabelText(/הקוד הסודי של החשבון/), '12345');
+    await user.type(screen.getByLabelText(/הקוד הסודי של החשבון/), '123');
     expect(confirm).toBeDisabled();
-    await user.type(screen.getByLabelText(/הקוד הסודי של החשבון/), '6');
+    await user.type(screen.getByLabelText(/הקוד הסודי של החשבון/), '4');
     expect(confirm).toBeEnabled();
   });
 

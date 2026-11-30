@@ -64,6 +64,44 @@ async function declineAsk(user: User) {
 }
 
 describe('FirstWinScreen', () => {
+  it('shows the stars the first mission earned, not always three', () => {
+    const { unmount } = renderScreenWith(makeProfile({ name: 'נועה', missionProgress: { 'g4-u1-m1': 1 } }));
+    // The stars are drawn as pictures (emoji become images), so the row is checked by its label
+    expect(screen.getByRole('img', { name: 'כוכב אחד' }).children).toHaveLength(1);
+    unmount();
+    renderScreenWith(makeProfile({ name: 'נועה', missionProgress: { 'g4-u1-m1': 3 } }));
+    expect(screen.getByRole('img', { name: '3 כוכבים' }).children).toHaveLength(3);
+  });
+
+  it('shows no stars after a lesson with nothing to score', () => {
+    renderScreenWith(makeProfile({ name: 'נועה', missionProgress: {} }));
+    expect(screen.queryByRole('img', { name: /כוכב/ })).not.toBeInTheDocument();
+  });
+
+  it('counts the first win once when it shows', () => {
+    const { rerender } = renderScreenWith(makeProfile({ name: 'נועה' }));
+    rerender(
+      <FirstWinScreen profile={makeProfile({ name: 'נועה' })} theme={TEST_THEME} streakDays={1} onUpdateProfile={onUpdateProfile} onContinue={onContinue} />
+    );
+    expect(analytics.trackEvent.mock.calls.filter(([name]) => name === 'first_win_shown')).toHaveLength(1);
+  });
+
+  it('counts "maybe later" on the show-off step as a skip', async () => {
+    const user = renderScreen();
+    await declineAsk(user);
+    await user.click(await screen.findByRole('button', { name: 'אולי אחר כך' }));
+    expect(analytics.trackEvent).toHaveBeenCalledWith('show_off_skipped');
+    expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not count a skip after the learner shared', async () => {
+    const user = renderScreen();
+    await declineAsk(user);
+    await user.click(await screen.findByRole('button', { name: 'שליחה להורים' }));
+    await user.click(screen.getByRole('button', { name: 'ממשיכים' }));
+    expect(analytics.trackEvent).not.toHaveBeenCalledWith('show_off_skipped');
+  });
+
   it("tells a new learner about tomorrow's gift, and not one who already claimed it", async () => {
     const { unmount } = renderScreenWith(makeProfile({ name: 'נועה' }));
     expect(screen.getByText(/מחר מחכה לכם מתנה: 20/)).toBeInTheDocument();

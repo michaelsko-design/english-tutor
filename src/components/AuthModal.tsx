@@ -17,7 +17,7 @@ import {
 } from '../types/learner';
 import { ThemeDefinition } from '../themes/themeRegistry';
 import { getHebrewCopy } from '../utils/hebrewGender';
-import { normalizeIdentifierToEmail, usernameFromEmail } from '../utils/username';
+import { normalizeIdentifierToEmail, pinToPassword, usernameFromEmail } from '../utils/username';
 import { SignInPanel } from './auth/SignInPanel';
 import { LegalQuickLinks } from './LegalQuickLinks';
 import { CredentialMode, credentialErrorHe, validateCredentials } from './auth/credentialValidation';
@@ -134,14 +134,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     const emailToUse = normalizeIdentifierToEmail(username);
     try {
       if (mode === 'new') {
-        const cred = await createUserWithEmailAndPassword(auth, emailToUse, password.trim());
+        const cred = await createUserWithEmailAndPassword(auth, emailToUse, pinToPassword(password));
         if (learnerName.trim()) {
           await updateProfile(cred.user, { displayName: learnerName.trim() });
         }
         trackFunnel('signup_done');
         setSuccessHe('החשבון נוצר! 🎉');
       } else {
-        await signInWithEmailAndPassword(auth, emailToUse, password.trim());
+        await signInWithEmailAndPassword(auth, emailToUse, pinToPassword(password));
         setSuccessHe(isGirl ? 'ברוכה השבה! ☁️' : 'ברוך השב! ☁️');
       }
     } catch (err: unknown) {
@@ -362,10 +362,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       />
                     </label>
                     <label className="block text-xs font-bold">
-                      וקוד סודי (לפחות 6 תווים):
+                      וקוד סודי (4 ספרות):
                       <input
                         type="password"
                         dir="ltr" lang="en"
+                        inputMode="numeric"
+                        maxLength={4}
                         autoComplete="new-password"
                         value={guestPin}
                         onChange={(e) => setGuestPin(e.target.value)}

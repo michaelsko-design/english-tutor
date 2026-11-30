@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LearnerProfile } from '../types/learner';
+import { pinToPassword } from '../utils/username';
 
 const mocks = vi.hoisted(() => ({
   auth: { currentUser: null as unknown },
@@ -71,28 +72,36 @@ describe('getAccountKind and hasGoogleLinked', () => {
 describe('changePin', () => {
   it('only works for a username + PIN account', async () => {
     signIn(GOOGLE_USER);
-    expect((await account.changePin('123456', '654321')).ok).toBe(false);
+    expect((await account.changePin('123456', '6543')).ok).toBe(false);
     signIn(null);
-    expect((await account.changePin('123456', '654321')).ok).toBe(false);
+    expect((await account.changePin('123456', '6543')).ok).toBe(false);
   });
 
-  it('rejects a new PIN under 6 characters and an empty current PIN without Google', async () => {
+  it('rejects a new PIN that is not four digits and an empty current PIN without Google', async () => {
     signIn(PASSWORD_USER);
-    expect(await account.changePin('123456', '123')).toEqual({ ok: false, errorHe: 'הקוד החדש צריך לפחות 6 תווים.' });
-    expect(await account.changePin('  ', '654321')).toEqual({ ok: false, errorHe: 'צריך לכתוב את הקוד הסודי הנוכחי.' });
+    for (const newPin of ['123', '654321', '12ab']) {
+      expect(await account.changePin('123456', newPin)).toEqual({ ok: false, errorHe: 'הקוד החדש צריך להיות 4 ספרות.' });
+    }
+    expect(await account.changePin('  ', '6543')).toEqual({ ok: false, errorHe: 'צריך לכתוב את הקוד הסודי הנוכחי.' });
     expect(mocks.updatePassword).not.toHaveBeenCalled();
   });
 
-  it('proves the current PIN, then updates it', async () => {
+  it('proves the current PIN (an older, longer one as it is), then stores the new four-digit PIN padded', async () => {
     signIn(PASSWORD_USER);
-    expect(await account.changePin(' 123456 ', ' 654321 ')).toEqual({ ok: true });
+    expect(await account.changePin(' 123456 ', ' 6543 ')).toEqual({ ok: true });
     expect(mocks.reauthenticateWithCredential).toHaveBeenCalledWith(PASSWORD_USER, { email: PASSWORD_USER.email, pin: '123456' });
-    expect(mocks.updatePassword).toHaveBeenCalledWith(PASSWORD_USER, '654321');
+    expect(mocks.updatePassword).toHaveBeenCalledWith(PASSWORD_USER, pinToPassword('6543'));
+  });
+
+  it('proves a four-digit current PIN by its padded password', async () => {
+    signIn(PASSWORD_USER);
+    expect(await account.changePin('1357', '2468')).toEqual({ ok: true });
+    expect(mocks.reauthenticateWithCredential).toHaveBeenCalledWith(PASSWORD_USER, { email: PASSWORD_USER.email, pin: pinToPassword('1357') });
   });
 
   it('lets a learner who forgot the PIN prove ownership with the linked Google account', async () => {
     signIn(LINKED_USER);
-    expect(await account.changePin('', '654321')).toEqual({ ok: true });
+    expect(await account.changePin('', '6543')).toEqual({ ok: true });
     expect(mocks.reauthenticateWithPopup).toHaveBeenCalled();
     expect(mocks.reauthenticateWithCredential).not.toHaveBeenCalled();
   });
@@ -100,7 +109,7 @@ describe('changePin', () => {
   it('reports a wrong current PIN in Hebrew', async () => {
     signIn(PASSWORD_USER);
     mocks.reauthenticateWithCredential.mockRejectedValueOnce(fail('auth/invalid-credential'));
-    expect(await account.changePin('000000', '654321')).toEqual({ ok: false, errorHe: 'הקוד הסודי לא נכון.' });
+    expect(await account.changePin('000000', '6543')).toEqual({ ok: false, errorHe: 'הקוד הסודי לא נכון.' });
     expect(mocks.updatePassword).not.toHaveBeenCalled();
   });
 });
@@ -157,28 +166,29 @@ describe('linkGoogleToAccount', () => {
 describe('saveGuestWithUsername', () => {
   it('validates the guest, the username and the PIN length', async () => {
     signIn(PASSWORD_USER);
-    expect((await account.saveGuestWithUsername('noa', '123456', 'נועה')).ok).toBe(false);
+    expect((await account.saveGuestWithUsername('noa', '1234', 'נועה')).ok).toBe(false);
     signIn(GUEST);
-    expect((await account.saveGuestWithUsername(' ', '123456', 'נועה')).ok).toBe(false);
+    expect((await account.saveGuestWithUsername(' ', '1234', 'נועה')).ok).toBe(false);
     expect((await account.saveGuestWithUsername('noa', '123', 'נועה')).ok).toBe(false);
+    expect((await account.saveGuestWithUsername('noa', '123456', 'נועה')).ok).toBe(false);
     expect(mocks.linkWithCredential).not.toHaveBeenCalled();
   });
 
   it('links the credential and sets the display name', async () => {
     signIn(GUEST);
     mocks.linkWithCredential.mockResolvedValueOnce({ user: { uid: 'g1' } });
-    expect(await account.saveGuestWithUsername('Noa', ' 123456 ', ' נועה ')).toEqual({ ok: true });
-    expect(mocks.linkWithCredential).toHaveBeenCalledWith(GUEST, { email: 'noa@peachnote.tutor.local', pin: '123456' });
+    expect(await account.saveGuestWithUsername('Noa', ' 1234 ', ' נועה ')).toEqual({ ok: true });
+    expect(mocks.linkWithCredential).toHaveBeenCalledWith(GUEST, { email: 'noa@peachnote.tutor.local', pin: pinToPassword('1234') });
     expect(mocks.updateProfile).toHaveBeenCalledWith({ uid: 'g1' }, { displayName: 'נועה' });
   });
 
   it('skips the display name when empty, and reports a taken username', async () => {
     signIn(GUEST);
     mocks.linkWithCredential.mockResolvedValueOnce({ user: {} });
-    await account.saveGuestWithUsername('noa', '123456', '  ');
+    await account.saveGuestWithUsername('noa', '1234', '  ');
     expect(mocks.updateProfile).not.toHaveBeenCalled();
     mocks.linkWithCredential.mockRejectedValueOnce(fail('auth/email-already-in-use'));
-    const taken = await account.saveGuestWithUsername('noa', '123456', '');
+    const taken = await account.saveGuestWithUsername('noa', '1234', '');
     expect(taken.ok === false && taken.errorHe).toContain('תפוס');
   });
 });

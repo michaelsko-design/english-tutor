@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleResetPinRequest } from './parent-reset-pin';
+import { pinToPassword } from '../src/utils/username';
 
 const SERVICE_ACCOUNT = JSON.stringify({ client_email: 'svc@p.iam', private_key: 'unused-in-these-tests' });
 const ENV = { FIREBASE_SERVICE_ACCOUNT_JSON: SERVICE_ACCOUNT };
@@ -34,7 +35,7 @@ function setup(overrides: { linkStatus?: number; user?: { uid: string; providerI
   return { fetchImpl, admin, deps };
 }
 
-const VALID = { childUid: 'child1', newPin: '246810' };
+const VALID = { childUid: 'child1', newPin: '2468' };
 
 describe('handleResetPinRequest', () => {
   it('sets the PIN for a linked parent, checking the link as that parent', async () => {
@@ -43,7 +44,7 @@ describe('handleResetPinRequest', () => {
     const response = await handleResetPinRequest(makeRequest(VALID, { 'X-Firebase-Token': idToken('parent1'), 'X-Firebase-AppCheck': 'ac' }), ENV, deps);
 
     expect(response.status).toBe(200);
-    expect(admin.setPassword).toHaveBeenCalledWith('child1', '246810');
+    expect(admin.setPassword).toHaveBeenCalledWith('child1', pinToPassword('2468'));
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain('/documents/parentLinks/parent1_child1');
     expect(init.headers).toMatchObject({ Authorization: `Bearer ${idToken('parent1')}`, 'X-Firebase-AppCheck': 'ac' });
@@ -114,7 +115,7 @@ describe('handleResetPinRequest', () => {
   it('rejects a short PIN, a bad uid and a body that is not JSON', async () => {
     const { admin, deps } = setup();
 
-    for (const body of [{ ...VALID, newPin: '12345' }, { ...VALID, childUid: 'a/b' }, { childUid: 'child1' }, 'not json']) {
+    for (const body of [{ ...VALID, newPin: '123' }, { ...VALID, newPin: '246810' }, { ...VALID, newPin: '12ab' }, { ...VALID, childUid: 'a/b' }, { childUid: 'child1' }, 'not json']) {
       expect((await handleResetPinRequest(makeRequest(body), ENV, deps)).status).toBe(400);
     }
     expect(admin.setPassword).not.toHaveBeenCalled();
@@ -123,7 +124,7 @@ describe('handleResetPinRequest', () => {
   it('does not let a parent account change its own PIN through this route', async () => {
     const { admin, deps } = setup();
 
-    const response = await handleResetPinRequest(makeRequest({ childUid: 'parent1', newPin: '246810' }), ENV, deps);
+    const response = await handleResetPinRequest(makeRequest({ childUid: 'parent1', newPin: '2468' }), ENV, deps);
 
     expect(response.status).toBe(403);
     expect(admin.setPassword).not.toHaveBeenCalled();
@@ -162,7 +163,7 @@ describe('handleResetPinRequest', () => {
 
     expect(response.status).toBe(502);
     expect(await response.text()).not.toContain('secret detail');
-    expect(spy.mock.calls.flat().join(' ')).not.toContain('246810');
+    expect(spy.mock.calls.flat().join(' ')).not.toContain('2468');
     spy.mockRestore();
   });
 });

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { GradeId, LearnerGender, LearnerProfile, getRecommendedGradeForAge } from '../types/learner';
+import { LearnerGender, LearnerProfile } from '../types/learner';
 import { resolveTheme, THEME_IDS } from '../themes/themeRegistry';
 import { applyBasicsToProfile } from '../utils/applyBasicsToProfile';
 import { hasCurrentTermsConsent } from '../utils/termsConsent';
@@ -9,8 +9,7 @@ import { preloadCompanion } from './companion/Companion';
 import { COMPANION_POSES } from '../themes/themeArt';
 import { TOUR_COMPANION_PX } from '../data/appTutorial';
 import { trackEvent } from '../services/analytics';
-import type { SignupDraft } from '../data/signupDraft';
-import { LearnerBasicsForm } from './LearnerBasicsForm';
+import { LearnerBasicsForm, type LearnerBasicsStart } from './LearnerBasicsForm';
 
 const ONBOARDING_SUBTITLE_HE = 'ספרו לנו קצת עליכם, ונתאים את המשימות, הקול והאתגרים בדיוק בשבילכם!';
 
@@ -21,14 +20,15 @@ interface OnboardingViewProps {
 
 /** The first-run screen. Later changes are made in the settings (`SettingsView`). */
 export const OnboardingView: React.FC<OnboardingViewProps> = ({ initialProfile, onComplete }) => {
-  const [preview, setPreview] = useState<{ name: string; gender: LearnerGender }>({
+  const [preview, setPreview] = useState<{ name: string; gender: LearnerGender | null }>({
     name: initialProfile.name || '',
-    gender: initialProfile.gender || 'girl',
+    gender: null,
   });
-  const initialBasics: SignupDraft = {
+  // A first run: gender and grade start unpicked, whatever defaults the stored profile holds
+  const initialBasics: LearnerBasicsStart = {
     name: initialProfile.name || '',
-    gender: initialProfile.gender || 'girl',
-    gradeId: (initialProfile.gradeId || getRecommendedGradeForAge(12)) as GradeId,
+    gender: null,
+    gradeId: null,
     // Ticked only if this profile already agreed to the texts shown now
     hasParentConsent: hasCurrentTermsConsent(initialProfile),
   };

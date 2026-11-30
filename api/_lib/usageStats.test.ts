@@ -49,6 +49,29 @@ describe('computeUsageStats', () => {
     expect(byKey).toMatchObject({ reminder_opt_in_firstwin: 1, reminder_ask_declined: 1, show_off_shared: 2, pro_ask_resent: 0 });
   });
 
+  it('counts distinct learners per onboarding drop-off step, every step listed in a fixed order', () => {
+    const stats = computeUsageStats(
+      [
+        row('a', '2026-11-05', { first_mission_start: 2, first_mission_abandon: 1 }),
+        row('a', '2026-11-06', { first_mission_start: 1, first_win_shown: 1 }),
+        row('b', '2026-11-06', { first_mission_start: 1, mic_denied: 1 }),
+      ],
+      [],
+      '2026-11-06'
+    );
+    const byKey = Object.fromEntries(stats.onboarding.map(({ key, learners }) => [key, learners]));
+    expect(stats.onboarding[0].key).toBe('first_mission_start');
+    expect(byKey).toEqual({
+      first_mission_start: 2,
+      first_mission_abandon: 1,
+      first_win_shown: 1,
+      show_off_skipped: 0,
+      mini_lesson_skipped: 0,
+      voice_step_skipped: 0,
+      mic_denied: 1,
+    });
+  });
+
   it('computes day-1 retention only over learners old enough', () => {
     const stats = computeUsageStats(
       [row('a', '2026-11-04', { session_start: 1 }), row('a', '2026-11-05', { session_start: 1 }), row('b', '2026-11-04', { session_start: 1 }), row('c', '2026-11-06', { session_start: 1 })],

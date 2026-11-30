@@ -38,10 +38,28 @@ describe('SignInPanel: a new learner', () => {
     expect(screen.queryByLabelText(/שם משתמש/)).not.toBeInTheDocument();
   });
 
+  it('starts with no gender or grade picked, and asks for each before going on', async () => {
+    const { user } = setup();
+    await startNew(user);
+    expect(screen.getByRole('button', { name: /בת/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: /בן/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('group', { name: 'כיתה' }).querySelector('[aria-pressed="true"]')).toBeNull();
+
+    await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
+    await user.click(screen.getByRole('button', { name: 'המשך' }));
+    expect(screen.getByText(/בת או בן/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /בת/ }));
+    await user.click(screen.getByRole('button', { name: 'המשך' }));
+    expect(screen.getByText(/בחרו כיתה/)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/שם משתמש/)).not.toBeInTheDocument();
+  });
+
   it('suggests a username made from the name and keeps the answers for the app', async () => {
     const { user } = setup();
     await startNew(user);
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה י׳' }));
     // From 13 the learner agrees, with the parents' knowledge; the box is required
     await user.click(screen.getByRole('button', { name: 'המשך' }));
@@ -57,6 +75,7 @@ describe('SignInPanel: a new learner', () => {
     const { user } = setup();
     await startNew(user);
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'דני');
+    await user.click(screen.getByRole('button', { name: /בן/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה ב׳' }));
     await user.click(screen.getByRole('button', { name: 'המשך' }));
 
@@ -74,6 +93,7 @@ describe('SignInPanel: a new learner', () => {
     const { user } = setup();
     await startNew(user);
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'Dan');
+    await user.click(screen.getByRole('button', { name: /בן/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה י׳' }));
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'המשך' }));
@@ -86,6 +106,7 @@ describe('SignInPanel: a new learner', () => {
     const { user } = setup();
     await startNew(user);
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה י׳' }));
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'המשך' }));

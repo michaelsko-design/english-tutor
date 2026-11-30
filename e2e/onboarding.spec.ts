@@ -54,7 +54,7 @@ test.describe('onboarding', () => {
 
     // Under 13: the form waits for the name, then for a parent's consent
     await gate.getByRole('button', { name: 'המשך' }).click();
-    await expect(gate.getByText(/כתבי את השם שלך/)).toBeVisible();
+    await expect(gate.getByText(/כתבו את השם/)).toBeVisible();
     await gate.getByLabel('איך קוראים לך?').fill('עידו');
     await gate.getByRole('button', { name: /בן/ }).click();
     await gate.getByRole('button', { name: GRADE_LABELS[0] }).click();

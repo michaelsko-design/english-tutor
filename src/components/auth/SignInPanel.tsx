@@ -4,7 +4,7 @@ import { Button } from '../ui/Button';
 import { SettingsTabs, tabButtonId, tabPanelId } from '../settings/SettingsTabs';
 import { CredentialsForm } from './CredentialsForm';
 import type { CredentialMode } from './credentialValidation';
-import { LearnerBasicsForm } from '../LearnerBasicsForm';
+import { EMPTY_LEARNER_BASICS, LearnerBasicsForm } from '../LearnerBasicsForm';
 import { clearSignupDraft, setSignupDraft, type SignupDraft } from '../../data/signupDraft';
 import { suggestUsername } from '../../utils/username';
 import { trackFunnel } from '../../services/analytics/funnel';
@@ -13,8 +13,6 @@ import { EmojiIcon } from '../art/EmojiIcon';
 
 const NEW_ACCOUNT_PICTURE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="1.5em" isInline />;
 const NEW_ACCOUNT_PICTURE_LARGE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="2rem" />;
-
-const NEW_LEARNER_DEFAULTS: SignupDraft = { name: '', gender: 'girl', gradeId: 'grade-4', hasParentConsent: false };
 
 type Audience = 'child' | 'parent';
 
@@ -134,7 +132,7 @@ export function SignInPanel({
           <h3 className="text-sm font-extrabold">{NEW_ACCOUNT_PICTURE} קודם נכיר: מי לומד?</h3>
           <LearnerBasicsForm
             theme={theme}
-            initial={NEW_LEARNER_DEFAULTS}
+            initial={EMPTY_LEARNER_BASICS}
             submitLabel="המשך"
             onSubmit={finishBasics}
           />

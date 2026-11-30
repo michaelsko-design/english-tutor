@@ -56,5 +56,30 @@ export function suggestUsername(name: string, random: () => number = Math.random
   return `${base || SUGGESTED_FALLBACK}${digits}`;
 }
 
-/** Firebase Auth's minimum password length, so also the shortest PIN */
-export const MIN_PIN_LENGTH = 6;
+/** A new PIN is exactly this many digits (owner decision 2026-11-30: easy for a 6-year-old) */
+export const NEW_PIN_LENGTH = 4;
+/** The shortest PIN anyone types: new PINs are 4 digits; accounts from before 2026-11-30 have 6+ characters */
+export const MIN_PIN_LENGTH = NEW_PIN_LENGTH;
+/** Firebase Auth's minimum password length */
+const FIREBASE_MIN_PASSWORD_LENGTH = 6;
+/**
+ * Added to a PIN shorter than Firebase's minimum. Fixed forever: changing it locks out every
+ * four-digit account. `api/parent-reset-pin.ts` and `scripts/resetLearnerPin.mjs` use the same rule.
+ */
+export const PIN_PASSWORD_SUFFIX = '#ev';
+
+const NEW_PIN_PATTERN = new RegExp(`^[0-9]{${NEW_PIN_LENGTH}}$`);
+
+/** A PIN a learner may choose now: exactly four digits (0-9) */
+export function isNewPin(pin: string): boolean {
+  return NEW_PIN_PATTERN.test(pin.trim());
+}
+
+/**
+ * The Firebase password for a PIN. A four-digit PIN is padded with a fixed suffix (Firebase needs 6
+ * characters); an older PIN of 6+ characters is used as it is, so existing accounts sign in unchanged.
+ */
+export function pinToPassword(pin: string): string {
+  const trimmed = pin.trim();
+  return trimmed.length >= FIREBASE_MIN_PASSWORD_LENGTH ? trimmed : `${trimmed}${PIN_PASSWORD_SUFFIX}`;
+}

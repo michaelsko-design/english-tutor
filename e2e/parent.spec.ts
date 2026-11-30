@@ -2,7 +2,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { createGoogleAccount, findUid, listDocumentIds, readDocument } from './support/emulator';
 import { signInPageAsGoogleAccount } from './support/parent';
 import { expect, test } from './support/test';
-import { startAsNewLearner } from './support/app';
+import { makeRoomForHomeAsks, startAsNewLearner } from './support/app';
 
 const CLOUD_TIMEOUT_MS = 20_000;
 /** The learner's app waits this long before it publishes the report snapshot (useReportSnapshotPublisher) */
@@ -22,6 +22,7 @@ test.describe('parent', () => {
     await startAsNewLearner(page, learner, { name: 'נועה', age: 9 });
     const childUid = await findUid(learner.username);
     expect(childUid).not.toBeNull();
+    await makeRoomForHomeAsks(page, childUid as string);
 
     // The optional home card opens the invite
     const card = page.getByRole('region', { name: 'הזמנת הורה' });
@@ -93,6 +94,7 @@ test.describe('parent', () => {
 
     const uid = await findUid(learner.username);
     await expect.poll(() => readDocument(`learners/${uid}`), { timeout: CLOUD_TIMEOUT_MS }).toMatchObject({ isOnboarded: true });
+    await makeRoomForHomeAsks(page, uid as string);
 
     // Closing the card leaves the app untouched and the card gone
     const card = page.getByRole('region', { name: 'הזמנת הורה' });

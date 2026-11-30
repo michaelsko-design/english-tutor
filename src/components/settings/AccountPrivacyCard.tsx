@@ -11,7 +11,7 @@ import {
   hasGoogleLinked,
   linkGoogleToAccount,
 } from '../../services/accountService';
-import { MIN_PIN_LENGTH } from '../../utils/username';
+import { isNewPin, MIN_PIN_LENGTH, NEW_PIN_LENGTH } from '../../utils/username';
 import { TERMS_PAGE_PATH } from '../../config/appInfo';
 import { PrivacyNoticeDialog } from '../privacy/PrivacyNoticeDialog';
 import { Button } from '../ui/Button';
@@ -47,7 +47,7 @@ export const AccountPrivacyCard: React.FC<AccountPrivacyCardProps> = ({ profile,
   // providerData changes in place after linking, so the card remembers the result itself
   const [isGoogleLinked, setIsGoogleLinked] = useState(() => (user ? hasGoogleLinked(user) : false));
   const canLinkGoogle = accountKind === 'password' && !isGoogleLinked;
-  const canDelete = confirmWord.trim() === DELETE_CONFIRM_WORD && (accountKind !== 'password' || pin.trim().length >= 6);
+  const canDelete = confirmWord.trim() === DELETE_CONFIRM_WORD && (accountKind !== 'password' || pin.trim().length >= MIN_PIN_LENGTH);
 
   const handleDelete = async () => {
     setIsBusy(true);
@@ -151,7 +151,7 @@ export const AccountPrivacyCard: React.FC<AccountPrivacyCardProps> = ({ profile,
       {accountKind === 'password' &&
         (isPinOpen ? (
           <div className="p-3.5 rounded-2xl border border-current/20 space-y-2.5">
-            {([(isGoogleLinked ? 'הקוד הסודי הנוכחי (אם שכחתם, השאירו ריק ונאשר עם Google):' : 'הקוד הסודי הנוכחי:'), 'הקוד הסודי החדש (לפחות 6 תווים):'] as const).map((label, index) => (
+            {([(isGoogleLinked ? 'הקוד הסודי הנוכחי (אם שכחתם, השאירו ריק ונאשר עם Google):' : 'הקוד הסודי הנוכחי:'), 'הקוד הסודי החדש (4 ספרות):'] as const).map((label, index) => (
               <label key={label} className="block text-xs font-bold">
                 {label}
                 <input
@@ -159,6 +159,8 @@ export const AccountPrivacyCard: React.FC<AccountPrivacyCardProps> = ({ profile,
                   dir="ltr"
                   lang="en"
                   autoComplete={index === 0 ? 'current-password' : 'new-password'}
+                  inputMode={index === 0 ? undefined : 'numeric'}
+                  maxLength={index === 0 ? undefined : NEW_PIN_LENGTH}
                   value={index === 0 ? currentPin : newPin}
                   onChange={(e) => (index === 0 ? setCurrentPin(e.target.value) : setNewPin(e.target.value))}
                   className={`mt-1 w-full px-3 py-2.5 rounded-xl text-base font-bold outline-none ${theme.inputBgClass}`}
@@ -173,7 +175,7 @@ export const AccountPrivacyCard: React.FC<AccountPrivacyCardProps> = ({ profile,
             <div className="flex gap-2">
               <button
                 type="button"
-                disabled={isBusy || (!isGoogleLinked && currentPin.trim().length < MIN_PIN_LENGTH) || newPin.trim().length < MIN_PIN_LENGTH}
+                disabled={isBusy || (!isGoogleLinked && currentPin.trim().length < MIN_PIN_LENGTH) || !isNewPin(newPin)}
                 onClick={handleChangePin}
                 className={`flex-1 min-h-11 rounded-2xl text-sm font-extrabold disabled:opacity-50 ${theme.primaryBtnClass}`}
               >

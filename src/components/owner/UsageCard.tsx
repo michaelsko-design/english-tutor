@@ -66,6 +66,16 @@ const GROWTH_LABELS: Record<string, string> = {
   pro_ask_resent: 'Resent an unanswered Pro ask',
 };
 
+const ONBOARDING_LABELS: Record<string, string> = {
+  first_mission_start: 'Started their first mission',
+  first_mission_abandon: 'Left their first mission unfinished',
+  first_win_shown: 'Saw the first-win screen',
+  show_off_skipped: 'Skipped showing the first win to a parent',
+  mini_lesson_skipped: 'Skipped a mini-lesson',
+  voice_step_skipped: 'Skipped a voice step',
+  mic_denied: 'Refused the microphone',
+};
+
 const percent =(share: number | null): string => (share === null ? '–' : `${Math.round(share * 100)}%`);
 
 const OS_LABELS: Record<string, string> = { ios: 'iOS', android: 'Android', windows: 'Windows', mac: 'Mac', linux: 'Linux', other: 'Other OS' };
@@ -92,6 +102,7 @@ export const UsageCard: React.FC<{ usage: OwnerStats['usage'] }> = ({ usage }) =
   const { funnel, retention, missionsByTier, errors, windowDays } = usage;
   const features = usage.features ?? [];
   const growth = usage.growth ?? [];
+  const onboarding = usage.onboarding ?? [];
   const top = Math.max(1, funnel.sessions);
   const tierTotal = missionsByTier.explorer + missionsByTier.challenger + missionsByTier.master;
 
@@ -258,6 +269,20 @@ export const UsageCard: React.FC<{ usage: OwnerStats['usage'] }> = ({ usage }) =
           {growth.map(({ key, learners }) => (
             <li key={key} className="flex justify-between text-xs text-slate-700 dark:text-slate-300">
               <span>{GROWTH_LABELS[key] ?? key}</span>
+              <span className="font-bold tabular-nums">{learners}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h3 className="mt-4 text-xs font-bold text-slate-900 dark:text-white">Onboarding drop-off (learners)</h3>
+      {onboarding.length === 0 ? (
+        <p className={MUTED}>No onboarding steps yet.</p>
+      ) : (
+        <ul className="mt-1 space-y-1">
+          {onboarding.map(({ key, learners }) => (
+            <li key={key} className="flex justify-between text-xs text-slate-700 dark:text-slate-300">
+              <span>{ONBOARDING_LABELS[key] ?? key}</span>
               <span className="font-bold tabular-nums">{learners}</span>
             </li>
           ))}
