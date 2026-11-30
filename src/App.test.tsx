@@ -140,14 +140,6 @@ vi.mock('./components/settings/SettingsView', () => ({
   },
 }));
 vi.mock('./components/home/FirstLaunchGreeting', () => ({ FirstLaunchGreeting: (p: { onDone: () => void }) => btn('greeting-done', p.onDone) }));
-vi.mock('./components/FirstLesson', () => ({
-  FirstLesson: (p: { onDone: (isFinished: boolean) => void }) => (
-    <div>
-      {btn('lesson-done', () => p.onDone(true))}
-      {btn('lesson-exit', () => p.onDone(false))}
-    </div>
-  ),
-}));
 vi.mock('./components/home/FirstWinScreen', () => ({ FirstWinScreen: (p: { onContinue: () => void }) => btn('first-win-continue', p.onContinue) }));
 
 const USER = { uid: 'u1', displayName: 'נועה כהן', email: 'n@x.test', isAnonymous: false };
@@ -402,7 +394,7 @@ describe('App screens', () => {
 });
 
 describe('App first launch', () => {
-  it('walks a new grade 1-2 learner through onboarding, the welcome chest, the first lesson and the first win', async () => {
+  it('walks a new grade 1-3 learner through onboarding, the welcome chest, the first (letters) mission and the first win', async () => {
     const user = userEvent.setup();
     cloud.migrate.mockResolvedValue(makeProfile({ isOnboarded: false, name: '' }));
     render(<App />);
@@ -410,24 +402,23 @@ describe('App first launch', () => {
     await user.click(await screen.findByRole('button', { name: 'finish-onboarding' }));
     await user.click(await screen.findByRole('button', { name: 'greeting-done' }));
     expect(queue.schedule.mock.calls.some(([, p]) => (p as LearnerProfile).hasSeenWelcomeGiftModal)).toBe(true);
-    // Grade 1: the letters lesson comes next, and finishing it starts the streak
-    await user.click(await screen.findByRole('button', { name: 'lesson-done' }));
-    expect(queue.schedule.mock.calls.some(([, p]) => (p as LearnerProfile).stats.streakDays === 1)).toBe(true);
+    // Grades 1–3 play too: the letters mission opens by itself (cut short inside, data/firstMission.ts)
+    expect(await screen.findByText('first-mission-mode')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'first-mission-finished' }));
     // The first win (celebration and the reminder ask), then the home screen: no tour, no placement test
     await user.click(await screen.findByRole('button', { name: 'first-win-continue' }));
     expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
     expect(screen.queryByText(/placement:/)).not.toBeInTheDocument();
   });
 
-  it('leaving the lesson early earns no streak day and no first win', async () => {
+  it('leaving the first mission early earns no first win', async () => {
     const user = userEvent.setup();
     cloud.migrate.mockResolvedValue(makeProfile({ isOnboarded: false, name: '' }));
     render(<App />);
     await signIn();
     await user.click(await screen.findByRole('button', { name: 'finish-onboarding' }));
     await user.click(await screen.findByRole('button', { name: 'greeting-done' }));
-    await user.click(await screen.findByRole('button', { name: 'lesson-exit' }));
-    expect(queue.schedule.mock.calls.some(([, p]) => (p as LearnerProfile).stats.streakDays === 1)).toBe(false);
+    await user.click(await screen.findByRole('button', { name: 'first-mission-abandoned' }));
     expect(screen.queryByRole('button', { name: 'first-win-continue' })).not.toBeInTheDocument();
     expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
   });
@@ -440,7 +431,6 @@ describe('App first launch', () => {
     render(<App />);
     await signIn();
     await user.click(await screen.findByRole('button', { name: 'greeting-done' }));
-    expect(screen.queryByRole('button', { name: 'lesson-done' })).not.toBeInTheDocument();
     expect(screen.queryByText('first-mission-mode')).not.toBeInTheDocument();
     expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
   });

@@ -174,7 +174,6 @@ describe('getFirstLaunchSteps', () => {
   it('has no app tour and no placement test: those are tips on the home screen now', () => {
     const everything = getFirstLaunchSteps({
       hasSeenWelcomeGift: false,
-      isOfferingFirstLesson: true,
       isOfferingFirstMission: true,
       isOfferingFirstWin: true,
     });
@@ -182,17 +181,13 @@ describe('getFirstLaunchSteps', () => {
     expect(everything).not.toContain('placement');
   });
 
-  it('puts the first lesson (grades 1-2) right after the greeting', () => {
-    expect(getFirstLaunchSteps({ hasSeenWelcomeGift: false, isOfferingFirstLesson: true })).toEqual(['greeting', 'firstLesson']);
-  });
-
-  it('starts the first mission (grade 3+) right after the greeting', () => {
+  it('starts the first mission (every grade) right after the greeting', () => {
     expect(getFirstLaunchSteps({ hasSeenWelcomeGift: false, isOfferingFirstMission: true })).toEqual(['greeting', 'firstMission']);
   });
 
-  it('shows the first win after the lesson or the mission', () => {
+  it('shows the first win after the mission', () => {
     expect(getFirstLaunchSteps({ ...idle, isOfferingFirstWin: true })).toEqual(['firstWin']);
-    expect(getFirstLaunchSteps({ ...idle, isOfferingFirstLesson: true, isOfferingFirstWin: true })).toEqual(['firstLesson', 'firstWin']);
+    expect(getFirstLaunchSteps({ ...idle, isOfferingFirstMission: true, isOfferingFirstWin: true })).toEqual(['firstMission', 'firstWin']);
   });
 
   it('is empty once everything was done', () => {

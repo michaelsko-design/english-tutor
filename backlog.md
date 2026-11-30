@@ -134,11 +134,18 @@
     - The welcome-chest card is one line.
     - The Feature 45 tour text is fixed.
     - Stale e2e fixed: an invite sign-up now lands on the welcome chest (early-testers). The parent card tests make room in the one-card home slot first (`makeRoomForHomeAsks`: pack news and tips marked seen, after the profile reached the cloud).
-  - [ ] Step 4: grades 1–3 play a 3-step first mission on launch instead of the read-only lesson, and the lesson isn't repeated.
+  - [x] Step 4: grades 1–3 play a short first mission on launch, done 2026-11-30 (`data/firstMission.ts`).
+    - The welcome chest opens the A, B, C letters mission by itself, like grade 4+ (no intro, no tier choice).
+    - That first run shows only the letter cards (no idea card, no quick try), then 3 steps: hear, case, picture. The voice step is left out, so no mic prompt on the first run.
+    - The first win comes from real answers and stars. The read-only `FirstLesson` is gone, so the lesson is no longer shown twice.
+    - The parent message (`buildFirstWinSummaryHe`) shows the real stars instead of a fixed ⭐⭐⭐.
+    - Timing after (phone, robot taps): grades 1 and 3 reach the first question in 9 taps (17 before) and home after the mission in 20–24 taps (29–35 before). Grade 5 is unchanged (11 taps to the first question).
+    - The owner card's "first letters lesson" funnel row now only counts the old flow.
+    - Pre-existing e2e failures, the same on HEAD: `curriculum-loading` (a grade-7 or extra curriculum file loads on the way home) and `quick-review` ("4 מילים"). Flaky on HEAD too: `friends` daily contest and guest sign-in in `guest-upgrade`.
   - [ ] Step 5: a friendly screen before the mic permission prompt, and a kind message if it's refused.
   - [ ] Step 6: post-victory screens. Merge the celebration with the reminder ask; prefetch the show-off code; add a next-mission button.
   - [ ] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour.
-  - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner/lawyer).
+  - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).
 
 
 - [ ] **Vibe-o-meter** - A 0-100% gauge derived from `profile.activityLog` (no stored field, no sync change): it fills with recent practice and cools gently when days go quiet (Shabbat and shielded days count as active). It never removes points or levels, and its copy is encouraging, not punishing.
@@ -217,7 +224,7 @@ A trial of a game-like home screen: the mission map becomes a real-time 3D world
 - [x] **Delete the 2 test accounts** - New invite, sign in, Settings > delete (deleting only in the Firebase console leaves rows behind).
 - [x] **Parent consent text and Hebrew WhatsApp invite message** - Must say: what the test is and what is collected, write down the username and PIN, link a parent Google account (PIN reset), how to opt out and delete the account, a contact address. Made compliant in the legal audit (`62ace5ea`, `298d0d9a`).
 - [x] **"Remove tester completely" dashboard button** - Type-the-alias confirmation, username field for locked-out accounts; removing a tester also deletes their notes (`298d0d9a`).
-- [x] **"Show off to your parents" after the first mission** (released 2026-11-18, `3a0f873b`) - Step 2 of the first-win screen (after the reminder ask, for the first lesson or the first mission): a short first-win message plus the parent link (a new pairing code, or the portal for a paired parent) over WhatsApp or the share sheet, with a one-time 20-diamond gift on the first tap (`data/showOff.ts`, `ParentShareBlock`, `hasEarnedShowOffReward`). A short message of its own, since the weekly report is empty after one day. Counted as `show_off_shared`. Later, an automatic weekly report to paired parents is the "Streak reminder emails via Resend" item in Features.
+- [x] **"Show off to your parents" after the first mission** (released 2026-11-18, `3a0f873b`) - Step 2 of the first-win screen (after the reminder ask, after the first mission): a short first-win message plus the parent link (a new pairing code, or the portal for a paired parent) over WhatsApp or the share sheet, with a one-time 20-diamond gift on the first tap (`data/showOff.ts`, `ParentShareBlock`, `hasEarnedShowOffReward`). A short message of its own, since the weekly report is empty after one day. Counted as `show_off_shared`. Later, an automatic weekly report to paired parents is the "Streak reminder emails via Resend" item in Features.
 - [x] **Lead the Pro pitch with exam prep** (released 2026-11-18, `3a0f873b`) - With an active exam plan or school word lists, the ask sheet's first perk and the message name the exam day and days left (or the list count), and the parent's checkout leads with the soonest exam of the ticked children. The exam reaches the parent through the report snapshot (`exam`: date and list count only; `firestore.rules` changed, smoke-tested). `data/examPitch.ts`. Rules deployed to staging and production on 2026-11-18.
 - [x] **Ask moment on the placement result** (released 2026-11-18, `3a0f873b`) - "להראות להורים את הרמה שלי" on the result of a placement test taken from the home screen (not during onboarding): the level and next step, plus the parent link. Counted as `placement_shared`.
 - [x] **Child-side reminder for an unanswered ask** (released 2026-11-18, `3a0f873b`) - 48 hours after an ask, still without Pro, a closable home card offers "לשלוח שוב". It is a new link, since parent codes last 2 days. At most 2 resends per ask, never on a day an ask was sent (`data/proAsk.ts`, `ProAskReminderCard`, `pro_ask_resent`).

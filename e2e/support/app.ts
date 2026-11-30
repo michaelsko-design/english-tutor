@@ -102,25 +102,18 @@ export async function completeOnboarding(page: Page, choices: OnboardingChoices)
   await page.getByRole('button', { name: ONBOARDING_SUBMIT }).click();
 }
 
-/** The first letters lesson of grades 1–2 (a dialog); finishing it is the learner's first win. */
-export const firstLessonDialog = (page: Page): Locator => page.getByRole('dialog', { name: 'השיעור הראשון' });
-
-/** The exit button of a mission that opened by itself (grades 3 and up start on their first mission). */
+/** The exit button of a mission that opened by itself (every new learner starts on their first mission). */
 export const exitMissionButton = (page: Page): Locator => page.getByRole('button', { name: 'יציאה מהמשימה' });
 
 /** The welcome chest, then the first lesson or first mission (left early): a learner on the home screen. */
 export async function skipFirstLaunch(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'פתיחת תיבת המתנה' }).click();
-  // The chest's last button says what comes next: the first lesson (grades 1–2), the first mission, or home
+  // The chest's last button says what comes next: the first mission (grades 1–3: "נלמד אותיות"), or home
   const next = page.getByRole('button', { name: /בואי נתחיל|בוא נתחיל|נלמד אותיות|משימה ראשונה/ });
   const label = (await next.textContent()) ?? '';
   await next.click();
-  // Wait for the thing the label promised: the home screen is already behind a mission that is still loading
-  if (/אותיות/.test(label)) {
-    await firstLessonDialog(page).getByRole('button', { name: 'יציאה מהשיעור' }).click();
-  } else if (/משימה ראשונה/.test(label)) {
-    await exitMissionButton(page).click();
-  }
+  // Wait for the mission the label promised: the home screen is already behind it while it loads
+  if (/אותיות|משימה ראשונה/.test(label)) await exitMissionButton(page).click();
   await expectDashboard(page);
 }
 

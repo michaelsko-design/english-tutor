@@ -1,10 +1,10 @@
 import { findUid, readDocument } from './support/emulator';
+import { answerStep, MAX_ROUNDS, missionDialog, NEXT_STEP } from './support/mission';
 import { expect, test } from './support/test';
 import {
   completeOnboarding,
   exitMissionButton,
   expectDashboard,
-  firstLessonDialog,
   GRADE_LABELS,
   register,
 } from './support/app';
@@ -17,9 +17,8 @@ test.describe('onboarding, grade 3 and up', () => {
     await page.getByRole('button', { name: 'פתיחת תיבת המתנה' }).click();
     await page.getByRole('button', { name: /משימה ראשונה/ }).click();
 
-    // The mission opened by itself (no lesson screen for the letters, no tour yet)
+    // The mission opened by itself (no tour yet)
     await expect(exitMissionButton(page)).toBeVisible({ timeout: 20_000 });
-    await expect(firstLessonDialog(page)).toHaveCount(0);
     await exitMissionButton(page).click();
 
     // Left unfinished: no first win, no tour: straight to the home screen
@@ -34,10 +33,10 @@ test.describe('onboarding, grade 3 and up', () => {
     await register(page, learner, '/', { name: 'נועה', age: 8 });
     await completeOnboarding(page, { name: 'נועה', age: 8 });
 
-    // English starts in 3rd grade: the chest leads to the grade-1 letters lesson, not a grade-3 mission
+    // English starts in 3rd grade: the chest leads to the grade-1 letters mission, not a grade-3 mission
     await page.getByRole('button', { name: 'פתיחת תיבת המתנה' }).click();
     await page.getByRole('button', { name: /נלמד אותיות/ }).click();
-    await expect(firstLessonDialog(page)).toBeVisible({ timeout: 20_000 });
+    await expect(missionDialog(page).getByRole('button', { name: /יאללה לתרגול/ })).toBeVisible({ timeout: 20_000 });
 
     const uid = await findUid(learner.username);
     await expect
@@ -72,13 +71,22 @@ test.describe('onboarding', () => {
     // No first-run form: the first launch speaks to a boy, then the home screen shows his grade
     await expect(page.getByText(/ברוך הבא/)).toBeVisible({ timeout: 20_000 });
 
-    // Grade 1: the chest, then the first letters lesson (nothing to answer); finishing it starts the streak
+    // Grade 1: the chest, then the letters mission by itself: the letter cards (one card, no idea card),
+    // then three real questions; finishing them is the first win and starts the streak
     await page.getByRole('button', { name: 'פתיחת תיבת המתנה' }).click();
     await page.getByRole('button', { name: /נלמד אותיות/ }).click();
-    const lesson = firstLessonDialog(page);
-    await expect(lesson).toBeVisible();
-    await lesson.getByRole('button', { name: 'הבא' }).click();
-    await lesson.getByRole('button', { name: /סיימנו/ }).click();
+    const mission = missionDialog(page);
+    await expect(mission.getByRole('img', { name: 'כרטיס 1 מתוך 1' })).toBeVisible({ timeout: 20_000 });
+    await mission.getByRole('button', { name: /יאללה לתרגול/ }).click();
+    let stepsPlayed = 0;
+    for (let isLastStep = false; !isLastStep && stepsPlayed < MAX_ROUNDS; stepsPlayed++) {
+      await answerStep(page, mission);
+      const next = page.getByRole('button', { name: NEXT_STEP });
+      isLastStep = /סיום משימה/.test((await next.textContent()) ?? '');
+      await next.click();
+    }
+    expect(stepsPlayed).toBe(3);
+    await page.getByRole('button', { name: /איסוף פרסים/ }).click();
     // The first win: a celebration with the first streak day, and (where the browser can) the reminder ask
     await expect(page.getByRole('heading', { name: /כל הכבוד/ })).toBeVisible();
     await expect(page.getByText(/יום 1 ברצף/)).toBeVisible();

@@ -26,19 +26,21 @@ describe('applyShowOffReward', () => {
 
 describe('buildFirstWinSummaryHe', () => {
   it('says a girl finished her first mission, with the streak', () => {
-    const text = buildFirstWinSummaryHe({ name: 'נועה', gender: 'girl', streakDays: 1, isLesson: false });
+    const text = buildFirstWinSummaryHe({ name: 'נועה', gender: 'girl', streakDays: 1, stars: 3 });
     expect(text).toContain('נועה סיימה היום את המשימה הראשונה שלה');
     expect(text).toContain('יום 1 ברצף');
   });
 
-  it('says a boy finished his first lesson in grades 1–2', () => {
-    expect(buildFirstWinSummaryHe({ name: 'איתי', gender: 'boy', streakDays: 1, isLesson: true })).toContain(
-      'איתי סיים היום את השיעור הראשון שלו'
+  it('shows the stars actually earned, and none for no stars', () => {
+    expect(buildFirstWinSummaryHe({ name: 'איתי', gender: 'boy', streakDays: 1, stars: 2 })).toContain(
+      'איתי סיים היום את המשימה הראשונה שלו באנגלית'
     );
+    expect(buildFirstWinSummaryHe({ name: 'איתי', gender: 'boy', streakDays: 1, stars: 2 })).toContain('! ⭐⭐\n');
+    expect(buildFirstWinSummaryHe({ name: 'איתי', gender: 'boy', streakDays: 1, stars: 0 })).not.toContain('⭐');
   });
 
   it('uses a fallback when the name is empty', () => {
-    expect(buildFirstWinSummaryHe({ name: '  ', gender: 'boy', streakDays: 1, isLesson: false })).toMatch(/^הילד שלך סיים/);
+    expect(buildFirstWinSummaryHe({ name: '  ', gender: 'boy', streakDays: 1, stars: 1 })).toMatch(/^הילד שלך סיים/);
   });
 });
 

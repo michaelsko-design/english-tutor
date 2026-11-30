@@ -39,6 +39,8 @@ interface MiniLessonProps {
   onSpeakEnglish: (text: string, rate?: number) => void;
   /** Opened again from the steps: no skip link (the X and the last button go back) */
   isReview?: boolean;
+  /** A learner's very first run (data/firstMission.ts): only the examples card (the letter cards) */
+  isFirstRun?: boolean;
   /** Read the first example aloud when the examples open (grades 1–3) */
   readsAloud?: boolean;
   /** Read the Hebrew idea and quick-try aloud as they open (grades 1–2, Feature 47) */
@@ -70,13 +72,14 @@ export const MiniLesson: React.FC<MiniLessonProps> = ({
   readsAloud = false,
   readsHebrewAloud = false,
   isReview = false,
+  isFirstRun = false,
   doneLabel,
   onDone,
   onSkip,
   onClose,
   closeLabel,
 }) => {
-  const cards = getLessonCards(lesson);
+  const cards = getLessonCards(lesson, { isFirstRun });
   const [cardIdx, setCardIdx] = useState(0);
   const [quickTryPick, setQuickTryPick] = useState<number | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);

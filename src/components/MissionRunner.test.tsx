@@ -77,6 +77,46 @@ describe('MissionRunner', () => {
     );
   });
 
+  it("a grade 1–3 learner's very first run: the letter cards, then three steps, to a real win", async () => {
+    const user = userEvent.setup();
+    const mission = firstMission('grade-1');
+    const onCompleteMission = vi.fn();
+    render(
+      <MissionRunner
+        mission={mission}
+        tier="explorer"
+        gender="girl"
+        learnerName="נועה"
+        theme={TEST_THEME}
+        onSpeakEnglish={() => {}}
+        isTierChosen
+        isFirstRun
+        previousStars={0}
+        startXp={0}
+        startLevel={1}
+        onCompleteMission={onCompleteMission}
+        onClose={vi.fn()}
+        onChangeTier={vi.fn()}
+      />
+    );
+    // The lesson opens on the letter cards: one card, no idea card first
+    expect(await screen.findByRole('img', { name: 'כרטיס 1 מתוך 1' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /יאללה לתרגול/ }));
+
+    const steps = getExercisesForMission(mission, 'explorer', 'girl', 0).slice(0, 3);
+    for (const [idx, step] of steps.entries()) {
+      await answerCorrectly(user, step);
+      const isLast = idx === steps.length - 1;
+      await user.click(screen.getByRole('button', { name: isLast ? /סיום משימה/ : /לשלב הבא/ }));
+    }
+    await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
+
+    expect(onCompleteMission).toHaveBeenCalledWith(
+      // Nothing was said aloud, so no voice-word credit
+      expect.objectContaining({ missionId: mission.id, starsEarned: 3, isVoiceSkipped: true })
+    );
+  });
+
   it('a mission with a missed first try finishes with fewer than 3 stars', async () => {
     const user = userEvent.setup();
     const mission = firstMission('grade-1');

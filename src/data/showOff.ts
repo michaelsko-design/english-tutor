@@ -23,17 +23,22 @@ const fallbackName = (gender: LearnerGender): string => (gender === 'girl' ? 'ה
 
 const displayName = (name: string, gender: LearnerGender): string => name.trim() || fallbackName(gender);
 
-/** "Noa finished her first mission today": a lesson for grades 1–2, a mission for everyone else. */
+const MAX_SUMMARY_STARS = 3;
+
+/** "Noa finished her first mission today", with the stars she earned (none shown for 0). */
 export function buildFirstWinSummaryHe(input: {
   name: string;
   gender: LearnerGender;
   streakDays: number;
-  isLesson: boolean;
+  /** The stars of the first mission, 0 to 3 */
+  stars: number;
 }): string {
   const isGirl = input.gender === 'girl';
   const finished = isGirl ? 'סיימה' : 'סיים';
-  const step = input.isLesson ? (isGirl ? 'את השיעור הראשון שלה' : 'את השיעור הראשון שלו') : isGirl ? 'את המשימה הראשונה שלה' : 'את המשימה הראשונה שלו';
-  return `${displayName(input.name, input.gender)} ${finished} היום ${step} באנגלית ב-${APP_NAME}! ⭐⭐⭐\nיום ${input.streakDays} ברצף 🔥`;
+  const step = isGirl ? 'את המשימה הראשונה שלה' : 'את המשימה הראשונה שלו';
+  const starCount = Math.min(MAX_SUMMARY_STARS, Math.max(0, Math.floor(input.stars)));
+  const stars = starCount > 0 ? ` ${'⭐'.repeat(starCount)}` : '';
+  return `${displayName(input.name, input.gender)} ${finished} היום ${step} באנגלית ב-${APP_NAME}!${stars}\nיום ${input.streakDays} ברצף 🔥`;
 }
 
 /** "Noa took the level test: level of grade 4, practising grade 4 as a Challenger" */
