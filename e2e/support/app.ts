@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
-import { TestLearner } from './emulator';
+import { readDocument, TestLearner } from './emulator';
+import { RELEASED_CONTENT_PACKS } from '../../src/data/curriculum/packs/registry';
 
 /** How long a cloud round trip (sign-in, the first profile load) may take */
 const CLOUD_TIMEOUT_MS = 20_000;
@@ -39,6 +40,8 @@ const gradeLabelForAge = (age: number): string => GRADE_LABELS[age - FIRST_GRADE
 /** A new learner says who they are on the sign-in screen, before the account exists. */
 async function fillWhoAreYou(gate: Locator, choices: OnboardingChoices): Promise<void> {
   await gate.getByLabel('איך קוראים לך?').fill(choices.name);
+  // Nothing is picked at first: the learner taps a gender and a grade
+  await gate.getByRole('button', { name: /בת/ }).click();
   await gate.getByRole('button', { name: gradeLabelForAge(choices.age) }).click();
   // Every learner ticks the terms-and-privacy box: a parent under 13, the learner from 13
   const consent = gate.getByRole('checkbox', { name: /קראתי ואני מסכים/ });
@@ -90,6 +93,7 @@ export async function completeOnboarding(page: Page, choices: OnboardingChoices)
   await expect(nameInput.or(welcomeChest)).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   if (await welcomeChest.isVisible()) return;
   await nameInput.fill(choices.name);
+  await page.getByRole('button', { name: /בת/ }).click();
   // The form asks for the grade (age = grade + 5); the chip's accessible name is the full grade label
   await page.getByRole('button', { name: gradeLabelForAge(choices.age) }).click();
   // Every learner ticks the terms-and-privacy box: a parent under 13, the learner from 13
@@ -125,6 +129,32 @@ export async function startAsNewLearner(page: Page, learner: TestLearner, choice
   await register(page, learner, '/', choices);
   await completeOnboarding(page, choices);
   await skipFirstLaunch(page);
+}
+
+/** The first-use tips of the home slot (src/data/homeTips.ts `HomeTipId`) */
+const HOME_TIP_IDS = ['stars', 'placement', 'shop', 'streak'] as const;
+
+/**
+ * The home screen shows one optional card per visit, by priority (src/data/homeCards.ts). News of a
+ * released pack and the first-use tips come before the optional asks (the parent invite, the
+ * reminder), so a test of an ask marks them seen on this device, the way closing them would, and
+ * opens the app again.
+ */
+export async function makeRoomForHomeAsks(page: Page, uid: string): Promise<void> {
+  // Reloading before the onboarded profile reached the cloud would open the first-run form again
+  await expect
+    .poll(async () => (await readDocument(`learners/${uid}`))?.isOnboarded, { timeout: CLOUD_TIMEOUT_MS })
+    .toBe(true);
+  const packIds = RELEASED_CONTENT_PACKS.map((pack) => pack.id);
+  await page.evaluate(
+    ({ learnerUid, tipIds, seenPacks }) => {
+      window.localStorage.setItem('english_tutor_seen_packs_v1', JSON.stringify(seenPacks));
+      tipIds.forEach((tipId) => window.localStorage.setItem(`english_tutor_home_tip_${tipId}_${learnerUid}`, '1'));
+    },
+    { learnerUid: uid, tipIds: [...HOME_TIP_IDS], seenPacks: packIds }
+  );
+  await page.reload();
+  await expectDashboard(page);
 }
 
 /** The profile button: in the home HUD on wide screens, in the bottom bar on phones */

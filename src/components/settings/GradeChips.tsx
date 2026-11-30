@@ -4,7 +4,8 @@ import { GradeId, SUPPORTED_GRADES } from '../../types/learner';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
 
 interface GradeChipsProps {
-  gradeId: GradeId;
+  /** null: nothing picked yet (a new sign-up), so no chip is pressed */
+  gradeId: GradeId | null;
   theme: ThemeDefinition;
   onChange: (gradeId: GradeId) => void;
 }

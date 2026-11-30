@@ -18,7 +18,7 @@ test.describe('guest upgrade', () => {
     await expect(panel.getByText(/זה חשבון אורח/)).toBeVisible();
 
     await panel.getByLabel(/או שם משתמש באנגלית/).fill(learner.username);
-    await panel.getByLabel(/וקוד סודי \(לפחות 6 תווים\)/).fill(learner.pin);
+    await panel.getByLabel(/וקוד סודי \(4 ספרות\)/).fill(learner.pin);
     await panel.getByRole('button', { name: 'שמירה עם שם משתמש וקוד סודי' }).click();
 
     await expect(panel.getByText(/החשבון נשמר/)).toBeVisible({ timeout: 20_000 });

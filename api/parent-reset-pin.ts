@@ -16,9 +16,8 @@ import {
   readJsonBody,
   type ParentRequestDeps,
 } from './_lib/parentRequest.js';
+import { isNewPin, pinToPassword } from '../src/utils/username.js';
 
-const MIN_PIN_LENGTH = 6;
-const MAX_PIN_LENGTH = 64;
 const MAX_BODY_BYTES = 1024;
 const UID_PATTERN = /^[A-Za-z0-9]{1,128}$/;
 
@@ -35,9 +34,9 @@ async function readBody(request: Request): Promise<ResetBody | null> {
   const body = await readJsonBody(request, MAX_BODY_BYTES);
   if (!body || typeof body.childUid !== 'string' || !UID_PATTERN.test(body.childUid)) return null;
   if (typeof body.newPin !== 'string') return null;
-  const pin = body.newPin.trim();
-  if (pin.length < MIN_PIN_LENGTH || pin.length > MAX_PIN_LENGTH) return null;
-  return { childUid: body.childUid, newPin: pin };
+  // A new PIN is exactly four digits, stored padded like the app signs in with it (src/utils/username.ts)
+  if (!isNewPin(body.newPin)) return null;
+  return { childUid: body.childUid, newPin: body.newPin.trim() };
 }
 
 export async function handleResetPinRequest(
@@ -69,7 +68,7 @@ export async function handleResetPinRequest(
     if (!(await patchParentLink(caller, body.childUid, 'pinResetAt', new Date().toISOString(), fetchImpl))) {
       return errorResponse(502, 'PIN reset failed');
     }
-    await admin.setPassword(body.childUid, body.newPin);
+    await admin.setPassword(body.childUid, pinToPassword(body.newPin));
     return jsonResponse(200, { ok: true });
   } catch (error) {
     // Only the status is logged: never the PIN, the token or the key.

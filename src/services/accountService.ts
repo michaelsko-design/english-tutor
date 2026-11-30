@@ -18,7 +18,7 @@ import { deleteLearnerParentData, deleteParentAccountData } from './parentServic
 import { deleteAllStickerImages, loadAllStickerImages } from './stickerImages';
 import { clearLocalAppData } from '../utils/clearLocalData';
 import { LearnerProfile } from '../types/learner';
-import { MIN_PIN_LENGTH, normalizeIdentifierToEmail, toUsernameSlug, usernameFromEmail } from '../utils/username';
+import { isNewPin, normalizeIdentifierToEmail, pinToPassword, toUsernameSlug, usernameFromEmail } from '../utils/username';
 
 /**
  * Account-level actions for the settings: deleting the account with all of its data, exporting
@@ -36,12 +36,14 @@ function describeAuthError(error: unknown): string {
   }
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'החלון נסגר לפני סיום הפעולה.';
   if (code === 'auth/popup-blocked') return 'הדפדפן חסם את החלון הקופץ. כדאי לאשר חלונות קופצים ולנסות שוב.';
-  if (code === 'auth/weak-password') return 'הקוד הסודי צריך לפחות 6 תווים.';
+  if (code === 'auth/weak-password') return NEW_PIN_INVALID_HE;
   if (code === 'auth/network-request-failed' || code === 'unavailable') return 'אין חיבור לאינטרנט. כדאי לנסות שוב בעוד רגע.';
   return 'משהו השתבש. כדאי לנסות שוב.';
 }
 
 /** The server part of a deletion failed: nothing of the sign-in is gone yet, so trying again finishes it */
+const NEW_PIN_INVALID_HE = 'הקוד הסודי צריך להיות 4 ספרות.';
+const NEW_PIN_NEEDED_HE = 'הקוד החדש צריך להיות 4 ספרות.';
 const SERVER_ERASE_FAILED_HE = 'לא הצלחנו למחוק את כל המידע. החשבון עדיין קיים, כדאי לנסות שוב בעוד רגע.';
 
 /** How the signed-in account proves it is its owner before it is deleted. */
@@ -55,7 +57,7 @@ export function getAccountKind(user: User): AccountKind {
 async function reauthenticate(user: User, pin: string): Promise<void> {
   const kind = getAccountKind(user);
   if (kind === 'password' && user.email) {
-    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pin));
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pinToPassword(pin)));
   } else if (kind === 'google' && googleProvider) {
     await reauthenticateWithPopup(user, googleProvider);
   }
@@ -68,13 +70,13 @@ async function reauthenticate(user: User, pin: string): Promise<void> {
 export async function changePin(currentPin: string, newPin: string): Promise<AccountResult> {
   const user = auth?.currentUser;
   if (!user || getAccountKind(user) !== 'password') return { ok: false, errorHe: 'אפשר להחליף קוד רק בחשבון עם שם משתמש.' };
-  if (newPin.trim().length < MIN_PIN_LENGTH) return { ok: false, errorHe: 'הקוד החדש צריך לפחות 6 תווים.' };
+  if (!isNewPin(newPin)) return { ok: false, errorHe: NEW_PIN_NEEDED_HE };
   const usesGoogle = !currentPin.trim() && hasGoogleLinked(user);
   if (!currentPin.trim() && !usesGoogle) return { ok: false, errorHe: 'צריך לכתוב את הקוד הסודי הנוכחי.' };
   try {
     if (usesGoogle && googleProvider) await reauthenticateWithPopup(user, googleProvider);
     else await reauthenticate(user, currentPin.trim());
-    await updatePassword(user, newPin.trim());
+    await updatePassword(user, pinToPassword(newPin));
     return { ok: true };
   } catch (error) {
     return { ok: false, errorHe: describeAuthError(error) };
@@ -225,9 +227,9 @@ export async function saveGuestWithUsername(identifier: string, pin: string, nam
   const user = auth?.currentUser;
   if (!user?.isAnonymous) return { ok: false, errorHe: 'אפשר לשמור רק חשבון אורח.' };
   if (!identifier.trim()) return { ok: false, errorHe: 'צריך לבחור שם משתמש באנגלית.' };
-  if (pin.trim().length < 6) return { ok: false, errorHe: 'הקוד הסודי צריך לפחות 6 תווים.' };
+  if (!isNewPin(pin)) return { ok: false, errorHe: NEW_PIN_INVALID_HE };
   try {
-    const credential = EmailAuthProvider.credential(normalizeIdentifierToEmail(identifier), pin.trim());
+    const credential = EmailAuthProvider.credential(normalizeIdentifierToEmail(identifier), pinToPassword(pin));
     const linked = await linkWithCredential(user, credential);
     if (name.trim()) await updateProfile(linked.user, { displayName: name.trim() });
     return { ok: true };

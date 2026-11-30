@@ -25,6 +25,14 @@ const COMPANION_PX = 128;
 
 type FirstWinStep = 'celebrate' | 'reminder' | 'showOff';
 
+const MAX_STARS = 3;
+
+/** The stars of the first win: the best mission so far (0 after a lesson, which scores nothing) */
+function getFirstWinStars(profile: LearnerProfile): number {
+  const best = Math.max(0, ...Object.values(profile.missionProgress ?? {}));
+  return Math.min(MAX_STARS, Math.floor(best));
+}
+
 /**
  * The first win (the first lesson or mission done), while the learner is happiest:
  * 1. a short celebration and the first streak day;
@@ -38,6 +46,7 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
   const user = auth?.currentUser ?? null;
   const uid = user && !user.isAnonymous ? user.uid : null;
   const [step, setStep] = useState<FirstWinStep>('celebrate');
+  const earnedStars = getFirstWinStars(profile);
   // Counted once per screen, also under React's double-run of effects in development
   const hasCountedRef = useRef(false);
   useEffect(() => {
@@ -58,7 +67,11 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
         <div className="flex justify-center">
           <Companion theme={theme} pose="cheer" size={COMPANION_PX} />
         </div>
-        <div className="text-3xl" aria-hidden="true">⭐⭐⭐</div>
+        {earnedStars > 0 && (
+          <div className="text-3xl" role="img" aria-label={earnedStars === 1 ? 'כוכב אחד' : `${earnedStars} כוכבים`}>
+            {'⭐'.repeat(earnedStars)}
+          </div>
+        )}
         <h1 className="text-xl sm:text-2xl font-extrabold">
           {profile.name.trim() ? `כל הכבוד, ${profile.name.trim()}!` : 'כל הכבוד!'}
         </h1>

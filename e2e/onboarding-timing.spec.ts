@@ -17,7 +17,6 @@ test.skip(!process.env.ONBOARDING_TIMING, 'opt-in: set ONBOARDING_TIMING=1');
 test.use({ reducedMotion: 'no-preference' });
 
 const CLOUD_TIMEOUT_MS = 20_000;
-const DEFAULT_GRADE_INDEX = 3;
 
 interface Mark {
   screen: string;
@@ -134,7 +133,8 @@ async function signUp(page: Page, track: Tracker, username: string, pin: string,
   await track.mark('who-is-learning form');
   await gate.getByLabel('איך קוראים לך?').fill('נועה');
   track.type();
-  if (gradeIndex !== DEFAULT_GRADE_INDEX) await gate.getByRole('button', { name: GRADE_LABELS[gradeIndex] }).click();
+  await gate.getByRole('button', { name: /בת/ }).click();
+  await gate.getByRole('button', { name: GRADE_LABELS[gradeIndex] }).click();
   await gate.getByRole('checkbox', { name: /קראתי ואני מסכים/ }).check();
   await gate.getByRole('button', { name: 'המשך' }).click();
   const usernameField = gate.getByLabel(/שם משתמש/);

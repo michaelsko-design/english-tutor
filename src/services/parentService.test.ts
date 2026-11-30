@@ -201,42 +201,43 @@ describe('resetChildPin', () => {
     const fetchMock = okResponse();
     vi.stubGlobal('fetch', fetchMock);
 
-    const result = await resetChildPin('child-1', ' 246810 ');
+    const result = await resetChildPin('child-1', ' 2468 ');
 
     expect(result.ok).toBe(true);
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('/api/parent-reset-pin');
     expect(init.method).toBe('POST');
     expect(init.headers).toMatchObject({ 'X-Firebase-Token': 'id-token', 'X-Firebase-AppCheck': 'ac-token' });
-    expect(JSON.parse(init.body as string)).toEqual({ childUid: 'child-1', newPin: '246810' });
+    expect(JSON.parse(init.body as string)).toEqual({ childUid: 'child-1', newPin: '2468' });
   });
 
-  it('does not call the server for a short PIN or without a signed-in parent', async () => {
+  it('does not call the server for a PIN that is not four digits or without a signed-in parent', async () => {
     const fetchMock = okResponse();
     vi.stubGlobal('fetch', fetchMock);
 
-    expect((await resetChildPin('child-1', '12345')).ok).toBe(false);
-    firebase.auth.currentUser = null;
+    expect((await resetChildPin('child-1', '123')).ok).toBe(false);
     expect((await resetChildPin('child-1', '246810')).ok).toBe(false);
+    firebase.auth.currentUser = null;
+    expect((await resetChildPin('child-1', '2468')).ok).toBe(false);
     firebase.auth.currentUser = { getIdToken: async () => 'id-token' };
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('explains the server refusals in Hebrew', async () => {
     vi.stubGlobal('fetch', okResponse(409));
-    expect(await resetChildPin('child-1', '246810')).toEqual({ ok: false, errorHe: expect.stringContaining('Google') });
+    expect(await resetChildPin('child-1', '2468')).toEqual({ ok: false, errorHe: expect.stringContaining('Google') });
 
     vi.stubGlobal('fetch', okResponse(403));
-    expect(await resetChildPin('child-1', '246810')).toEqual({ ok: false, errorHe: expect.stringContaining('הרשאה') });
+    expect(await resetChildPin('child-1', '2468')).toEqual({ ok: false, errorHe: expect.stringContaining('הרשאה') });
 
     vi.stubGlobal('fetch', okResponse(500));
-    expect((await resetChildPin('child-1', '246810')).ok).toBe(false);
+    expect((await resetChildPin('child-1', '2468')).ok).toBe(false);
   });
 
   it('reports no connection when the request cannot be sent', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch'); }));
 
-    expect(await resetChildPin('child-1', '246810')).toEqual({ ok: false, errorHe: expect.stringContaining('אין חיבור') });
+    expect(await resetChildPin('child-1', '2468')).toEqual({ ok: false, errorHe: expect.stringContaining('אין חיבור') });
   });
 
   it.each([
@@ -246,7 +247,7 @@ describe('resetChildPin', () => {
   ])('explains a %s answer from the server', async (status, fragment) => {
     vi.stubGlobal('fetch', okResponse(status));
 
-    expect(await resetChildPin('child-1', '246810')).toEqual({ ok: false, errorHe: expect.stringContaining(fragment) });
+    expect(await resetChildPin('child-1', '2468')).toEqual({ ok: false, errorHe: expect.stringContaining(fragment) });
   });
 
   it('sends no App Check header when there is no App Check token', async () => {
@@ -254,7 +255,7 @@ describe('resetChildPin', () => {
     const fetchMock = okResponse();
     vi.stubGlobal('fetch', fetchMock);
 
-    await resetChildPin('child-1', '246810');
+    await resetChildPin('child-1', '2468');
 
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(init.headers).not.toHaveProperty('X-Firebase-AppCheck');

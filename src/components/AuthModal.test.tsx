@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { TEST_THEME } from '../test/fixtures';
 import { AuthModal } from './AuthModal';
+import { pinToPassword } from '../utils/username';
 
 // A stand-in auth object, so the form doesn't take the "Firebase is off" early exit
 vi.mock('../services/firebase', () => ({
@@ -28,7 +29,7 @@ vi.mock('../services/accountService', () => ({
   saveGuestWithUsername: vi.fn(),
 }));
 
-const PIN = '246810';
+const PIN = '2468';
 
 function renderGate(props: { isMandatory?: boolean; onClose?: () => void } = {}) {
   render(
@@ -56,6 +57,7 @@ async function fillAndSubmit(
   if (mode === 'new') {
     // A new learner first says who they are (grade 10: no parent consent), then picks the username
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה י׳' }));
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'המשך' }));
@@ -82,7 +84,7 @@ describe('AuthModal', () => {
     expect(signInWithEmailAndPassword).toHaveBeenCalledWith(
       expect.anything(),
       'noa12@peachnote.tutor.local',
-      PIN
+      pinToPassword(PIN)
     );
     expect(await screen.findByText(/ברוכה השבה!/)).toBeInTheDocument();
   });
@@ -97,18 +99,18 @@ describe('AuthModal', () => {
     expect(createUserWithEmailAndPassword).toHaveBeenCalledWith(
       expect.anything(),
       'noa12@peachnote.tutor.local',
-      PIN
+      pinToPassword(PIN)
     );
     expect(signInWithEmailAndPassword).not.toHaveBeenCalled();
   });
 
-  it('rejects a PIN shorter than 6 characters without calling Firebase', async () => {
+  it('rejects a PIN shorter than 4 digits without calling Firebase', async () => {
     const user = userEvent.setup();
     renderGate();
 
     await fillAndSubmit(user, 'noa12', '123');
 
-    expect(screen.getByText(/לפחות 6 תווים\./)).toBeInTheDocument();
+    expect(screen.getByText(/4 ספרות/)).toBeInTheDocument();
     expect(signInWithEmailAndPassword).not.toHaveBeenCalled();
   });
 

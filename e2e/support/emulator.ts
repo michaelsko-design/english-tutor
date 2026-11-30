@@ -3,6 +3,8 @@
  * through their REST APIs: reset, create a learner, read the learner's documents.
  * Every helper refuses to talk to anything but 127.0.0.1.
  */
+import { pinToPassword } from '../../src/utils/username';
+
 export const EMULATOR_PROJECT_ID = 'demo-english-vibe';
 const AUTH_ORIGIN = 'http://127.0.0.1:9099';
 const FIRESTORE_ORIGIN = 'http://127.0.0.1:8080';
@@ -114,7 +116,7 @@ export interface TestLearner {
 /** A new username and PIN for one test (test values, used only against the emulators) */
 export function newTestLearner(): TestLearner {
   const suffix = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e4).toString(36)}`;
-  return { username: `e2e${suffix}`, pin: `${100000 + Math.floor(Math.random() * 900000)}` };
+  return { username: `e2e${suffix}`, pin: `${1000 + Math.floor(Math.random() * 9000)}` };
 }
 
 /** Creates the learner's account in the Auth emulator and returns its uid. */
@@ -124,7 +126,8 @@ export async function createAccount(learner: TestLearner): Promise<string> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       email: `${learner.username}@${USERNAME_EMAIL_DOMAIN}`,
-      password: learner.pin,
+      // Stored the way the app signs in: a four-digit PIN padded (src/utils/username.ts)
+      password: pinToPassword(learner.pin),
       returnSecureToken: true,
     }),
   });

@@ -11,7 +11,7 @@ import {
   writeDocument,
 } from './support/emulator';
 import { signInPageAsGoogleAccount } from './support/parent';
-import { completeOnboarding, expectDashboard, openSettings, register, signIn, skipFirstLaunch } from './support/app';
+import { completeOnboarding, expectDashboard, makeRoomForHomeAsks, openSettings, register, signIn, skipFirstLaunch } from './support/app';
 import { expect, test } from './support/test';
 
 const CLOUD_TIMEOUT_MS = 20_000;
@@ -25,10 +25,10 @@ async function submitCode(page: Page, code: string): Promise<void> {
   await page.getByRole('button', { name: 'כניסה', exact: true }).click();
 }
 
-/** Registers through an invite link: the code redeems itself and the app reloads into onboarding. */
+/** Registers through an invite link: the code redeems itself, the app reloads, and the answers from the sign-up carry over to the welcome chest. */
 async function joinWithLink(page: Page, learner: { username: string; pin: string }, code: string): Promise<string> {
   await register(page, learner, `/?access=${code}`);
-  await expect(page.getByLabel('איך קוראים לך?')).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
+  await expect(page.getByRole('button', { name: 'פתיחת תיבת המתנה' })).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   const uid = await findUid(learner.username);
   expect(uid).not.toBeNull();
   return uid as string;
@@ -179,7 +179,7 @@ test.describe('early testers (closed access)', () => {
   test('a parent links to an invited tester with Google, without being invited themselves', async ({ page, browser, learner }, testInfo) => {
     const childUid = await joinWithLink(page, learner, await createInviteCode('kid-5'));
     await finishOnboarding(page);
-    await expect.poll(() => readDocument(`learners/${childUid}`), { timeout: CLOUD_TIMEOUT_MS }).toMatchObject({ isOnboarded: true });
+    await makeRoomForHomeAsks(page, childUid);
 
     const card = page.getByRole('region', { name: 'הזמנת הורה' });
     await expect(card).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });

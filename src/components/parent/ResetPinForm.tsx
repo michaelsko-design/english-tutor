@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { resetChildPin } from '../../services/parentService';
-import { MIN_PIN_LENGTH } from '../../utils/username';
+import { isNewPin, NEW_PIN_LENGTH } from '../../utils/username';
 
 interface ResetPinFormProps {
   childUid: string;
@@ -19,7 +19,7 @@ export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName,
   const [errorHe, setErrorHe] = useState<string | null>(null);
 
   const mismatch = again.length > 0 && pin !== again;
-  const canSave = pin.trim().length >= MIN_PIN_LENGTH && pin === again && !isBusy;
+  const canSave = isNewPin(pin) && pin === again && !isBusy;
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -36,14 +36,14 @@ export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName,
 
   return (
     <form onSubmit={handleSubmit} className="p-3 rounded-2xl border border-current/15 space-y-2.5">
-      <p className="text-xs font-bold">קוד סודי חדש ל{childName} (לפחות 6 תווים). אחרי ההחלפה הקוד הקודם לא יעבוד.</p>
+      <p className="text-xs font-bold">קוד סודי חדש ל{childName} (4 ספרות). אחרי ההחלפה הקוד הקודם לא יעבוד.</p>
       <label className="block text-xs font-bold">
         הקוד החדש:
-        <input type="password" dir="ltr" lang="en" autoComplete="new-password" value={pin} onChange={(e) => setPin(e.target.value)} className={inputClass} />
+        <input type="password" dir="ltr" lang="en" inputMode="numeric" maxLength={NEW_PIN_LENGTH} autoComplete="new-password" value={pin} onChange={(e) => setPin(e.target.value)} className={inputClass} />
       </label>
       <label className="block text-xs font-bold">
         שוב, לאישור:
-        <input type="password" dir="ltr" lang="en" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} className={inputClass} />
+        <input type="password" dir="ltr" lang="en" inputMode="numeric" maxLength={NEW_PIN_LENGTH} autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} className={inputClass} />
       </label>
       {mismatch && <p className="text-xs font-extrabold text-rose-700 dark:text-rose-300">שני הקודים לא זהים.</p>}
       {errorHe && (

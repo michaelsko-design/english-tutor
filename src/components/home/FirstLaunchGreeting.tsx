@@ -127,10 +127,8 @@ export const FirstLaunchGreeting: React.FC<FirstLaunchGreetingProps> = ({
             <h1 className="text-xl font-extrabold text-center">
               קיבלת {welcomeGems} {theme.currencyNameHe} במתנה!
             </h1>
-            <ul className="text-sm space-y-1.5 font-semibold">
-              <li>🛍️ בחנות אפשר לפתוח אווטארים, מדבקות, קישוטים לחדר ומגיני רצף.</li>
-              <li>⭐ עוד יהלומים מקבלים על משימות, כוכבים, אתגרים יומיים ותרגול הגייה.</li>
-            </ul>
+            {/* One short line: a new child reads little (onboarding audit 2026-11-30) */}
+            <p className="text-sm font-semibold text-center">🛍️ קונים בהם דברים בחנות, ומרוויחים עוד במשימות.</p>
             <button
               ref={continueRef}
               type="button"

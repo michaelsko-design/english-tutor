@@ -13,6 +13,7 @@ import { saveGuestWithGoogle, saveGuestWithUsername } from '../services/accountS
 import { TEST_THEME } from '../test/fixtures';
 import type { AuthUserSummary } from '../types/learner';
 import { AuthModal } from './AuthModal';
+import { pinToPassword } from '../utils/username';
 
 // The basic username sign-in cases are in AuthModal.test.tsx; this file covers Google, guests and signed-in views.
 vi.mock('../services/firebase', () => ({
@@ -37,7 +38,7 @@ vi.mock('../services/accountService', () => ({
   saveGuestWithUsername: vi.fn(),
 }));
 
-const PIN = '246810';
+const PIN = '2468';
 const REAL_USER: AuthUserSummary = { uid: 'u1', displayName: null, email: 'noa12@peachnote.tutor.local', isAnonymous: false };
 const GUEST: AuthUserSummary = { uid: 'guest-uid-123', displayName: null, email: null, isAnonymous: true };
 
@@ -73,6 +74,7 @@ async function fillAndSubmit(
   if (mode === 'new') {
     // A new learner first says who they are (grade 10: no parent consent), then picks the username
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
+    await user.click(screen.getByRole('button', { name: /בת/ }));
     await user.click(screen.getByRole('button', { name: 'כיתה י׳' }));
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'המשך' }));
@@ -125,7 +127,7 @@ describe('AuthModal username form', () => {
 
     expect(screen.queryByText(/השם הזה כבר תפוס/)).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^כניסה$/ }));
-    expect(signInWithEmailAndPassword).toHaveBeenCalledWith(expect.anything(), 'noa12@peachnote.tutor.local', PIN);
+    expect(signInWithEmailAndPassword).toHaveBeenCalledWith(expect.anything(), 'noa12@peachnote.tutor.local', pinToPassword(PIN));
   });
 
   it('shows a general message for any other sign-in failure', async () => {
@@ -323,7 +325,7 @@ describe('AuthModal as a guest', () => {
     renderGate({ isMandatory: false, authUser: GUEST });
 
     await user.type(screen.getByLabelText(/או שם משתמש באנגלית/), 'noa12');
-    await user.type(screen.getByLabelText(/וקוד סודי \(לפחות 6 תווים\)/), PIN);
+    await user.type(screen.getByLabelText(/וקוד סודי \(4 ספרות\)/), PIN);
     await user.click(screen.getByRole('button', { name: /שמירה עם שם משתמש וקוד סודי/ }));
 
     expect(saveGuestWithUsername).toHaveBeenCalledWith('noa12', PIN, 'נועה');

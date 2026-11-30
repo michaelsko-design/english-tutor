@@ -64,6 +64,20 @@ async function declineAsk(user: User) {
 }
 
 describe('FirstWinScreen', () => {
+  it('shows the stars the first mission earned, not always three', () => {
+    const { unmount } = renderScreenWith(makeProfile({ name: 'נועה', missionProgress: { 'g4-u1-m1': 1 } }));
+    // The stars are drawn as pictures (emoji become images), so the row is checked by its label
+    expect(screen.getByRole('img', { name: 'כוכב אחד' }).children).toHaveLength(1);
+    unmount();
+    renderScreenWith(makeProfile({ name: 'נועה', missionProgress: { 'g4-u1-m1': 3 } }));
+    expect(screen.getByRole('img', { name: '3 כוכבים' }).children).toHaveLength(3);
+  });
+
+  it('shows no stars after a lesson with nothing to score', () => {
+    renderScreenWith(makeProfile({ name: 'נועה', missionProgress: {} }));
+    expect(screen.queryByRole('img', { name: /כוכב/ })).not.toBeInTheDocument();
+  });
+
   it('counts the first win once when it shows', () => {
     const { rerender } = renderScreenWith(makeProfile({ name: 'נועה' }));
     rerender(

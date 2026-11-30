@@ -19,7 +19,8 @@ const AGE_OPTIONS = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
 interface NameFieldProps extends ThemedProps {
   value: string;
-  gender: LearnerGender;
+  /** null before the learner picked one (a new sign-up) */
+  gender: LearnerGender | null;
   errorMsg: string;
   autoFocus?: boolean;
   onChange: (value: string) => void;
@@ -47,7 +48,7 @@ export const NameField: React.FC<NameFieldProps> = ({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
-        placeholder={gender === 'girl' ? 'למשל: נועה' : 'למשל: עידו'}
+        placeholder={gender === 'boy' ? 'למשל: עידו' : 'למשל: נועה'}
         className={`w-full px-4 py-3 rounded-2xl font-bold text-sm sm:text-base outline-none transition-all ${theme.inputBgClass}`}
         autoFocus={autoFocus}
       />
@@ -64,7 +65,8 @@ interface GenderAgeFieldsProps extends ThemedProps {
 }
 
 interface GenderFieldProps extends ThemedProps {
-  gender: LearnerGender;
+  /** null: nothing picked yet (a new sign-up), so neither button is pressed */
+  gender: LearnerGender | null;
   onGenderChange: (gender: LearnerGender) => void;
 }
 

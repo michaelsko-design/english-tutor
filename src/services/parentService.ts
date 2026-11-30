@@ -1,6 +1,6 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where, writeBatch, type Firestore } from 'firebase/firestore';
 import { auth, db, getAppCheckToken } from './firebase';
-import { MIN_PIN_LENGTH } from '../utils/username';
+import { isNewPin } from '../utils/username';
 import { APP_CHECK_HEADER, TTS_TOKEN_HEADER } from './tts/ttsText';
 import {
   ParentInvite,
@@ -264,7 +264,7 @@ const RESET_ERRORS_HE: Record<number, string> = {
 export async function resetChildPin(childUid: string, newPin: string): Promise<ParentResult> {
   const user = auth?.currentUser;
   if (!user) return { ok: false, errorHe: 'צריך להתחבר כהורה.' };
-  if (newPin.trim().length < MIN_PIN_LENGTH) return { ok: false, errorHe: 'הקוד החדש צריך לפחות 6 תווים.' };
+  if (!isNewPin(newPin)) return { ok: false, errorHe: 'הקוד החדש צריך להיות 4 ספרות.' };
   try {
     const [idToken, appCheckToken] = await Promise.all([user.getIdToken(), getAppCheckToken()]);
     const response = await fetch(RESET_PIN_URL, {
