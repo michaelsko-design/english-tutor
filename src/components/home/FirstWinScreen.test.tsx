@@ -64,6 +64,30 @@ async function declineAsk(user: User) {
 }
 
 describe('FirstWinScreen', () => {
+  it('counts the first win once when it shows', () => {
+    const { rerender } = renderScreenWith(makeProfile({ name: 'נועה' }));
+    rerender(
+      <FirstWinScreen profile={makeProfile({ name: 'נועה' })} theme={TEST_THEME} streakDays={1} onUpdateProfile={onUpdateProfile} onContinue={onContinue} />
+    );
+    expect(analytics.trackEvent.mock.calls.filter(([name]) => name === 'first_win_shown')).toHaveLength(1);
+  });
+
+  it('counts "maybe later" on the show-off step as a skip', async () => {
+    const user = renderScreen();
+    await declineAsk(user);
+    await user.click(await screen.findByRole('button', { name: 'אולי אחר כך' }));
+    expect(analytics.trackEvent).toHaveBeenCalledWith('show_off_skipped');
+    expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not count a skip after the learner shared', async () => {
+    const user = renderScreen();
+    await declineAsk(user);
+    await user.click(await screen.findByRole('button', { name: 'שליחה להורים' }));
+    await user.click(screen.getByRole('button', { name: 'ממשיכים' }));
+    expect(analytics.trackEvent).not.toHaveBeenCalledWith('show_off_skipped');
+  });
+
   it("tells a new learner about tomorrow's gift, and not one who already claimed it", async () => {
     const { unmount } = renderScreenWith(makeProfile({ name: 'נועה' }));
     expect(screen.getByText(/מחר מחכה לכם מתנה: 20/)).toBeInTheDocument();

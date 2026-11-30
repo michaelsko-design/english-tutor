@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
 import { LearnerProfile } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
@@ -38,6 +38,13 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
   const user = auth?.currentUser ?? null;
   const uid = user && !user.isAnonymous ? user.uid : null;
   const [step, setStep] = useState<FirstWinStep>('celebrate');
+  // Counted once per screen, also under React's double-run of effects in development
+  const hasCountedRef = useRef(false);
+  useEffect(() => {
+    if (hasCountedRef.current) return;
+    hasCountedRef.current = true;
+    trackEvent('first_win_shown');
+  }, []);
 
   if (step === 'showOff' && uid) {
     return (
@@ -101,6 +108,11 @@ const ShowOffStep: React.FC<ShowOffStepProps> = ({ uid, profile, theme, streakDa
     if (isRewardPending) onUpdateProfile(applyShowOffReward(profile));
   };
 
+  const handleContinue = () => {
+    if (!hasShared) trackEvent('show_off_skipped');
+    onContinue();
+  };
+
   return (
     <div className={`min-h-screen w-full ${theme.pageBgClass} flex items-center justify-center p-3 sm:p-6`}>
       <section aria-label="לשתף את ההורים" className={`w-full max-w-md rounded-3xl p-6 text-center space-y-4 ${theme.cardBgClass}`}>
@@ -128,7 +140,7 @@ const ShowOffStep: React.FC<ShowOffStepProps> = ({ uid, profile, theme, streakDa
             נשלח! תודה ששיתפתם 💜
           </p>
         )}
-        <Button theme={theme} size="lg" variant={hasShared ? 'primary' : 'secondary'} className="w-full" onClick={onContinue}>
+        <Button theme={theme} size="lg" variant={hasShared ? 'primary' : 'secondary'} className="w-full" onClick={handleContinue}>
           {hasShared ? 'ממשיכים' : 'אולי אחר כך'}
         </Button>
       </section>

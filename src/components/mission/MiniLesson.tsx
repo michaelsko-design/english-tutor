@@ -46,6 +46,8 @@ interface MiniLessonProps {
   /** The last button's label: start the practice, or go back to the question */
   doneLabel: string;
   onDone: () => void;
+  /** The skip link; without it a skip is the same as finishing (`onDone`) */
+  onSkip?: () => void;
   onClose: () => void;
   closeLabel: string;
 }
@@ -70,6 +72,7 @@ export const MiniLesson: React.FC<MiniLessonProps> = ({
   isReview = false,
   doneLabel,
   onDone,
+  onSkip,
   onClose,
   closeLabel,
 }) => {
@@ -132,7 +135,7 @@ export const MiniLesson: React.FC<MiniLessonProps> = ({
         ) : (
           <button
             type="button"
-            onClick={onDone}
+            onClick={onSkip ?? onDone}
             className={`min-h-11 px-3 rounded-xl text-xs font-extrabold ${theme.mutedTextClass} hover:underline`}
           >
             דילוג ←

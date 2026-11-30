@@ -304,12 +304,16 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const [isMissionFromMap, setIsMissionFromMap] = useState(false);
   // A new run id remounts the runner, so a next mission (even the same one) starts fresh
   const [missionRunId, setMissionRunId] = useState(0);
+  const isFirstMissionRunRef = useRef(false);
   const handleLaunchMission = (mission: MissionNode, isFromMap = false) => {
     setIsMissionFromMap(isFromMap);
     setActivePracticeMission(mission);
     setMissionRunId((id) => id + 1);
     isMissionFinishedRef.current = false;
+    // A learner with no finished mission yet: their first mission (onboarding drop-off)
+    isFirstMissionRunRef.current = missionsCompletedCount === 0;
     trackEvent('mission_start');
+    if (isFirstMissionRunRef.current) trackEvent('first_mission_start');
     trackMissionSignal(mission.id, profile.preferredTier, 'start');
   };
   // Closing a mission before it finished counts as an abandon (where learners get stuck)
@@ -318,6 +322,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
     const wasFinished = isMissionFinishedRef.current;
     if (!wasFinished) {
       trackEvent('mission_abandon');
+      if (isFirstMissionRunRef.current) trackEvent('first_mission_abandon');
       if (activePracticeMission) trackMissionSignal(activePracticeMission.id, profile.preferredTier, 'abandon');
     }
     isMissionFinishedRef.current = true;

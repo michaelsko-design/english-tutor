@@ -53,7 +53,29 @@ export const ANALYTICS_EVENTS = [
   'show_off_shared',
   'placement_shared',
   'pro_ask_resent',
+  // Onboarding drop-off: the first mission started and left, the first-win screen, "maybe later" on the
+  // show-off step, and the skips a new learner can take (the mini-lesson, the voice step, a refused mic)
+  'first_mission_start',
+  'first_mission_abandon',
+  'first_win_shown',
+  'show_off_skipped',
+  'mini_lesson_skipped',
+  'voice_step_skipped',
+  'mic_denied',
 ] as const;
+
+/** The onboarding drop-off counters, in the order the owner dashboard lists them */
+export const ONBOARDING_EVENTS = [
+  'first_mission_start',
+  'first_mission_abandon',
+  'first_win_shown',
+  'show_off_skipped',
+  'mini_lesson_skipped',
+  'voice_step_skipped',
+  'mic_denied',
+] as const satisfies readonly (typeof ANALYTICS_EVENTS)[number][];
+
+export type OnboardingEvent = (typeof ONBOARDING_EVENTS)[number];
 
 /** The growth-ask counters, in the order the owner dashboard lists them */
 export const GROWTH_EVENTS = [
