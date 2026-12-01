@@ -12,6 +12,49 @@ import { MissionRunner } from './MissionRunner';
 import type { VictoryNextStep } from '../data/victoryNextStep';
 import { getMissionMissedWords } from '../data/missedWords';
 
+const analytics = vi.hoisted(() => ({ trackEvent: vi.fn() }));
+vi.mock('../services/analytics', () => analytics);
+
+/** A browser mic whose permission question the child answers "block" */
+class RefusedRecognition {
+  onresult: ((event: unknown) => void) | null = null;
+  onerror: ((event: unknown) => void) | null = null;
+  onend: (() => void) | null = null;
+  onstart: (() => void) | null = null;
+  onaudiostart: (() => void) | null = null;
+  lang = '';
+  interimResults = true;
+  maxAlternatives = 0;
+  start = () => this.onerror?.({ error: 'not-allowed' });
+  abort = () => {};
+}
+
+function mockMic(permission: PermissionState, recognition: unknown = vi.fn()) {
+  (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = recognition;
+  Object.defineProperty(navigator, 'permissions', {
+    value: { query: () => Promise.resolve({ state: permission, onchange: null }) },
+    configurable: true,
+  });
+}
+
+function unmockMic() {
+  delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
+  Object.defineProperty(navigator, 'permissions', { value: undefined, configurable: true });
+}
+
+/** Plays the grade 1 first mission (Challenger) up to its voice step */
+async function playToVoiceStep(user: ReturnType<typeof userEvent.setup>) {
+  const mission = firstMission('grade-1');
+  const steps = getExercisesForMission(mission, 'challenger', 'girl', 0);
+  const voiceIdx = steps.findIndex((step) => step.type === 'voice-speak');
+  expect(voiceIdx).toBeGreaterThan(0);
+  renderRunner(mission);
+  for (const step of steps.slice(0, voiceIdx)) {
+    await answerCorrectly(user, step);
+    await user.click(screen.getByRole('button', { name: /לשלב הבא/ }));
+  }
+}
+
 const firstMission = (gradeId: GradeId): MissionNode => CURRICULUM_BY_GRADE[gradeId].units[0].missions[0];
 
 function renderRunner(
@@ -115,6 +158,36 @@ describe('MissionRunner', () => {
       // Nothing was said aloud, so no voice-word credit
       expect.objectContaining({ missionId: mission.id, starsEarned: 3, isVoiceSkipped: true })
     );
+  });
+
+  describe('the voice step meets the browser mic question (onboarding step 5)', () => {
+    afterEach(unmockMic);
+
+    it('the intro card, then a refusal: a kind card, counted as mic_denied, and a skip that moves on', async () => {
+      const user = userEvent.setup();
+      mockMic('prompt', RefusedRecognition);
+      await playToVoiceStep(user);
+
+      await user.click(await screen.findByRole('button', { name: /הבנתי, בואו נדבר/ }));
+      expect(await screen.findByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
+      expect(screen.queryByText(/חסומה/)).not.toBeInTheDocument();
+      expect(analytics.trackEvent).toHaveBeenCalledWith('mic_denied');
+
+      await user.click(screen.getByRole('button', { name: /נדבר בפעם הבאה/ }));
+      expect(await screen.findByText(/אין בעיה! נדבר בפעם הבאה/)).toBeInTheDocument();
+      expect(analytics.trackEvent).toHaveBeenCalledWith('voice_step_skipped');
+      expect(screen.getByRole('button', { name: /לשלב הבא|סיום משימה/ })).toBeInTheDocument();
+    });
+
+    it('a site that already blocks the mic opens on the kind card (also counted as mic_denied)', async () => {
+      const user = userEvent.setup();
+      mockMic('denied');
+      await playToVoiceStep(user);
+
+      expect(await screen.findByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
+      expect(analytics.trackEvent).toHaveBeenCalledWith('mic_denied');
+      expect(screen.queryByRole('button', { name: /הבנתי, בואו נדבר/ })).not.toBeInTheDocument();
+    });
   });
 
   it('a mission with a missed first try finishes with fewer than 3 stars', async () => {

@@ -78,3 +78,32 @@ describe('VoiceSpeakDrill Hebrew line', () => {
     expect(screen.queryByRole('button', { name: 'הקשבה לתרגום' })).not.toBeInTheDocument();
   });
 });
+
+describe('VoiceSpeakDrill mic intro and kind refusal (onboarding step 5)', () => {
+  it('before the browser asks: a friendly card whose button opens the mic', async () => {
+    const onStartListening = vi.fn();
+    renderDrill({ micState: 'intro', onStartListening });
+    expect(screen.getByText(/עכשיו נדבר באנגלית/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'לחצי ודברי' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /בואו נדבר/ }));
+    expect(onStartListening).toHaveBeenCalledTimes(1);
+  });
+
+  it('a refused mic: a kind line, a big skip button and a quiet retry, no quiet-place link', async () => {
+    const onSkipBlocked = vi.fn();
+    const onStartListening = vi.fn();
+    renderDrill({ micState: 'blocked', onSkipBlocked, onStartListening });
+    expect(screen.getByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
+    expect(screen.queryByText(/מקום שקט/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /נדבר בפעם הבאה/ }));
+    expect(onSkipBlocked).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole('button', { name: /לנסות שוב/ }));
+    expect(onStartListening).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the plain mic when the browser already said yes', () => {
+    renderDrill({ micState: 'ready' });
+    expect(screen.getByRole('button', { name: 'לחצי ודברי' })).toBeInTheDocument();
+    expect(screen.queryByText(/עכשיו נדבר באנגלית/)).not.toBeInTheDocument();
+  });
+});

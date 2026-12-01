@@ -7,6 +7,8 @@ import { useSpeechToggle } from '../../hooks/useSpeech';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SpeakIcon, STOP_SPEECH_TEXT } from '../SpeakIcon';
 import { HebrewSpeakButton } from './HebrewSpeakButton';
+import { MicPromptCard } from './MicPromptCard';
+import type { VoiceMicState } from '../../data/micPrompt';
 
 interface VoiceSpeakDrillProps {
   targetEn: string;
@@ -30,6 +32,12 @@ interface VoiceSpeakDrillProps {
   onSkip: () => void;
   /** Master: say it from memory. The sentence stays hidden until the learner asks to see it (or has tried) */
   hideText?: boolean;
+  /** `intro`: a friendly card before the browser's mic question; `blocked`: the mic was refused */
+  micState?: VoiceMicState;
+  /** A refused mic: skip the step and speak next time */
+  onSkipBlocked?: () => void;
+  /** The refusal card appeared (for the `mic_denied` count) */
+  onMicBlockedShown?: () => void;
 }
 
 const NORMAL_RATE = 0.95;
@@ -73,6 +81,9 @@ export const VoiceSpeakDrill: React.FC<VoiceSpeakDrillProps> = ({
   onStartListening,
   onSkip,
   hideText = false,
+  micState = 'ready',
+  onSkipBlocked = onSkip,
+  onMicBlockedShown,
 }) => {
   const [isRevealed, setIsRevealed] = React.useState(false);
   const isTextHidden = hideText && !isRevealed && !isCompleted && speechEval === null;
@@ -147,6 +158,11 @@ export const VoiceSpeakDrill: React.FC<VoiceSpeakDrillProps> = ({
         </div>
       </div>
 
+      {micState !== 'ready' && !isCompleted ? (
+        <div className="flex justify-center">
+          <MicPromptCard kind={micState} theme={theme} onStartListening={onStartListening} onSkipBlocked={onSkipBlocked} onBlockedShown={onMicBlockedShown} />
+        </div>
+      ) : (
       <div className="flex flex-col items-center gap-2">
         <button
           type="button"
@@ -161,8 +177,9 @@ export const VoiceSpeakDrill: React.FC<VoiceSpeakDrillProps> = ({
           {micLabel}
         </span>
       </div>
+      )}
 
-      {!isCompleted && (
+      {!isCompleted && micState !== 'blocked' && (
         <div className="text-center">
           <button type="button" onClick={onSkip} className="min-h-11 text-xs underline opacity-75 hover:opacity-100">
             {isGirl

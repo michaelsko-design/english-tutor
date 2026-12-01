@@ -32,6 +32,7 @@ import { PRO_WEEK_ENDED_SPOKEN_HE, PRO_WEEK_ON_SPOKEN_HE } from '../../src/data/
 import { STREAK_REWARD_SPOKEN_HE } from '../../src/data/streakReward';
 import { COMEBACK_SPOKEN_HE } from '../../src/data/comeback';
 import { REMINDER_ASK_COPY } from '../../src/data/reminderAskCopy';
+import { MIC_SPOKEN_LINES_HE } from '../../src/data/micPrompt';
 import { CorpusBuilder } from './corpusBuilder';
 import { addDeckHebrew } from './deckCorpus';
 import { addQuickReviewHebrew } from './quickReviewCorpus';
@@ -171,6 +172,8 @@ function addFixedFeedback(corpus: CorpusBuilder): void {
   [PARENT_INFO_SPOKEN_HE, PRO_WEEK_ON_SPOKEN_HE, PRO_WEEK_ENDED_SPOKEN_HE, STREAK_REWARD_SPOKEN_HE, COMEBACK_SPOKEN_HE, REMINDER_ASK_COPY.spokenHe].forEach((line) =>
     corpus.add(line)
   );
+  // The voice step's mic intro and kind refusal (onboarding audit step 5)
+  MIC_SPOKEN_LINES_HE.forEach((line) => corpus.add(line));
   BLEND_WORDS.forEach((word) => corpus.add(getWordBuiltHe(word.word)));
 }
 
