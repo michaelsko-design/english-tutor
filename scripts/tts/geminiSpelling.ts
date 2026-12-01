@@ -210,6 +210,8 @@ const LINE_SPELLINGS: Readonly<Record<string, string>> = {
   // The letter's name in Hebrew letters, as "אֵיי" above: split into English pieces it did not sound natural
   'זו האות Z. Z כמו zebra': 'זוֹ האות זֶד. זֶד כמו zebra.',
   'קרא את הסיפור הקצר. מה גדול?': 'קְרָא את הסיפור הקצר. מה גדול?',
+  // Parent (horeh), voweled at the owner's request after the 2026-12-01 listen (onboarding step 8)
+  'קוראים להורה! את התיבה הזאת הורה קורא ומסמן.': 'קוראים לְהוֹרֶה! את התיבה הזאת הוֹרֶה קורא ומסמן.',
 };
 
 /** English words in a Hebrew line said with a Hebrew sound, spelled by their sound (2026-11-28 review). */
