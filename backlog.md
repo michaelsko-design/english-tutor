@@ -167,8 +167,13 @@
     - The shop text tip is gone from the home tips (the pointer replaces it). The tour stays on ❓.
     - No new events, no profile field, no rules change (device-only flags, like the tips).
     - Checked by test at 360×640, on a Pixel 7 (412 px) and on desktop: all three bubbles stay inside the screen (the shop bubble is centred on the 💎 counter for that).
+    - Tested on staging 2026-12-01 (phone size, grade 1 learner after her first mission): Play pointer on the first visit, its clip loaded from R2 (200) when it appeared and on 🔊; ✕ closed it with no other pointer that visit; next visit the shop pointer waited for the daily-quest toast, read itself aloud, and tapping the 💎 opened the shop and ended it; next visit the room pointer (read aloud). With the 🔊 a grade 1 bubble wraps to 2–3 lines.
     - Follow-up: hear the 3 clips by ear.
-  - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).
+  - [x] Step 8: "קוראים להורה ✋" above the consent box, done 2026-12-01 (`data/parentCallout.ts`, `components/ParentCallout.tsx`).
+    - A yellow line right above the box wherever a parent agrees (no grade yet, grades 1–7): "קוראים להורה ✋ / את התיבה הזאת הורה קורא ומסמן." Gone from grade 8. The box, its wording and the check are unchanged.
+    - Read aloud after the grade 1 or 2 tap, with a 🔊 (1 new Gemini clip, uploaded). Fits at 360 px, Pixel 7 and desktop.
+    - No new data, events or fields; legal pages unchanged.
+    - Open: the owner approves the wording (one new clip if it changes); hear the clip by ear.
 
 
 - [ ] **Vibe-o-meter** - A 0-100% gauge derived from `profile.activityLog` (no stored field, no sync change): it fills with recent practice and cools gently when days go quiet (Shabbat and shielded days count as active). It never removes points or levels, and its copy is encouraging, not punishing.
