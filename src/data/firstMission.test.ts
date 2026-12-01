@@ -22,6 +22,11 @@ describe('the first mission of a grade 1–3 learner', () => {
     expect(new Set(letters).size).toBe(FIRST_RUN_STEP_COUNT);
   });
 
+  it('numbers the step badges out of three, not five', () => {
+    const steps = getFirstRunSteps(getExercisesForMission(firstGrade1Mission, 'explorer', 'girl'));
+    expect(steps.map((step) => step.badgeLabelHe.match(/\d+\/\d+/)?.[0])).toEqual(['1/3', '2/3', '3/3']);
+  });
+
   it('keeps all five steps on a later play', () => {
     const steps = getExercisesForMission(firstGrade1Mission, 'explorer', 'girl');
     expect(steps).toHaveLength(5);

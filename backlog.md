@@ -141,6 +141,7 @@
     - The parent message (`buildFirstWinSummaryHe`) shows the real stars instead of a fixed ⭐⭐⭐.
     - Timing after (phone, robot taps): grades 1 and 3 reach the first question in 9 taps (17 before) and home after the mission in 20–24 taps (29–35 before). Grade 5 is unchanged (11 taps to the first question).
     - The owner card's "first letters lesson" funnel row now only counts the old flow.
+    - Tested on staging 2026-12-01 (grade 1, phone size): chest → letter cards → 3 questions → 3 stars → first win → home all work. Fixed there: the step badge said "שלב 1/5" in the 3-step run (now "1/3").
     - Pre-existing e2e failures, the same on HEAD: `curriculum-loading` (a grade-7 or extra curriculum file loads on the way home) and `quick-review` ("4 מילים"). Flaky on HEAD too: `friends` daily contest and guest sign-in in `guest-upgrade`.
   - [ ] Step 5: a friendly screen before the mic permission prompt, and a kind message if it's refused.
   - [ ] Step 6: post-victory screens. Merge the celebration with the reminder ask; prefetch the show-off code; add a next-mission button.

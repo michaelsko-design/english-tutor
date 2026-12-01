@@ -15,9 +15,15 @@ export function isShortFirstRun(mission: MissionNode, isFirstRun: boolean): bool
   return isFirstRun && mission.phonics?.kind === 'letters';
 }
 
-/** The first steps of the mission, for its very first run. */
-export function getFirstRunSteps<T>(steps: readonly T[]): T[] {
-  return steps.slice(0, FIRST_RUN_STEP_COUNT);
+/** "שלב 2/5" in a step's badge */
+const BADGE_STEP_NUMBER = /(\d+)\/\d+/;
+
+/** The first steps of the mission, for its very first run; the badges count out of the short run ("שלב 2/3"). */
+export function getFirstRunSteps<T extends Pick<MissionExerciseStep, 'badgeLabelHe'>>(steps: readonly T[]): T[] {
+  return steps.slice(0, FIRST_RUN_STEP_COUNT).map((step) => ({
+    ...step,
+    badgeLabelHe: step.badgeLabelHe.replace(BADGE_STEP_NUMBER, `$1/${FIRST_RUN_STEP_COUNT}`),
+  }));
 }
 
 /** Whether the run has a step to say aloud (a run without one earns no voice-word credit). */
