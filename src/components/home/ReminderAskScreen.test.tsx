@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeProfile, TEST_THEME } from '../../test/fixtures';
 import { ReminderAskScreen } from './ReminderAskScreen';
+import { REMINDER_CHECK_TIMEOUT_MS } from '../../hooks/useReminderAskFlow';
 import type { ReminderAskScreenSource } from '../../services/push/reminderOptIn';
 
 const firebase = vi.hoisted(() => ({ auth: { currentUser: { uid: 'child-1', isAnonymous: false } as { uid: string; isAnonymous: boolean } } }));
@@ -124,5 +125,23 @@ describe('ReminderAskScreen', () => {
     renderScreen();
     expect(onClose).toHaveBeenCalled();
     expect(onUpdateProfile).not.toHaveBeenCalled();
+  });
+
+  it('gives up quietly when the server check hangs, counting no ask', async () => {
+    vi.useFakeTimers();
+    try {
+      push.isReminderOn.mockReturnValue(new Promise(() => {}));
+      renderScreen();
+      expect(onClose).not.toHaveBeenCalled();
+      await act(async () => {
+        vi.advanceTimersByTime(REMINDER_CHECK_TIMEOUT_MS);
+      });
+      expect(onClose).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(onUpdateProfile).not.toHaveBeenCalled();
+      expect(analytics.trackEvent).not.toHaveBeenCalledWith('reminder_ask_shown');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

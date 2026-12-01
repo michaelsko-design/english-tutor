@@ -152,9 +152,12 @@
     - The reminder ask is on the celebration card itself (yes / not now); the streak line no longer says "חוזרים מחר". Where the ask can't work, a plain "ממשיכים". The full-screen ask (asks 2 and 3, the installed app) shares the same hook and body.
     - The parent link is asked for while the celebration shows, so the share screen has no wait. Still one invite per first win.
     - The share screen's way on is "למשימה הבאה ▶" (opens the next mission's intro on the home screen), with a "למסך הבית" link instead of "אולי אחר כך".
-    - Taps after the victory: decline path 2 (was 3), yes path 3 (was 4).
+    - Taps after the victory (counted from the screens, not timed: headless Chromium never shows the ask): decline path 2 (was 3), yes path 3 (was 4).
+    - Timed (phone, `onboarding-timing.spec.ts`): the share message is ready 0.1–0.2 s after the share screen shows, grades 1, 3 and 5.
+    - Checked by test at 360×640: the celebration with the ask fits without scrolling. On iPhone Safari (not the Home Screen app) the card shows the install steps inline instead; at 360 wide it is about 655 px tall, so "הבנתי" needs a short scroll there (real iPhones are 375×667 and up).
+    - **Owner decision (legal, no dark patterns):** on the merged card the big bright button is now "כן, תזכירו לי", with "לא עכשיו" as a small text link (the same pair as the old full-screen ask, but the old celebration had a neutral "ממשיכים" first). Keep as built, or make "לא עכשיו" a full-size secondary button.
     - `reminder_ask_shown` for the first win now counts when the celebration shows, not after a tap: its numbers from 2026-12-01 are not comparable with before. No new events (no rules change).
-    - Follow-up: check on a real Android phone that the celebration with the ask fits without scrolling at 360×640 (headless e2e never shows the ask).
+    - Follow-up: try it on a real Android phone (yes → the browser prompt → "נתראה מחר") and on an iPhone outside the Home Screen app.
     - Tested on staging 2026-12-01 (grade 1, phone size, D, E, F mission): the intro card shows at the voice step and fits on screen; its button opened the mic, the pane blocked it, and the kind card came up (no red error sheet); skip moved on with "אין בעיה!" read aloud. The 3 clips are in the staging manifest and served from R2. Not checked: the real browser question on a phone (the pane never asks), and the intro read aloud by ear.
     - Follow-ups: the same cards in word lists, the vault and the room (they keep the old messages); `MissionRunner.tsx` is 841 lines, over the 800 limit: move the voice-step handlers into a hook.
   - [ ] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour.
