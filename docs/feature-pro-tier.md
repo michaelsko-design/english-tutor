@@ -405,7 +405,7 @@ interface PaymentProvider {
 
 ## Grow terms that bind us
 From Grow's general terms (`TERMSNEW.pdf`) and the signed commercial terms (2026-11-09):
-1. **Plan:** 0.75% per transaction plus ₪69 a month, which includes 100 transactions or wallet payments and 100 documents; ₪0.50 for each one after that. Prices are before VAT, which an Osek Patur pays and can't reclaim. **The API is extra: ₪250 + VAT a month, from the testing stage on (Grow rep, 2026-11-12); we use Grow's free Make app instead.**
+1. **Plan:** 0.75% per transaction (at least ₪0.50 each, Grow 2026-12-01: so 1.3% of a ₪39 charge, and every charge under about ₪67) plus ₪69 a month, which includes 100 transactions or wallet payments and 100 documents; ₪0.50 for each one after that. Prices are before VAT, which an Osek Patur pays and can't reclaim. **The API is extra: ₪250 + VAT a month, from the testing stage on (Grow rep, 2026-11-12); we use Grow's free Make app instead.**
 2. **Payout:** money can be used from the 1st of the next month, and goes to the bank account registered with Grow. A transfer costs ₪1.75, with the first 5 each month free. Above ₪50k on the 9th, the money moves to the bank automatically.
 3. **§4.3:** each website needs its own clearing approval. Grow's site check (`Site_check.pdf`) requires:
    - a live site that shows everything sold;
@@ -509,7 +509,7 @@ The server layer (checkout, webhooks, subscriptions, Grow and mock providers, ru
   - **Refunds:** a child seated elsewhere, or a renewal charged on a canceled plan.
   - **A renewal or failure that matched no plan:** an "unmatched" task.
   - **A standing order running out:** Make can't open one that runs until cancelled (Grow, 2026-11-15). Each makes `GROW_MAKE_MAX_CHARGES` charges (default 36, Make's most with "Custom"). On the renewal that leaves one charge, an "extend" task asks the owner to add as many again in Grow (`extendTask`; counted from the plan's `payments`). Grow (2026-11-29): the 36 cap is Make's; a standing order set up on Grow's site can be unlimited (whether a Make-made one can be switched to unlimited there is still asked).
-  - **Fees seen on the first real charge (2026-11-28):** a refund costs the card company's ₪6.90 refund fee and the charge's own fee is not returned (Grow, 2026-11-29); Grow also takes 0.75% of each charge, before VAT. The ₪39 charge refunded the same day left −₪8.73, which fits (₪6.90 + ₪0.50) + 18% VAT, so the charge's fee looks like a ₪0.50 minimum rather than 0.75% (₪0.29); asked.
+  - **Fees seen on the first real charge (2026-11-28):** a refund costs the card company's ₪6.90 refund fee and the charge's own fee is not returned (Grow, 2026-11-29); Grow also takes 0.75% of each charge, before VAT. The ₪39 charge refunded the same day left −₪8.73, which fits (₪6.90 + ₪0.50) + 18% VAT, and Grow confirmed (2026-12-01) a ₪0.50 minimum fee per charge, before VAT.
   - **Overdue:** the reconcile counts tasks open for more than 2 days (`overdueTasks`), and the owner card turns red after a day.
 - **Account webhooks:** created in Grow's dashboard. `GROW_WEBHOOK_KEY` holds every webhook's key, comma-separated (Grow gives each its own); without it, the secret in the address is the check.
 - **On Preview:** the notify URL carries Vercel's automation bypass (`VERCEL_AUTOMATION_BYPASS_SECRET`). It is never added on Production.
