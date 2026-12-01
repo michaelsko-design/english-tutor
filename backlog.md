@@ -167,6 +167,7 @@
     - The shop text tip is gone from the home tips (the pointer replaces it). The tour stays on ❓.
     - No new events, no profile field, no rules change (device-only flags, like the tips).
     - Checked by test at 360×640, on a Pixel 7 (412 px) and on desktop: all three bubbles stay inside the screen (the shop bubble is centred on the 💎 counter for that).
+    - Tested on staging 2026-12-01 (phone size, grade 1 learner after her first mission): Play pointer on the first visit, its clip loaded from R2 (200) when it appeared and on 🔊; ✕ closed it with no other pointer that visit; next visit the shop pointer waited for the daily-quest toast, read itself aloud, and tapping the 💎 opened the shop and ended it; next visit the room pointer (read aloud). With the 🔊 a grade 1 bubble wraps to 2–3 lines.
     - Follow-up: hear the 3 clips by ear.
   - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).
 
