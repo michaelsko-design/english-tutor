@@ -8,7 +8,7 @@ describe('home tip storage', () => {
     expect(isHomeTipDismissed('kid-1', 'stars')).toBe(false);
     dismissHomeTip('kid-1', 'stars');
     expect(isHomeTipDismissed('kid-1', 'stars')).toBe(true);
-    expect(isHomeTipDismissed('kid-1', 'shop')).toBe(false);
+    expect(isHomeTipDismissed('kid-1', 'streak')).toBe(false);
     expect(isHomeTipDismissed('kid-2', 'stars')).toBe(false);
   });
 });

@@ -155,12 +155,19 @@
     - Taps after the victory (counted from the screens, not timed: headless Chromium never shows the ask): decline path 2 (was 3), yes path 3 (was 4).
     - Timed (phone, `onboarding-timing.spec.ts`): the share message is ready 0.1–0.2 s after the share screen shows, grades 1, 3 and 5.
     - Checked by test at 360×640: the celebration with the ask fits without scrolling. On iPhone Safari (not the Home Screen app) the card shows the install steps inline instead; at 360 wide it is about 655 px tall, so "הבנתי" needs a short scroll there (real iPhones are 375×667 and up).
-    - **Owner decision (legal, no dark patterns):** on the merged card the big bright button is now "כן, תזכירו לי", with "לא עכשיו" as a small text link (the same pair as the old full-screen ask, but the old celebration had a neutral "ממשיכים" first). Keep as built, or make "לא עכשיו" a full-size secondary button.
+    - **Owner decision (legal, no dark patterns), decided:** on the merged card the big bright button is now "כן, תזכירו לי", with "לא עכשיו" as a small text link (the same pair as the old full-screen ask, but the old celebration had a neutral "ממשיכים" first). Owner 2026-12-01: keep as built.
     - `reminder_ask_shown` for the first win now counts when the celebration shows, not after a tap: its numbers from 2026-12-01 are not comparable with before. No new events (no rules change).
-    - Follow-up: try it on a real Android phone (yes → the browser prompt → "נתראה מחר") and on an iPhone outside the Home Screen app.
+    - Tested on staging 2026-12-01 (new grade 1 learner, phone size, "not now" path): chest → 3-step letters mission (3 stars) → one celebration card with the ask (no dialog, no scrolling, no "חוזרים מחר") → share screen already ready (no "מכינים…") → "למשימה הבאה" opened D, E, F on its intro with the tier choice → after leaving it and reloading, home opened nothing by itself. The browser pane has notifications blocked for staging, so the ask was shown by treating the page as not yet asked (as the e2e tests do).
+    - Follow-up: still try it on a real Android phone (yes → the browser prompt → "נתראה מחר") and on an iPhone outside the Home Screen app.
     - Tested on staging 2026-12-01 (grade 1, phone size, D, E, F mission): the intro card shows at the voice step and fits on screen; its button opened the mic, the pane blocked it, and the kind card came up (no red error sheet); skip moved on with "אין בעיה!" read aloud. The 3 clips are in the staging manifest and served from R2. Not checked: the real browser question on a phone (the pane never asks), and the intro read aloud by ear.
     - Follow-ups: the same cards in word lists, the vault and the room (they keep the old messages); `MissionRunner.tsx` is 841 lines, over the 800 limit: move the voice-step handlers into a hook.
-  - [ ] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour.
+  - [x] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour, done 2026-12-01 (`data/pointerHints.ts`, `hooks/usePointerHint.ts`, `home/PointerBubble.tsx`).
+    - A bubble with a bouncing finger next to the real button: Play after the first mission (missions 1–3 only), the 💎 counter when the cheapest item is affordable and nothing was bought, the room tile when a first new item waits and nothing was placed. One per home visit, each once per learner and device.
+    - Counts as seen only after 1.2 s on screen with nothing on top of home; ends when home is left or on its ✕. Read aloud for grades 1–2 (3 new Gemini clips, uploaded).
+    - The shop text tip is gone from the home tips (the pointer replaces it). The tour stays on ❓.
+    - No new events, no profile field, no rules change (device-only flags, like the tips).
+    - Checked by test at 360×640, on a Pixel 7 (412 px) and on desktop: all three bubbles stay inside the screen (the shop bubble is centred on the 💎 counter for that).
+    - Follow-up: hear the 3 clips by ear.
   - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).
 
 

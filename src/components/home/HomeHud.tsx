@@ -29,6 +29,8 @@ interface HomeHudProps {
   onOpenTour: () => void;
   onOpenFeedback: () => void;
   onEditProfile: () => void;
+  /** A one-time pointer at the gems, the way into the shop (onboarding audit step 7) */
+  shopHint?: React.ReactNode;
 }
 
 const LEVEL_RING_PX = 44;
@@ -74,6 +76,7 @@ export const HomeHud: React.FC<HomeHudProps> = ({
   onOpenTour,
   onOpenFeedback,
   onEditProfile,
+  shopHint = null,
 }) => {
   // Diamonds still flying to the counter are added as each gem lands
   const diamondsLanded = useShownDiamonds(profile.stats.diamonds);
@@ -132,6 +135,8 @@ export const HomeHud: React.FC<HomeHudProps> = ({
           <span className="tabular-nums">{streakDays}</span>
         </button>
 
+        <span className="relative inline-flex">
+        {shopHint}
         <button
           type="button"
           onClick={onOpenShop}
@@ -143,6 +148,7 @@ export const HomeHud: React.FC<HomeHudProps> = ({
           <HudIcon name="gem" className="w-5 h-5" />
           <span className="tabular-nums">{diamondsShown}</span>
         </button>
+        </span>
 
         <button
           type="button"

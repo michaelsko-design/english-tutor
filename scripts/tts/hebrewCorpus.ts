@@ -33,6 +33,7 @@ import { STREAK_REWARD_SPOKEN_HE } from '../../src/data/streakReward';
 import { COMEBACK_SPOKEN_HE } from '../../src/data/comeback';
 import { REMINDER_ASK_COPY } from '../../src/data/reminderAskCopy';
 import { MIC_SPOKEN_LINES_HE } from '../../src/data/micPrompt';
+import { POINTER_HINT_SPOKEN_HE } from '../../src/data/pointerHints';
 import { CorpusBuilder } from './corpusBuilder';
 import { addDeckHebrew } from './deckCorpus';
 import { addQuickReviewHebrew } from './quickReviewCorpus';
@@ -174,6 +175,8 @@ function addFixedFeedback(corpus: CorpusBuilder): void {
   );
   // The voice step's mic intro and kind refusal (onboarding audit step 5)
   MIC_SPOKEN_LINES_HE.forEach((line) => corpus.add(line));
+  // The one-time pointers on Play, the shop and the room (onboarding audit step 7)
+  POINTER_HINT_SPOKEN_HE.forEach((line) => corpus.add(line));
   BLEND_WORDS.forEach((word) => corpus.add(getWordBuiltHe(word.word)));
 }
 

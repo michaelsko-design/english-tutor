@@ -71,7 +71,9 @@ import { getQuickReviewWords, recordMissedWords, type MissedWordInput } from '..
 import type { MissedWord } from '../types/learner';
 import { HomeTipCard } from './home/HomeTipCard';
 import { WeekOneCard } from './home/WeekOneCard';
-import { dismissHomeTip } from '../data/homeTips';
+import { getPointerHintText } from '../data/pointerHints';
+import { usePointerHint } from '../hooks/usePointerHint';
+import { PointerBubble } from './home/PointerBubble';
 import { readSeenPacks, rememberSeenPack } from './home/seenPacks';
 import { getNewPackOffer } from '../data/contentPacks';
 import { StatsSheet } from './home/StatsSheet';
@@ -192,11 +194,6 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   }, [activePracticeMission]);
   const [isRewardShopOpen, setIsRewardShopOpen] = useState(false);
   useTrackFeature('feature_shop', isRewardShopOpen);
-  // Opening the shop answers the "you have gems to spend" tip
-  const tipUid = authUser?.uid ?? null;
-  useEffect(() => {
-    if (isRewardShopOpen && tipUid) dismissHomeTip(tipUid, 'shop');
-  }, [isRewardShopOpen, tipUid]);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isPlacementOpen, setIsPlacementOpen] = useState(false);
   const [isTourOpen, setIsTourOpen] = useState(false);
@@ -243,6 +240,17 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const proWeek = getProWeekState(useEntitlement(authUser && !authUser.isAnonymous ? authUser.uid : undefined), Date.now());
   const [upsellFocus, setUpsellFocus] = useState<ProUpsellFocus | null>(null);
   const theme = resolveLearnerTheme(profile.themeId, profile.companionId, proAccess);
+
+  // One-time pointers on Play, the shop and the room (onboarding audit step 7), only while nothing covers home
+  const isHomeInFront =
+    !activePracticeMission && !isVocabVaultOpen && !deckRun && !quickReviewRun && !isRewardShopOpen && !isAuthModalOpen &&
+    !isPlacementOpen && !isTourOpen && !roomRewardToast && !reminderAskSource && !isRoomOpen && !openSheet &&
+    !isQuestNudgeOpen && !upsellFocus;
+  const pointer = usePointerHint({ profile, uid: authUser?.uid ?? null, isHomeInFront, visitKey: homeVisit });
+  const pointerFor = (id: 'play' | 'shop' | 'room', side: 'above' | 'below', align: 'start' | 'center' | 'end') =>
+    pointer.hintId === id ? (
+      <PointerBubble textHe={getPointerHintText(id)} side={side} align={align} theme={theme} onClose={pointer.close} />
+    ) : null;
 
   // The companion's idle pose is the first one a mission shows (Feature 25).
   useEffect(() => {
@@ -605,6 +613,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
         onOpenFeedback={() => setOpenSheet('feedback')}
         onOpenTour={() => setIsTourOpen(true)}
         onEditProfile={onEditOnboarding}
+        shopHint={pointerFor('shop', 'below', 'center')}
       />
       {/* Earned diamonds fly from the reward into the HUD gem counter */}
       <DiamondFlightLayer />
@@ -625,6 +634,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
           xpReward={calculatedXp}
           diamondReward={calculatedDiamonds}
           onPlay={() => handleLaunchMission(todaysMission)}
+          playHint={pointerFor('play', 'above', 'center')}
         />
 
         {/* EVERY FREE MISSION OF THE GRADE IS DONE: THE NEXT UNITS ARE IN PRO (info for parents) */}
@@ -647,6 +657,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             onUpdateProfile={onUpdateProfile}
             onSpeakEnglish={speakEnglish}
             onOpenShop={() => setIsRewardShopOpen(true)}
+            hint={pointerFor('room', 'above', 'start')}
           />
           <ExamPrepHub profile={profile} theme={theme} onUpdateProfile={onUpdateProfile} onSpeakEnglish={speakEnglish} />
           <WordListsHub profile={profile} theme={theme} onUpdateProfile={onUpdateProfile} onSpeakEnglish={speakEnglish} />

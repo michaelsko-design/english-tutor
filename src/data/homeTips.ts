@@ -3,9 +3,10 @@ import { LearnerProfile } from '../types/learner';
 /**
  * First-use tips on the home screen, one at a time, in place of the app tour at first launch (the
  * tour itself stays on demand from the ❓ button). Each tip appears when it becomes useful, is closed
- * for good on this device, and never blocks anything. Hebrew is gender-neutral plural.
+ * for good on this device, and never blocks anything. Hebrew is gender-neutral plural. The shop is shown by a
+ * pointer on the gems instead (data/pointerHints.ts, onboarding audit step 7).
  */
-export type HomeTipId = 'stars' | 'placement' | 'shop' | 'streak';
+export type HomeTipId = 'stars' | 'placement' | 'streak';
 
 export interface HomeTip {
   id: HomeTipId;
@@ -29,28 +30,19 @@ export const HOME_TIPS: readonly HomeTip[] = [
     action: { kind: 'placement', labelHe: 'למבחן קצר' },
   },
   {
-    id: 'shop',
-    titleHe: 'יש לכם יהלומים 💎',
-    bodyHe: 'בחנות אפשר להשתמש בהם לאווטארים, למדבקות ולקישוטים לחדר.',
-  },
-  {
     id: 'streak',
     titleHe: 'הרצף שלכם 🔥',
     bodyHe: 'הרצף גדל בכל יום שמתרגלים. חוזרים מחר כדי להמשיך אותו!',
   },
 ];
 
-const SHOP_TIP_MIN_DIAMONDS = 50;
-
 function isTipRelevant(id: HomeTipId, profile: LearnerProfile): boolean {
-  const { missionsCompleted, diamonds, streakDays } = profile.stats;
+  const { missionsCompleted, streakDays } = profile.stats;
   switch (id) {
     case 'stars':
       return missionsCompleted >= 1;
     case 'placement':
       return missionsCompleted >= 1 && !profile.placementResult;
-    case 'shop':
-      return missionsCompleted >= 1 && diamonds >= SHOP_TIP_MIN_DIAMONDS;
     case 'streak':
       return streakDays >= 1;
     default:

@@ -19,6 +19,8 @@ interface RoomHubProps {
   onUpdateProfile: (updated: LearnerProfile) => void;
   onSpeakEnglish: (text: string, rate?: number) => void;
   onOpenShop: () => void;
+  /** A one-time pointer at the room tile (onboarding audit step 7) */
+  hint?: React.ReactNode;
 }
 
 /** Feature 12: the home dock tile (Feature 27), with a dot while an item waits to be placed, plus the room overlay. */
@@ -32,6 +34,7 @@ export const RoomHub: React.FC<RoomHubProps> = ({
   onUpdateProfile,
   onSpeakEnglish,
   onOpenShop,
+  hint = null,
 }) => {
   const unplacedCount = getUnplacedRoomItems(profile).length;
 
@@ -44,6 +47,7 @@ export const RoomHub: React.FC<RoomHubProps> = ({
         onClick={onOpen}
         hasNews={unplacedCount > 0}
         newsLabelHe={unplacedCount === 1 ? 'פריט אחד מחכה לך' : `${unplacedCount} פריטים מחכים לך`}
+        hint={hint}
       />
 
       {isOpen && (

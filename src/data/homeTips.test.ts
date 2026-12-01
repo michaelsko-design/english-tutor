@@ -35,10 +35,10 @@ describe('getActiveHomeTip', () => {
     expect(getActiveHomeTip(profile, (id) => id === 'stars')?.id).not.toBe('placement');
   });
 
-  it('points to the shop when the learner has gems to spend', () => {
+  it('no longer explains the shop (a pointer on the gems does, data/pointerHints.ts)', () => {
     const profile = withStats({ missionsCompleted: 1, streakDays: 1, diamonds: 80 });
     const dismissed = new Set(['stars', 'placement']);
-    expect(getActiveHomeTip(profile, (id) => dismissed.has(id))?.id).toBe('shop');
+    expect(getActiveHomeTip(profile, (id) => dismissed.has(id))?.id).toBe('streak');
   });
 
   it('explains the streak to a learner who has one, even without a finished mission (grades 1–2)', () => {
