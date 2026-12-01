@@ -87,14 +87,18 @@ test.describe('onboarding', () => {
     }
     expect(stepsPlayed).toBe(3);
     await page.getByRole('button', { name: /איסוף פרסים/ }).click();
-    // The first win: a celebration with the first streak day, and (where the browser can) the reminder ask
+    // The first win: a celebration with the first streak day and, on the same screen, the reminder ask
+    // (where the browser can; headless Chromium cannot, so a plain "go on" shows instead)
     await expect(page.getByRole('heading', { name: /כל הכבוד/ })).toBeVisible();
     await expect(page.getByText(/יום 1 ברצף/)).toBeVisible();
     await page.getByRole('button', { name: /^(ממשיכים|לא עכשיו)$/ }).click();
     // Then "show your parents": a message with a new parent link, ready to send (or skip)
     await expect(page.getByRole('heading', { name: /שלחו להורים/ })).toBeVisible();
     await expect(page.getByRole('button', { name: 'העתקת ההודעה' })).toBeVisible();
-    await page.getByRole('button', { name: 'אולי אחר כך' }).click();
+    // The way on is the next mission: its intro opens on the home screen
+    await page.getByRole('button', { name: /למשימה הבאה/ }).click();
+    await expect(missionDialog(page).getByRole('button', { name: /יאללה, בואי? נתחיל/ })).toBeVisible({ timeout: 20_000 });
+    await exitMissionButton(page).click();
     await expectDashboard(page);
     // The grade label sits in the map peek, which wide screens hide; the map itself is always there
     await expect(page.locator('#mission-map')).toBeVisible();

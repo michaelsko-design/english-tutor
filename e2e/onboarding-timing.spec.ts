@@ -99,19 +99,14 @@ async function playSteps(page: Page, mission: Locator, track: Tracker): Promise<
 async function passFirstWin(page: Page, track: Tracker): Promise<void> {
   await expect(page.getByRole('heading', { name: /כל הכבוד/ })).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   await track.mark('first-win celebration');
+  // The reminder ask is on the celebration itself (onboarding step 6); headless Chromium gets "go on"
   await page.getByRole('button', { name: /^(ממשיכים|לא עכשיו)$/ }).click();
-  const reminder = page.getByRole('heading', { name: /שאזכיר/ });
   const showOff = page.getByRole('heading', { name: /שלחו להורים/ });
-  await expect(reminder.or(showOff)).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
-  if (await reminder.isVisible()) {
-    await track.mark('reminder ask');
-    await page.getByRole('button', { name: /לא עכשיו/ }).click();
-  }
   await expect(showOff).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   await track.mark('show-off to parents');
   await expect(page.getByRole('button', { name: 'העתקת ההודעה' })).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   await track.mark('show-off message ready');
-  await page.getByRole('button', { name: 'אולי אחר כך' }).click();
+  await page.getByRole('button', { name: 'למסך הבית' }).click();
 }
 
 /** Opens the app on the sign-in gate; the dev server's first compile can time out, so it retries once. */

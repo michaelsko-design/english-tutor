@@ -115,6 +115,11 @@ interface DashboardViewProps {
    * already chosen), and this is called once when they close it (`isFinished`: it was completed).
    */
   onFirstMissionDone?: (isFinished: boolean) => void;
+  /**
+   * The first win's "next mission" button: given, the suggested mission opens by itself with its intro
+   * (tier choice), as after any victory's next mission, and this is called once so App forgets it.
+   */
+  onNextMissionOpened?: () => void;
 }
 
 type HomeSheet = 'stats' | 'quests' | 'feedback';
@@ -170,6 +175,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   pendingInviteCode,
   onInviteHandled,
   onFirstMissionDone,
+  onNextMissionOpened,
 }) => {
   const [activePracticeMission, setActivePracticeMission] =
     useState<MissionNode | null>(null);
@@ -344,9 +350,15 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const isFirstMissionPendingRef = useRef(Boolean(onFirstMissionDone));
   const hasAutoLaunchedRef = useRef(false);
   useLayoutEffect(() => {
-    if (!isFirstMissionPendingRef.current || hasAutoLaunchedRef.current) return;
-    hasAutoLaunchedRef.current = true;
-    handleLaunchMission(todaysMission, true, true);
+    if (hasAutoLaunchedRef.current) return;
+    if (isFirstMissionPendingRef.current) {
+      hasAutoLaunchedRef.current = true;
+      handleLaunchMission(todaysMission, true, true);
+    } else if (onNextMissionOpened) {
+      hasAutoLaunchedRef.current = true;
+      handleLaunchMission(todaysMission);
+      onNextMissionOpened();
+    }
     // Once, on the first render of this screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

@@ -81,6 +81,8 @@ export function App() {
   const [isOfferingFirstMission, setIsOfferingFirstMission] = useState<boolean>(false);
   /** After that mission is finished: the celebration and the reminder ask (this session only) */
   const [isOfferingFirstWin, setIsOfferingFirstWin] = useState<boolean>(false);
+  // The first win's "next mission" button: the home screen opens the suggested mission once
+  const [isOpeningNextMission, setIsOpeningNextMission] = useState<boolean>(false);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [isAuthInitializing, setIsAuthInitializing] = useState<boolean>(isFirebaseConfigured);
   const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('local-only');
@@ -535,7 +537,10 @@ export function App() {
           theme={activeTheme}
           streakDays={getCurrentStreak(profile, toLocalDateStr(new Date()))}
           onUpdateProfile={handleUpdateProfile}
-          onContinue={() => setIsOfferingFirstWin(false)}
+          onContinue={(exit) => {
+            setIsOfferingFirstWin(false);
+            setIsOpeningNextMission(exit === 'nextMission');
+          }}
         />
       </Suspense>
     );
@@ -561,6 +566,7 @@ export function App() {
             }
           : undefined
       }
+      onNextMissionOpened={isOpeningNextMission ? () => setIsOpeningNextMission(false) : undefined}
     />
     </HebrewAudioContext.Provider>
     </ProAccessContext.Provider>

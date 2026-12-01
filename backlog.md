@@ -148,8 +148,15 @@
     - A refused or blocked mic gets a kind card: "המיקרופון כבוי, וזה בסדר!", a big "skip, speak next time" button, a small retry and a line for parents. `mic_denied` is now sent when that card shows, so a site that already blocks the mic counts too. The technical "הגישה למיקרופון חסומה" message is gone from missions.
     - Grades 1–2 hear the three new lines (Gemini clips).
     - Tests: `micPrompt.test.ts`, `useMicIntro.test.tsx`, `VoiceSpeakDrill.test.tsx`, `MissionRunner.test.tsx`, `e2e/mic-prompt.spec.ts`.
+  - [x] Step 6: two screens after the first victory instead of three, done 2026-12-01 (`FirstWinScreen.tsx`, `hooks/useReminderAskFlow.ts`, `home/ReminderAskBody.tsx`).
+    - The reminder ask is on the celebration card itself (yes / not now); the streak line no longer says "חוזרים מחר". Where the ask can't work, a plain "ממשיכים". The full-screen ask (asks 2 and 3, the installed app) shares the same hook and body.
+    - The parent link is asked for while the celebration shows, so the share screen has no wait. Still one invite per first win.
+    - The share screen's way on is "למשימה הבאה ▶" (opens the next mission's intro on the home screen), with a "למסך הבית" link instead of "אולי אחר כך".
+    - Taps after the victory: decline path 2 (was 3), yes path 3 (was 4).
+    - `reminder_ask_shown` for the first win now counts when the celebration shows, not after a tap: its numbers from 2026-12-01 are not comparable with before. No new events (no rules change).
+    - Follow-up: check on a real Android phone that the celebration with the ask fits without scrolling at 360×640 (headless e2e never shows the ask).
+    - Tested on staging 2026-12-01 (grade 1, phone size, D, E, F mission): the intro card shows at the voice step and fits on screen; its button opened the mic, the pane blocked it, and the kind card came up (no red error sheet); skip moved on with "אין בעיה!" read aloud. The 3 clips are in the staging manifest and served from R2. Not checked: the real browser question on a phone (the pane never asks), and the intro read aloud by ear.
     - Follow-ups: the same cards in word lists, the vault and the room (they keep the old messages); `MissionRunner.tsx` is 841 lines, over the 800 limit: move the voice-step handlers into a hook.
-  - [ ] Step 6: post-victory screens. Merge the celebration with the reminder ask; prefetch the show-off code; add a next-mission button.
   - [ ] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour.
   - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).
 
