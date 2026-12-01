@@ -125,7 +125,7 @@ export async function startAsNewLearner(page: Page, learner: TestLearner, choice
 }
 
 /** The first-use tips of the home slot (src/data/homeTips.ts `HomeTipId`) */
-const HOME_TIP_IDS = ['stars', 'placement', 'shop', 'streak'] as const;
+const HOME_TIP_IDS = ['stars', 'placement', 'streak'] as const;
 
 /**
  * The home screen shows one optional card per visit, by priority (src/data/homeCards.ts). News of a

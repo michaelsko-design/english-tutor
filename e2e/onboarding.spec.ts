@@ -100,6 +100,8 @@ test.describe('onboarding', () => {
     await expect(missionDialog(page).getByRole('button', { name: /יאללה, בואי? נתחיל/ })).toBeVisible({ timeout: 20_000 });
     await exitMissionButton(page).click();
     await expectDashboard(page);
+    // Back home after the first mission: a one-time pointer at Play (onboarding audit step 7)
+    await expect(page.getByRole('status').filter({ hasText: 'לוחצים כאן ומשחקים!' })).toBeVisible();
     // The grade label sits in the map peek, which wide screens hide; the map itself is always there
     await expect(page.locator('#mission-map')).toBeVisible();
 

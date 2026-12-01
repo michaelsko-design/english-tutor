@@ -52,7 +52,15 @@ vi.mock('./home/HomeHud', () => ({
     </div>
   ),
 }));
-vi.mock('./home/HomeHero', () => ({ HomeHero: (p: { onPlay: () => void; greetingHe: string }) => <div>{btn('play', p.onPlay)}<span>{p.greetingHe}</span></div> }));
+vi.mock('./home/HomeHero', () => ({
+  HomeHero: (p: { onPlay: () => void; greetingHe: string; playHint?: React.ReactNode }) => (
+    <div>
+      {p.playHint}
+      {btn('play', p.onPlay)}
+      <span>{p.greetingHe}</span>
+    </div>
+  ),
+}));
 vi.mock('./home/QuestRings', () => ({ QuestRings: (p: { onOpen: () => void }) => btn('open-rings', p.onOpen) }));
 vi.mock('./home/MapPeek', () => ({ MapPeek: (p: { onOpenMap: () => void }) => btn('open-map-peek', p.onOpenMap) }));
 vi.mock('./home/NewPackCard', () => ({
@@ -346,6 +354,29 @@ describe('DashboardView first-use tips', () => {
     const base = makeProfile({});
     setup(makeProfile({ stats: { ...base.stats, missionsCompleted: 0, streakDays: 0 } }));
     expect(screen.queryByRole('region', { name: 'טיפ' })).not.toBeInTheDocument();
+  });
+});
+
+describe('DashboardView pointers (onboarding audit step 7)', () => {
+  it('points at Play after the first mission, and hides the pointer while a mission is open', async () => {
+    const base = makeProfile({});
+    const user = setup(makeProfile({ stats: { ...base.stats, missionsCompleted: 1, diamonds: 0 } }));
+    expect(screen.getByRole('status')).toHaveTextContent('לוחצים כאן ומשחקים!');
+    await click(user, 'play');
+    expect(screen.queryByText('לוחצים כאן ומשחקים!')).not.toBeInTheDocument();
+  });
+
+  it('closes for good with its own button', async () => {
+    const base = makeProfile({});
+    const user = setup(makeProfile({ stats: { ...base.stats, missionsCompleted: 1, diamonds: 0 } }));
+    await click(user, 'סגירת הרמז');
+    expect(screen.queryByText('לוחצים כאן ומשחקים!')).not.toBeInTheDocument();
+    expect(localStorage.getItem('english_tutor_pointer_hint_play_me')).toBe('1');
+  });
+
+  it('shows no pointer before the first mission or without a signed-in learner', () => {
+    setup(makeProfile({}), { authUser: null });
+    expect(screen.queryByText('לוחצים כאן ומשחקים!')).not.toBeInTheDocument();
   });
 });
 

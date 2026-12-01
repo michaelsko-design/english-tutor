@@ -23,6 +23,8 @@ interface HomeHeroProps {
   xpReward: number;
   diamondReward: number;
   onPlay: () => void;
+  /** A one-time pointer at the Play button (onboarding audit step 7) */
+  playHint?: React.ReactNode;
 }
 
 const SM_QUERY = '(min-width: 640px)';
@@ -42,6 +44,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
   xpReward,
   diamondReward,
   onPlay,
+  playHint = null,
 }) => {
   const sceneStatus = useArtStatus(theme.art.homeScene);
   const isWide = useMediaQuery(SM_QUERY);
@@ -105,10 +108,13 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             </p>
           )}
 
-          <Button theme={theme} size="lg" className="btn-chunky w-full sm:py-4" onClick={onPlay}>
-            <Play className="w-6 h-6 fill-current" />
-            <span>{getPlayLabelHe(gender, Boolean(bossGate))}</span>
-          </Button>
+          <div className="relative">
+            {playHint}
+            <Button theme={theme} size="lg" className="btn-chunky w-full sm:py-4" onClick={onPlay}>
+              <Play className="w-6 h-6 fill-current" />
+              <span>{getPlayLabelHe(gender, Boolean(bossGate))}</span>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
