@@ -98,12 +98,15 @@ vi.mock('./components/DashboardView', () => ({
     onSignOut: () => Promise<void>;
     onInviteHandled: () => void;
     onFirstMissionDone?: (isFinished: boolean) => void;
+    onNextMissionOpened?: () => void;
   }) => (
     <div>
       <span>{`dashboard:${p.profile.name}:${p.syncStatus}:${p.pendingInviteCode}`}</span>
       {p.onFirstMissionDone && <span>first-mission-mode</span>}
       {p.onFirstMissionDone && btn('first-mission-finished', () => p.onFirstMissionDone?.(true))}
       {p.onFirstMissionDone && btn('first-mission-abandoned', () => p.onFirstMissionDone?.(false))}
+      {p.onNextMissionOpened && <span>next-mission-mode</span>}
+      {p.onNextMissionOpened && btn('next-mission-opened', p.onNextMissionOpened)}
       {btn('update-profile', () => p.onUpdateProfile({ ...p.profile, name: 'שינוי' }))}
       {btn('edit-profile', p.onEditOnboarding)}
       {btn('dash-sign-out', () => void p.onSignOut())}
@@ -140,7 +143,14 @@ vi.mock('./components/settings/SettingsView', () => ({
   },
 }));
 vi.mock('./components/home/FirstLaunchGreeting', () => ({ FirstLaunchGreeting: (p: { onDone: () => void }) => btn('greeting-done', p.onDone) }));
-vi.mock('./components/home/FirstWinScreen', () => ({ FirstWinScreen: (p: { onContinue: () => void }) => btn('first-win-continue', p.onContinue) }));
+vi.mock('./components/home/FirstWinScreen', () => ({
+  FirstWinScreen: (p: { onContinue: (next: 'home' | 'nextMission') => void }) => (
+    <div>
+      {btn('first-win-continue', () => p.onContinue('home'))}
+      {btn('first-win-next-mission', () => p.onContinue('nextMission'))}
+    </div>
+  ),
+}));
 
 const USER = { uid: 'u1', displayName: 'נועה כהן', email: 'n@x.test', isAnonymous: false };
 const ONBOARDED = () => makeProfile({ name: 'נועה', hasSeenWelcomeGiftModal: true });
@@ -446,6 +456,26 @@ describe('App first launch', () => {
     await user.click(await screen.findByRole('button', { name: 'first-win-continue' }));
     expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
     expect(screen.queryByText('first-mission-mode')).not.toBeInTheDocument();
+    expect(screen.queryByText('next-mission-mode')).not.toBeInTheDocument();
+  });
+
+  it("the first win's next-mission button opens the next mission once (onboarding step 6)", async () => {
+    const user = userEvent.setup();
+    cloud.migrate.mockResolvedValue(makeProfile({ name: 'נועה', gradeId: 'grade-4', hasSeenWelcomeGiftModal: false, missionProgress: {} }));
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'greeting-done' }));
+    await user.click(await screen.findByRole('button', { name: 'first-mission-finished' }));
+    await user.click(await screen.findByRole('button', { name: 'first-win-next-mission' }));
+    expect(await screen.findByText('next-mission-mode')).toBeInTheDocument();
+    expect(screen.queryByText('first-mission-mode')).not.toBeInTheDocument();
+    // Once opened it is an ordinary home screen: coming back to it (from settings) opens nothing
+    await user.click(screen.getByRole('button', { name: 'next-mission-opened' }));
+    expect(screen.queryByText('next-mission-mode')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'edit-profile' }));
+    await user.click(await screen.findByRole('button', { name: 'close-settings' }));
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+    expect(screen.queryByText('next-mission-mode')).not.toBeInTheDocument();
   });
 
   it('goes home without a first win when the first mission was left', async () => {

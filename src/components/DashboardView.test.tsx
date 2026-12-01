@@ -212,11 +212,17 @@ beforeEach(() => {
 
 function setup(
   profile: LearnerProfile = makeProfile({}),
-  extra: { authUser?: typeof AUTH_USER | null; invite?: string | null; onFirstMissionDone?: (isFinished: boolean) => void } = {}
+  extra: {
+    authUser?: typeof AUTH_USER | null;
+    invite?: string | null;
+    onFirstMissionDone?: (isFinished: boolean) => void;
+    onNextMissionOpened?: () => void;
+  } = {}
 ) {
   render(
     <DashboardView
       onFirstMissionDone={extra.onFirstMissionDone}
+      onNextMissionOpened={extra.onNextMissionOpened}
       profile={profile}
       authUser={extra.authUser === undefined ? AUTH_USER : extra.authUser}
       syncStatus="synced"
@@ -380,6 +386,14 @@ describe('DashboardView first mission (grades 3 and up)', () => {
     const user = setup(makeProfile({}), { onFirstMissionDone });
     await click(user, 'close-runner');
     expect(onFirstMissionDone).toHaveBeenCalledWith(false);
+  });
+
+  it("the first win's next-mission button: the suggested mission opens with its intro, and App hears it once", () => {
+    const onNextMissionOpened = vi.fn();
+    setup(makeProfile({}), { onNextMissionOpened });
+    // Not from the map: the intro and its tier choice show, as after any victory's next mission
+    expect(screen.getByText(`runner:${firstMission.id}:from-play`)).toBeInTheDocument();
+    expect(onNextMissionOpened).toHaveBeenCalledTimes(1);
   });
 
   it('opens nothing by itself on an ordinary visit', () => {
