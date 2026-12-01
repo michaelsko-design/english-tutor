@@ -32,6 +32,9 @@ async function openPage(page: Page, url: string): Promise<void> {
   }
 }
 
+/** Under this age a parent ticks the consent box (src/data/friends.ts PARENT_APPROVAL_AGE) */
+const PARENT_AGREES_UNDER_AGE = 13;
+
 const DEFAULT_CHOICES: OnboardingChoices = { name: 'נועה', age: 9 };
 
 /** The grade chip's accessible name for a learner of this age (age = grade + 5) */
@@ -43,6 +46,8 @@ async function fillWhoAreYou(gate: Locator, choices: OnboardingChoices): Promise
   // Nothing is picked at first: the learner taps a gender and a grade
   await gate.getByRole('button', { name: /בת/ }).click();
   await gate.getByRole('button', { name: gradeLabelForAge(choices.age) }).click();
+  // Under 13 the box is a parent's, and a line above it says to call one (onboarding audit step 8)
+  if (choices.age < PARENT_AGREES_UNDER_AGE) await expect(gate.getByText('קוראים להורה')).toBeVisible();
   // Every learner ticks the terms-and-privacy box: a parent under 13, the learner from 13
   const consent = gate.getByRole('checkbox', { name: /קראתי ואני מסכים/ });
   await consent.check();

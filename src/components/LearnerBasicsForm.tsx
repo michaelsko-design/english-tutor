@@ -9,6 +9,8 @@ import { PrivacyNoticeDialog } from './privacy/PrivacyNoticeDialog';
 import { Button } from './ui/Button';
 import { GradeChips } from './settings/GradeChips';
 import { GenderField, NameField } from './settings/ProfileFields';
+import { ParentCallout } from './ParentCallout';
+import { showsParentCallout } from '../data/parentCallout';
 
 /**
  * Where the form starts. A new learner starts with no gender and no grade picked (null), so a child
@@ -68,7 +70,7 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   // No grade yet: the parent wording, the safe default for a children's app
-  const isChild = gradeId === null || getAgeForGrade(gradeId) < PARENT_APPROVAL_AGE;
+  const isChild = showsParentCallout(gradeId);
 
   useEffect(() => {
     onPreviewChange?.({ name, gender });
@@ -129,29 +131,33 @@ export const LearnerBasicsForm: React.FC<LearnerBasicsFormProps> = ({
           }}
         />
 
-        {/* The agreement to the terms and the privacy notice: a parent's under 13, the learner's from 13 */}
-        <label className="lg:col-span-2 flex items-start gap-2 p-3 rounded-2xl border border-current/15 text-xs sm:text-sm font-bold">
-          <input
-            type="checkbox"
-            checked={hasParentConsent}
-            onChange={(e) => {
-              setHasParentConsent(e.target.checked);
-              setErrorMsg('');
-            }}
-            className="mt-0.5 w-5 h-5 shrink-0"
-          />
-          <span>
-            {isChild ? 'אני הורה או אפוטרופוס/ית, קראתי ואני מסכים/ה ל' : 'קראתי ואני מסכים/ה ל'}
-            <a href={TERMS_PAGE_PATH} target="_blank" rel="noopener" className="underline font-extrabold">
-              תנאי השימוש
-            </a>
-            {' ול'}
-            <button type="button" onClick={() => setIsPrivacyOpen(true)} className="underline font-extrabold">
-              מדיניות הפרטיות
-            </button>
-            {isChild ? ', ולכך שההתקדמות תישמר בענן.' : ', בידיעת ההורים שלי ובהסכמתם.'}
-          </span>
-        </label>
+        {/* The agreement to the terms and the privacy notice: a parent's under 13, the learner's from 13.
+            Above it, a child alone is told to call a parent (onboarding audit step 8) */}
+        <div className="lg:col-span-2 space-y-2">
+          {isChild && <ParentCallout gradeId={gradeId} />}
+          <label className="flex items-start gap-2 p-3 rounded-2xl border border-current/15 text-xs sm:text-sm font-bold">
+            <input
+              type="checkbox"
+              checked={hasParentConsent}
+              onChange={(e) => {
+                setHasParentConsent(e.target.checked);
+                setErrorMsg('');
+              }}
+              className="mt-0.5 w-5 h-5 shrink-0"
+            />
+            <span>
+              {isChild ? 'אני הורה או אפוטרופוס/ית, קראתי ואני מסכים/ה ל' : 'קראתי ואני מסכים/ה ל'}
+              <a href={TERMS_PAGE_PATH} target="_blank" rel="noopener" className="underline font-extrabold">
+                תנאי השימוש
+              </a>
+              {' ול'}
+              <button type="button" onClick={() => setIsPrivacyOpen(true)} className="underline font-extrabold">
+                מדיניות הפרטיות
+              </button>
+              {isChild ? ', ולכך שההתקדמות תישמר בענן.' : ', בידיעת ההורים שלי ובהסכמתם.'}
+            </span>
+          </label>
+        </div>
 
         <div className="lg:col-span-2 flex items-center gap-2.5 pt-1">
           <Button theme={theme} size="lg" className="flex-1" type="submit">
