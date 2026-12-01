@@ -49,7 +49,8 @@ async function walkMiniLesson(page: Page, mission: Locator): Promise<void> {
 async function expectStepFits(page: Page, mission: Locator, round: number): Promise<void> {
   const skipVoice = skipVoiceButton(mission);
   if (await skipVoice.isVisible()) {
-    await expectOnScreen(page, mission.getByRole('button', { name: /לחצי ודברי/ }), `step ${round}: record`);
+    // The round record button, or the mic intro card's button before the browser has asked
+    await expectOnScreen(page, mission.getByRole('button', { name: /לחצי ודברי|הבנתי, בואו נדבר/ }), `step ${round}: record`);
     await expectOnScreen(page, skipVoice, `step ${round}: skip voice`);
     return;
   }

@@ -143,7 +143,12 @@
     - The owner card's "first letters lesson" funnel row now only counts the old flow.
     - Tested on staging 2026-12-01 (grade 1, phone size): chest → letter cards → 3 questions → 3 stars → first win → home all work. Fixed there: the step badge said "שלב 1/5" in the 3-step run (now "1/3").
     - Pre-existing e2e failures, the same on HEAD: `curriculum-loading` (a grade-7 or extra curriculum file loads on the way home) and `quick-review` ("4 מילים"). Flaky on HEAD too: `friends` daily contest and guest sign-in in `guest-upgrade`.
-  - [ ] Step 5: a friendly screen before the mic permission prompt, and a kind message if it's refused.
+  - [x] Step 5: the browser's mic question, done 2026-12-01 (`data/micPrompt.ts`, `hooks/useMicIntro.ts`, `drills/MicPromptCard.tsx`).
+    - Before the browser asks, the voice step's record button is a one-line card ("עכשיו נדבר באנגלית! הדפדפן ישאל… לחצו 'אישור' 🎤"). Its button opens the mic. It shows only while the browser will still ask (or once per device where it can't tell).
+    - A refused or blocked mic gets a kind card: "המיקרופון כבוי, וזה בסדר!", a big "skip, speak next time" button, a small retry and a line for parents. `mic_denied` is now sent when that card shows, so a site that already blocks the mic counts too. The technical "הגישה למיקרופון חסומה" message is gone from missions.
+    - Grades 1–2 hear the three new lines (Gemini clips).
+    - Tests: `micPrompt.test.ts`, `useMicIntro.test.tsx`, `VoiceSpeakDrill.test.tsx`, `MissionRunner.test.tsx`, `e2e/mic-prompt.spec.ts`.
+    - Follow-ups: the same cards in word lists, the vault and the room (they keep the old messages); `MissionRunner.tsx` is 841 lines, over the 800 limit: move the voice-step handlers into a hook.
   - [ ] Step 6: post-victory screens. Merge the celebration with the reminder ask; prefetch the show-off code; add a next-mission button.
   - [ ] Step 7: one-time pointers on Play, the shop and the room instead of teaching with the tour.
   - [ ] Step 8: "קוראים להורה ✋" above the consent box (owner's decision, no lawyer).

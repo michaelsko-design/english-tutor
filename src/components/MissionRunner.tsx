@@ -14,6 +14,8 @@ import { LearnerGender, ProficiencyTier } from '../types/learner';
 import { ThemeDefinition, TIER_CONFIG } from '../themes/themeRegistry';
 import { SpeechEvaluationResult } from '../utils/speechSimilarity';
 import { getSpeechErrorTextHe, useSpeechRecognition } from '../hooks/useSpeechRecognition';
+import { useMicIntro } from '../hooks/useMicIntro';
+import { getVoiceMicState, MIC_BLOCKED_SKIPPED_HE, MIC_INTRO_HE } from '../data/micPrompt';
 import { X, BookOpen } from 'lucide-react';
 import {
   FEEDBACK_COMPANION_SIZE,
@@ -215,6 +217,9 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
 
   // State for Voice Speaking step
   const speech = useSpeechRecognition();
+  // The voice step's friendly mic card, and a refused mic (onboarding audit step 5)
+  const micIntro = useMicIntro();
+  const [isMicRefused, setIsMicRefused] = useState(false);
   const cancelListening = speech.cancel;
   const [speechEval, setSpeechEval] = useState<SpeechEvaluationResult | null>(
     null
@@ -254,7 +259,9 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
     const englishText = step?.speakTargetEn || step?.questionEn;
     const questionEn = readsQuestionsAloud && englishText ? toSpeakableText(englishText) : undefined;
     if (readsHebrewAloud && step?.promptHe && onSpeakParts) {
+      const showsMicIntro = step.type === 'voice-speak' && micIntro.showsIntro;
       onSpeakParts([
+        ...(showsMicIntro ? [{ text: MIC_INTRO_HE, lang: 'he' as const }] : []),
         { text: step.promptHe, lang: 'he' },
         ...(questionEn ? [{ text: questionEn, lang: 'en' as const, rate: 0.92 }] : []),
       ]);
@@ -396,6 +403,8 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   const handleStartSpeechRecognition = () => {
     if (!currentStep.speakTargetEn) return;
     session.setFeedback(null);
+    micIntro.dismiss();
+    setIsMicRefused(false);
     speech.start(currentStep.speakTargetEn, {
       onResult: (transcript, evaluation) => {
         setSpeechEval(evaluation);
@@ -414,7 +423,11 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
         }
       },
       onError: (kind) => {
-        if (kind === 'not-allowed') trackEvent('mic_denied');
+        if (kind === 'not-allowed') {
+          // A kind card in the drill instead of a technical error (onboarding audit step 5)
+          setIsMicRefused(true);
+          return;
+        }
         session.setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender), xpGain: 0 });
       },
     });
@@ -710,6 +723,12 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                           registerSkippedStep(getVoiceSkippedHe(gender));
                         }}
                         hideText={currentStep.hideText}
+                        micState={getVoiceMicState({ showsIntro: micIntro.showsIntro, isRefused: isMicRefused || micIntro.isDenied })}
+                        onMicBlockedShown={() => trackEvent('mic_denied')}
+                        onSkipBlocked={() => {
+                          trackEvent('voice_step_skipped');
+                          registerSkippedStep(MIC_BLOCKED_SKIPPED_HE);
+                        }}
                       />
                     )
                   )}
