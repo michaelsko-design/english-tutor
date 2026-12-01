@@ -174,7 +174,7 @@
     - A yellow line right above the box wherever a parent agrees (no grade yet, grades 1–7): "קוראים להורה ✋ / את התיבה הזאת הורה קורא ומסמן." Gone from grade 8. The box, its wording and the check are unchanged.
     - Read aloud after the grade 1 or 2 tap, with a 🔊 (1 new Gemini clip, uploaded). Fits at 360 px, Pixel 7 and desktop.
     - No new data, events or fields; legal pages unchanged.
-    - Wording approved by the owner (2026-12-01). Tested on staging 2026-12-01 (desktop pane): shown before a grade and for grades 1–7, gone at grade 8; grades 1–2 play the clip (R2 200) and get the 🔊, grade 3 stays silent. Open: hear the clip by ear.
+    - Wording approved by the owner (2026-12-01). Tested on staging 2026-12-01 (desktop pane): shown before a grade and for grades 1–7, gone at grade 8; grades 1–2 play the clip (R2 200) and get the 🔊, grade 3 stays silent. Heard by the owner 2026-12-01: re-rendered with niqqud on הורה (לְהוֹרֶה, הוֹרֶה; a line spelling in geminiSpelling.ts), revision 2, uploaded.
 
 
 - [ ] **Vibe-o-meter** - A 0-100% gauge derived from `profile.activityLog` (no stored field, no sync change): it fills with recent practice and cools gently when days go quiet (Shabbat and shielded days count as active). It never removes points or levels, and its copy is encouraging, not punishing.
