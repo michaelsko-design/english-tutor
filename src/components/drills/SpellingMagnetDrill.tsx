@@ -15,7 +15,7 @@ import { StickyActionBar } from './StickyActionBar';
 interface SpellingMagnetDrillProps {
   /** The word or phrase to spell; spaces, hyphens and apostrophes are shown, not spelled */
   targetEn: string;
-  /** The word's letters in shuffled order, one tile each */
+  /** The word's letters in shuffled order, one tile each, plus any decoy letters */
   letterTiles: string[];
   translationHe?: string;
   /** The tile in each letter slot of the word, null for an open slot (an empty list means all open) */
@@ -70,7 +70,8 @@ export const SpellingMagnetDrill: React.FC<SpellingMagnetDrillProps> = ({
   const speakLetter = (letter: string) => {
     if (speaksLetters && SPELLED_CHAR.test(letter)) onSpeakEnglish(getLetterNameSpeech(letter));
   };
-  const slotCount = letterTiles.length;
+  // Counted from the word, not the tiles: Master's bank also holds decoy letters that stay unused.
+  const slotCount = targetEn.split('').filter((ch) => SPELLED_CHAR.test(ch)).length;
   const filledSlots = toSlots(slots, slotCount);
   const tileRows = splitIntoBalancedRows(
     letterTiles.map((letter, idx) => ({ letter, idx })),
