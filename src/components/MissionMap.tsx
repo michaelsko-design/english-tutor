@@ -18,6 +18,7 @@ import { MissionSheet } from './worldMap/MissionSheet';
 import { hasMasterTrophy, type MissionLadder } from '../data/tierProgress';
 import { WORLD_MAP_STYLES } from './worldMap/worldMapStyles';
 import { Button } from './ui/Button';
+import { PLACEMENT_BUTTON_HE } from '../data/placementOffer';
 
 interface MissionMapProps {
   units: CurriculumUnit[];
@@ -32,15 +33,18 @@ interface MissionMapProps {
   onSpeakEnglish: (text: string, rate?: number) => void;
   /** Scroll the map to this mission (the new-pack card); a new `requestId` scrolls again */
   focusRequest?: { missionId: string; requestId: number } | null;
+  /** The grade and tier the learner practises, under the title, with the button to the placement test */
+  levelLabelHe?: string;
+  onOpenPlacement?: () => void;
 }
 
 /** Where the current mission lands in the map window, as a share of its height from the top */
 const CURRENT_STOP_VIEW_SHARE = 0.55;
 /**
  * The map window: about one phone screen, so the page around it still scrolls. On wide screens it
- * fills the height under the header and the map title, beside the home panel.
+ * fills the height under the header, the map title and the level row, beside the home panel.
  */
-const MAP_WINDOW_HEIGHT_CLASS = 'h-[min(76vh,760px)] wide:h-[calc(100dvh-11rem)] wide:min-h-[420px]';
+const MAP_WINDOW_HEIGHT_CLASS = 'h-[min(76vh,760px)] wide:h-[calc(100dvh-15.75rem)] wide:min-h-[420px]';
 
 /**
  * The World Map (Feature 26): one illustrated region per unit on the theme's map background,
@@ -58,6 +62,8 @@ export const MissionMap: React.FC<MissionMapProps> = ({
   onStartMission,
   onSpeakEnglish,
   focusRequest = null,
+  levelLabelHe,
+  onOpenPlacement,
 }) => {
   const style = WORLD_MAP_STYLES[theme.id];
   const isReducedMotion = usePrefersReducedMotion();
@@ -132,6 +138,15 @@ export const MissionMap: React.FC<MissionMapProps> = ({
           </Button>
         )}
       </div>
+
+      {onOpenPlacement && (
+        <div className={`rounded-2xl ps-3.5 pe-1.5 py-1.5 flex items-center justify-between gap-2 ${theme.cardBgClass}`}>
+          <p className="text-xs sm:text-sm font-extrabold min-w-0">{levelLabelHe}</p>
+          <Button theme={theme} variant="secondary" size="sm" className="shrink-0" onClick={onOpenPlacement}>
+            {PLACEMENT_BUTTON_HE}
+          </Button>
+        </div>
+      )}
 
       <div className="mx-auto w-full max-w-[520px] wide:max-w-[680px] rounded-[28px] overflow-hidden border-4 border-white/60 shadow-xl">
         <div ref={scrollRef} className={`relative overflow-y-auto overscroll-contain ${MAP_WINDOW_HEIGHT_CLASS}`}>

@@ -1,6 +1,6 @@
 import { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { startAsNewLearner } from './support/app';
+import { openSettings, startAsNewLearner } from './support/app';
 
 /** Dev-server module URLs of the grade curriculum files (not the lessons or exam banks) */
 const CURRICULUM_MODULE = /\/data\/curriculum\/(?:elementary|middleSchool|highSchool)\/grade(\d+)\.ts/;
@@ -35,9 +35,10 @@ test.describe('curriculum loading', () => {
   test('the placement test loads every grade only once the learner says they can read', async ({ page, learner }) => {
     const gradesLoaded = trackCurriculumGrades(page);
     await startAsNewLearner(page, learner, { name: 'נועה', age: 9 });
-    // The placement test is a home-screen offer now: open it from the learner's stats
-    await page.getByRole('button', { name: /פתיחת הנתונים שלי/ }).click();
-    await page.getByRole('button', { name: /מבחן רמה/ }).click();
+    // From the settings, under the grade: the home screen opens the test
+    await openSettings(page);
+    await page.getByRole('tab', { name: /פרופיל/ }).click();
+    await page.getByRole('button', { name: /איזו רמה מתאימה לי/ }).click();
 
     const test = page.getByRole('dialog', { name: 'מבחן רמה' });
     await expect(test).toBeVisible();

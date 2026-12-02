@@ -1,9 +1,10 @@
 import React from 'react';
-import { CheckCircle2, Compass, Settings, ShieldCheck, Target, Zap } from 'lucide-react';
+import { CheckCircle2, Compass, Settings, ShieldCheck, Zap } from 'lucide-react';
 import { GradeId, LearnerProfile, SUPPORTED_GRADES } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { getLevelProgress } from '../../utils/rewardFeedback';
 import { getCurrentStreak } from '../../data/streak';
+import { PLACEMENT_BUTTON_HE } from '../../data/placementOffer';
 import { toLocalDateStr } from '../../utils/dates';
 import { useCountUp } from '../../hooks/useCountUp';
 import { ExamModalShell } from '../examPrep/ExamModalShell';
@@ -93,7 +94,6 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
 }) => {
   const diamondsShown = useCountUp(profile.stats.diamonds);
   const level = getLevelProgress(profile.stats.xp, profile.stats.level);
-  const isGirl = profile.gender === 'girl';
 
   return (
     <ExamModalShell
@@ -158,7 +158,7 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
           />
         </div>
 
-        {/* Grade */}
+        {/* Grade, and the test that finds the right one */}
         <label className="block space-y-1">
           <span className="text-sm font-extrabold">שכבת לימוד</span>
           <select
@@ -177,6 +177,9 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
             ))}
           </select>
         </label>
+        <Button theme={theme} variant="secondary" className="w-full" onClick={onOpenPlacement}>
+          {PLACEMENT_BUTTON_HE}
+        </Button>
 
         {profile.isShabbatObserver !== false && (
           <p className={`inline-flex px-3 py-1 rounded-full text-xs font-bold items-center gap-1 ${theme.badgeClass}`}>
@@ -186,15 +189,11 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <Button theme={theme} variant="secondary" onClick={onOpenPlacement}>
-            <Target className="w-4 h-4 shrink-0" />
-            {profile.placementResult ? 'מבחן רמה חוזר 🎯' : isGirl ? 'לא בטוחה באיזו רמה? מבחן רמה' : 'לא בטוח באיזו רמה? מבחן רמה'}
-          </Button>
           <Button theme={theme} variant="secondary" onClick={onOpenTour}>
             <Compass className="w-4 h-4 shrink-0" />
             סיור באפליקציה 🧭
           </Button>
-          <Button theme={theme} variant="secondary" className="sm:col-span-2" onClick={onEditProfile}>
+          <Button theme={theme} variant="secondary" onClick={onEditProfile}>
             <Settings className="w-4 h-4 shrink-0" />
             פרופיל, עיצוב והגדרות
           </Button>

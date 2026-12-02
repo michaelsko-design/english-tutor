@@ -16,6 +16,8 @@ export const HOME_CARD_PRIORITY = [
   'streak-reward',
   // A learner back after a few days: their best streak and a new start (data/comeback.ts)
   'comeback',
+  // The offer of the placement test: rare (data/placementOffer.ts), so it may come before the daily cards
+  'placement',
   // Something to play: a newly released pack, missed words to review
   'new-pack',
   'quick-review',

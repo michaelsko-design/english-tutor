@@ -83,6 +83,8 @@ export function App() {
   const [isOfferingFirstWin, setIsOfferingFirstWin] = useState<boolean>(false);
   // The first win's "next mission" button: the home screen opens the suggested mission once
   const [isOpeningNextMission, setIsOpeningNextMission] = useState<boolean>(false);
+  // The settings' "which level fits me" button: the home screen opens the placement test once
+  const [isOpeningPlacement, setIsOpeningPlacement] = useState<boolean>(false);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [isAuthInitializing, setIsAuthInitializing] = useState<boolean>(isFirebaseConfigured);
   const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('local-only');
@@ -485,6 +487,10 @@ export function App() {
         profile={profile}
         onProfileChange={handleUpdateProfile}
         onClose={() => setIsEditingOnboarding(false)}
+        onOpenPlacement={() => {
+          setIsOpeningPlacement(true);
+          setIsEditingOnboarding(false);
+        }}
         onSignOut={signOutAfterSaving}
         onDeleteAccount={deleteAccountAfterSaving}
       />
@@ -567,6 +573,7 @@ export function App() {
           : undefined
       }
       onNextMissionOpened={isOpeningNextMission ? () => setIsOpeningNextMission(false) : undefined}
+      onPlacementOpened={isOpeningPlacement ? () => setIsOpeningPlacement(false) : undefined}
     />
     </HebrewAudioContext.Provider>
     </ProAccessContext.Provider>

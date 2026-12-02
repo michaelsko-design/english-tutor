@@ -99,12 +99,14 @@ vi.mock('./components/DashboardView', () => ({
     onInviteHandled: () => void;
     onFirstMissionDone?: (isFinished: boolean) => void;
     onNextMissionOpened?: () => void;
+    onPlacementOpened?: () => void;
   }) => (
     <div>
       <span>{`dashboard:${p.profile.name}:${p.syncStatus}:${p.pendingInviteCode}`}</span>
       {p.onFirstMissionDone && <span>first-mission-mode</span>}
       {p.onFirstMissionDone && btn('first-mission-finished', () => p.onFirstMissionDone?.(true))}
       {p.onFirstMissionDone && btn('first-mission-abandoned', () => p.onFirstMissionDone?.(false))}
+      {p.onPlacementOpened && btn('placement-opened', p.onPlacementOpened)}
       {p.onNextMissionOpened && <span>next-mission-mode</span>}
       {p.onNextMissionOpened && btn('next-mission-opened', p.onNextMissionOpened)}
       {btn('update-profile', () => p.onUpdateProfile({ ...p.profile, name: 'שינוי' }))}
@@ -130,11 +132,12 @@ vi.mock('./components/OnboardingView', () => ({
     btn('finish-onboarding', () => p.onComplete({ ...p.initialProfile, name: 'חדשה', isOnboarded: true })),
 }));
 vi.mock('./components/settings/SettingsView', () => ({
-  SettingsView: (p: { onClose: () => void; onSignOut: () => Promise<void>; onDeleteAccount: (code: string | undefined, pin: string) => Promise<{ ok: boolean }> }) => {
+  SettingsView: (p: { onClose: () => void; onOpenPlacement: () => void; onSignOut: () => Promise<void>; onDeleteAccount: (code: string | undefined, pin: string) => Promise<{ ok: boolean }> }) => {
     const [deleted, setDeleted] = useState('none');
     return (
       <div>
         {btn('close-settings', p.onClose)}
+        {btn('settings-placement', p.onOpenPlacement)}
         {btn('settings-sign-out', () => void p.onSignOut())}
         {btn('delete-account', () => void p.onDeleteAccount('K7MP2Q', '1234').then((r) => setDeleted(String(r.ok))))}
         <span>{`deleted:${deleted}`}</span>
@@ -358,6 +361,17 @@ describe('App screens', () => {
     await user.click(await screen.findByRole('button', { name: 'edit-profile' }));
     await user.click(await screen.findByRole('button', { name: 'close-settings' }));
     expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+  });
+
+  it("the settings' placement button goes back home and opens the test once", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'edit-profile' }));
+    await user.click(await screen.findByRole('button', { name: 'settings-placement' }));
+    await user.click(await screen.findByRole('button', { name: 'placement-opened' }));
+    expect(screen.queryByRole('button', { name: 'placement-opened' })).not.toBeInTheDocument();
+    expect(screen.getByText(/^dashboard:/)).toBeInTheDocument();
   });
 
   it('signs out after saving, from the dashboard and from the settings', async () => {

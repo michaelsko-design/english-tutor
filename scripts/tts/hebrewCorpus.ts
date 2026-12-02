@@ -33,6 +33,7 @@ import { STREAK_REWARD_SPOKEN_HE } from '../../src/data/streakReward';
 import { COMEBACK_SPOKEN_HE } from '../../src/data/comeback';
 import { REMINDER_ASK_COPY } from '../../src/data/reminderAskCopy';
 import { MIC_SPOKEN_LINES_HE } from '../../src/data/micPrompt';
+import { PLACEMENT_OFFER_SPOKEN_HE } from '../../src/data/placementOffer';
 import { POINTER_HINT_SPOKEN_HE } from '../../src/data/pointerHints';
 import { PARENT_CALLOUT_SPOKEN_HE } from '../../src/data/parentCallout';
 import { CorpusBuilder } from './corpusBuilder';
@@ -178,6 +179,8 @@ function addFixedFeedback(corpus: CorpusBuilder): void {
   MIC_SPOKEN_LINES_HE.forEach((line) => corpus.add(line));
   // The one-time pointers on Play, the shop and the room (onboarding audit step 7)
   POINTER_HINT_SPOKEN_HE.forEach((line) => corpus.add(line));
+  // The home card that offers the placement test
+  corpus.add(PLACEMENT_OFFER_SPOKEN_HE);
   // "Call a parent" above the sign-up consent box (onboarding audit step 8)
   corpus.add(PARENT_CALLOUT_SPOKEN_HE);
   BLEND_WORDS.forEach((word) => corpus.add(getWordBuiltHe(word.word)));

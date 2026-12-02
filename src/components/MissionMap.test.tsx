@@ -28,7 +28,7 @@ beforeEach(() => {
   Element.prototype.scrollTo = scrollTo as never;
 });
 
-function setup(progress: Record<string, number> = {}, extra: { focusRequest?: { missionId: string; requestId: number } } = {}) {
+function setup(progress: Record<string, number> = {}, extra: { focusRequest?: { missionId: string; requestId: number }; onOpenPlacement?: () => void } = {}) {
   const view = render(
     <MissionMap
       units={units}
@@ -39,6 +39,8 @@ function setup(progress: Record<string, number> = {}, extra: { focusRequest?: { 
       onStartMission={onStartMission}
       onSpeakEnglish={vi.fn()}
       focusRequest={extra.focusRequest ?? null}
+      levelLabelHe="כיתה ג׳ · בסיס"
+      onOpenPlacement={extra.onOpenPlacement}
     />
   );
   return { ...view, user: userEvent.setup() };
@@ -52,6 +54,14 @@ describe('MissionMap', () => {
     expect(screen.getByRole('region', { name: 'מפת העולם והמשימות' })).toBeInTheDocument();
     const stop = screen.getByRole('button', { name: new RegExp(`משימה 1.1.*המשימה הבאה`) });
     expect(stop).toBeInTheDocument();
+  });
+
+  it('shows the level under the title, with the way to the placement test', async () => {
+    const onOpenPlacement = vi.fn();
+    const { user } = setup({}, { onOpenPlacement });
+    expect(screen.getByText('כיתה ג׳ · בסיס')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /איזו רמה מתאימה לי/ }));
+    expect(onOpenPlacement).toHaveBeenCalledTimes(1);
   });
 
   it('scrolls the map to the current mission on open and on the locate button', async () => {
