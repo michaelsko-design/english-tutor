@@ -4,6 +4,7 @@ import {
   PLACEMENT_QUESTION_COUNT,
   PLACEMENT_REWARD_DIAMONDS,
   PLACEMENT_REWARD_XP,
+  AskedQuestion,
   PlacementAnswer,
   applyPlacementToProfile,
   buildNonReaderResult,
@@ -35,12 +36,12 @@ function simulateTest(
     const question = pickNextQuestion(
       difficulty,
       i,
-      answers.map((a) => a.questionId),
+      answers,
       'girl',
       42
     );
     const isCorrect = answerFn(difficulty, i);
-    answers.push({ questionId: question.id, difficulty, isCorrect });
+    answers.push({ questionId: question.id, contentKey: question.contentKey, difficulty, isCorrect });
     difficulty = nextDifficulty(difficulty, isCorrect, i);
   }
   return answers;
@@ -134,11 +135,27 @@ describe('pickNextQuestion', () => {
   });
 
   it('never repeats even when every question stays at the same grade', () => {
-    const used: string[] = [];
+    const used: AskedQuestion[] = [];
     for (let i = 0; i < 24; i++) {
-      used.push(pickNextQuestion(1, i, used, 'girl', 7).id);
+      const { id, contentKey } = pickNextQuestion(1, i, used, 'girl', 7);
+      used.push({ questionId: id, contentKey });
     }
-    expect(new Set(used).size).toBe(24);
+    expect(new Set(used.map((q) => q.questionId)).size).toBe(24);
+  });
+
+  it.each(ALL_GRADES)('never asks the same word or rule twice in a test at grade %i, though missions share words', (grade) => {
+    for (let salt = 0; salt < 60; salt++) {
+      const asked: AskedQuestion[] = [];
+      const contents: string[] = [];
+      for (let i = 0; i < PLACEMENT_QUESTION_COUNT; i++) {
+        // Moves between this grade and the one above, as the staircase does: grades share words too
+        const question = pickNextQuestion(Math.min(12, grade + (i % 3 === 2 ? 1 : 0)), i, asked, 'girl', salt);
+        asked.push({ questionId: question.id, contentKey: question.contentKey });
+        contents.push(`${question.questionEn}|${question.options.find((o) => o.isCorrect)?.text}`.toLowerCase());
+        if (question.kind === 'vocab') contents.push(question.questionEn.toLowerCase());
+      }
+      expect(new Set(contents).size, `salt ${salt}: ${contents.join(' / ')}`).toBe(contents.length);
+    }
   });
 
   it('returns the same question and option order for the same salt', () => {
@@ -209,8 +226,8 @@ describe('computePlacementResult', () => {
 
   /** Ten answers whose estimate window (the last six) shows mastery of the given grades */
   const answersShowing = (grades: readonly number[]): PlacementAnswer[] => [
-    ...Array.from({ length: 4 }, (_, i) => ({ questionId: `warmup-${i}`, difficulty: 1, isCorrect: true })),
-    ...grades.map((grade, i) => ({ questionId: `q-${i}`, difficulty: grade, isCorrect: true })),
+    ...Array.from({ length: 4 }, (_, i) => ({ questionId: `warmup-${i}`, contentKey: `warmup-${i}`, difficulty: 1, isCorrect: true })),
+    ...grades.map((grade, i) => ({ questionId: `q-${i}`, contentKey: `q-${i}`, difficulty: grade, isCorrect: true })),
   ];
 
   it('aims down: knowledge between grades 5 and 6 places the learner in grade 5', () => {

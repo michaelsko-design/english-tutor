@@ -39,6 +39,8 @@ export interface PlacementOption {
 
 export interface PlacementQuestion {
   id: string;
+  /** What is asked: missions (and grades) can teach the same word, so two questions can ask the same thing */
+  contentKey: string;
   gradeNum: number;
   kind: PlacementQuestionKind;
   promptHe: string;
@@ -46,8 +48,13 @@ export interface PlacementQuestion {
   options: PlacementOption[];
 }
 
-export interface PlacementAnswer {
+/** A question already asked in this test */
+export interface AskedQuestion {
   questionId: string;
+  contentKey: string;
+}
+
+export interface PlacementAnswer extends AskedQuestion {
   difficulty: number;
   isCorrect: boolean;
 }
@@ -75,6 +82,7 @@ function buildMissionQuestions(
 
   const vocab: PlacementQuestion = {
     id: `${mission.id}-vocab`,
+    contentKey: `vocab|${focusWord.wordEn.trim().toLowerCase()}`,
     gradeNum,
     kind: 'vocab',
     promptHe: inflectHebrew('בחרי את התרגום הנכון למילה באנגלית:', gender),
@@ -87,6 +95,8 @@ function buildMissionQuestions(
 
   const rule: PlacementQuestion = {
     id: `${mission.id}-rule`,
+    // "Which sentence is correct?" is asked about many sentences, so the answer is part of the key
+    contentKey: `rule|${seed.rule.questionEn}|${seed.rule.correct}`.toLowerCase(),
     gradeNum,
     kind: 'rule',
     promptHe: inflectHebrew('בחרי את התשובה הנכונה:', gender),
@@ -125,20 +135,24 @@ export function nextDifficulty(current: number, isCorrect: boolean, questionInde
 
 /**
  * Picks an unused question at `gradeNum`, alternating vocab (even index) and rule (odd index)
- * items. The same `salt` gives the same question and option order, so the pick is stable
- * across re-renders but changes between attempts.
+ * items. A word or rule already asked is skipped, also when another mission or grade teaches it again
+ * (only a grade with nothing else left repeats one). The same `salt` gives the same question and
+ * option order, so the pick is stable across re-renders but changes between attempts.
  */
 export function pickNextQuestion(
   gradeNum: number,
   questionIndex: number,
-  usedIds: readonly string[],
+  asked: readonly AskedQuestion[],
   gender: LearnerGender,
   salt: number
 ): PlacementQuestion {
   const pool = seededShuffle(buildPlacementPool(gradeNum, gender), `placement|${salt}|g${gradeNum}`);
   const preferredKind: PlacementQuestionKind = questionIndex % 2 === 0 ? 'vocab' : 'rule';
-  const unused = pool.filter((q) => !usedIds.includes(q.id));
-  const picked = unused.find((q) => q.kind === preferredKind) ?? unused[0] ?? pool[0];
+  const askedIds = new Set(asked.map((q) => q.questionId));
+  const askedContent = new Set(asked.map((q) => q.contentKey));
+  const unused = pool.filter((q) => !askedIds.has(q.id));
+  const fresh = unused.filter((q) => !askedContent.has(q.contentKey));
+  const picked = fresh.find((q) => q.kind === preferredKind) ?? fresh[0] ?? unused[0] ?? pool[0];
 
   return {
     ...picked,
