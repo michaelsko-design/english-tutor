@@ -4,16 +4,14 @@ import { LearnerProfile } from '../types/learner';
  * First-use tips on the home screen, one at a time, in place of the app tour at first launch (the
  * tour itself stays on demand from the ❓ button). Each tip appears when it becomes useful, is closed
  * for good on this device, and never blocks anything. Hebrew is gender-neutral plural. The shop is shown by a
- * pointer on the gems instead (data/pointerHints.ts, onboarding audit step 7).
+ * pointer on the gems (data/pointerHints.ts) and the placement test has its own card (data/placementOffer.ts).
  */
-export type HomeTipId = 'stars' | 'placement' | 'streak';
+export type HomeTipId = 'stars' | 'streak';
 
 export interface HomeTip {
   id: HomeTipId;
   titleHe: string;
   bodyHe: string;
-  /** A button that opens something; without one the tip only has its close button */
-  action?: { kind: 'placement'; labelHe: string };
 }
 
 /** In the order they are offered */
@@ -22,12 +20,6 @@ export const HOME_TIPS: readonly HomeTip[] = [
     id: 'stars',
     titleHe: 'כוכבים 🌟',
     bodyHe: 'כל משימה נותנת עד 3 כוכבים. אפשר לחזור ולשפר את התוצאה.',
-  },
-  {
-    id: 'placement',
-    titleHe: 'רוצים שנתאים את הרמה? 🎯',
-    bodyHe: 'עשר שאלות קצרות, ואנחנו מציעים את הרמה שמתאימה. אפשר לדלג.',
-    action: { kind: 'placement', labelHe: 'למבחן קצר' },
   },
   {
     id: 'streak',
@@ -41,8 +33,6 @@ function isTipRelevant(id: HomeTipId, profile: LearnerProfile): boolean {
   switch (id) {
     case 'stars':
       return missionsCompleted >= 1;
-    case 'placement':
-      return missionsCompleted >= 1 && !profile.placementResult;
     case 'streak':
       return streakDays >= 1;
     default:

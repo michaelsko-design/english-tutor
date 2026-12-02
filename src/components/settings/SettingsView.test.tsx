@@ -19,6 +19,7 @@ vi.mock('./VoiceLabCard', () => ({ VoiceLabCard: () => <div>voice-card</div> }))
 function renderSettings(overrides = {}, proAccess = getProAccess(false)) {
   const onProfileChange = vi.fn();
   const onClose = vi.fn();
+  const onOpenPlacement = vi.fn();
   const profile = makeProfile({ name: 'נועה', age: 14, gender: 'girl', gradeId: 'grade-8', ...overrides });
   render(
     <ProAccessContext.Provider value={proAccess}>
@@ -26,12 +27,13 @@ function renderSettings(overrides = {}, proAccess = getProAccess(false)) {
         profile={profile}
         onProfileChange={onProfileChange}
         onClose={onClose}
+        onOpenPlacement={onOpenPlacement}
         onSignOut={async () => {}}
         onDeleteAccount={async () => ({ ok: true, value: undefined })}
       />
     </ProAccessContext.Provider>
   );
-  return { onProfileChange, onClose, profile };
+  return { onProfileChange, onClose, onOpenPlacement, profile };
 }
 
 describe('SettingsView', () => {
@@ -41,6 +43,17 @@ describe('SettingsView', () => {
     expect(screen.getByRole('tab', { name: /פרופיל/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tabpanel', { name: /פרופיל/ })).toBeVisible();
     expect(screen.queryByRole('button', { name: /שמירת שינויים/ })).not.toBeInTheDocument();
+  });
+
+  it('offers the placement test under the grade, and saves a name still being typed first', async () => {
+    const user = userEvent.setup();
+    const { onProfileChange, onOpenPlacement } = renderSettings();
+
+    await user.type(screen.getByDisplayValue('נועה'), 'ם');
+    await user.click(screen.getByRole('button', { name: /איזו רמה מתאימה לי/ }));
+
+    expect(onProfileChange).toHaveBeenCalledWith(expect.objectContaining({ name: 'נועהם' }));
+    expect(onOpenPlacement).toHaveBeenCalledTimes(1);
   });
 
   it('switches tabs and shows only that tab\'s panel', async () => {

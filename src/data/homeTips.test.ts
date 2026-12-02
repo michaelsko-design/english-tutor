@@ -3,9 +3,9 @@ import { makeProfile } from '../test/fixtures';
 import { inflectHebrew } from '../utils/hebrewGender';
 import { getActiveHomeTip, HOME_TIPS } from './homeTips';
 
-const withStats = (stats: Record<string, number | string>, extra: Record<string, unknown> = {}) => {
+const withStats = (stats: Record<string, number | string>) => {
   const base = makeProfile({});
-  return makeProfile({ stats: { ...base.stats, ...stats }, ...extra });
+  return makeProfile({ stats: { ...base.stats, ...stats } });
 };
 const none = () => false;
 
@@ -16,28 +16,13 @@ describe('getActiveHomeTip', () => {
   });
 
   it('explains the stars after the first mission', () => {
-    const tip = getActiveHomeTip(withStats({ missionsCompleted: 1, streakDays: 1, diamonds: 0 }, { placementResult: undefined }), none);
+    const tip = getActiveHomeTip(withStats({ missionsCompleted: 1, streakDays: 1, diamonds: 0 }), none);
     expect(tip?.id).toBe('stars');
-  });
-
-  it('then offers the placement test, once, to a learner who has not taken it', () => {
-    const profile = withStats({ missionsCompleted: 1, streakDays: 1, diamonds: 0 });
-    const tip = getActiveHomeTip(profile, (id) => id === 'stars');
-    expect(tip?.id).toBe('placement');
-    expect(tip?.action?.kind).toBe('placement');
-  });
-
-  it('does not offer the placement test to a learner who has taken it', () => {
-    const profile = withStats(
-      { missionsCompleted: 1, streakDays: 1, diamonds: 0 },
-      { placementResult: { recommendedGradeId: 'grade-4', recommendedTier: 'explorer', correctCount: 5, totalCount: 10, completedAt: '2026-11-05T10:00:00.000Z' } }
-    );
-    expect(getActiveHomeTip(profile, (id) => id === 'stars')?.id).not.toBe('placement');
   });
 
   it('no longer explains the shop (a pointer on the gems does, data/pointerHints.ts)', () => {
     const profile = withStats({ missionsCompleted: 1, streakDays: 1, diamonds: 80 });
-    const dismissed = new Set(['stars', 'placement']);
+    const dismissed = new Set(['stars']);
     expect(getActiveHomeTip(profile, (id) => dismissed.has(id))?.id).toBe('streak');
   });
 
@@ -62,7 +47,7 @@ describe('getActiveHomeTip', () => {
 describe('home tip copy', () => {
   it('is gender-neutral plural Hebrew, unchanged by inflection', () => {
     for (const tip of HOME_TIPS) {
-      for (const text of [tip.titleHe, tip.bodyHe, tip.action?.labelHe ?? '']) {
+      for (const text of [tip.titleHe, tip.bodyHe]) {
         expect(inflectHebrew(text, 'boy'), tip.id).toBe(text);
         expect(inflectHebrew(text, 'girl'), tip.id).toBe(text);
       }

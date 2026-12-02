@@ -130,11 +130,11 @@ export async function startAsNewLearner(page: Page, learner: TestLearner, choice
 }
 
 /** The first-use tips of the home slot (src/data/homeTips.ts `HomeTipId`) */
-const HOME_TIP_IDS = ['stars', 'placement', 'streak'] as const;
+const HOME_TIP_IDS = ['stars', 'streak'] as const;
 
 /**
  * The home screen shows one optional card per visit, by priority (src/data/homeCards.ts). News of a
- * released pack and the first-use tips come before the optional asks (the parent invite, the
+ * released pack, the placement offer and the first-use tips come before the optional asks (the parent invite, the
  * reminder), so a test of an ask marks them seen on this device, the way closing them would, and
  * opens the app again.
  */
@@ -147,6 +147,8 @@ export async function makeRoomForHomeAsks(page: Page, uid: string): Promise<void
   await page.evaluate(
     ({ learnerUid, tipIds, seenPacks }) => {
       window.localStorage.setItem('english_tutor_seen_packs_v1', JSON.stringify(seenPacks));
+      // Offered for the last time (src/data/placementOffer.ts)
+      window.localStorage.setItem(`english_tutor_placement_offer_${learnerUid}`, JSON.stringify({ count: 3, missionsAtLast: 0 }));
       tipIds.forEach((tipId) => window.localStorage.setItem(`english_tutor_home_tip_${tipId}_${learnerUid}`, '1'));
     },
     { learnerUid: uid, tipIds: [...HOME_TIP_IDS], seenPacks: packIds }

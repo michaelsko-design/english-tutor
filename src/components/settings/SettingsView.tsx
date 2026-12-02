@@ -26,7 +26,9 @@ import { useTrackFeature } from '../../hooks/useTrackFeature';
 import { ParentLinkCard } from './ParentLinkCard';
 import { StreakReminderCard } from './StreakReminderCard';
 import { VoiceLabCard } from './VoiceLabCard';
+import { Button } from '../ui/Button';
 import { GradeSelect } from './GradeSelect';
+import { PLACEMENT_BUTTON_HE } from '../../data/placementOffer';
 import { FriendsHubFields, GenderAgeFields, NameField, ShabbatToggle, ThemePicker } from './ProfileFields';
 import { CompanionPicker } from './CompanionPicker';
 import { SettingsTabs, tabButtonId, tabPanelId, type SettingsTabItem } from './SettingsTabs';
@@ -49,6 +51,8 @@ interface SettingsViewProps {
   /** Called with the updated profile after every change (App.handleUpdateProfile) */
   onProfileChange: (updated: LearnerProfile) => void;
   onClose: () => void;
+  /** Leaves the settings for the placement test on the home screen */
+  onOpenPlacement: () => void;
   onSignOut: () => Promise<void>;
   onDeleteAccount: (friendCode: string | undefined, pin: string) => Promise<AccountResult>;
 }
@@ -84,6 +88,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   profile,
   onProfileChange,
   onClose,
+  onOpenPlacement,
   onSignOut,
   onDeleteAccount,
 }) => {
@@ -171,6 +176,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const handleClose = () => {
     flushName();
     onClose();
+  };
+
+  const handleOpenPlacement = () => {
+    flushName();
+    onOpenPlacement();
   };
 
   const handleThemeChange = (themeId: ThemeId) => {
@@ -262,7 +272,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onGenderChange={(gender) => commit({ gender })}
             onAgeChange={handleAgeChange}
           />
-          <GradeSelect gradeId={draft.gradeId} theme={activeTheme} onChange={(gradeId) => commit({ gradeId })} />
+          <div className="space-y-2">
+            <GradeSelect gradeId={draft.gradeId} theme={activeTheme} onChange={(gradeId) => commit({ gradeId })} />
+            <Button theme={activeTheme} variant="secondary" className="w-full" onClick={handleOpenPlacement}>
+              {PLACEMENT_BUTTON_HE}
+            </Button>
+          </div>
           <ShabbatToggle
             isOn={draft.isShabbatObserver}
             theme={activeTheme}

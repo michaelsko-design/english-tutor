@@ -70,6 +70,7 @@ import { QuickReviewCard } from './home/QuickReviewCard';
 import { getQuickReviewWords, recordMissedWords, type MissedWordInput } from '../data/missedWords';
 import type { MissedWord } from '../types/learner';
 import { HomeTipCard } from './home/HomeTipCard';
+import { PlacementCard } from './home/PlacementCard';
 import { WeekOneCard } from './home/WeekOneCard';
 import { getPointerHintText } from '../data/pointerHints';
 import { usePointerHint } from '../hooks/usePointerHint';
@@ -122,6 +123,8 @@ interface DashboardViewProps {
    * (tier choice), as after any victory's next mission, and this is called once so App forgets it.
    */
   onNextMissionOpened?: () => void;
+  /** The settings' placement button: given, the placement test opens by itself, and this is called once */
+  onPlacementOpened?: () => void;
 }
 
 type HomeSheet = 'stats' | 'quests' | 'feedback';
@@ -178,6 +181,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   onInviteHandled,
   onFirstMissionDone,
   onNextMissionOpened,
+  onPlacementOpened,
 }) => {
   const [activePracticeMission, setActivePracticeMission] =
     useState<MissionNode | null>(null);
@@ -366,6 +370,10 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
       hasAutoLaunchedRef.current = true;
       handleLaunchMission(todaysMission);
       onNextMissionOpened();
+    } else if (onPlacementOpened) {
+      hasAutoLaunchedRef.current = true;
+      setIsPlacementOpen(true);
+      onPlacementOpened();
     }
     // Once, on the first render of this screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -715,6 +723,17 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
           }
         />
 
+        {/* WHICH LEVEL FITS? THE PLACEMENT TEST, A FEW TIMES AT MOST (data/placementOffer.ts) */}
+        <PlacementCard
+          key={`placement-${homeVisit}-${authUser?.uid ?? 'guest'}`}
+          profile={profile}
+          accountKey={authUser?.uid ?? 'guest'}
+          theme={theme}
+          isHomeInFront={isHomeInFront}
+          readsHebrewAloud={playsHebrewAloud(profile)}
+          onStart={() => setIsPlacementOpen(true)}
+        />
+
         {/* A SHORT REVIEW OF WORDS MISSED ON THE FIRST TRY, ONCE A DAY (data/missedWords.ts) */}
         <QuickReviewCard
           words={quickReviewWords}
@@ -727,7 +746,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
         <WeekOneCard profile={profile} theme={theme} todayStr={todayStr} onUpdateProfile={onUpdateProfile} />
 
         {/* ONE FIRST-USE TIP AT A TIME (replaces the app tour at first launch) */}
-        <HomeTipCard key={homeVisit} profile={profile} uid={authUser?.uid ?? null} theme={theme} onOpenPlacement={() => setIsPlacementOpen(true)} />
+        <HomeTipCard key={homeVisit} profile={profile} uid={authUser?.uid ?? null} theme={theme} />
 
         {/* THE ONE-TIME STREAK REWARD WAS PAID (data/streakReward.ts) */}
         <StreakRewardCard
@@ -778,6 +797,8 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             onStartMission={(mission) => handleLaunchMission(mission, true)}
             onSpeakEnglish={speakEnglish}
             focusRequest={mapFocus}
+            levelLabelHe={`${currentGradeMeta.labelHe} · ${activeTier.badgeEmoji} ${activeTier.labelHe}`}
+            onOpenPlacement={() => setIsPlacementOpen(true)}
           />
         </div>
       </main>

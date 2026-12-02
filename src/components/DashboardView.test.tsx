@@ -225,12 +225,14 @@ function setup(
     invite?: string | null;
     onFirstMissionDone?: (isFinished: boolean) => void;
     onNextMissionOpened?: () => void;
+    onPlacementOpened?: () => void;
   } = {}
 ) {
   render(
     <DashboardView
       onFirstMissionDone={extra.onFirstMissionDone}
       onNextMissionOpened={extra.onNextMissionOpened}
+      onPlacementOpened={extra.onPlacementOpened}
       profile={profile}
       authUser={extra.authUser === undefined ? AUTH_USER : extra.authUser}
       syncStatus="synced"
@@ -342,11 +344,10 @@ describe('DashboardView missions', () => {
 });
 
 describe('DashboardView first-use tips', () => {
-  it('shows a tip once the learner has finished a mission, and the placement tip opens the test', async () => {
-    localStorage.setItem('english_tutor_home_tip_stars_me', '1');
+  it('offers the placement test once the learner has finished a mission, and opens it', async () => {
     const base = makeProfile({});
     const user = setup(makeProfile({ stats: { ...base.stats, missionsCompleted: 1, streakDays: 1 } }));
-    await user.click(screen.getByRole('button', { name: 'למבחן קצר' }));
+    await user.click(screen.getByRole('button', { name: 'בודקים!' }));
     expect(screen.getByRole('button', { name: 'finish-placement' })).toBeInTheDocument();
   });
 
@@ -425,6 +426,13 @@ describe('DashboardView first mission (grades 3 and up)', () => {
     // Not from the map: the intro and its tier choice show, as after any victory's next mission
     expect(screen.getByText(`runner:${firstMission.id}:from-play`)).toBeInTheDocument();
     expect(onNextMissionOpened).toHaveBeenCalledTimes(1);
+  });
+
+  it("the settings' placement button: the test opens by itself, and App hears it once", () => {
+    const onPlacementOpened = vi.fn();
+    setup(makeProfile({}), { onPlacementOpened });
+    expect(screen.getByRole('button', { name: 'finish-placement' })).toBeInTheDocument();
+    expect(onPlacementOpened).toHaveBeenCalledTimes(1);
   });
 
   it('opens nothing by itself on an ordinary visit', () => {

@@ -60,7 +60,7 @@ describe('StatsSheet', () => {
 
   it('offers the placement test, the tour and the settings', async () => {
     const user = setup();
-    await user.click(screen.getByRole('button', { name: /לא בטוחה באיזו רמה/ }));
+    await user.click(screen.getByRole('button', { name: /איזו רמה מתאימה לי/ }));
     await user.click(screen.getByRole('button', { name: /סיור באפליקציה/ }));
     await user.click(screen.getByRole('button', { name: /פרופיל, עיצוב והגדרות/ }));
     expect(fns.onOpenPlacement).toHaveBeenCalledTimes(1);
@@ -74,12 +74,7 @@ describe('StatsSheet', () => {
         placementResult: { recommendedGradeId: 'grade-1', recommendedTier: 'explorer', correctCount: 5, totalCount: 10, completedAt: '2026-11-01T00:00:00.000Z' } as never,
       })
     );
-    expect(screen.getByRole('button', { name: /מבחן רמה חוזר/ })).toBeInTheDocument();
-  });
-
-  it('uses masculine copy for a boy', () => {
-    setup(makeProfile({ gender: 'boy' }));
-    expect(screen.getByRole('button', { name: /לא בטוח באיזו רמה/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /איזו רמה מתאימה לי/ })).toBeInTheDocument();
   });
 
   it('closes', async () => {
