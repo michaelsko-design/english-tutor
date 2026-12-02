@@ -50,7 +50,7 @@ const ALL_GRADE_IDS = SUPPORTED_GRADES.map((grade) => grade.id);
 const NO_GRADES: GradeId[] = [];
 
 /** Shown only until the curriculum has loaded; the test can't start before then */
-const PENDING_QUESTION: PlacementQuestion = { id: 'pending', gradeNum: 1, kind: 'vocab', promptHe: '', questionEn: '', options: [] };
+const PENDING_QUESTION: PlacementQuestion = { id: 'pending', contentKey: 'pending', gradeNum: 1, kind: 'vocab', promptHe: '', questionEn: '', options: [] };
 
 /**
  * The staircase can reach any grade, so the test loads every grade's curriculum once the learner
@@ -132,7 +132,7 @@ const PlacementTestDialog: React.FC<PlacementTestDialogProps> = ({
         : pickNextQuestion(
         difficulty,
         answers.length,
-        answers.map((a) => a.questionId),
+        answers,
         profile.gender,
         salt
       ),
@@ -167,7 +167,7 @@ const PlacementTestDialog: React.FC<PlacementTestDialogProps> = ({
   const handleNext = () => {
     if (pendingPick === null) return;
     const isCorrect = pendingPick !== 'dont-know' && question.options[pendingPick].isCorrect;
-    const nextAnswers = [...answers, { questionId: question.id, difficulty, isCorrect }];
+    const nextAnswers = [...answers, { questionId: question.id, contentKey: question.contentKey, difficulty, isCorrect }];
 
     setPendingPick(null);
     if (nextAnswers.length >= PLACEMENT_QUESTION_COUNT) {
