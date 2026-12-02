@@ -50,6 +50,31 @@ describe('SpellingMagnetDrill slot layout', () => {
   });
 });
 
+describe('SpellingMagnetDrill with decoy letters (Master blending)', () => {
+  const DECOY_TILES = ['b', 't', 'k', 'l', 'a'];
+  const CHECK_LABEL = /בדיקת איות/;
+
+  it('can be checked once the word is full, with the decoys left in the bank', async () => {
+    const user = userEvent.setup();
+    const onCheck = vi.fn();
+    renderDrill({ targetEn: 'bat', letterTiles: DECOY_TILES, slots: [0, 4, 1], onCheck });
+    await user.click(screen.getByRole('button', { name: CHECK_LABEL }));
+    expect(onCheck).toHaveBeenCalledTimes(1);
+  });
+
+  it('cannot be checked while a letter is missing', () => {
+    renderDrill({ targetEn: 'bat', letterTiles: DECOY_TILES, slots: [0, 4, null] });
+    expect(screen.getByRole('button', { name: CHECK_LABEL })).toBeDisabled();
+  });
+
+  it('does not place a letter past the end of a full word', async () => {
+    const user = userEvent.setup();
+    const { onChangeSlots } = renderDrill({ targetEn: 'bat', letterTiles: DECOY_TILES, slots: [0, 4, 1] });
+    await user.click(screen.getByRole('button', { name: 'letter k' }));
+    expect(onChangeSlots).toHaveBeenCalledWith([0, 4, 1]);
+  });
+});
+
 describe('SpellingMagnetDrill letter audio', () => {
   it('says the letter name when a tile is tapped, and still places it', async () => {
     const user = userEvent.setup();

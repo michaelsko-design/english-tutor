@@ -120,6 +120,23 @@ describe('MissionRunner', () => {
     );
   });
 
+  it('plays a grade 1 blending mission on Master through, with decoy letters in the build step', async () => {
+    const user = userEvent.setup();
+    const mission = CURRICULUM_BY_GRADE['grade-1'].units
+      .flatMap((unit) => unit.missions)
+      .find((m) => m.titleEn === 'Words with a: cat, hat, map')!;
+    const steps = getExercisesForMission(mission, 'master', 'girl', 0);
+    const buildStep = steps.find((step) => step.type === 'blend-build')!;
+    expect(buildStep.letterTiles!.length).toBeGreaterThan(buildStep.targetSentenceEn!.length);
+    renderRunner(mission, 'master');
+
+    for (const step of steps) {
+      await answerCorrectly(user, step);
+      await user.click(screen.getByRole('button', { name: /לשלב הבא|סיום משימה/ }));
+    }
+    expect(await screen.findByRole('button', { name: /איסוף פרסים/ })).toBeInTheDocument();
+  });
+
   it("a grade 1–3 learner's very first run: the letter cards, then three steps, to a real win", async () => {
     const user = userEvent.setup();
     const mission = firstMission('grade-1');

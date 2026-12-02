@@ -26,7 +26,12 @@ export function getOptionName(option: MultipleChoiceOption): string {
 async function pickOption(user: TestUser, options: MultipleChoiceOption[], isCorrect: boolean) {
   const option = options.find((o) => o.isCorrect === isCorrect);
   if (!option) throw new Error(`no ${isCorrect ? 'right' : 'wrong'} option`);
-  await user.click(screen.getByRole('button', { name: getOptionName(option) }));
+  const name = getOptionName(option);
+  // Blending pictures have no name (the word would give the answer away): found by their order
+  const button = name
+    ? screen.getByRole('button', { name })
+    : screen.getAllByRole('button', { name: '' })[options.indexOf(option)];
+  await user.click(button);
 }
 
 /** Taps the bank's chips (in the zone labelled `bankLabel`) in the order `pickNext` chooses */
