@@ -113,7 +113,7 @@ describe('getClipKey', () => {
 
 describe('buildLiveTtsQuery', () => {
   it('survives URL parsing unchanged, apostrophes included', () => {
-    const query = buildLiveTtsQuery("Don't stop (now)!", 'male', 'normal');
+    const query = buildLiveTtsQuery("Don't stop (now)!", 'female', 'normal');
     expect(new URL(`https://app.test/api/tts${query}`).search).toBe(query);
     expect(new URL(`https://app.test/api/tts${query}`).searchParams.get('t')).toBe("Don't stop (now)!");
   });

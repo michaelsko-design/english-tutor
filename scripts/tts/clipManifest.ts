@@ -24,7 +24,7 @@ export function listRenderedKeys(voice: ClipVoice): Set<string> {
 
 /**
  * Writes the manifest from the files on disk, keeping only keys that are still in that voice's
- * corpus (the English one for female and male, the Hebrew one for he-female).
+ * corpus (the English one for female, the Hebrew one for he-female).
  */
 export function writeManifest(getCorpusKeys: (voice: ClipVoice) => ReadonlySet<string>): ClipManifest {
   const manifest: ClipManifest = { version: 1, voices: {} };

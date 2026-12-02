@@ -64,7 +64,7 @@ function toDraft(profile: LearnerProfile): ProfileDraft {
     isShabbatObserver: profile.isShabbatObserver !== undefined ? profile.isShabbatObserver : true,
     isFriendsHubOn: isFriendsHubEnabled(profile),
     isUsernameSearchOn: isUsernameSearchable(profile),
-    // Only the female voice is offered; a saved 'male' is retired on the next save.
+    // Only the female voice exists; an old saved 'male' is replaced on the next save.
     voicePreference: DEFAULT_VOICE_PREFERENCE,
     hasParentConsent: Boolean(profile.parentalConsentAt),
   };

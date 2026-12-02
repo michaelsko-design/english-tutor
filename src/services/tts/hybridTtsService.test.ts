@@ -103,11 +103,11 @@ const liveCalls = (fetchMock: ReturnType<typeof setup>['fetchMock']) =>
   fetchMock.mock.calls.filter(([url]) => String(url).startsWith('/api/tts')).length;
 
 describe('hybrid read-aloud service', () => {
-  it('reads Hebrew from the Hebrew clip folder, whatever the English voice is', async () => {
+  it('reads Hebrew from the Hebrew clip folder, not the English one', async () => {
     const text = 'בחרי את התשובה הנכונה:';
     const { service, fetchMock } = setup({ hebrewClipKeys: [getClipKey(text, 'normal')] });
     let engine: TtsEngine | null = null;
-    await service.speak(text, { voice: 'male', lang: 'he', onPlaybackStart: (e) => (engine = e) });
+    await service.speak(text, { voice: 'female', lang: 'he', onPlaybackStart: (e) => (engine = e) });
     expect(engine).toBe('clip');
     expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/^\/tts\/v\d+\/he-female\/.+\.mp3(\?r=\d+)?$/), expect.anything());
   });
