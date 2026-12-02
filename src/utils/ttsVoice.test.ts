@@ -2,14 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { getFallbackPitch, pickHebrewVoice, pickVoice, type VoiceInfo } from './ttsVoice';
 
 describe('getFallbackPitch', () => {
-  it('leaves the pitch alone when a matching voice was found', () => {
-    expect(getFallbackPitch('male', true)).toBe(1);
-    expect(getFallbackPitch('female', true)).toBe(1);
+  it('leaves the pitch alone when a female voice was found', () => {
+    expect(getFallbackPitch(true)).toBe(1);
   });
 
-  it('lowers the male and raises the female pitch when no voice matched', () => {
-    expect(getFallbackPitch('male', false)).toBeLessThan(1);
-    expect(getFallbackPitch('female', false)).toBeGreaterThan(1);
+  it('raises the pitch of the device default when no female voice matched', () => {
+    expect(getFallbackPitch(false)).toBeGreaterThan(1);
   });
 });
 
@@ -23,46 +21,38 @@ describe('pickVoice', () => {
     v('Carmit', 'he-IL'),
   ];
 
-  it('picks a female voice for the female preference', () => {
-    expect(pickVoice(voices, 'female')?.name).toContain('Zira');
-  });
-
-  it('picks a male voice for the male preference', () => {
-    expect(pickVoice(voices, 'male')?.name).toContain('David');
+  it('picks a female voice, never a male one', () => {
+    expect(pickVoice(voices)?.name).toContain('Zira');
   });
 
   it('prefers en-US over en-GB among female voices', () => {
     const list = [v('Google UK English Female', 'en-GB'), v('Samantha')];
-    expect(pickVoice(list, 'female')?.name).toBe('Samantha');
+    expect(pickVoice(list)?.name).toBe('Samantha');
   });
 
   it('prefers natural neural voices', () => {
     const list = [v('Microsoft Zira - English (United States)'), v('Microsoft Aria Online (Natural) - English (United States)')];
-    expect(pickVoice(list, 'female')?.name).toContain('Aria');
+    expect(pickVoice(list)?.name).toContain('Aria');
   });
 
   it('ignores non-English voices', () => {
-    expect(pickVoice([v('Samantha', 'es-ES')], 'female')).toBeNull();
+    expect(pickVoice([v('Samantha', 'es-ES')])).toBeNull();
   });
 
   it('returns null for an empty list or no match', () => {
-    expect(pickVoice([], 'female')).toBeNull();
-    expect(pickVoice([v('Robot 9000')], 'male')).toBeNull();
-  });
-
-  it('treats an unknown preference as female', () => {
-    expect(pickVoice(voices, 'other' as never)?.name).toContain('Zira');
+    expect(pickVoice([])).toBeNull();
+    expect(pickVoice([v('Robot 9000')])).toBeNull();
+    expect(pickVoice([v('Microsoft David - English (United States)')])).toBeNull();
   });
 
   it('recognizes Android Google TTS voices by their code', () => {
     const list = [v('en-us-x-sfg-local'), v('en-us-x-iom-local'), v('en-us-x-tpc-network')];
-    expect(pickVoice(list, 'male')?.name).toBe('en-us-x-iom-local');
-    expect(pickVoice(list, 'female')?.name).not.toBe('en-us-x-iom-local');
-    expect(pickVoice(list, 'female')).not.toBeNull();
+    expect(pickVoice(list)?.name).not.toBe('en-us-x-iom-local');
+    expect(pickVoice(list)).not.toBeNull();
   });
 
   it('does not treat a female voice as male', () => {
-    expect(pickVoice([v('Google UK English Female', 'en-GB')], 'male')).toBeNull();
+    expect(pickVoice([v('Google UK English Female', 'en-GB')])?.name).toBe('Google UK English Female');
   });
 });
 

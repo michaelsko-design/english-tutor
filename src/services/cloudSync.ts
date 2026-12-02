@@ -35,6 +35,7 @@ import { toLocalDateStr } from '../utils/dates';
 import { getLedgerBalance, mergeDiamondLedgers } from '../data/diamondLedger';
 import { mergeStreakStats } from '../data/streak';
 import { mergeTermsConsent } from '../utils/termsConsent';
+import { DEFAULT_VOICE_PREFERENCE } from '../utils/ttsVoice';
 
 const LEARNERS_COLLECTION = 'learners';
 
@@ -214,9 +215,10 @@ export function mergeLearnerProfiles(
     ? cloud.companionId ?? local.companionId
     : local.companionId ?? cloud.companionId;
 
-  const resolvedVoice = preferCloudPrefs
+  // One English voice since the boy voice was retired: an old saved 'male' becomes 'female'
+  const resolvedVoice = (preferCloudPrefs
     ? cloud.voicePreference ?? local.voicePreference
-    : local.voicePreference ?? cloud.voicePreference;
+    : local.voicePreference ?? cloud.voicePreference) ? DEFAULT_VOICE_PREFERENCE : undefined;
 
   // A preference like the others: the newer side wins, so it can be switched back on too
   const resolvedAnalyticsOptOut = preferCloudPrefs

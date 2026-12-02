@@ -7,7 +7,7 @@ type Obj = Record<string, unknown>;
 const MAX_MISSION_STARS = 3;
 const TIERS = ['explorer', 'challenger', 'master'];
 const GENDERS = ['girl', 'boy'];
-const VOICES = ['female', 'male'];
+const VOICES = ['female'];
 const ACTIVITY_KINDS: readonly DailyActivityKind[] = [
   'map-mission',
   'quick-review',

@@ -420,8 +420,8 @@ export interface LearnerProfile {
   dailyCounters: DailyActivityCounters;
   /** Whether the user observes Shabbat and has streak protected on weekends */
   isShabbatObserver?: boolean;
-  /** Read-aloud voice; a missing value means the female voice */
-  voicePreference?: 'female' | 'male';
+  /** Read-aloud voice: only 'female' since the boy voice was retired (an old saved 'male' reads as female) */
+  voicePreference?: 'female';
   /** When a parent agreed to the privacy notice at onboarding (learners under 13) */
   parentalConsentAt?: string;
   /** The agreement to the terms and the privacy notice at signup, every age (utils/termsConsent.ts) */

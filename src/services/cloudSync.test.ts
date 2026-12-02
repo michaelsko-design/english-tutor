@@ -141,8 +141,13 @@ describe('mergeLearnerProfiles updatedAt', () => {
 
 describe('mergeLearnerProfiles voicePreference', () => {
   it('keeps a voice chosen on only one side', () => {
-    const merged = mergeLearnerProfiles(baseProfile, { ...baseProfile, voicePreference: 'male' });
-    expect(merged.voicePreference).toBe('male');
+    const merged = mergeLearnerProfiles(baseProfile, { ...baseProfile, voicePreference: 'female' });
+    expect(merged.voicePreference).toBe('female');
+  });
+
+  it("turns an old saved 'male' (retired boy voice) into 'female'", () => {
+    const merged = mergeLearnerProfiles(baseProfile, { ...baseProfile, voicePreference: 'male' as never });
+    expect(merged.voicePreference).toBe('female');
   });
 
   it('leaves the field out when neither side chose', () => {

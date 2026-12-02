@@ -1,4 +1,4 @@
-/** Lists corpus phrases with no rendered clip: `npm run tts:check -- [--voice female|male|he-female]`. */
+/** Lists corpus phrases with no rendered clip: `npm run tts:check -- [--voice female|he-female]`. */
 import { collectCorpus, collectSkippedPhrases } from './corpus';
 import { readManifest } from './clipManifest';
 import { HEBREW_VOICE, isTtsVoice } from '../../src/services/tts/ttsText';
@@ -8,7 +8,7 @@ const LATIN_LETTER = /\p{Script=Latin}/u;
 
 const index = process.argv.indexOf('--voice');
 const voiceArg = index >= 0 ? process.argv[index + 1] : 'female';
-if (!isTtsVoice(voiceArg)) throw new Error(`Unknown voice "${voiceArg}"; use female, male or he-female.`);
+if (!isTtsVoice(voiceArg)) throw new Error(`Unknown voice "${voiceArg}"; use female or he-female.`);
 const voice = voiceArg;
 const manifest = readManifest();
 const rendered = new Set(manifest?.voices[voice] ?? []);

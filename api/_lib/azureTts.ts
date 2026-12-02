@@ -21,8 +21,7 @@ export type TtsVoiceId = ClipVoice;
  * he-IL-HilaNeural, which reads those words with a Hebrew accent.
  */
 export const AZURE_VOICE_NAMES: Record<TtsVoiceId, string> = {
-  female: 'en-US-JennyNeural',
-  male: 'en-US-GuyNeural',
+  female: 'en-US-AvaNeural',
   'he-female': 'en-US-AvaMultilingualNeural',
 };
 

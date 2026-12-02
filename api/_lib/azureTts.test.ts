@@ -9,8 +9,8 @@ describe('escapeXml', () => {
 
 describe('buildSsml', () => {
   it('uses the voice, the speed and a leading break', () => {
-    const ssml = buildSsml('Hi & bye', 'male', 'slow');
-    expect(ssml).toContain('<voice name="en-US-GuyNeural">');
+    const ssml = buildSsml('Hi & bye', 'female', 'slow');
+    expect(ssml).toContain('<voice name="en-US-AvaNeural">');
     expect(ssml).toContain('<break time="200ms"/>');
     expect(ssml).toContain('<prosody rate="-30%">Hi &amp; bye</prosody>');
   });
@@ -57,7 +57,7 @@ describe('buildSsml', () => {
 
   it('says sukkah the Israeli way, in English and inside Hebrew', () => {
     expect(buildSsml('Where is the Sukkah?', 'female', 'normal')).toContain('the <phoneme alphabet="ipa" ph="suːˈkɑː">Sukkah</phoneme>?');
-    expect(buildSsml('two sukkahs', 'male', 'slow')).toContain('<phoneme alphabet="ipa" ph="suːˈkɑːz">sukkahs</phoneme>');
+    expect(buildSsml('two sukkahs', 'female', 'slow')).toContain('<phoneme alphabet="ipa" ph="suːˈkɑːz">sukkahs</phoneme>');
     expect(buildSsml('המילה היא sukkah', 'he-female', 'normal')).toContain('ph="suːˈkɑː">sukkah</phoneme>');
     expect(hasEnglishLexiconWord('We sat in the Sukkah.')).toBe(true);
     expect(hasEnglishLexiconWord('Sukkot is a holiday.')).toBe(false);

@@ -9,19 +9,20 @@ export type TtsSpeed = 'normal' | 'slow';
 /** The language a phrase is read in; Hebrew has one voice whatever the English voice choice is. */
 export type TtsLang = 'en' | 'he';
 
-/** A rendered clip voice: the two English voices and the Hebrew voice (public/tts/v<N>/<voice>/). */
+/** A rendered clip voice: the English voice and the Hebrew voice (public/tts/v<N>/<voice>/). */
 export type ClipVoice = VoicePreference | 'he-female';
 
 export const HEBREW_VOICE = 'he-female' satisfies ClipVoice;
 
-export const TTS_VOICES: readonly ClipVoice[] = ['female', 'male', HEBREW_VOICE];
+export const TTS_VOICES: readonly ClipVoice[] = ['female', HEBREW_VOICE];
 
 /**
  * The version of the rendered English sound (voices and SSML in api/_lib/azureTts.ts). Clips and online
  * answers are cached forever, so bump this whenever the sound changes, then re-render: the new
  * clip folder and URLs make every cache fetch the new audio.
+ * 2: Azure en-US-AvaNeural at 48 kHz, mastered (owner's listening test "G", scripts/tts/englishSound.ts).
  */
-export const TTS_AUDIO_VERSION = 1;
+export const TTS_AUDIO_VERSION = 2;
 
 /**
  * The Hebrew voice's own sound version, so its clips can be re-rendered without the English ones.
@@ -356,7 +357,7 @@ export function getClipSpeed(text: string, speed: TtsSpeed): TtsSpeed {
 }
 
 export function isTtsVoice(value: unknown): value is ClipVoice {
-  return value === 'female' || value === 'male' || value === HEBREW_VOICE;
+  return value === 'female' || value === HEBREW_VOICE;
 }
 
 export function isTtsSpeed(value: unknown): value is TtsSpeed {

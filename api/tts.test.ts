@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleTtsRequest } from './tts';
 import { createRateLimiter } from './_lib/rateLimit';
-import { buildLiveTtsQuery } from '../src/services/tts/ttsText';
+import { TTS_AUDIO_VERSION, buildLiveTtsQuery } from '../src/services/tts/ttsText';
 
 // The sign-in check has its own tests below; the others run with it off
 const ENV = { AZURE_SPEECH_KEY: 'secret', AZURE_SPEECH_REGION: 'westeurope', TTS_AUTH: 'off' };
 const AUTH_ENV = { AZURE_SPEECH_KEY: 'secret', AZURE_SPEECH_REGION: 'westeurope' };
 const request = (query: string) => new Request(`https://app.test/api/tts?${query}`);
-const canonical = (text: string, voice: 'female' | 'male' | 'he-female' = 'female', speed: 'normal' | 'slow' = 'normal') =>
+const canonical = (text: string, voice: 'female' | 'he-female' = 'female', speed: 'normal' | 'slow' = 'normal') =>
   new Request(`https://app.test/api/tts${buildLiveTtsQuery(text, voice, speed)}`);
 
 describe('handleTtsRequest sign-in check', () => {
@@ -162,7 +162,8 @@ describe('handleTtsRequest', () => {
 
   it('accepts any percent-encoding of the canonical text (platforms rewrite it)', async () => {
     const fetchImpl = vi.fn(async () => new Response(new Uint8Array([1]), { status: 200 }));
-    for (const query of ['a=1&v=male&s=normal&t=Hi!%20there', 'a=1&v=male&s=normal&t=Hi%21%20there', 'a=1&v=male&s=normal&t=Hi!+there']) {
+    const head = `a=${TTS_AUDIO_VERSION}&v=female&s=normal`;
+    for (const query of [`${head}&t=Hi!%20there`, `${head}&t=Hi%21%20there`, `${head}&t=Hi!+there`]) {
       expect((await handleTtsRequest(request(query), ENV, fetchImpl as typeof fetch)).status).toBe(200);
     }
   });
@@ -175,7 +176,7 @@ describe('handleTtsRequest', () => {
 
   it('returns MP3 audio that no shared cache keeps, since the text may be something a learner typed', async () => {
     const fetchImpl = vi.fn(async () => new Response(new Uint8Array([9, 9]), { status: 200 }));
-    const response = await handleTtsRequest(canonical('hello', 'male', 'slow'), ENV, fetchImpl as typeof fetch);
+    const response = await handleTtsRequest(canonical('hello', 'female', 'slow'), ENV, fetchImpl as typeof fetch);
     expect(response.status).toBe(200);
     expect(response.headers.get('Content-Type')).toBe('audio/mpeg');
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
