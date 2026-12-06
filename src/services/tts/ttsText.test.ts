@@ -222,6 +222,11 @@ describe('splitHebrewOpener', () => {
     expect(splitHebrewOpener('מעולה! duck מתחיל באות D.')).toEqual({ opener: 'מעולה!', rest: 'duck מתחיל באות D.' });
   });
 
+  it('splits "לא בדיוק —" off a wrong-answer line, so the explanation is the clip it already has alone', () => {
+    const explanation = 'מילים מתחרזות מסתיימות באותו צליל: big ו-pig מסתיימות ב-ig.';
+    expect(splitHebrewOpener(`לא בדיוק — ${explanation}`)).toEqual({ opener: 'לא בדיוק —', rest: explanation });
+  });
+
   it('leaves other lines whole', () => {
     expect(splitHebrewOpener('מעולה!')).toBeNull();
     expect(splitHebrewOpener('אמרו מעולה! cat')).toBeNull();

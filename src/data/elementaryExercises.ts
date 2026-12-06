@@ -189,7 +189,7 @@ export function buildElementaryExercises(
     ruleOpts.push({
       textEn: seed.rule.wrong[1],
       isCorrect: false,
-      explanationHe: he`לא בדיוק. ${seed.rule.explainHe}`,
+      explanationHe: he`לא בדיוק — ${seed.rule.explainHe}`,
     });
   }
   const step4: MissionExerciseStep = {

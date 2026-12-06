@@ -71,7 +71,7 @@ export function buildChallengerSteps(ctx: TierContext): MissionExerciseStep[] {
       seed.rule.correct,
       he`כל הכבוד! ${seed.rule.explainHe}`,
       seed.rule.wrong,
-      (i) => (i === 0 ? he`כמעט! ${seed.rule.explainHe}` : he`לא בדיוק. ${seed.rule.explainHe}`)
+      (i) => (i === 0 ? he`כמעט! ${seed.rule.explainHe}` : he`לא בדיוק — ${seed.rule.explainHe}`)
     ),
   };
 

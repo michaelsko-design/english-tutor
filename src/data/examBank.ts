@@ -162,7 +162,7 @@ export function buildBankSteps(unitBank: ExamUnitBank, input: BankStepInput): Ex
       questionEn: item.questionEn,
       options: toOptions(item.correct, item.wrong, tier, {
         correct: he`כל הכבוד! ${item.explainHe}`,
-        wrong: he`לא בדיוק. ${item.explainHe}`,
+        wrong: he`לא בדיוק — ${item.explainHe}`,
       }),
     }));
   } else if (skill === 'sentences') {

@@ -56,7 +56,7 @@ function buildVocabularyStep(ctx: TierContext): MissionExerciseStep {
     hintHe: `💡 המילה מתחילה באות ${word.wordEn[0].toUpperCase()}.`,
     questionEn: 'Which English word is right?',
     cardTextHe: word.translationHe,
-    options: choiceOptions(word.wordEn, explainHe, others.slice(0, 3), () => he`לא בדיוק. נסי שוב!`),
+    options: choiceOptions(word.wordEn, explainHe, others.slice(0, 3), () => he`לא בדיוק — נסי שוב!`),
   };
 }
 
@@ -110,7 +110,7 @@ export function buildMasterSteps(ctx: TierContext): MissionExerciseStep[] {
       fix.correct,
       he`כל הכבוד! ${fix.explainHe}`,
       fix.wrong,
-      () => he`לא בדיוק. ${fix.explainHe}`
+      () => he`לא בדיוק — ${fix.explainHe}`
     ),
   };
 
