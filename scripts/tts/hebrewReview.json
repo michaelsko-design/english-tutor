@@ -2147,11 +2147,10 @@
     "markedAt": "2026-11-25T20:51:09.240Z"
   },
   "17waa37e815": {
-    "status": "regenerate",
-    "note": "שומעים six פעמיים בהתחלה",
-    "fp": "25488-b8b2961bfcf0b96e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:28.754Z"
+    "status": "good",
+    "fp": "18864-34eed1b5fa155c20",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:15.720Z"
   },
   "17wb7jcl0fc": {
     "status": "good",
@@ -2255,8 +2254,8 @@
   "18g9lteuazy": {
     "status": "regenerate",
     "fp": "7344-94ba2963a4f14e3c",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:02:16.446Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:44.014Z"
   },
   "18grv4628wg": {
     "status": "good",
@@ -2334,13 +2333,10 @@
     "markedAt": "2026-11-25T18:45:43.299Z"
   },
   "1926nwa9xth": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "8640-6d0e2cdb8a80058e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:37.972Z"
+    "status": "good",
+    "fp": "10368-f55877504a58afb0",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:16.692Z"
   },
   "193f83tmy7t": {
     "status": "good",
@@ -2381,14 +2377,10 @@
     "markedAt": "2026-11-27T21:00:56.528Z"
   },
   "19cllns9cs3": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "אחרי - לנקד",
-    "fp": "45648-f629a14b1219995a",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:03:23.131Z"
+    "status": "good",
+    "fp": "46800-6d46603d8e783d0b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:36.282Z"
   },
   "19d7dc1t0hq": {
     "status": "good",
@@ -3055,11 +3047,10 @@
     "markedAt": "2026-11-27T22:50:40.529Z"
   },
   "1dgqgi9ltyw": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "39692-c0c3b462fa032b38",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:25:13.904Z"
+    "status": "good",
+    "fp": "42768-e28121a13e899654",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:36:11.569Z"
   },
   "1dhmwman96": {
     "status": "regenerate",
@@ -3165,13 +3156,10 @@
     "markedAt": "2026-11-25T20:36:31.733Z"
   },
   "1dvztie23sx": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "20016-5cfe844f3a7ddafe",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:33.082Z"
+    "status": "good",
+    "fp": "18720-5067ec5b557a154b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:52.852Z"
   },
   "1dxm5tt7usw": {
     "status": "good",
@@ -3263,10 +3251,10 @@
     "markedAt": "2026-11-30T13:06:20.398Z"
   },
   "1egst8gdlv2": {
-    "status": "regenerate",
-    "fp": "12384-0d78cdefaf6458bf",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:31:35.487Z"
+    "status": "good",
+    "fp": "9792-a9cf151ef51970f7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:37:45.289Z"
   },
   "1emjsxzu7x0": {
     "status": "good",
@@ -3394,11 +3382,10 @@
     "markedAt": "2026-11-27T22:42:50.824Z"
   },
   "1f79z7chewt": {
-    "status": "regenerate",
-    "note": "שומעים three פעמיים בהתחלה",
-    "fp": "21456-adf5230d4e0e132a",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:08:45.100Z"
+    "status": "good",
+    "fp": "18432-ae2562434121b6df",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:57.324Z"
   },
   "1f8yqws0byr": {
     "status": "good",
@@ -3416,14 +3403,10 @@
     "at": "2026-11-05"
   },
   "1fb6xvft7xa": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ירח",
-    "fp": "19296-cb6c906cfc436fde",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:00:52.777Z"
+    "status": "good",
+    "fp": "23040-498a5f130ef68624",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:17.490Z"
   },
   "1fbchaenebm": {
     "status": "good",
@@ -3501,13 +3484,10 @@
     "markedAt": "2026-11-25T18:12:44.224Z"
   },
   "1fq4jr5prv9": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "40896-4d4d1db481b2bf6e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:22.063Z"
+    "status": "good",
+    "fp": "38880-15979fd0b5a5a641",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:09.013Z"
   },
   "1fri4iisqrl": {
     "status": "good",
@@ -3622,10 +3602,10 @@
     "markedAt": "2026-11-30T13:07:58.735Z"
   },
   "1gl3fbkelvv": {
-    "status": "regenerate",
-    "fp": "49340-1499a578641ed107",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:32:35.650Z"
+    "status": "good",
+    "fp": "49392-1015e825dcfd14b8",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:16.627Z"
   },
   "1glltc29dpz": {
     "status": "good",
@@ -4121,11 +4101,10 @@
     "at": "2026-11-06"
   },
   "1jmbsdm135d": {
-    "status": "regenerate",
-    "note": "שומעים five פעמיים בהתחלה",
-    "fp": "26496-b3816cbfcc4b51db",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:02.116Z"
+    "status": "good",
+    "fp": "18432-fa08f386ea42f8db",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:08.175Z"
   },
   "1jole8q13qz": {
     "status": "good",
@@ -4252,8 +4231,8 @@
       "wrong-gender"
     ],
     "fp": "12240-e3fe78a9ae3f750c",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:24:29.220Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:45.326Z"
   },
   "1kz6qzb5w2n": {
     "status": "good",
@@ -4273,14 +4252,10 @@
     "at": "2026-11-25"
   },
   "1l5cth00x8n": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ספרו. Sifru",
-    "fp": "35856-0187d123638e298e",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:01:57.664Z"
+    "status": "good",
+    "fp": "31680-61d65a34c7c21fcd",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:28.464Z"
   },
   "1l90w8gwut9": {
     "status": "good",
@@ -4510,13 +4485,10 @@
     "markedAt": "2026-11-27T22:19:53.285Z"
   },
   "1mobcctva97": {
-    "status": "regenerate",
-    "reasons": [
-      "too-slow"
-    ],
-    "fp": "11376-4cc8bd575c70b13b",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:32:16.449Z"
+    "status": "good",
+    "fp": "5760-ec19236b0850f337",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:03.269Z"
   },
   "1mpa7ndq8bc": {
     "status": "good",
@@ -4633,13 +4605,10 @@
     "markedAt": "2026-11-27T20:55:29.641Z"
   },
   "1nc40l8u8yu": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "19532-e114f85e2c0614d6",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:24:09.020Z"
+    "status": "good",
+    "fp": "24912-ed7d2ecfe2a3501d",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:34.683Z"
   },
   "1nc5u1g3uqd": {
     "status": "good",
@@ -4707,8 +4676,8 @@
     "status": "regenerate",
     "note": "Hebrew accent",
     "fp": "19676-974b3acec5af7f41",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:34:01.607Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:29.654Z"
   },
   "1nrzr8woqry": {
     "status": "good",
@@ -4994,11 +4963,10 @@
     "markedAt": "2026-11-27T22:17:37.436Z"
   },
   "1plukle52eg": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "24048-5e4bc3c57f14ce1b",
+    "status": "good",
+    "fp": "26064-0cd4c842c3c4c81e",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T05:57:53.667Z"
+    "markedAt": "2026-12-07T15:42:19.826Z"
   },
   "1pn7glrzf96": {
     "status": "good",
@@ -5018,8 +4986,8 @@
       "mispronounced"
     ],
     "fp": "16416-68e9a0bb1cc50afb",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:24:39.829Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:55.498Z"
   },
   "1psh3mw0nwm": {
     "status": "good",
@@ -5520,10 +5488,10 @@
     "markedAt": "2026-12-06T06:30:07.174Z"
   },
   "1swicwdssu": {
-    "status": "regenerate",
-    "fp": "9936-3bc9d6b539d67d89",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:39:27.636Z"
+    "status": "good",
+    "fp": "10080-6bf930c3e66a72fc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:10.298Z"
   },
   "1sx3ekiz7kn": {
     "status": "good",
@@ -5888,13 +5856,10 @@
     "markedAt": "2026-11-29T15:03:33.657Z"
   },
   "1vp7pfvyryb": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "22176-2ecce63258e33ecf",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:45.335Z"
+    "status": "good",
+    "fp": "23184-95c5f5702fc552e0",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:04.149Z"
   },
   "1vpz07sjlb1": {
     "status": "good",
@@ -5943,10 +5908,10 @@
     "at": "2026-11-06"
   },
   "1w3dgc965sx": {
-    "status": "regenerate",
-    "fp": "10224-0741930581e7b6fe",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:10:22.676Z"
+    "status": "good",
+    "fp": "12240-60efed8f9f03b9ca",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:36.181Z"
   },
   "1w52k9wdpk": {
     "status": "good",
@@ -6157,8 +6122,8 @@
   "1x2jsecblps": {
     "status": "regenerate",
     "fp": "51984-1163f50a75ff4443",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:40:34.999Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:02.283Z"
   },
   "1x2owiwr7bv": {
     "status": "good",
@@ -6338,14 +6303,10 @@
     "markedAt": "2026-11-25T18:34:15.882Z"
   },
   "1xsltvn2lut": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to מחבט",
-    "fp": "17280-4919ff2259ae21cc",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:06:00.252Z"
+    "status": "good",
+    "fp": "14544-354fb59e0c950643",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:56.270Z"
   },
   "1xtbvteln4v": {
     "status": "good",
@@ -6569,11 +6530,10 @@
     "at": "2026-11-05"
   },
   "1z3kbindmo3": {
-    "status": "regenerate",
-    "note": "שומעים eight פעמיים בהתחלה",
-    "fp": "20448-866ee933239c6a2f",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:44.857Z"
+    "status": "good",
+    "fp": "14544-3702550248b79452",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:27.944Z"
   },
   "1z4fplcwav9": {
     "status": "good",
@@ -6835,10 +6795,10 @@
     "at": "2026-11-05"
   },
   "20oi1jfjr2l": {
-    "status": "regenerate",
-    "fp": "7776-34de0f233ec21342",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:30:04.465Z"
+    "status": "good",
+    "fp": "5472-358b3272c5e6e5ba",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:36:33.592Z"
   },
   "20oofl6istw": {
     "status": "good",
@@ -7067,10 +7027,10 @@
     "markedAt": "2026-12-06T15:46:49.262Z"
   },
   "21yhghdp4ib": {
-    "status": "regenerate",
-    "fp": "13248-5a7a3aa4d495d749",
+    "status": "good",
+    "fp": "21312-6eb718488a7bc855",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T06:14:32.416Z"
+    "markedAt": "2026-12-07T15:42:58.944Z"
   },
   "21zeqw61dpx": {
     "status": "regenerate",
@@ -7160,10 +7120,10 @@
     "markedAt": "2026-11-27T21:02:03.392Z"
   },
   "22hcquk15bw": {
-    "status": "regenerate",
-    "fp": "15408-8f9e8606dccf6817",
+    "status": "good",
+    "fp": "13104-c90ea36e6534c910",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T05:57:33.107Z"
+    "markedAt": "2026-12-07T15:42:07.345Z"
   },
   "22igl5gqk4p": {
     "status": "good",
@@ -7200,14 +7160,10 @@
     "at": "2026-11-06"
   },
   "22se4xoaazv": {
-    "status": "regenerate",
-    "reasons": [
-      "noise"
-    ],
-    "note": "Cut a bit from the start",
-    "fp": "25724-ed360f380a100939",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:24:49.155Z"
+    "status": "good",
+    "fp": "24768-56c6802daa59ce57",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:40.675Z"
   },
   "22th8apcuc7": {
     "status": "good",
@@ -7546,10 +7502,10 @@
     "markedAt": "2026-12-06T15:27:08.903Z"
   },
   "25dtea3ekm9": {
-    "status": "regenerate",
-    "fp": "39168-19b7f314b1678b87",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:28:42.518Z"
+    "status": "good",
+    "fp": "34704-7d9f35f1f70276f3",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:28.048Z"
   },
   "25gyyj7zsec": {
     "status": "good",
@@ -7598,11 +7554,10 @@
     "markedAt": "2026-11-25T18:31:31.848Z"
   },
   "25rkonlg3zq": {
-    "status": "regenerate",
-    "note": "Hebrew accent on stars",
-    "fp": "20448-4e61e8f29a5e1e02",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:13:11.501Z"
+    "status": "good",
+    "fp": "18576-64ba361be42d812a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:56.566Z"
   },
   "25sghevs4b1": {
     "status": "good",
@@ -8064,8 +8019,8 @@
     "status": "regenerate",
     "note": "Hebrew accent",
     "fp": "44208-93eb56e2578cdf26",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:45:12.542Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:26.768Z"
   },
   "28i65xg5p7": {
     "status": "good",
@@ -8134,14 +8089,10 @@
     "markedAt": "2026-11-27T20:55:47.229Z"
   },
   "28w2cb7c9ga": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to מחבט",
-    "fp": "14832-6865a84da5db3da0",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:05:42.485Z"
+    "status": "good",
+    "fp": "15120-4a7733d8270dfe4a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:47.661Z"
   },
   "28ygwzk7d6f": {
     "status": "good",
@@ -8275,13 +8226,10 @@
     "at": "2026-11-25"
   },
   "29n84bfunoc": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "14544-f66caca8f0e53118",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:46:16.154Z"
+    "status": "good",
+    "fp": "13248-88dc1e4fa38de3cc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:34.599Z"
   },
   "29nbzfo0n23": {
     "status": "good",
@@ -8494,13 +8442,10 @@
     "markedAt": "2026-11-25T20:49:33.313Z"
   },
   "2arummgjvtb": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "19728-a8739d4d5dcd0b6a",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:12:34.234Z"
+    "status": "good",
+    "fp": "17856-7ae90575e3301e70",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:06.800Z"
   },
   "2aspaa46m9h": {
     "status": "good",
@@ -8761,8 +8706,8 @@
   "2cfam3fu0tc": {
     "status": "regenerate",
     "fp": "8208-4b35034885e4db93",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:40:18.144Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:39.009Z"
   },
   "2cg9gyrrib0": {
     "status": "good",
@@ -9012,10 +8957,10 @@
     "at": "2026-10-31"
   },
   "2dt06v8yw9g": {
-    "status": "regenerate",
-    "fp": "7776-6257d0cd263ea528",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:31:40.182Z"
+    "status": "good",
+    "fp": "5760-2f8af02cd6d22469",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:37:54.373Z"
   },
   "2dukxmb5qqh": {
     "status": "good",
@@ -9266,14 +9211,10 @@
     "markedAt": "2026-12-06T15:46:07.215Z"
   },
   "2ffoezpohbe": {
-    "status": "regenerate",
-    "reasons": [
-      "bad-wording"
-    ],
-    "note": "Put niqqud on המחבט",
-    "fp": "15264-5700b13278d7275a",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:22:39.082Z"
+    "status": "good",
+    "fp": "11520-2673531a0e4c5cfe",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:23.592Z"
   },
   "2fi7ostnrnl": {
     "status": "good",
@@ -9547,10 +9488,10 @@
     "markedAt": "2026-11-25T18:22:02.271Z"
   },
   "39qw7qxk44": {
-    "status": "regenerate",
-    "fp": "7920-9e3700e716f5e78b",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:44:28.006Z"
+    "status": "good",
+    "fp": "12960-dc9dad7f5130cd84",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:11.960Z"
   },
   "3am9lefkw6": {
     "status": "good",
@@ -9587,11 +9528,10 @@
     "markedAt": "2026-11-27T21:17:08.432Z"
   },
   "3i0q0rbm1p": {
-    "status": "regenerate",
-    "note": "A strange sound right at the beginning, you can cut it",
-    "fp": "18668-680f2607d4c35626",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:16:10.394Z"
+    "status": "good",
+    "fp": "14256-0ecade4fe90a4090",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:05.970Z"
   },
   "3iffw1auj": {
     "status": "good",
@@ -9770,11 +9710,10 @@
     "markedAt": "2026-11-29T15:02:43.430Z"
   },
   "4hyo0otc44": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "21456-b5d9ca117dbde408",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:25:42.175Z"
+    "status": "good",
+    "fp": "17136-47d99a6f012d477e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:52.051Z"
   },
   "4ieftbohxk": {
     "status": "good",
@@ -10476,11 +10415,10 @@
     "markedAt": "2026-12-06T15:37:01.958Z"
   },
   "8yxncvz2ff": {
-    "status": "regenerate",
-    "note": "שמונה צריך להיות בנקבה כי ציפורים זה נקבה",
-    "fp": "18576-c612884d5ece6875",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:10:54.733Z"
+    "status": "good",
+    "fp": "19296-f39adf6bd4adabfc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:46.191Z"
   },
   "90da8iflje": {
     "status": "good",
@@ -10525,13 +10463,10 @@
     "markedAt": "2026-11-27T22:46:40.881Z"
   },
   "962foin47g": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "52940-7156961d077134f0",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:30:28.211Z"
+    "status": "good",
+    "fp": "58608-c86716d7a3d973bb",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:56.948Z"
   },
   "9695tasjof": {
     "status": "good",
@@ -11239,8 +11174,8 @@
       "mispronounced"
     ],
     "fp": "26876-2e43ff5d02d3cfaf",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:25:30.021Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:36:27.682Z"
   },
   "e0wtygd4zy": {
     "status": "good",
@@ -11596,14 +11531,10 @@
     "at": "2026-11-05"
   },
   "g22us193ri": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ספרו. Sifru",
-    "fp": "26064-e123baf979eec48a",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:02:18.028Z"
+    "status": "good",
+    "fp": "28800-018761c7a95ebe1f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:39.149Z"
   },
   "g35ec7typs": {
     "status": "good",
@@ -11812,10 +11743,10 @@
     "markedAt": "2026-11-25T18:28:07.202Z"
   },
   "heugyarzwr": {
-    "status": "regenerate",
-    "fp": "8064-b00e276e2d428b44",
+    "status": "good",
+    "fp": "6192-08d5667055186f56",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T06:13:13.114Z"
+    "markedAt": "2026-12-07T15:42:48.234Z"
   },
   "hfl7z1qcvc": {
     "status": "good",
@@ -12035,8 +11966,8 @@
   "ir5qlhja3h": {
     "status": "regenerate",
     "fp": "9648-4ea0fbc7170b7502",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:02:09.409Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:16.465Z"
   },
   "irmgzv7gq5": {
     "status": "good",
@@ -12138,13 +12069,10 @@
     "markedAt": "2026-11-25T18:36:49.443Z"
   },
   "jch56gpzg6": {
-    "status": "regenerate",
-    "reasons": [
-      "too-slow"
-    ],
-    "fp": "12528-755b4b01503299d0",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:13:33.760Z"
+    "status": "good",
+    "fp": "6480-3de631f81cf4d196",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:13.819Z"
   },
   "jd9e0c0wzk": {
     "status": "good",
@@ -12248,13 +12176,10 @@
     "at": "2026-11-05"
   },
   "k0epbhij1d": {
-    "status": "regenerate",
-    "reasons": [
-      "noise"
-    ],
-    "fp": "41328-08f9ff372b3ee419",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:28:03.781Z"
+    "status": "good",
+    "fp": "37584-ed35f5497d418f51",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:09.739Z"
   },
   "k1dag1zno2": {
     "status": "good",
@@ -12545,10 +12470,10 @@
     "markedAt": "2026-11-30T12:58:08.219Z"
   },
   "ly8yk6n2mx": {
-    "status": "regenerate",
+    "status": "good",
     "fp": "15408-210e711cc55e96ea",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:49:13.257Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:59.031Z"
   },
   "lz42epa7ex": {
     "status": "good",
@@ -12582,12 +12507,12 @@
   "m2liswrt9x": {
     "status": "regenerate",
     "reasons": [
-      "bad-wording"
+      "mispronounced"
     ],
     "note": "צ' is pronounced as chin here, it has no name in hebrew so it has to pronounce the sound it makes",
     "fp": "65088-d63ac711a77e737c",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T05:58:47.461Z"
+    "markedAt": "2026-12-07T15:42:40.117Z"
   },
   "m3gfcjrc3g": {
     "status": "good",
@@ -13538,13 +13463,10 @@
     "markedAt": "2026-11-25T18:26:12.685Z"
   },
   "ryppez7ty8": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "30332-476de4406bef0f79",
+    "status": "good",
+    "fp": "32400-f9b9cfad44220b28",
     "at": "2026-12-07",
-    "markedAt": "2026-12-07T06:19:10.974Z"
+    "markedAt": "2026-12-07T15:40:28.310Z"
   },
   "rzhv3q646u": {
     "status": "good",
@@ -13698,10 +13620,10 @@
     "markedAt": "2026-12-06T06:22:45.196Z"
   },
   "tac7uwiq7s": {
-    "status": "regenerate",
-    "fp": "26784-a83cda8c635b8449",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:08:17.208Z"
+    "status": "good",
+    "fp": "18576-d89bc00d5b81caca",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:47.714Z"
   },
   "tcrc1upttt": {
     "status": "good",
@@ -13935,8 +13857,8 @@
       "wrong-gender"
     ],
     "fp": "27648-e3fd18e924a3a328",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:10.456Z"
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:29:53.794Z"
   },
   "us1g2xi3vn": {
     "status": "good",
@@ -14411,11 +14333,10 @@
     "markedAt": "2026-11-25T20:49:50.539Z"
   },
   "y80m0cqjou": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "17136-b1982ea69ef197ae",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T05:55:29.406Z"
+    "status": "good",
+    "fp": "16416-6e4710c74559a417",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:05.838Z"
   },
   "y8la0leo9h": {
     "status": "good",
@@ -14496,13 +14417,10 @@
     "at": "2026-11-05"
   },
   "ydvzav4gnx": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "9936-369732340b9bd669",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:07:09.790Z"
+    "status": "good",
+    "fp": "6192-9c56d0835ad13535",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:51.896Z"
   },
   "yfk0ubpp3i": {
     "status": "good",
@@ -14617,14 +14535,10 @@
     "at": "2026-11-05"
   },
   "yx7fscm4bc": {
-    "status": "regenerate",
-    "reasons": [
-      "bad-wording"
-    ],
-    "note": "שש נשמע פעמיים",
-    "fp": "20304-71da36e41285f606",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T15:46:34.643Z"
+    "status": "good",
+    "fp": "13824-56751c9707c6b3ae",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:45.495Z"
   },
   "yxg5zm7ogs": {
     "status": "good",
@@ -14795,10 +14709,10 @@
     "at": "2026-11-05"
   },
   "zucwa874i": {
-    "status": "regenerate",
-    "fp": "19008-50338df1535ee0b3",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:56.147Z"
+    "status": "good",
+    "fp": "20448-218b656c143720af",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:15.103Z"
   },
   "zx77laemeg": {
     "status": "good",
