@@ -17,7 +17,7 @@ export const grade2Curriculum = buildElementaryGrade('grade-2', [
         icon: '⚽',
         titleEn: 'My Favorite Big Ball',
         titleHe: 'הכדור הגדול האהוב עליי',
-        storyHookHe: 'הגענו לחנות הצעצועים! בואו נקרא מילים קצרות (CVC) כמו big, red, bag ונבחר צעצוע.',
+        storyHookHe: 'הגענו לחנות הצעצועים! בואו נקרא מילים קצרות כמו big, red, bag ונבחר צעצוע.',
         grammarTopic: 'CVC Short Vowels & "I have"',
         skills: ['CVC Words', 'I have', 'Phonics Reading'],
         sentenceEn: 'I have a big red ball in my bag.',

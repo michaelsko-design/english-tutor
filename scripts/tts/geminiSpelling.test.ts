@@ -67,7 +67,38 @@ describe('toGeminiText', () => {
     expect(toGeminiText('עז')).toBe('עֵז');
   });
 
+  it('says the words from the 2026-12-07 review in niqqud', () => {
+    expect(toGeminiText('להתראות, שמש! שלום, ירח!')).toBe('להתראות, שמש! שלום, יָרֵחַ!');
+    expect(toGeminiText('שימו את המחבט בקופסה.')).toBe('שימו את הַמַּחְבֵּט בקופסה.');
+    expect(toGeminiText('[to:girl] אני רואה חתול ומחבט.')).toBe('אני רוֹאָה חתול וּמַחְבֵּט.');
+    expect(toGeminiText('את שאר המילים קוראים אות אחרי אות.')).toBe('את שאר המילים קוראים אות אַחֲרֵי אות.');
+  });
+
+  it('says ספרו as "count" only before בקול (elsewhere it is "tell")', () => {
+    expect(toGeminiText('ספרו בקול עד ten. איזה מספר אומרים רגע לפני?')).toBe('סִפְרוּ בקול עד ten. איזה מספר אומרים רגע לפני?');
+    expect(toGeminiText('ספרו על הטיול הכי טוב.')).toBe('ספרו על הטיול הכי טוב.');
+  });
+
+  it('counts birds in the feminine form', () => {
+    expect(toGeminiText('אני סופר שמונה ציפורים קטנות.')).toBe('אני סופר שְׁמוֹנֶה ציפורים קטנות.');
+  });
+
+  it('drops a numeral after the number it repeats ("six זה שש 6" read שש twice)', () => {
+    expect(toGeminiText('six זה שש 6')).toBe('six זה שש.');
+    expect(toGeminiText('התשובה נמצאת במשפט מספר 4 בסיפור.')).toBe('התשובה נמצאת במשפט מספר 4 בסיפור.');
+  });
+
+  it('asks "רוצה…?" in the listener\'s form', () => {
+    expect(toGeminiText('[to:girl] רוצה שאזכיר לך מחר?')).toBe('רוֹצָה שאזכיר לָךְ מחר?');
+    expect(toGeminiText('[to:boy] רוצה שאזכיר לך מחר?')).toBe('רוֹצֶה שאזכיר לְךָ מחר?');
+  });
+
+  it('says צ׳ by its sound, not its name', () => {
+    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו צְ׳ ו-th כמו ת׳ רכה.');
+  });
+
   it('says מפה as "mapa" (a map), not "mipo"', () => {
+    expect(toGeminiText('חדש! יחידה חדשה נוספה למפה שלך.')).toBe('חדש! יחידה חדשה נוספה לַמַּפָּה שלך.');
     expect(toGeminiText('מפה')).toBe('מַפָּה');
     expect(toGeminiText('מפה עתיקה של העיר.')).toBe('מַפָּה עתיקה של העיר.');
   });
