@@ -67,6 +67,11 @@ describe('toGeminiText', () => {
     expect(toGeminiText('עז')).toBe('עֵז');
   });
 
+  it('says מפה as "mapa" (a map), not "mipo"', () => {
+    expect(toGeminiText('מפה')).toBe('מַפָּה');
+    expect(toGeminiText('מפה עתיקה של העיר.')).toBe('מַפָּה עתיקה של העיר.');
+  });
+
   it('says the lone word "ו" as "ve", but keeps ו inside a line', () => {
     expect(toGeminiText('ו')).toBe('ve');
     expect(toGeminiText('Hello ו-Goodbye')).toBe('Hello ו-Goodbye.');

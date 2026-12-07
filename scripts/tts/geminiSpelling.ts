@@ -101,6 +101,8 @@ export const GEMINI_SPELLINGS: Readonly<Record<string, string>> = {
   צדף: 'צֶדֶף',
   פה: 'פֶּה',
   אמור: 'אֱמוֹר',
+  // Map, said "mipo" (from here) in the 2026-12-07 review; every מפה in the app is a map
+  מפה: 'מַפָּה',
 };
 
 /**
