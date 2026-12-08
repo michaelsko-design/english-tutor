@@ -118,7 +118,8 @@ export const GEMINI_SPELLINGS: Readonly<Record<string, string>> = {
 const PHRASE_SPELLINGS: readonly (readonly [string, string])[] = [
   ['ספרו בקול', 'סִפְרוּ בקול'],
   ['שמונה ציפורים', 'שְׁמוֹנֶה ציפורים'],
-  ['כמו צ׳', 'כמו צְ׳'],
+  // צְ׳ alone was still said by a name (2026-12-07 compare): the sound in a word it knows
+  ['כמו צ׳', 'כמו בְּצִ׳יפְּס'],
 ];
 
 const spellPhrases = (text: string): string => PHRASE_SPELLINGS.reduce((line, [phrase, spelled]) => line.split(phrase).join(spelled), text);

@@ -94,7 +94,7 @@ describe('toGeminiText', () => {
   });
 
   it('says צ׳ by its sound, not its name', () => {
-    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו צְ׳ ו-th כמו ת׳ רכה.');
+    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו בְּצִ׳יפְּס ו-th כמו ת׳ רכה.');
   });
 
   it('says מפה as "mapa" (a map), not "mipo"', () => {
