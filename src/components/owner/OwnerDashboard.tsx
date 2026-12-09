@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { User, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import { User, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { Crown, RefreshCw, LogOut, TrendingUp } from 'lucide-react';
 import { auth, googleProvider } from '../../services/firebase';
 import { fetchOwnerStats, type OwnerCohort, type OwnerStats } from '../../services/ownerStatsService';
@@ -15,6 +15,11 @@ import { OverviewPanel } from './cards/OverviewPanel';
 import { ReminderEngineCard } from './cards/ReminderEngineCard';
 import { GradeDistributionCard } from './cards/GradeDistributionCard';
 import { ParentEcosystemCard } from './cards/ParentEcosystemCard';
+
+/** Running as the installed app (home-screen icon), not in a browser tab */
+const isStandalone = (): boolean =>
+  window.matchMedia?.('(display-mode: standalone)').matches === true ||
+  (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 type Load =
   | { status: 'idle' }
@@ -177,10 +182,23 @@ export const OwnerDashboard: React.FC = () => {
     if (isGoogleUser) void refresh();
   }, [isGoogleUser, refresh]);
 
+  // Coming back from a redirect sign-in (the installed app): show a failure instead of a silent sign-in screen
+  useEffect(() => {
+    if (!auth) return;
+    getRedirectResult(auth).catch(() => setSignInError('Google sign-in failed.'));
+  }, []);
+
   const handleSignIn = async () => {
     if (!auth || !googleProvider) return;
     setSignInError(null);
     try {
+      // The installed owner app (/owner/, standalone) opens a popup in a separate browser context on
+      // phones, so the Google handler finds no sign-in state ("missing initial state"). Redirect keeps
+      // it in the app's own window; the handler is on our origin (/__/auth proxy).
+      if (isStandalone()) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
       const code = (error as { code?: string })?.code || '';
