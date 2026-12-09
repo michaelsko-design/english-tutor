@@ -50,6 +50,19 @@ function endBeforeLoneWord(run: string): number {
   return run.length;
 }
 
+/**
+ * A word after a Hebrew prefix ("ב-ship") is one example, even when a comma joins it to the next word
+ * ("ב-ship, ch כמו ב-chip"): joined, the two would show left to right, "ch" first for a Hebrew reader.
+ */
+const AFTER_HEBREW_PREFIX = /[א-ת]-$/;
+const TWO_WORDS_BY_COMMA = /^[^\s,]+(?=,\s+[^\s,]+$)/;
+
+function endAfterPrefixedWord(text: string, start: number, end: number): number {
+  if (!AFTER_HEBREW_PREFIX.test(text.slice(Math.max(0, start - 2), start))) return end;
+  const word = TWO_WORDS_BY_COMMA.exec(text.slice(start, end));
+  return word ? start + word[0].length : end;
+}
+
 /** The index of the first ")" with no "(" before it, or -1. */
 function findUnopenedClose(run: string): number {
   let depth = 0;
@@ -63,7 +76,7 @@ function findUnopenedClose(run: string): number {
 /** Where an English run starts and ends once the punctuation at its edges is settled. */
 function settleRun(text: string, start: number, end: number, minStart: number): [number, number] {
   let s = start;
-  let e = start + endBeforeLoneWord(text.slice(start, end));
+  let e = endAfterPrefixedWord(text, start, start + endBeforeLoneWord(text.slice(start, end)));
   if (e === end) e += text.slice(end).match(TRAILING_ELLIPSIS)?.[0].length ?? 0;
   // An English sentence ("What do you drink?") keeps its mark; a word asked about in Hebrew
   // ("מה בא אחרי has ever?", "ו-mustn’t? אסור!") leaves it to the Hebrew question

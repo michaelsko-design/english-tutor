@@ -122,6 +122,12 @@ describe('isolateEnglishRuns', () => {
     );
   });
 
+  it('keeps one-word examples after a Hebrew prefix apart, though a comma joins them', () => {
+    expect(isolateEnglishRuns('sh כמו ב-ship, ch כמו ב-chip ו-th כמו ב-bath, עם הלשון.')).toBe(
+      `${ltr('sh')} כמו ב-${ltr('ship')}, ${ltr('ch')} כמו ב-${ltr('chip')} ו-${ltr('th')} כמו ב-${ltr('bath')}, עם הלשון.`
+    );
+  });
+
   it('keeps one-word examples written with full stops apart', () => {
     expect(isolateEnglishRuns('A כמו apple. B כמו ball. C כמו cat.')).toBe(
       `${ltr('A')} כמו ${ltr('apple')}. ${ltr('B')} כמו ${ltr('ball')}. ${ltr('C')} כמו ${ltr('cat')}.`
