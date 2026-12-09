@@ -53,6 +53,10 @@ export interface OwnerStats {
   conversion?: ConversionStats;
   /** Test accounts on the owner's list, left out of every number above */
   excludedTestUsers: number;
+  /** Which learners the numbers cover: everyone, or only accounts created on or after the launch day */
+  cohort?: OwnerCohort;
+  /** In the launch view: accounts created before the launch day (the early testers), left out */
+  excludedPreLaunch?: number;
   /** Open Grow tasks the owner does by hand (`gatewayTasks.ts`); absent from older answers */
   gatewayTasks?: GatewayTask[];
 }
@@ -290,6 +294,26 @@ export function computeOwnerStats({
     reminders: computeReminderStats(reminderSends, missionDays, reminderSubscribers, dailyStart, todayStr),
     excludedTestUsers,
   };
+}
+
+/** The dashboard's two views: every real learner, or only those who joined on or after the launch day */
+export type OwnerCohort = 'all' | 'launch';
+
+/**
+ * The uids whose account was created before `launchDay` (an Israel calendar day, YYYY-MM-DD).
+ * An account with no known creation time is kept (not listed), so a failed lookup never hides a new user.
+ */
+export function preLaunchUids(
+  uids: readonly string[],
+  createdMsByUid: ReadonlyMap<string, number>,
+  launchDay: string
+): Set<string> {
+  const before = new Set<string>();
+  for (const uid of uids) {
+    const createdMs = createdMsByUid.get(uid);
+    if (typeof createdMs === 'number' && israelDateStr(new Date(createdMs)) < launchDay) before.add(uid);
+  }
+  return before;
 }
 
 /**

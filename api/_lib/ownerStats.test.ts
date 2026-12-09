@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeOwnerStats, proChildUidsFrom, withoutTestUsers, type LearnerRow } from './ownerStats';
+import { computeOwnerStats, preLaunchUids, proChildUidsFrom, withoutTestUsers, type LearnerRow } from './ownerStats';
 
 const NOW = new Date('2026-10-29T10:00:00Z');
 const TODAY = '2026-10-29';
@@ -156,5 +156,22 @@ describe('computeOwnerStats excluded test users', () => {
     });
     expect(result.excludedTestUsers).toBe(3);
     expect(stats([]).excludedTestUsers).toBe(0);
+  });
+});
+
+describe('preLaunchUids', () => {
+  const created = new Map([
+    ['early', Date.UTC(2026, 10, 1)],
+    ['lastEvening', Date.UTC(2026, 11, 8, 21, 59)], // 23:59 on 8 Dec in Israel
+    ['launchNight', Date.UTC(2026, 11, 8, 22, 0)], // 00:00 on 9 Dec in Israel
+    ['later', Date.UTC(2026, 11, 20)],
+  ]);
+
+  it('lists accounts created before the launch day in Israel', () => {
+    expect([...preLaunchUids(['early', 'lastEvening', 'launchNight', 'later'], created, '2026-12-09')]).toEqual(['early', 'lastEvening']);
+  });
+
+  it('keeps an account whose creation time is unknown', () => {
+    expect(preLaunchUids(['unknown'], created, '2026-12-09').size).toBe(0);
   });
 });

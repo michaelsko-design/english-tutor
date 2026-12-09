@@ -25,7 +25,7 @@ vi.mock('firebase/auth', () => ({
 
 const mockFetchOwnerStats = vi.fn();
 vi.mock('../../services/ownerStatsService', () => ({
-  fetchOwnerStats: () => mockFetchOwnerStats(),
+  fetchOwnerStats: (...args: unknown[]) => mockFetchOwnerStats(...args),
 }));
 
 vi.mock('../../services/ownerTestUsersService', () => ({
@@ -130,6 +130,7 @@ beforeEach(() => {
   firebaseMock.signInWithPopup.mockReset();
   firebaseMock.signOut.mockReset();
   mockFetchOwnerStats.mockReset();
+  window.localStorage.removeItem('english_tutor_owner_cohort');
   window.history.replaceState(null, '', window.location.pathname);
 });
 
@@ -272,5 +273,25 @@ describe('OwnerDashboard', () => {
     firebaseMock.listener?.(mockGoogleUser);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('This account is not the owner.');
+  });
+
+  it('shows only launch sign-ups by default and switches to all users (remembered)', async () => {
+    await renderReady();
+    expect(mockFetchOwnerStats).toHaveBeenLastCalledWith('launch');
+    const launchButton = screen.getByRole('button', { name: /Since launch/ });
+    expect(launchButton).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'All users' }));
+
+    await waitFor(() => expect(mockFetchOwnerStats).toHaveBeenLastCalledWith('all'));
+    expect(screen.getByRole('button', { name: 'All users' })).toHaveAttribute('aria-pressed', 'true');
+    expect(window.localStorage.getItem('english_tutor_owner_cohort')).toBe('all');
+  });
+
+  it('says how many accounts from before launch are hidden', async () => {
+    mockFetchOwnerStats.mockResolvedValue({ ok: true, stats: { ...mockStats, cohort: 'launch', excludedPreLaunch: 11 } });
+    render(<OwnerDashboard />);
+    firebaseMock.listener?.(mockGoogleUser);
+    expect(await screen.findByText(/11 accounts from before launch hidden/)).toBeInTheDocument();
   });
 });

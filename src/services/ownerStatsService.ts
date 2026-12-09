@@ -1,8 +1,8 @@
 import { auth, getAppCheckToken } from './firebase';
 import { APP_CHECK_HEADER, TTS_TOKEN_HEADER } from './tts/ttsText';
-import type { OwnerStats } from '../../api/_lib/ownerStats';
+import type { OwnerCohort, OwnerStats } from '../../api/_lib/ownerStats';
 
-export type { OwnerStats };
+export type { OwnerCohort, OwnerStats };
 
 const OWNER_STATS_URL = '/api/owner-stats';
 
@@ -24,12 +24,13 @@ export async function ownerAuthHeaders(): Promise<Record<string, string> | null>
   return { [TTS_TOKEN_HEADER]: idToken, ...(appCheckToken ? { [APP_CHECK_HEADER]: appCheckToken } : {}) };
 }
 
-/** The owner's numbers; the server only answers the owner's Google account. */
-export async function fetchOwnerStats(): Promise<OwnerStatsResult> {
+/** The owner's numbers; the server only answers the owner's Google account. `launch`: only accounts from the launch day on. */
+export async function fetchOwnerStats(cohort: OwnerCohort = 'all'): Promise<OwnerStatsResult> {
   try {
     const headers = await ownerAuthHeaders();
     if (!headers) return { ok: false, message: ERROR_BY_STATUS[401] };
-    const response = await fetch(OWNER_STATS_URL, { headers });
+    const url = cohort === 'launch' ? `${OWNER_STATS_URL}?cohort=launch` : OWNER_STATS_URL;
+    const response = await fetch(url, { headers });
     if (!response.ok) return { ok: false, message: ERROR_BY_STATUS[response.status] ?? 'Could not load the stats.' };
     return { ok: true, stats: (await response.json()) as OwnerStats };
   } catch {

@@ -89,6 +89,39 @@ describe('handleOwnerStatsRequest', () => {
     expect(withoutList.reminders).toMatchObject({ subscribers: 2, sent: 2 });
   });
 
+  it('in the launch view, leaves out accounts created before the launch day everywhere', async () => {
+    const { deps, fake } = setup();
+    fake.seed('learners', 'newkid', { gradeId: 'grade-1', isOnboarded: true });
+    fake.seed('parentLinks', 'dad1_newkid', { parentUid: 'dad1', childUid: 'newkid' });
+    fake.seed('funnelDaily', '2026-12-08', { gate_view: 5 });
+    fake.seed('funnelDaily', '2026-12-09', { gate_view: 4 });
+    const created = new Map([
+      ['kid1', Date.UTC(2026, 9, 20)],
+      // 9 Dec 00:30 in Israel is still 8 Dec in UTC: the Israel day decides
+      ['newkid', Date.UTC(2026, 11, 8, 22, 30)],
+    ]);
+    const launchDeps = {
+      ...deps,
+      nowMs: () => Date.UTC(2026, 11, 10, 10),
+      lookupAccounts: vi.fn(async () => ({ anonymousUids: new Set(['guest1']), createdMsByUid: created })),
+    };
+    const launchCall = new Request('https://app.test/api/owner-stats?cohort=launch', { headers: { 'X-Firebase-Token': idToken('owner1') } });
+
+    const launch = await (await handleOwnerStatsRequest(launchCall, ENV, launchDeps)).json();
+    expect(launch.cohort).toBe('launch');
+    expect(launch.excludedPreLaunch).toBe(1);
+    expect(launch.excludedTestUsers).toBe(2);
+    expect(launch.totals).toMatchObject({ registered: 1, pro: 0 });
+    expect(launch.byGrade.map((g: { gradeId: string }) => g.gradeId)).toEqual(['grade-1']);
+    expect(launch.parents.links).toBe(1);
+    expect(launch.reminders).toMatchObject({ subscribers: 0, sent: 0 });
+
+    const all = await (await handleOwnerStatsRequest(call('owner1'), ENV, launchDeps)).json();
+    expect(all.cohort).toBe('all');
+    expect(all.excludedPreLaunch).toBe(0);
+    expect(all.totals).toMatchObject({ registered: 2, pro: 1 });
+  });
+
   it('lists the open Grow tasks, and lets the owner mark one done', async () => {
     const { deps, fake } = setup();
     fake.seed('gatewayTasks', 'sub1_cancel', { kind: 'cancel', subscriptionId: 'sub1', dueAt: NOW + 5000, payerPhone: '0501234567', createdAt: 1, doneAt: 0 });

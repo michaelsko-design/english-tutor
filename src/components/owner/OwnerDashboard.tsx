@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { User, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import { Crown, RefreshCw, LogOut, TrendingUp } from 'lucide-react';
 import { auth, googleProvider } from '../../services/firebase';
-import { fetchOwnerStats, type OwnerStats } from '../../services/ownerStatsService';
+import { fetchOwnerStats, type OwnerCohort, type OwnerStats } from '../../services/ownerStatsService';
+import { CohortSwitch, readSavedCohort, saveCohort } from './CohortSwitch';
 import { TestAccountsCard } from './TestAccountsCard';
 import { EarlyTestersCard } from './EarlyTestersCard';
 import { UsageCard } from './UsageCard';
@@ -105,7 +106,8 @@ const StatsView: React.FC<{ stats: OwnerStats; tab: TabId; onTestUsersChanged: (
         <span>Updated: {new Date(stats.generatedAt).toLocaleString('en-GB')}</span>
         <span>
           Telemetry covers the rolling 12-week profile activity log. Aggregates only
-          {stats.excludedTestUsers > 0 && ` · ${stats.excludedTestUsers} test ${stats.excludedTestUsers === 1 ? 'account' : 'accounts'} excluded`}.
+          {stats.excludedTestUsers > 0 && ` · ${stats.excludedTestUsers} test ${stats.excludedTestUsers === 1 ? 'account' : 'accounts'} excluded`}
+          {!!stats.excludedPreLaunch && ` · ${stats.excludedPreLaunch} ${stats.excludedPreLaunch === 1 ? 'account' : 'accounts'} from before launch hidden`}.
         </span>
       </div>
     </div>
@@ -122,6 +124,7 @@ export const OwnerDashboard: React.FC = () => {
   const [signInError, setSignInError] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [tab, setTab] = useState<TabId>(() => tabFromHash(window.location.hash));
+  const [cohort, setCohort] = useState<OwnerCohort>(readSavedCohort);
 
   useEffect(() => {
     if (!auth) {
@@ -146,7 +149,7 @@ export const OwnerDashboard: React.FC = () => {
   const refresh = useCallback(async () => {
     setIsRefreshing(true);
     setLoad((prev) => (prev.status === 'ready' ? prev : { status: 'loading' }));
-    const result = await fetchOwnerStats();
+    const result = await fetchOwnerStats(cohort);
     setLoad((prev) =>
       result.ok
         ? { status: 'ready', stats: result.stats }
@@ -155,12 +158,17 @@ export const OwnerDashboard: React.FC = () => {
           : { status: 'error', message: result.message },
     );
     setIsRefreshing(false);
-  }, []);
+  }, [cohort]);
 
   // After the test-account list changed: reload the numbers in place (no spinner, so the list card keeps its state)
   const reloadQuietly = useCallback(async () => {
-    const result = await fetchOwnerStats();
+    const result = await fetchOwnerStats(cohort);
     if (result.ok) setLoad({ status: 'ready', stats: result.stats });
+  }, [cohort]);
+
+  const handleCohortChange = useCallback((next: OwnerCohort) => {
+    saveCohort(next);
+    setCohort(next);
   }, []);
 
   const isGoogleUser = !!user && !user.isAnonymous && user.providerData.some((p) => p.providerId === 'google.com');
@@ -246,7 +254,14 @@ export const OwnerDashboard: React.FC = () => {
             )}
           </div>
 
-          {isGoogleUser && load.status === 'ready' && <OwnerTabs tabs={TABS} active={tab} onChange={handleTabChange} />}
+          {isGoogleUser && load.status === 'ready' && (
+            <>
+              <div className="pb-2">
+                <CohortSwitch cohort={cohort} onChange={handleCohortChange} disabled={isRefreshing} />
+              </div>
+              <OwnerTabs tabs={TABS} active={tab} onChange={handleTabChange} />
+            </>
+          )}
         </div>
       </header>
 
