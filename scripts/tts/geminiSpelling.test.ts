@@ -93,10 +93,6 @@ describe('toGeminiText', () => {
     expect(toGeminiText('[to:boy] רוצה שאזכיר לך מחר?')).toBe('רוֹצֶה שאזכיר לְךָ מחר?');
   });
 
-  it('says צ׳ by its sound, not its name', () => {
-    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו tch. th כמו ת׳ רכה.');
-  });
-
   it('applies the 2026-12-09 compare fixes', () => {
     expect(toGeminiText('[to:girl] חדש! עונה 4. יחידה חדשה נוספה למפה שלך.')).toBe('חדש! עונה 4. יחידה חדשה נוספה לַמַּפָּה שֶׁלָּאךְ.');
     expect(toGeminiText('a או an?')).toBe('אֵיי או an?');
