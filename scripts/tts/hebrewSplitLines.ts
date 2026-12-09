@@ -10,6 +10,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseListenerGender } from '../../src/services/tts/ttsText';
 import { labSegments } from './geminiLab';
 import { joinPcm, trimLeadingSilence, trimTrailingSilence, type Pcm } from './geminiTts';
 
@@ -48,8 +49,14 @@ export function withChosenTake(lines: SplitLines, key: string, text: string, tak
 /** The Gemini text of each piece of a line. */
 export const splitPieces = (clipText: string): string[] => labSegments('runs-niqqud', clipText);
 
+/** Lines the owner wants said as one clip even with English inside (2026-12-09: the pieces sounded cut apart). */
+const WHOLE_LINES: ReadonlySet<string> = new Set([
+  'בסוכה יש הרבה דברים יפים. אומרים I see (אני רואה) ו-I have (יש לי), ואחר כך a והדבר.',
+]);
+
 /** A line `regenerate` renders in pieces: English inside Hebrew (a Hebrew-only line stays one clip). */
 export function canSplit(clipText: string): boolean {
+  if (WHOLE_LINES.has(parseListenerGender(clipText).text)) return false;
   const pieces = splitPieces(clipText);
   return pieces.length > 1 && pieces.some((piece) => /[A-Za-z]/.test(piece));
 }

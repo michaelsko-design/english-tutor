@@ -94,7 +94,15 @@ describe('toGeminiText', () => {
   });
 
   it('says צ׳ by its sound, not its name', () => {
-    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו בְּצִ׳יפְּס ו-th כמו ת׳ רכה.');
+    expect(toGeminiText('sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה.')).toBe('sh כמו ש׳, ch כמו בְּצִ׳יפְּס, ו-th כמו ת׳ רכה.');
+  });
+
+  it('applies the 2026-12-09 compare fixes', () => {
+    expect(toGeminiText('[to:girl] חדש! עונה 4. יחידה חדשה נוספה למפה שלך.')).toBe('חדש! עונה 4. יחידה חדשה נוספה לַמַּפָּה שֶׁלָּאךְ.');
+    expect(toGeminiText('a או an?')).toBe('Aye או an?');
+    expect(toGeminiText('carrots עם s בסוף אומר יותר מגזר אחד.')).toBe('carrots עם s בסוף, אומר יותר מגזר אחד.');
+    expect(toGeminiText('המילה שמתאימה כאן היא "brother" (אח).')).toBe('המילה שמתאימה כאן היא "brother".');
+    expect(toGeminiText('[to:boy] אומרים I see ו-I have (יש לי), ואחר כך a והדבר.')).toBe('אומרים I see ו-I have (יש לי), ואחר כך Aye והדבר.');
   });
 
   it('says מפה as "mapa" (a map), not "mipo"', () => {

@@ -29,6 +29,10 @@ describe('canSplit', () => {
     expect(canSplit('קרא את הסיפור הקצר. מה גדול?')).toBe(false);
     expect(canSplit('run')).toBe(false);
   });
+
+  it('keeps a line the owner wants whole in one clip, for either listener', () => {
+    expect(canSplit('[to:boy] בסוכה יש הרבה דברים יפים. אומרים I see (אני רואה) ו-I have (יש לי), ואחר כך a והדבר.')).toBe(false);
+  });
 });
 
 describe('stitchPieces', () => {
