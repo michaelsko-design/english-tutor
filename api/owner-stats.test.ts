@@ -151,4 +151,26 @@ describe('handleOwnerStatsRequest', () => {
     expect(response.status).toBe(502);
     expect(await response.text()).not.toContain('secret detail');
   });
+
+  it('answers the users table on ?view=users: owner only, test accounts left out', async () => {
+    const { deps, fake } = setup();
+    fake.seed('learners', 'kid1', { name: 'Noa', gender: 'girl', age: 9, gradeId: 'grade-4', isOnboarded: true });
+    fake.seed('signups', 'kid1', { src: 'wa_family', campaign: 'launch' });
+    const lookupAccountDetails = vi.fn(async (uids: string[]) =>
+      new Map(uids.map((uid) => [uid, { email: `${uid}@peachnote.tutor.local`, isAnonymous: uid === 'guest1', createdMs: NOW, lastActiveMs: null }]))
+    );
+    const usersCall = (uid: string) =>
+      new Request('https://app.test/api/owner-stats?view=users', { headers: { 'X-Firebase-Token': idToken(uid, 'google.com') } });
+
+    expect((await handleOwnerStatsRequest(usersCall('someone-else'), ENV, { ...deps, lookupAccountDetails })).status).toBe(403);
+
+    const response = await handleOwnerStatsRequest(usersCall('owner1'), ENV, { ...deps, lookupAccountDetails });
+    const body = (await response.json()) as { users: Array<Record<string, unknown>> };
+    expect(response.status).toBe(200);
+    expect(body.users.map((user) => user.uid).sort()).toEqual(['guest1', 'kid1']);
+    expect(body.users.find((user) => user.uid === 'kid1')).toMatchObject({
+      username: 'kid1', name: 'Noa', gender: 'girl', age: 9, src: 'wa_family', campaign: 'launch',
+    });
+    expect(lookupAccountDetails.mock.calls[0][0]).not.toContain('tester1');
+  });
 });

@@ -2,6 +2,8 @@
  * GET /api/owner-stats: the numbers behind the owner dashboard (`?owner`). Only the owner's Google
  * account may call it (`OWNER_UID`, the uid of that account); the answer holds aggregates only, plus
  * the open Grow tasks (`gatewayTasks`: the payer's name and phone, so the owner can find them in Grow).
+ * `?view=users` answers the owner's users table instead (`_lib/ownerUsers.ts`: username, name, gender, age,
+ * sign-up tag and campaign per learner).
  * PATCH {taskId} marks a Grow task done (`_lib/ownerGatewayTasks.ts`).
  * The same account can still be a parent: this adds a second route, it changes nothing for parents.
  */
@@ -9,7 +11,8 @@ import { handleFunnelRequest } from './_lib/funnelCounter.js';
 import { handleGatewayTaskDone, listOpenGatewayTasks } from './_lib/ownerGatewayTasks.js';
 import { createFirestoreAdmin } from './_lib/firestoreAdmin.js';
 import { computeConversionFunnel } from './_lib/conversionFunnel.js';
-import { AdminError, createAuthAdmin, type AccountsInfo } from './_lib/googleAdmin.js';
+import { AdminError, createAuthAdmin, type AccountsInfo, type AuthAccountDetails } from './_lib/googleAdmin.js';
+import { LEARNER_USER_FIELDS, SIGNUP_USER_FIELDS, buildOwnerUserRows } from './_lib/ownerUsers.js';
 import { authenticateOwner } from './_lib/ownerRequest.js';
 import { errorResponse, jsonResponse, type ParentRequestDeps } from './_lib/parentRequest.js';
 import {
@@ -42,10 +45,21 @@ export interface OwnerStatsDeps extends ParentRequestDeps {
   findAnonymousUids?: (uids: string[]) => Promise<Set<string>>;
   /** Guests and account creation dates in one Auth lookup; replaces `findAnonymousUids` when given */
   lookupAccounts?: (uids: string[]) => Promise<AccountsInfo>;
+  /** Email, creation and last sign-in per account, for the users table (`?view=users`) */
+  lookupAccountDetails?: (uids: string[]) => Promise<Map<string, AuthAccountDetails>>;
 }
 
 /** The pre-account counters per source tag, e.g. `signup_done__wa_family` */
 const FUNNEL_SOURCE_FIELDS = FUNNEL_SOURCE_EVENTS.flatMap((event) => MARKETING_SOURCES.map((src) => funnelSourceKey(event, src)));
+
+/** `?view=users` answers the users table instead of the numbers */
+function isUsersView(request: Request): boolean {
+  try {
+    return new URL(request.url).searchParams.get('view') === 'users';
+  } catch {
+    return false;
+  }
+}
 
 /** `?cohort=launch` shows only accounts created on or after the launch day; anything else shows everyone */
 function cohortOf(request: Request): OwnerCohort {
@@ -75,6 +89,19 @@ export async function handleOwnerStatsRequest(
 
   try {
     const admin = createAdmin(account, projectId, { fetchImpl });
+    if (isUsersView(request)) {
+      const lookupDetails =
+        deps.lookupAccountDetails ?? ((uids: string[]) => createAuthAdmin(account, projectId, { fetchImpl }).lookupAccountDetails(uids));
+      const [testRows, learnerRows, signupRows] = await Promise.all([
+        admin.listFieldsOf('testUsers', ['label']),
+        admin.listFieldsOf('learners', LEARNER_USER_FIELDS),
+        admin.listFieldsOf('signups', SIGNUP_USER_FIELDS),
+      ]);
+      const testUids = new Set(testRows.map((row) => row.id));
+      const accounts = await lookupDetails(learnerRows.filter((row) => !testUids.has(row.id)).map((row) => row.id));
+      const users = buildOwnerUserRows(learnerRows, signupRows, accounts, testUids);
+      return jsonResponse(200, { users, generatedAt: new Date(nowMs()).toISOString() });
+    }
     const now = new Date(nowMs());
     // The owner's list of test accounts: every source below is read through it, so only real users are counted
     const listedTestUids = new Set((await admin.listFieldsOf('testUsers', ['label'])).map((row) => row.id));

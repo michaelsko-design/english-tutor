@@ -176,4 +176,33 @@ describe('createAuthAdmin', () => {
 
     await expect(admin.lookupUser('child1')).rejects.toMatchObject({ status: 401 });
   });
+
+  it('reads account details: email, creation and last use (the later of sign-in and token refresh)', async () => {
+    const { account } = await makeAccount();
+    const users = [
+      {
+        localId: 'kid1',
+        email: 'noa@peachnote.tutor.local',
+        providerUserInfo: [{ providerId: 'password' }],
+        createdAt: '1000',
+        lastLoginAt: '2000',
+        lastRefreshAt: '2026-12-09T10:00:00.000Z',
+      },
+      { localId: 'guest1', createdAt: '1500', lastLoginAt: '3000' },
+    ];
+    const fetchImpl = tokenFetch((url) =>
+      url.endsWith('accounts:lookup') ? new Response(JSON.stringify({ users }), { status: 200 }) : undefined
+    );
+    const admin = createAuthAdmin(account, 'proj', { fetchImpl: fetchImpl as typeof fetch, nowMs: () => NOW_MS });
+
+    const details = await admin.lookupAccountDetails(['kid1', 'guest1']);
+
+    expect(details.get('kid1')).toEqual({
+      email: 'noa@peachnote.tutor.local',
+      isAnonymous: false,
+      createdMs: 1000,
+      lastActiveMs: Date.parse('2026-12-09T10:00:00.000Z'),
+    });
+    expect(details.get('guest1')).toEqual({ email: null, isAnonymous: true, createdMs: 1500, lastActiveMs: 3000 });
+  });
 });

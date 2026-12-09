@@ -1,8 +1,9 @@
 import { auth, getAppCheckToken } from './firebase';
 import { APP_CHECK_HEADER, TTS_TOKEN_HEADER } from './tts/ttsText';
 import type { OwnerCohort, OwnerStats } from '../../api/_lib/ownerStats';
+import type { OwnerUserRow } from '../../api/_lib/ownerUsers';
 
-export type { OwnerCohort, OwnerStats };
+export type { OwnerCohort, OwnerStats, OwnerUserRow };
 
 const OWNER_STATS_URL = '/api/owner-stats';
 
@@ -33,6 +34,23 @@ export async function fetchOwnerStats(cohort: OwnerCohort = 'all'): Promise<Owne
     const response = await fetch(url, { headers });
     if (!response.ok) return { ok: false, message: ERROR_BY_STATUS[response.status] ?? 'Could not load the stats.' };
     return { ok: true, stats: (await response.json()) as OwnerStats };
+  } catch {
+    // fetch only throws when there is no connection
+    return { ok: false, message: 'No connection.' };
+  }
+}
+
+export type OwnerUsersResult = { ok: true; users: OwnerUserRow[] } | { ok: false; message: string };
+
+/** The owner's users table: one row per learner account (test accounts left out), newest sign-up first. */
+export async function fetchOwnerUsers(): Promise<OwnerUsersResult> {
+  try {
+    const headers = await ownerAuthHeaders();
+    if (!headers) return { ok: false, message: ERROR_BY_STATUS[401] };
+    const response = await fetch(`${OWNER_STATS_URL}?view=users`, { headers });
+    if (!response.ok) return { ok: false, message: ERROR_BY_STATUS[response.status] ?? 'Could not load the users.' };
+    const body = (await response.json()) as { users?: OwnerUserRow[] };
+    return { ok: true, users: Array.isArray(body.users) ? body.users : [] };
   } catch {
     // fetch only throws when there is no connection
     return { ok: false, message: 'No connection.' };
