@@ -2252,10 +2252,10 @@
     "markedAt": "2026-11-25T20:41:47.412Z"
   },
   "18g9lteuazy": {
-    "status": "regenerate",
-    "fp": "7344-94ba2963a4f14e3c",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:33:44.014Z"
+    "status": "good",
+    "fp": "11520-71727beda0de604e",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:25.959Z"
   },
   "18grv4628wg": {
     "status": "good",
@@ -4226,13 +4226,10 @@
     "markedAt": "2026-11-25T18:21:45.195Z"
   },
   "1kuvyzqp6k": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "12240-e3fe78a9ae3f750c",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:35:45.326Z"
+    "status": "good",
+    "fp": "13392-255d34a2c13c5370",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:35.869Z"
   },
   "1kz6qzb5w2n": {
     "status": "good",
@@ -4676,8 +4673,8 @@
     "status": "regenerate",
     "note": "Hebrew accent",
     "fp": "19676-974b3acec5af7f41",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:38:29.654Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:05:48.211Z"
   },
   "1nrzr8woqry": {
     "status": "good",
@@ -4986,8 +4983,8 @@
       "mispronounced"
     ],
     "fp": "16416-68e9a0bb1cc50afb",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:35:55.498Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:06:03.513Z"
   },
   "1psh3mw0nwm": {
     "status": "good",
@@ -6122,8 +6119,8 @@
   "1x2jsecblps": {
     "status": "regenerate",
     "fp": "51984-1163f50a75ff4443",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:41:02.283Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:04:36.481Z"
   },
   "1x2owiwr7bv": {
     "status": "good",
@@ -8016,11 +8013,10 @@
     "markedAt": "2026-11-25T18:45:18.732Z"
   },
   "28h80vzf2tc": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "44208-93eb56e2578cdf26",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:41:26.768Z"
+    "status": "good",
+    "fp": "38160-43b1dc0b8af6c35e",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:04:50.365Z"
   },
   "28i65xg5p7": {
     "status": "good",
@@ -8704,10 +8700,10 @@
     "markedAt": "2026-12-06T15:40:06.584Z"
   },
   "2cfam3fu0tc": {
-    "status": "regenerate",
-    "fp": "8208-4b35034885e4db93",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:40:39.009Z"
+    "status": "good",
+    "fp": "11664-2fa24483317581a7",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:03:12.317Z"
   },
   "2cg9gyrrib0": {
     "status": "good",
@@ -11174,8 +11170,8 @@
       "mispronounced"
     ],
     "fp": "26876-2e43ff5d02d3cfaf",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:36:27.682Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:05:57.113Z"
   },
   "e0wtygd4zy": {
     "status": "good",
@@ -11964,10 +11960,10 @@
     "markedAt": "2026-12-07T06:18:36.634Z"
   },
   "ir5qlhja3h": {
-    "status": "regenerate",
-    "fp": "9648-4ea0fbc7170b7502",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:33:16.465Z"
+    "status": "good",
+    "fp": "6480-16d9a20107c144d0",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:12.631Z"
   },
   "irmgzv7gq5": {
     "status": "good",
@@ -12511,8 +12507,8 @@
     ],
     "note": "צ' is pronounced as chin here, it has no name in hebrew so it has to pronounce the sound it makes",
     "fp": "65088-d63ac711a77e737c",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:42:40.117Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:05:43.720Z"
   },
   "m3gfcjrc3g": {
     "status": "good",
@@ -13857,8 +13853,8 @@
       "wrong-gender"
     ],
     "fp": "27648-e3fd18e924a3a328",
-    "at": "2026-12-07",
-    "markedAt": "2026-12-07T15:29:53.794Z"
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:06:07.344Z"
   },
   "us1g2xi3vn": {
     "status": "good",
