@@ -431,6 +431,7 @@ export const CLIP_REVISIONS: Readonly<Record<string, number>> = {
   'he-female/tac7uwiq7s': 2,
   'he-female/tdl908rh36': 2,
   'he-female/trz30x3y19': 2,
+  'he-female/u9eoh6yck6': 2,
   'he-female/ufctmfgi55': 2,
   'he-female/us0wge56wh': 2,
   'he-female/vbhzwmlmo0': 2,
