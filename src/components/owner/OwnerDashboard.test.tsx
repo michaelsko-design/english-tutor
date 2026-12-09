@@ -6,6 +6,8 @@ type AuthListener = (user: unknown) => void;
 const firebaseMock = vi.hoisted(() => ({
   listener: null as null | ((user: unknown) => void),
   signInWithPopup: vi.fn(),
+  signInWithRedirect: vi.fn(),
+  getRedirectResult: vi.fn(),
   signOut: vi.fn(),
 }));
 
@@ -20,6 +22,8 @@ vi.mock('firebase/auth', () => ({
     return () => {};
   },
   signInWithPopup: (...args: unknown[]) => firebaseMock.signInWithPopup(...args),
+  signInWithRedirect: (...args: unknown[]) => firebaseMock.signInWithRedirect(...args),
+  getRedirectResult: (...args: unknown[]) => firebaseMock.getRedirectResult(...args),
   signOut: (...args: unknown[]) => firebaseMock.signOut(...args),
 }));
 
@@ -128,7 +132,10 @@ const mockGoogleUser = {
 beforeEach(() => {
   firebaseMock.listener = null;
   firebaseMock.signInWithPopup.mockReset();
+  firebaseMock.signInWithRedirect.mockReset();
+  firebaseMock.getRedirectResult.mockReset().mockResolvedValue(null);
   firebaseMock.signOut.mockReset();
+  vi.unstubAllGlobals();
   mockFetchOwnerStats.mockReset();
   window.localStorage.removeItem('english_tutor_owner_cohort');
   window.history.replaceState(null, '', window.location.pathname);
@@ -152,6 +159,26 @@ describe('OwnerDashboard', () => {
     fireEvent.click(button);
 
     expect(firebaseMock.signInWithPopup).toHaveBeenCalledTimes(1);
+    expect(firebaseMock.signInWithRedirect).not.toHaveBeenCalled();
+  });
+
+  it('uses redirect sign-in in the installed (standalone) owner app, where a popup loses its state on phones', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(display-mode: standalone)' }));
+    render(<OwnerDashboard />);
+    firebaseMock.listener?.(null);
+
+    fireEvent.click(await screen.findByRole('button', { name: /Sign in with Google/i }));
+
+    expect(firebaseMock.signInWithRedirect).toHaveBeenCalledTimes(1);
+    expect(firebaseMock.signInWithPopup).not.toHaveBeenCalled();
+  });
+
+  it('shows an error when the redirect sign-in came back failed', async () => {
+    firebaseMock.getRedirectResult.mockRejectedValue({ code: 'auth/missing-initial-state' });
+    render(<OwnerDashboard />);
+    firebaseMock.listener?.(null);
+
+    expect(await screen.findByText('Google sign-in failed.')).toBeInTheDocument();
   });
 
   async function renderReady() {
