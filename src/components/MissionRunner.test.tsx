@@ -11,6 +11,7 @@ import { TEST_THEME } from '../test/fixtures';
 import { MissionRunner } from './MissionRunner';
 import type { VictoryNextStep } from '../data/victoryNextStep';
 import { getMissionMissedWords } from '../data/missedWords';
+import { toLocalDateStr } from '../utils/dates';
 
 const analytics = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock('../services/analytics', () => analytics);
@@ -63,7 +64,7 @@ function renderRunner(
   getNextStep?: (starsEarned: number) => VictoryNextStep,
   getSurpriseDiamonds?: (isFullReward: boolean) => number
 ) {
-  const handlers = { onCompleteMission: vi.fn(), onClose: vi.fn(), onChangeTier: vi.fn() };
+  const handlers = { onCompleteMission: vi.fn(), onLeaveVictory: vi.fn(), onClose: vi.fn(), onChangeTier: vi.fn() };
   render(
     <MissionRunner
       mission={mission}
@@ -112,8 +113,9 @@ describe('MissionRunner', () => {
       expect(screen.getByRole('alert')).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /לשלב הבא|סיום משימה/ }));
     }
-    await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
+    await screen.findByRole('button', { name: /איסוף פרסים/ });
 
+    // Saved as the victory screen opens, before any button: a reload there keeps the mission
     expect(onCompleteMission).toHaveBeenCalledTimes(1);
     expect(onCompleteMission).toHaveBeenCalledWith(
       expect.objectContaining({ missionId: mission.id, starsEarned: 3, isVoiceSkipped: true, missedWords: [] })
@@ -155,6 +157,7 @@ describe('MissionRunner', () => {
         startXp={0}
         startLevel={1}
         onCompleteMission={onCompleteMission}
+        onLeaveVictory={vi.fn()}
         onClose={vi.fn()}
         onChangeTier={vi.fn()}
       />
@@ -304,23 +307,22 @@ describe('MissionRunner', () => {
       const mission = firstMission('grade-1');
       const nextMission = CURRICULUM_BY_GRADE['grade-1'].units[0].missions[1];
       const getNextStep = vi.fn(() => ({ kind: 'next', mission: nextMission, isReplay: false }) as const);
-      const { onCompleteMission } = renderRunner(mission, 'challenger', getNextStep);
+      const { onCompleteMission, onLeaveVictory } = renderRunner(mission, 'challenger', getNextStep);
 
       await playToVictory(user, mission);
       await user.click(await screen.findByRole('button', { name: /למשימה הבאה/ }));
 
       expect(getNextStep).toHaveBeenCalledWith(3);
-      expect(onCompleteMission).toHaveBeenCalledWith(
-        expect.objectContaining({ missionId: mission.id, starsEarned: 3 }),
-        nextMission
-      );
+      expect(onCompleteMission).toHaveBeenCalledTimes(1);
+      expect(onCompleteMission).toHaveBeenCalledWith(expect.objectContaining({ missionId: mission.id, starsEarned: 3 }));
+      expect(onLeaveVictory).toHaveBeenCalledWith(nextMission);
     });
 
     it('collecting rewards still goes home without a next mission', async () => {
       const user = userEvent.setup();
       const mission = firstMission('grade-1');
       const nextMission = CURRICULUM_BY_GRADE['grade-1'].units[0].missions[1];
-      const { onCompleteMission } = renderRunner(mission, 'challenger', () => ({
+      const { onCompleteMission, onLeaveVictory } = renderRunner(mission, 'challenger', () => ({
         kind: 'next',
         mission: nextMission,
         isReplay: false,
@@ -330,6 +332,7 @@ describe('MissionRunner', () => {
       await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
 
       expect(onCompleteMission).toHaveBeenCalledWith(expect.objectContaining({ missionId: mission.id }));
+      expect(onLeaveVictory).toHaveBeenCalledWith();
     });
 
     it('after the daily goal it closes the day kindly, with no next-mission button', async () => {
@@ -356,6 +359,42 @@ describe('MissionRunner', () => {
     });
   });
 
+  it('records once, and keeps the victory numbers when the saved profile changes its props', async () => {
+    const user = userEvent.setup();
+    const mission = firstMission('grade-1');
+    const onCompleteMission = vi.fn();
+    const getSurpriseDiamonds = vi.fn(() => 20);
+    const props = {
+      mission,
+      tier: 'challenger' as const,
+      gender: 'girl' as const,
+      learnerName: 'נועה',
+      theme: TEST_THEME,
+      onSpeakEnglish: () => {},
+      isTierChosen: true,
+      startXp: 0,
+      startLevel: 1,
+      onCompleteMission,
+      onLeaveVictory: vi.fn(),
+      onClose: vi.fn(),
+      onChangeTier: vi.fn(),
+      getSurpriseDiamonds,
+    };
+    const { rerender } = render(<MissionRunner {...props} previousStars={1} />);
+    await playToVictory(user, mission);
+    expect(await screen.findByText(/הפתעה! עוד/)).toBeInTheDocument();
+
+    // The save lands: the mission now has 3 stars and today's reward (a replay would earn less)
+    getSurpriseDiamonds.mockReturnValue(0);
+    rerender(
+      <MissionRunner {...props} previousStars={3} startXp={500} lastRewardDateStr={toLocalDateStr(new Date())} />
+    );
+
+    expect(screen.getByText(/הפתעה! עוד/)).toBeInTheDocument();
+    expect(onCompleteMission).toHaveBeenCalledTimes(1);
+    expect(onCompleteMission).toHaveBeenCalledWith(expect.objectContaining({ isFullReward: true, surpriseDiamonds: 20 }));
+  });
+
   it('shows an earned surprise and hands its diamonds over with the result', async () => {
     const user = userEvent.setup();
     const mission = firstMission('grade-1');
@@ -365,7 +404,6 @@ describe('MissionRunner', () => {
     await playToVictory(user, mission);
 
     expect(await screen.findByText(/הפתעה! עוד/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /איסוף פרסים/ }));
     expect(onCompleteMission).toHaveBeenCalledWith(expect.objectContaining({ surpriseDiamonds: 20 }));
   });
 });

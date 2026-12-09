@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { ModalPortal } from './ModalPortal';
 import { trackEvent } from '../services/analytics';
 import { useDialog } from '../hooks/useDialog';
@@ -94,23 +94,13 @@ interface MissionRunnerProps {
   onSpeakEnglish: (text: string, rate?: number) => void;
   /** Reads after the word still playing (sentence-builder taps); falls back to onSpeakEnglish */
   onQueueEnglish?: (text: string, rate?: number) => void;
-  onCompleteMission: (result: {
-    missionId: string;
-    /** The tier played, for the mission's tier ladder */
-    tier: ProficiencyTier;
-    starsEarned: 1 | 2 | 3;
-    xpEarned: number;
-    diamondsEarned: number;
-    /** A bonus-diamond surprise on top of diamondsEarned, 0 for none (data/victorySurprise.ts) */
-    surpriseDiamonds: number;
-    wordsLearnedCount: number;
-    /** False for a replay that only earns the repeat XP (data/missionRewards.ts) */
-    isFullReward: boolean;
-    /** The learner skipped the voice step ("quiet place") */
-    isVoiceSkipped: boolean;
-    /** Mission words in the steps missed on the first try, for the 1-minute review (data/missedWords.ts) */
-    missedWords?: MissedWordInput[];
-  }, nextMission?: MissionNode) => void;
+  /**
+   * Records the finished mission, once, as the victory screen opens: the result is saved
+   * even if the learner reloads or leaves without pressing a victory button.
+   */
+  onCompleteMission: (result: MissionResult) => void;
+  /** A victory button was pressed: home, or straight into the next mission */
+  onLeaveVictory: (nextMission?: MissionNode) => void;
   onClose: () => void;
   /** What the victory screen offers next, given this run's stars (data/victoryNextStep.ts) */
   getNextStep?: (starsEarned: 1 | 2 | 3) => VictoryNextStep;
@@ -136,6 +126,34 @@ interface MissionRunnerProps {
   startLevel: number;
 }
 
+/** A finished mission's result, recorded once as the victory screen opens */
+export interface MissionResult {
+  missionId: string;
+  /** The tier played, for the mission's tier ladder */
+  tier: ProficiencyTier;
+  starsEarned: 1 | 2 | 3;
+  xpEarned: number;
+  diamondsEarned: number;
+  /** A bonus-diamond surprise on top of diamondsEarned, 0 for none (data/victorySurprise.ts) */
+  surpriseDiamonds: number;
+  wordsLearnedCount: number;
+  /** False for a replay that only earns the repeat XP (data/missionRewards.ts) */
+  isFullReward: boolean;
+  /** The learner skipped the voice step ("quiet place") */
+  isVoiceSkipped: boolean;
+  /** Mission words in the steps missed on the first try, for the 1-minute review (data/missedWords.ts) */
+  missedWords?: MissedWordInput[];
+}
+
+/** What the victory screen shows, frozen when the mission finishes (the saved profile then moves on) */
+interface VictorySnapshot {
+  result: MissionResult;
+  nextStep: VictoryNextStep;
+  startXp: number;
+  startLevel: number;
+  roomReward: RoomRewardItem | null;
+}
+
 interface MissionFeedback extends DrillFeedback {
   /** XP this answer adds to the end-of-mission total, floated off the feedback sheet */
   xpGain: number;
@@ -152,6 +170,7 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   onSpeakEnglish,
   onQueueEnglish = onSpeakEnglish,
   onCompleteMission,
+  onLeaveVictory,
   onClose,
   getNextStep,
   getSurpriseDiamonds,
@@ -470,10 +489,16 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
     isFullReward
   );
 
-  if (isMissionFinished) {
-    const nextStep: VictoryNextStep = getNextStep?.(starsEarned) ?? { kind: 'none' };
+  // The result is recorded the moment the mission finishes, not on a victory button:
+  // a learner who reloads or leaves from the victory screen keeps the mission. The screen's
+  // numbers are frozen here, before the saved profile changes the props they come from.
+  const [victory, setVictory] = useState<VictorySnapshot | null>(null);
+  const hasRecordedRef = useRef(false);
+  useLayoutEffect(() => {
+    if (!isMissionFinished || hasRecordedRef.current) return;
+    hasRecordedRef.current = true;
     const surpriseDiamonds = getSurpriseDiamonds?.(isFullReward) ?? 0;
-    const result = {
+    const result: MissionResult = {
       missionId: mission.id,
       tier,
       starsEarned,
@@ -489,30 +514,43 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
         steps.filter((step) => missedStepIds.has(step.id))
       ),
     };
-    const finishMission = (nextMission?: MissionNode) =>
-      nextMission ? onCompleteMission(result, nextMission) : onCompleteMission(result);
+    setVictory({
+      result,
+      nextStep: getNextStep?.(starsEarned) ?? { kind: 'none' },
+      startXp,
+      startLevel,
+      roomReward: starsEarned === 3 ? roomRewardPreview ?? null : null,
+    });
+    onCompleteMission(result);
+    // Once, when the mission finishes; the values are read as they are at that moment
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isMissionFinished]);
+
+  if (isMissionFinished) {
+    if (!victory) return null;
+    const { result } = victory;
     return (
       <MissionVictory
         mission={mission}
         tierLabelEn={tierMeta.labelEn}
-        tier={tier}
-        ladder={ladder ? { ...ladder, [tier]: Math.max(ladder[tier], starsEarned) } : undefined}
-        starsEarned={starsEarned}
-        xpEarned={totalXpEarned}
+        tier={result.tier}
+        ladder={ladder ? { ...ladder, [result.tier]: Math.max(ladder[result.tier], result.starsEarned) } : undefined}
+        starsEarned={result.starsEarned}
+        xpEarned={result.xpEarned}
         maxCombo={maxCombo}
-        diamondsEarned={totalDiamondsEarned + surpriseDiamonds}
-        surpriseDiamonds={surpriseDiamonds}
-        wordsLearned={mission.vocabulary.length}
-        startXp={startXp}
-        startLevel={startLevel}
-        roomReward={starsEarned === 3 ? roomRewardPreview ?? null : null}
+        diamondsEarned={result.diamondsEarned + result.surpriseDiamonds}
+        surpriseDiamonds={result.surpriseDiamonds}
+        wordsLearned={result.wordsLearnedCount}
+        startXp={victory.startXp}
+        startLevel={victory.startLevel}
+        roomReward={victory.roomReward}
         isGirl={isGirl}
         learnerName={learnerName}
         currencyNameHe={theme.currencyNameHe}
         theme={theme}
-        nextStep={nextStep}
-        onCollect={() => finishMission()}
-        onPlayNext={(nextMission) => finishMission(nextMission)}
+        nextStep={victory.nextStep}
+        onCollect={() => onLeaveVictory()}
+        onPlayNext={(nextMission) => onLeaveVictory(nextMission)}
       />
     );
   }

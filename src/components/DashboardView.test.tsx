@@ -117,7 +117,7 @@ vi.mock('./home/StatsSheet', () => ({
   ),
 }));
 vi.mock('./MissionRunner', () => ({
-  MissionRunner: (p: { onCompleteMission: (r: unknown) => void; onClose: () => void; onSpeakEnglish: (t: string) => void; onSpeakParts: (parts: unknown[]) => void; isTierChosen: boolean; mission: MissionNode }) => (
+  MissionRunner: (p: { onCompleteMission: (r: unknown) => void; onLeaveVictory: () => void; onClose: () => void; onSpeakEnglish: (t: string) => void; onSpeakParts: (parts: unknown[]) => void; isTierChosen: boolean; mission: MissionNode }) => (
     <div>
       <span>{`runner:${p.mission.id}:${p.isTierChosen ? 'from-map' : 'from-play'}`}</span>
       {btn('complete-mission', () =>
@@ -149,6 +149,7 @@ vi.mock('./MissionRunner', () => ({
         p.onSpeakEnglish('hello');
         p.onSpeakParts([{ text: 'שלום', lang: 'he' }, { text: 'hello', lang: 'en' }]);
       })}
+      {btn('leave-victory', () => p.onLeaveVictory())}
       {btn('close-runner', p.onClose)}
     </div>
   ),
@@ -293,7 +294,22 @@ describe('DashboardView missions', () => {
     expect(saved.stats.diamonds).toBeGreaterThanOrEqual(5);
     expect(saved.missionTierStars?.[firstMission.id]).toBeDefined();
     expect(saved.missionRewardDates?.[firstMission.id]).toBe(toLocalDateStr(new Date()));
+    // Saved as the victory screen opens: the screen stays until a button is pressed
+    expect(screen.getByText(/^runner:/)).toBeInTheDocument();
+    await click(user, 'leave-victory');
     expect(screen.queryByText(/^runner:/)).not.toBeInTheDocument();
+  });
+
+  it('leaving the victory screen with Escape goes home like its button, not as an abandon', async () => {
+    roomReward.value = { id: 'room-lamp', kind: 'item', emoji: '🪔', nameHe: 'מנורה' };
+    const user = setup();
+    await click(user, 'map-start');
+    await click(user, 'complete-mission');
+    const updates = onUpdateProfile.mock.calls.length;
+    await click(user, 'close-runner');
+    expect(screen.queryByText(/^runner:/)).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('מנורה');
+    expect(onUpdateProfile.mock.calls.length).toBe(updates);
   });
 
   it('adds an earned surprise to the diamonds and counts it for today', async () => {
@@ -316,6 +332,7 @@ describe('DashboardView missions', () => {
     await click(user, 'map-start');
     await click(user, 'complete-mission');
     expect(lastUpdate().unlockedRewardIds).toContain('room-lamp');
+    await click(user, 'leave-victory');
     await user.click(screen.getByRole('status'));
     expect(screen.getByRole('button', { name: 'room-is-open' })).toBeInTheDocument();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
@@ -326,6 +343,7 @@ describe('DashboardView missions', () => {
     const user = setup();
     await click(user, 'map-start');
     await click(user, 'complete-mission');
+    await click(user, 'leave-victory');
     expect(screen.getByRole('status')).toHaveTextContent('בגד חדש לארון');
   });
 
@@ -408,6 +426,7 @@ describe('DashboardView first mission (grades 3 and up)', () => {
     const user = setup(makeProfile({}), { onFirstMissionDone });
     expect(onFirstMissionDone).not.toHaveBeenCalled();
     await click(user, 'complete-mission');
+    await click(user, 'leave-victory');
     expect(onFirstMissionDone).toHaveBeenCalledWith(true);
     expect(onFirstMissionDone).toHaveBeenCalledTimes(1);
     expect(lastUpdate().missionProgress[firstMission.id]).toBe(3);
