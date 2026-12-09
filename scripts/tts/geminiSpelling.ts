@@ -120,8 +120,9 @@ const PHRASE_SPELLINGS: readonly (readonly [string, string])[] = [
   ['שמונה ציפורים', 'שְׁמוֹנֶה ציפורים'],
   // צְ׳ alone was still said by a name (2026-12-07 compare): the sound in a word it knows
   ['כמו צ׳', 'כמו בְּצִ׳יפְּס'],
-  // 2026-12-09 compare: no pause before "ו-th", then garbled with the comma; a list like "sh כמו ש׳,", so th is its own piece
-  ['בְּצִ׳יפְּס ו-th', 'בְּצִ׳יפְּס, th'],
+  // 2026-12-09 compare: no pause before "ו-th", then garbled with the comma; a list like "sh כמו ש׳,", so th is its own piece.
+  // בְּצִ׳יפְּס there came out "chin": the sound itself, in English letters, its own piece (the owner's choice)
+  ['כמו בְּצִ׳יפְּס ו-th', 'כמו tch. th'],
   // 2026-12-09 compare: שֶׁלָּךְ at the line's end came out shelcha; the a before the kaf keeps it shelach
   ['למפה שֶׁלָּךְ', 'למפה שֶׁלָּאךְ'],
   // 2026-12-09 compare: a pause after בסוף, and the article "a" said by its name (the owner's choice);
