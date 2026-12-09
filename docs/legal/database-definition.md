@@ -39,27 +39,31 @@ EnglishVibe היא אפליקציית ווב ללימוד אנגלית לתלמ�
 | Microsoft Azure | הפקת קול לטקסט שמוקרא, בלי מזהה חשבון | גרמניה (`germanywestcentral`) |
 | Cloudflare R2 | קובצי השמע הקבועים של ההקראה (בלי מידע אישי) | גלובלי |
 | Make (Celonis) | מעביר את פרטי המשלם ל-Grow, ושולח לבעלים התראות **בלי** פרטי המשלם (`api/_lib/ownerAlerts.ts`) | מחוץ לישראל |
+| ImprovMX | מעביר את המיילים שנשלחים ל-support@englishvibe.co.il לתיבת ה-Gmail של הבעלים, ושולח את התשובות (כתובת השולח, תוכן ההודעה, כולל בקשות ביטול והחזר) | מחוץ לישראל |
+| Google (Gmail) | תיבת הדואר של התמיכה | ארה״ב ואירופה |
 | Grow (גרואו פיימנטס בע״מ) | סליקה, הוראות קבע וקבלות. חברת סליקה מורשית שאחראית בעצמה על פרטי התשלום | ישראל |
 
 שירותי הדחיפה של הדפדפנים (Google, Apple, Mozilla, Microsoft) וזיהוי הדיבור של הדפדפן מופעלים על ידי המכשיר של המשתמש, ולא בהסכם איתנו.
 
 ## 5. הסכמי עיבוד מידע (DPA): עותק שמור מקומית
-בעל השליטה שומר עותק PDF של כל הסכם, עם תאריך ההורדה, בתיקייה מקומית (לא ב-git), ובודק פעם בשנה שלא התעדכן:
-- [ ] **Google Cloud / Firebase:** Cloud Data Processing Addendum (מתקבל בקונסולה: Project settings → Privacy, או Google Cloud console → Legal). לוודא שפרטי איש הקשר לפרטיות מולאו.
-- [ ] **Microsoft Azure:** Microsoft Products and Services Data Protection Addendum (חלק מההסכם של המנוי, בלי חתימה נפרדת).
-- [ ] **Vercel:** Data Processing Addendum מעמוד ה-Legal של Vercel.
-- [ ] **Cloudflare:** Customer DPA מעמוד ה-Legal של Cloudflare.
-- [ ] **Make (Celonis):** Data Processing Agreement מעמוד ה-Legal של Make.
-- [ ] **Grow:** תנאי השימוש של Grow ומדיניות הפרטיות שלה (https://grow.business/privacy-policy/). Grow פועלת כגורם אחראי עצמאי לפרטי התשלום.
+בעל השליטה שומר עותק PDF של כל הסכם, עם תאריך ההורדה, בתיקייה מקומית (לא ב-git), ובודק פעם בשנה שלא התעדכן. כל ששת ההסכמים נשמרו ב-2026-12-09 (בתיקייה ב-Google Drive של הבעלים):
+- [x] **Google Cloud / Firebase:** Cloud Data Processing Addendum (מתקבל בקונסולה: Project settings → Privacy, או Google Cloud console → Legal). לוודא שפרטי איש הקשר לפרטיות מולאו.
+- [x] **Microsoft Azure:** Microsoft Products and Services Data Protection Addendum (חלק מההסכם של המנוי, בלי חתימה נפרדת).
+- [x] **Vercel:** Data Processing Addendum מעמוד ה-Legal של Vercel.
+- [x] **Cloudflare:** Customer DPA מעמוד ה-Legal של Cloudflare.
+- [x] **Make (Celonis):** Data Processing Agreement מעמוד ה-Legal של Make.
+- [x] **ImprovMX:** הסכם עיבוד המידע (DPA) מעמוד ה-Legal של ImprovMX (נוסף ונשמר 2026-12-09, באותה תיקייה).
+- [x] **Grow:** תנאי השימוש של Grow ומדיניות הפרטיות שלה (https://grow.business/privacy-policy/). Grow פועלת כגורם אחראי עצמאי לפרטי התשלום.
 
 ## 6. סיכונים עיקריים ואיך מטפלים בהם
 | סיכון | טיפול |
 |---|---|
-| גישה לא מורשית לחשבונות הבעלים (Google, Vercel, Make, Grow, Cloudflare, Azure) | אימות דו-שלבי בכל החשבונות, גישה רק לבעלים, ומפתחות סודיים רק במשתני הסביבה של Vercel ובקובץ `.env.local` שלא נכנס ל-git |
+| גישה לא מורשית לחשבונות הבעלים (Google, Vercel, Make, Grow, Cloudflare, Azure, ImprovMX, GitHub, רשם הדומיין JetServer) | אימות דו-שלבי בכל החשבונות (הופעל 2026-12-09; ב-Grow נשלח קוד חד-פעמי לטלפון או לאימייל של הבעלים בכל כניסה), גישה רק לבעלים, ומפתחות סודיים רק במשתני הסביבה של Vercel ובקובץ `.env.local` שלא נכנס ל-git |
 | לומד/ת קוראים או משנים מידע של אחר | חוקי Firestore (`firestore.rules`) נבדקים מול האמולטור (`scripts/emulator/rulesSmoke.mjs`); App Check חוסם לקוחות שאינם האפליקציה |
 | מידע מזהה בטקסט שמוקלד להקראה | מודעת הפרטיות מבקשת לא להקליד פרטים מזהים; התשובות לא נשמרות במטמון ציבורי (`Cache-Control: private, no-store`). ידוע: הטקסט מופיע בכתובת ובקובצי היומן של Vercel |
 | פרטי משלם נשמרים יותר מהנדרש | מחיקה אוטומטית אחרי 90 יום (`api/pro-reconcile.ts`) |
-| מידע נשאר אחרי מחיקת חשבון | המחיקה מוחקת את הרשומות בשרת ובמכשיר (`api/_lib/eraseAccount.ts`, `src/utils/clearLocalData.ts`) |
+| מידע נשאר אחרי מחיקת חשבון | המחיקה מוחקת את הרשומות בשרת ובמכשיר (`api/_lib/eraseAccount.ts`, `src/utils/clearLocalData.ts`); בגיבוי היומי הן נשארות עד 7 ימים ואז נמחקות אוטומטית |
+| אובדן מידע (תקלה, מחיקה בטעות, באג) | גיבוי יומי אוטומטי של Firestore בפרויקט הייצור, נשמר 7 ימים (מאז 2026-12-09); השחזור הוא למסד נתונים חדש, דרך מסוף Firebase או `gcloud firestore databases restore` |
 
 **אירוע אבטחה:** בודקים מה נחשף ולמי, סוגרים את הפרצה (מחליפים מפתחות, מתקנים חוקים), ושוקלים דיווח לרשות להגנת הפרטיות ולמשתמשים שנפגעו.
 

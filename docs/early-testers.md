@@ -131,6 +131,7 @@ After the parent replies, send the link as a second message:
 [קישור]
 ```
 Send the link only after the parent replies "מאשרים" (or מאשר/ת) (that reply is the recorded consent; keep the chat). In the app, the signup screen also asks for consent (under 13: the parent; 13 and up: the learner, with the parents' knowledge).
+Testers who signed up before the in-app consent (`5542041d`) are not asked again (owner, 2026-12-09): this WhatsApp reply is their recorded consent.
 Deleting an account deletes the learner's feedback notes and invite alias too (legal audit PRIV-10, shipped).
 
 ## Go-live order that was used (do not swap steps 1-3)
