@@ -22,6 +22,7 @@ import { VibeAmount } from '../ui/VibeAmount';
 import type { VictoryNextStep } from '../../data/victoryNextStep';
 import { inflectHebrew } from '../../utils/hebrewGender';
 import { isolateEnglishRuns } from '../../utils/bidi';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface MissionVictoryProps {
   mission: MissionNode;
@@ -56,6 +57,8 @@ interface MissionVictoryProps {
 const STAR_SLOTS = [0, 1, 2];
 export const VICTORY_COMPANION_SIZE = 120;
 const LEVEL_BADGE_SIZE = 64;
+/** Space kept between a revealed card and the pinned button bar */
+const REVEAL_GAP_PX = 8;
 
 /** Sounds and confetti for what changed between two frames of the victory sequence. */
 function playFrameEffects(prev: VictoryFrame, next: VictoryFrame, starsEarned: number): void {
@@ -136,6 +139,21 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialog(dialogRef);
 
+  // A card revealed under the pinned button bar scrolls up into view, so it is never hidden
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const surpriseRef = useRef<HTMLDivElement>(null);
+  const roomItemRef = useRef<HTMLDivElement>(null);
+  const actionBarRef = useRef<HTMLDivElement>(null);
+  const isSurpriseShown = surpriseDiamonds > 0 && frame.isDone;
+  useEffect(() => {
+    const card = frame.isItemRevealed ? roomItemRef.current : isSurpriseShown ? surpriseRef.current : null;
+    const bar = actionBarRef.current;
+    const scroller = dialogRef.current?.parentElement;
+    if (!card || !bar || !scroller) return;
+    const overlap = card.getBoundingClientRect().bottom + REVEAL_GAP_PX - bar.getBoundingClientRect().top;
+    if (overlap > 0) scroller.scrollBy({ top: overlap, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }, [frame.isItemRevealed, isSurpriseShown, prefersReducedMotion]);
+
   const gemTileRef = useRef<HTMLDivElement>(null);
   const handleCollect = (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -179,13 +197,13 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
   return (
     <ModalPortal>
     <div
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-center p-2 sm:p-4 overflow-y-auto"
       onClick={handleSkip}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`outline-none w-full max-w-lg rounded-3xl p-4 sm:p-6 md:p-8 short:p-4 ${theme.cardBgClass} ${theme.pageBgClass} text-center space-y-3 sm:space-y-5 short:space-y-2.5 shadow-2xl border-2 border-amber-400`}
+        className={`outline-none my-auto w-full max-w-lg rounded-3xl p-4 sm:p-6 md:p-8 short:p-4 ${theme.cardBgClass} ${theme.pageBgClass} text-center space-y-3 sm:space-y-5 short:space-y-2.5 shadow-2xl border-2 border-amber-400`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="mission-victory-title"
@@ -314,6 +332,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
         {/* Now and then a full prize brings a bonus gift (never bought, never promised) */}
         {surpriseDiamonds > 0 && (
           <div
+            ref={surpriseRef}
             className={`p-3 rounded-2xl bg-amber-400/20 border border-amber-400/60 text-center text-sm font-extrabold ${
               frame.isDone ? 'animate-reward-pop' : 'invisible'
             }`}
@@ -326,6 +345,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
         {/* The room item is revealed last; its space is kept so nothing jumps */}
         {roomReward && (
           <div
+            ref={roomItemRef}
             className={`p-3.5 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-400/50 flex items-center justify-center gap-3 ${
               frame.isItemRevealed ? 'animate-card-flip' : 'invisible'
             }`}
@@ -363,7 +383,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
           </div>
         )}
         {/* Opaque backdrop: the cards above scroll under this bar on short screens */}
-        <div className={`sticky bottom-2 z-10 space-y-2 -mx-2 px-2 pt-2 pb-1 rounded-2xl ${theme.pageBgClass}`}>
+        <div ref={actionBarRef} className={`sticky bottom-2 z-10 space-y-2 -mx-2 px-2 pt-2 pb-1 rounded-2xl ${theme.pageBgClass}`}>
           {nextMission && (
             <p className={`text-xs ${theme.mutedTextClass}`}>
               הבאה: משימה {nextMission.unitNumber}.{nextMission.missionNumber} · {isolateEnglishRuns(nextMission.titleHe)}
