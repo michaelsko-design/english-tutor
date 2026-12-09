@@ -53,6 +53,8 @@ export const splitPieces = (clipText: string): string[] => labSegments('runs-niq
 const WHOLE_LINES: ReadonlySet<string> = new Set([
   'בסוכה יש הרבה דברים יפים. אומרים I see (אני רואה) ו-I have (יש לי), ואחר כך a והדבר.',
   'carrots עם s בסוף אומר יותר מגזר אחד.',
+  // three very short pieces did not sound natural (2026-12-09)
+  'a או an?',
 ]);
 
 /** A line `regenerate` renders in pieces: English inside Hebrew (a Hebrew-only line stays one clip). */
