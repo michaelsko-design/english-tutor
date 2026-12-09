@@ -66,8 +66,9 @@ import { getReminderAskCount, isReminderAskDue, MAX_REMINDER_ASKS } from '../dat
 import { isInstalledAppAskDue, markInstalledAppAsked } from '../services/push/installedAppAsk';
 import type { ReminderAskScreenSource } from '../services/push/reminderOptIn';
 import { WelcomeBackCard } from './home/WelcomeBackCard';
+import type { MissionResult } from './MissionRunner';
 import { QuickReviewCard } from './home/QuickReviewCard';
-import { getQuickReviewWords, recordMissedWords, type MissedWordInput } from '../data/missedWords';
+import { getQuickReviewWords, recordMissedWords } from '../data/missedWords';
 import type { MissedWord } from '../types/learner';
 import { HomeTipCard } from './home/HomeTipCard';
 import { PlacementCard } from './home/PlacementCard';
@@ -340,6 +341,11 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   // Closing a mission before it finished counts as an abandon (where learners get stuck)
   const isMissionFinishedRef = useRef(false);
   const handleCloseMission = () => {
+    // Escape on the victory screen leaves it like its home button
+    if (pendingVictoryRef.current) {
+      handleLeaveVictory();
+      return;
+    }
     const wasFinished = isMissionFinishedRef.current;
     if (!wasFinished) {
       trackEvent('mission_abandon');
@@ -390,19 +396,11 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
     });
   };
 
-  const handleCompleteMission = (result: {
-    missionId: string;
-    tier: ProficiencyTier;
-    starsEarned: 1 | 2 | 3;
-    xpEarned: number;
-    diamondsEarned: number;
-    /** A victory-screen bonus (data/victorySurprise.ts); missing means none */
-    surpriseDiamonds?: number;
-    wordsLearnedCount: number;
-    isFullReward: boolean;
-    isVoiceSkipped: boolean;
-    missedWords?: MissedWordInput[];
-  }, nextMission?: MissionNode) => {
+  // What the victory screen's buttons still do after the result was saved: the room-item toast and the reminder ask
+  const pendingVictoryRef = useRef<{ roomReward: RoomRewardItem | null; reminderAsk: ReminderAskScreenSource | null } | null>(null);
+
+  // Saves a finished mission as its victory screen opens (a reload there keeps it)
+  const handleCompleteMission = (result: MissionResult) => {
     isMissionFinishedRef.current = true;
     trackMissionFinish(result.tier, result.starsEarned);
     const legacyLadder = getMissionLadder(profile, result.missionId);
@@ -468,16 +466,25 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
       },
     });
 
+    const isAskDue = Boolean(reminderAskUid) && isReminderAskDue(withActivity, missionTodayStr);
+    pendingVictoryRef.current = {
+      roomReward,
+      reminderAsk: isAskDue ? (getReminderAskCount(withActivity) >= MAX_REMINDER_ASKS - 1 ? 'ask3' : 'ask2') : null,
+    };
+  };
+
+  // A victory button (or Escape there): the result is already saved, so this only moves on
+  const handleLeaveVictory = (nextMission?: MissionNode) => {
+    const pending = pendingVictoryRef.current;
+    pendingVictoryRef.current = null;
     if (nextMission) {
       // The room item waits in the room (its dock dot); the toast would only flash behind the mission
       handleLaunchMission(nextMission);
     } else {
       setActivePracticeMission(null);
-      if (roomReward) setRoomRewardToast(roomReward);
+      if (pending?.roomReward) setRoomRewardToast(pending.roomReward);
     }
-    if (reminderAskUid && isReminderAskDue(withActivity, missionTodayStr)) {
-      setReminderAskSource(getReminderAskCount(withActivity) >= MAX_REMINDER_ASKS - 1 ? 'ask3' : 'ask2');
-    }
+    if (pending?.reminderAsk) setReminderAskSource(pending.reminderAsk);
     reportFirstMission(true);
   };
 
@@ -934,6 +941,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             onQueueEnglish={queueEnglish}
             ladder={getMissionLadder(profile, activePracticeMission.id)}
             onCompleteMission={handleCompleteMission}
+            onLeaveVictory={handleLeaveVictory}
             getNextStep={(starsEarned) => getMissionNextStep(activePracticeMission.id, starsEarned)}
             getSurpriseDiamonds={(isFullReward) =>
               rollMissionSurprise({ isFullReward, todayCounters: dailyCounters, learnerSeed: authUser?.uid ?? profile.createdAt, todayStr })
