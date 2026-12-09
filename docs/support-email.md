@@ -5,12 +5,12 @@ How the support address works, so it can be checked, moved or recovered. **No pa
 ## What the public DNS shows (checked 2026-12-09)
 - `MX`: `mx1.improvmx.com` (10), `mx2.improvmx.com` (20): mail for `@englishvibe.co.il` is received by **ImprovMX**, an email-forwarding service.
 - `SPF` (TXT): `v=spf1 include:spf.improvmx.com ~all`: only ImprovMX's servers may send as `@englishvibe.co.il`.
-- So `support@` is not a mailbox of its own: ImprovMX forwards it to a Gmail account (the "EnglishVibe Google account", backlog Completed).
+- So `support@` is not a mailbox of its own: ImprovMX forwards it to the owner's personal Gmail. There is no separate EnglishVibe Google account (owner, 2026-12-09).
 
 ## Fill in (owner)
 | What | Value |
 | --- | --- |
-| Gmail account the mail is forwarded to | The owner's personal Gmail (checked in ImprovMX 2026-12-09), not the separate EnglishVibe Google account. Aliases: `support@` and a catch-all `*@` both forward there |
+| Gmail account the mail is forwarded to | The owner's personal Gmail (checked in ImprovMX 2026-12-09). Aliases: `support@` and a catch-all `*@` both forward there |
 | ImprovMX account (sign-in email, plan) | _fill in_ |
 | How replies are sent as `support@` | _e.g. Gmail "Send mail as" through ImprovMX SMTP (`smtp.improvmx.com`)_ |
 | Domain registrar for `englishvibe.co.il` | _fill in_ |
