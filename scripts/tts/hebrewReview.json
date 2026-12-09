@@ -1146,6 +1146,12 @@
     "fp": "11808-9cfa9cb25a9404a3",
     "at": "2026-10-31"
   },
+  "13ybdy4fqny": {
+    "status": "good",
+    "fp": "8496-a9b878158c9878ea",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:37.170Z"
+  },
   "13yqa0q4tsc": {
     "status": "good",
     "fp": "31536-f7c11c161415011c",
@@ -1171,10 +1177,22 @@
     "fp": "21456-f31d37f91e4711fa",
     "at": "2026-10-31"
   },
+  "140u5belaz9": {
+    "status": "good",
+    "fp": "12384-ce92dd4f207f2508",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:41.439Z"
+  },
   "141pfbutfm": {
     "status": "good",
     "fp": "31248-9e7eab7f90cf1c1c",
     "at": "2026-10-31"
+  },
+  "143mjonzdcg": {
+    "status": "good",
+    "fp": "10224-4adbe65bde42f01a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:30.333Z"
   },
   "143u4xh3g6c": {
     "status": "good",
@@ -1390,6 +1408,12 @@
     "fp": "16848-a71912beaee38797",
     "at": "2026-10-31"
   },
+  "14su77x9yvz": {
+    "status": "good",
+    "fp": "21456-9ec8315dfd900fbd",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:14.425Z"
+  },
   "14ueu0fxhyl": {
     "status": "good",
     "fp": "37296-82c1dcc6749c3562",
@@ -1532,6 +1556,12 @@
     "status": "good",
     "fp": "11376-649384afcc26e649",
     "at": "2026-10-31"
+  },
+  "157v9sjjli9": {
+    "status": "good",
+    "fp": "11808-5b87e45e735bae89",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:44.142Z"
   },
   "157vsjtk0c4": {
     "status": "good",
@@ -1749,6 +1779,12 @@
     "status": "good",
     "fp": "32256-b746056f965dc302",
     "at": "2026-10-31"
+  },
+  "1694g07iydu": {
+    "status": "good",
+    "fp": "7776-aa59f73375600b87",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:19:14.141Z"
   },
   "169mbl5m3jn": {
     "status": "good",
@@ -2111,11 +2147,10 @@
     "markedAt": "2026-11-25T20:51:09.240Z"
   },
   "17waa37e815": {
-    "status": "regenerate",
-    "note": "שומעים six פעמיים בהתחלה",
-    "fp": "25488-b8b2961bfcf0b96e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:28.754Z"
+    "status": "good",
+    "fp": "18864-34eed1b5fa155c20",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:15.720Z"
   },
   "17wb7jcl0fc": {
     "status": "good",
@@ -2133,6 +2168,12 @@
     "fp": "6192-8107ce154360f7ac",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:27:47.411Z"
+  },
+  "1820vbqowjr": {
+    "status": "good",
+    "fp": "13248-0430acdae92d525d",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:55.555Z"
   },
   "183axx4g1e8": {
     "status": "good",
@@ -2174,11 +2215,29 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:54:52.949Z"
   },
+  "18c8t4y39cw": {
+    "status": "good",
+    "fp": "22268-3b5a46c97e7abde5",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:13.541Z"
+  },
+  "18cxbnrakxa": {
+    "status": "good",
+    "fp": "23328-90487cc1c6d76196",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:47.172Z"
+  },
   "18d8ehd6rns": {
     "status": "good",
     "fp": "13968-9038f304eaaaf918",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:11:54.512Z"
+  },
+  "18e2xae80vy": {
+    "status": "good",
+    "fp": "9504-753db36673f45487",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:13.589Z"
   },
   "18eqlv20ppa": {
     "status": "good",
@@ -2193,10 +2252,10 @@
     "markedAt": "2026-11-25T20:41:47.412Z"
   },
   "18g9lteuazy": {
-    "status": "regenerate",
-    "fp": "7344-94ba2963a4f14e3c",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:02:16.446Z"
+    "status": "good",
+    "fp": "11520-71727beda0de604e",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:25.959Z"
   },
   "18grv4628wg": {
     "status": "good",
@@ -2220,6 +2279,12 @@
     "fp": "20108-5386b41a56d7ce4d",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T17:45:07.606Z"
+  },
+  "18ljejsi6l7": {
+    "status": "good",
+    "fp": "14976-449cc22d8dcbf4e5",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:26.805Z"
   },
   "18rtkkxv9cc": {
     "status": "good",
@@ -2249,6 +2314,12 @@
     "fp": "83376-5c27dd47858b9961",
     "at": "2026-11-05"
   },
+  "18v0uypy4m3": {
+    "status": "good",
+    "fp": "11520-1d9681b72cbc445e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:32.083Z"
+  },
   "18w9n9b95cw": {
     "status": "good",
     "fp": "21168-1bfcb85a898b610b",
@@ -2262,18 +2333,21 @@
     "markedAt": "2026-11-25T18:45:43.299Z"
   },
   "1926nwa9xth": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "8640-6d0e2cdb8a80058e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:37.972Z"
+    "status": "good",
+    "fp": "10368-f55877504a58afb0",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:16.692Z"
   },
   "193f83tmy7t": {
     "status": "good",
     "fp": "16128-46350f88da8a6b16",
     "at": "2026-11-05"
+  },
+  "194txu5z6b4": {
+    "status": "good",
+    "fp": "12528-21ae0257906b3376",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:29.684Z"
   },
   "19515pvr2hs": {
     "status": "good",
@@ -2303,14 +2377,10 @@
     "markedAt": "2026-11-27T21:00:56.528Z"
   },
   "19cllns9cs3": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "אחרי - לנקד",
-    "fp": "45648-f629a14b1219995a",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:03:23.131Z"
+    "status": "good",
+    "fp": "46800-6d46603d8e783d0b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:36.282Z"
   },
   "19d7dc1t0hq": {
     "status": "good",
@@ -2329,6 +2399,12 @@
     "status": "good",
     "fp": "20016-14a0e78a988580fa",
     "at": "2026-11-05"
+  },
+  "19hfpl3p7lf": {
+    "status": "good",
+    "fp": "17856-fb024f8d29b27e0b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:52.132Z"
   },
   "19ipocreu77": {
     "status": "good",
@@ -2357,6 +2433,12 @@
     "fp": "19388-0d1d38e7a7fd314c",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:57:58.336Z"
+  },
+  "19xaqefv4il": {
+    "status": "good",
+    "fp": "15408-35442cc0c3e2db6e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:17:10.169Z"
   },
   "19zce3yv0ct": {
     "status": "good",
@@ -2420,6 +2502,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:26:29.885Z"
   },
+  "1abj7j7sx3k": {
+    "status": "good",
+    "fp": "15984-5f703661203e98a4",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:19:41.984Z"
+  },
   "1adud485vy": {
     "status": "good",
     "fp": "22464-0a413084d0967293",
@@ -2448,6 +2536,18 @@
     "fp": "42048-10d178acf2c05f9d",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:15:07.641Z"
+  },
+  "1algeno20an": {
+    "status": "good",
+    "fp": "18864-11b84f5763494e5f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:44.107Z"
+  },
+  "1am115voszt": {
+    "status": "good",
+    "fp": "23904-fb338dea24c95b5a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:55.521Z"
   },
   "1am17yhdd0m": {
     "status": "good",
@@ -2489,11 +2589,29 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:27:27.907Z"
   },
+  "1aqk77q6i1": {
+    "status": "good",
+    "fp": "11376-71ba87e94fe28970",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:53.043Z"
+  },
   "1aqo2wgix2g": {
     "status": "good",
     "fp": "7200-dbd7f747244c6de8",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:25:35.108Z"
+  },
+  "1aqtem1m0ql": {
+    "status": "good",
+    "fp": "12528-e244fc8e18aa9d49",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:02.648Z"
+  },
+  "1as62b2pe7g": {
+    "status": "good",
+    "fp": "10224-468346d656be179f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:13:38.679Z"
   },
   "1avwiusxnvx": {
     "status": "good",
@@ -2505,6 +2623,12 @@
     "fp": "4752-dd33292bebf2c41a",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:31:26.998Z"
+  },
+  "1azz6q8eagi": {
+    "status": "good",
+    "fp": "21888-5e424e213fa14c4f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:24:57.368Z"
   },
   "1b0u1af6ekb": {
     "status": "good",
@@ -2575,6 +2699,12 @@
     "fp": "46944-48002d718d0ec4e8",
     "at": "2026-11-05"
   },
+  "1bd37vrojbe": {
+    "status": "good",
+    "fp": "19728-b67f5aef27c653cd",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:05.019Z"
+  },
   "1bhlu7y1nw9": {
     "status": "good",
     "fp": "16848-3e7e2474a143592c",
@@ -2598,6 +2728,12 @@
     "fp": "14544-baf790e8aa2c6848",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:11:41.742Z"
+  },
+  "1birge3xge1": {
+    "status": "good",
+    "fp": "43776-e00efe0ba1921e97",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:18.406Z"
   },
   "1bj4kpgzten": {
     "status": "good",
@@ -2685,6 +2821,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:15:50.928Z"
   },
+  "1c3cuovjvpx": {
+    "status": "good",
+    "fp": "13536-9f43efba383ee768",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:12.929Z"
+  },
   "1c5qk9gov0k": {
     "status": "good",
     "fp": "8064-5a8223b7cdf3c5ae",
@@ -2727,6 +2869,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T17:35:24.543Z"
   },
+  "1cnso4eena0": {
+    "status": "good",
+    "fp": "29808-bbe59f4ed3d09ebe",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:02.846Z"
+  },
   "1co32im2u1g": {
     "status": "good",
     "fp": "17568-2405d73dee303733",
@@ -2762,6 +2910,12 @@
     "fp": "6768-6252123bb549dd1d",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:21:30.342Z"
+  },
+  "1cverddgwjz": {
+    "status": "good",
+    "fp": "19296-24c332e9a5a0bd99",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:45.254Z"
   },
   "1cxd6wrfawm": {
     "status": "good",
@@ -2810,11 +2964,29 @@
     "fp": "13196-4eecc4eb15aa0859",
     "at": "2026-11-25"
   },
+  "1d4wx98p83x": {
+    "status": "good",
+    "fp": "13536-e4c352d59e14a2b5",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:48.815Z"
+  },
   "1d5grjsydqk": {
     "status": "good",
     "fp": "12096-661a969990e8c97a",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:35:06.381Z"
+  },
+  "1d67vq1j835": {
+    "status": "good",
+    "fp": "14256-7eed74c849469d6c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:47.567Z"
+  },
+  "1d7cs7bhnh7": {
+    "status": "good",
+    "fp": "28316-15ce7b67b5ed1477",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:36:43.025Z"
   },
   "1d7z1909f3g": {
     "status": "good",
@@ -2850,17 +3022,35 @@
     "fp": "36144-e114734a68c67b1f",
     "at": "2026-11-06"
   },
+  "1det1wq8ldl": {
+    "status": "good",
+    "fp": "33264-e077080033a112d7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:53.278Z"
+  },
   "1dfeb9txf7e": {
     "status": "good",
     "fp": "21456-536dddc2546f0006",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:41:04.038Z"
   },
+  "1dg6q3r305o": {
+    "status": "good",
+    "fp": "19728-7222bcdd04189f2f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:56.450Z"
+  },
   "1dgfihate6c": {
     "status": "good",
     "fp": "26928-74ba6b3febc7c300",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:50:40.529Z"
+  },
+  "1dgqgi9ltyw": {
+    "status": "good",
+    "fp": "42768-e28121a13e899654",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:36:11.569Z"
   },
   "1dhmwman96": {
     "status": "regenerate",
@@ -2925,10 +3115,28 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:46:08.037Z"
   },
+  "1dotaljzcat": {
+    "status": "good",
+    "fp": "50256-88c8d30a59eb1617",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:39.490Z"
+  },
   "1dp3lhfdmbz": {
     "status": "good",
     "fp": "34704-e66fff41101bcb9c",
     "at": "2026-11-06"
+  },
+  "1dpowozsu3r": {
+    "status": "good",
+    "fp": "8928-3847010f6b8298d6",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:20.523Z"
+  },
+  "1dq6qlmrns0": {
+    "status": "good",
+    "fp": "70508-71636653f2202536",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:58.529Z"
   },
   "1ds9uv2rdf8": {
     "status": "good",
@@ -2948,13 +3156,10 @@
     "markedAt": "2026-11-25T20:36:31.733Z"
   },
   "1dvztie23sx": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "20016-5cfe844f3a7ddafe",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:33.082Z"
+    "status": "good",
+    "fp": "18720-5067ec5b557a154b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:52.852Z"
   },
   "1dxm5tt7usw": {
     "status": "good",
@@ -3044,6 +3249,12 @@
     "fp": "23852-3890362d0bc6a5da",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:06:20.398Z"
+  },
+  "1egst8gdlv2": {
+    "status": "good",
+    "fp": "9792-a9cf151ef51970f7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:37:45.289Z"
   },
   "1emjsxzu7x0": {
     "status": "good",
@@ -3142,6 +3353,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:12:56.479Z"
   },
+  "1f2bpf3fqla": {
+    "status": "good",
+    "fp": "17568-5d776f31fd844933",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:46.480Z"
+  },
   "1f2m5j0kt7w": {
     "status": "good",
     "fp": "10604-474a829eccc65c74",
@@ -3165,11 +3382,10 @@
     "markedAt": "2026-11-27T22:42:50.824Z"
   },
   "1f79z7chewt": {
-    "status": "regenerate",
-    "note": "שומעים three פעמיים בהתחלה",
-    "fp": "21456-adf5230d4e0e132a",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:08:45.100Z"
+    "status": "good",
+    "fp": "18432-ae2562434121b6df",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:57.324Z"
   },
   "1f8yqws0byr": {
     "status": "good",
@@ -3187,14 +3403,10 @@
     "at": "2026-11-05"
   },
   "1fb6xvft7xa": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ירח",
-    "fp": "19296-cb6c906cfc436fde",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:00:52.777Z"
+    "status": "good",
+    "fp": "23040-498a5f130ef68624",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:17.490Z"
   },
   "1fbchaenebm": {
     "status": "good",
@@ -3212,6 +3424,12 @@
     "fp": "9596-f8de33e6e4f02777",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:08:21.065Z"
+  },
+  "1fbzwut7ukc": {
+    "status": "good",
+    "fp": "19728-d54eaed14f87c4c6",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:54.307Z"
   },
   "1fc3zhrzsw8": {
     "status": "good",
@@ -3266,19 +3484,22 @@
     "markedAt": "2026-11-25T18:12:44.224Z"
   },
   "1fq4jr5prv9": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "40896-4d4d1db481b2bf6e",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:22.063Z"
+    "status": "good",
+    "fp": "38880-15979fd0b5a5a641",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:09.013Z"
   },
   "1fri4iisqrl": {
     "status": "good",
     "fp": "6336-c280bac0b7cb5c23",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:28:02.648Z"
+  },
+  "1frvonksy3s": {
+    "status": "good",
+    "fp": "23904-f322822d5772ff70",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:39.935Z"
   },
   "1fsh8z06v3f": {
     "status": "good",
@@ -3297,6 +3518,12 @@
     "fp": "7200-ee2078f91dd8a88c",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:21:43.088Z"
+  },
+  "1g25ewj58d5": {
+    "status": "good",
+    "fp": "22608-75aff34a87109a27",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:25.302Z"
   },
   "1g3gp3jkpup": {
     "status": "good",
@@ -3374,10 +3601,22 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:07:58.735Z"
   },
+  "1gl3fbkelvv": {
+    "status": "good",
+    "fp": "49392-1015e825dcfd14b8",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:16.627Z"
+  },
   "1glltc29dpz": {
     "status": "good",
     "fp": "28656-0e04ac9708b92930",
     "at": "2026-11-05"
+  },
+  "1gmbnk1ew89": {
+    "status": "good",
+    "fp": "10368-cbfb9d27069cb315",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:50.217Z"
   },
   "1gqjf4748h4": {
     "status": "good",
@@ -3396,6 +3635,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:52:10.204Z"
   },
+  "1gz9g5yk0lf": {
+    "status": "good",
+    "fp": "16704-4a842935f2ae5896",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:31:57.572Z"
+  },
   "1h0iy31omqn": {
     "status": "good",
     "fp": "16704-68018459f2776bb7",
@@ -3406,6 +3651,12 @@
     "status": "good",
     "fp": "36864-dfa2dff88bf24430",
     "at": "2026-10-31"
+  },
+  "1h12vqmcjcw": {
+    "status": "good",
+    "fp": "17856-dfaf9ad64a778d1a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:13.101Z"
   },
   "1h2v1aciwr2": {
     "status": "good",
@@ -3442,11 +3693,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:21:34.730Z"
   },
+  "1h6ly0a8odd": {
+    "status": "good",
+    "fp": "16128-dfe926d4c3036305",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:59.237Z"
+  },
   "1h754oal95e": {
     "status": "good",
     "fp": "50256-171cd22e4f74508b",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T12:59:16.529Z"
+  },
+  "1h916ihcuzv": {
+    "status": "good",
+    "fp": "44064-0a086a1ce3cf9013",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:45.642Z"
   },
   "1hak8sc39hh": {
     "status": "regenerate",
@@ -3490,6 +3753,12 @@
     "status": "good",
     "fp": "37728-7e9b492961cd2be6",
     "at": "2026-10-31"
+  },
+  "1hfhiytktze": {
+    "status": "good",
+    "fp": "42048-1a8204643b93ccef",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:45:45.889Z"
   },
   "1hihex7h325": {
     "status": "good",
@@ -3764,6 +4033,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:28:50.851Z"
   },
+  "1j4vig99r1z": {
+    "status": "good",
+    "fp": "26064-5c14321c3817be4a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:57.780Z"
+  },
   "1j54dpfyc30": {
     "status": "good",
     "fp": "16416-62f050b94cb02d67",
@@ -3826,11 +4101,10 @@
     "at": "2026-11-06"
   },
   "1jmbsdm135d": {
-    "status": "regenerate",
-    "note": "שומעים five פעמיים בהתחלה",
-    "fp": "26496-b3816cbfcc4b51db",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:02.116Z"
+    "status": "good",
+    "fp": "18432-fa08f386ea42f8db",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:08.175Z"
   },
   "1jole8q13qz": {
     "status": "good",
@@ -3896,6 +4170,12 @@
     "fp": "20304-e0dc16bcd0a20d71",
     "at": "2026-11-06"
   },
+  "1kg1rd3l74t": {
+    "status": "good",
+    "fp": "22608-0a45f613f6b855e3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:02.291Z"
+  },
   "1kgi5chmyxm": {
     "status": "good",
     "fp": "16848-bff069724ebc6199",
@@ -3910,6 +4190,12 @@
     "note": "if this is intended for a female then the word לחץ should be לחצי and the word וקרא should be וקראי",
     "fp": "47088-6a195b8d77630f7c",
     "at": "2026-10-31"
+  },
+  "1kkmjl45g2q": {
+    "status": "good",
+    "fp": "21024-ceffbf35b414028b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:07.365Z"
   },
   "1kl5ztivasi": {
     "status": "good",
@@ -3927,11 +4213,23 @@
     "fp": "22896-153c98cae5bd647a",
     "at": "2026-11-24"
   },
+  "1knf81i6eye": {
+    "status": "good",
+    "fp": "12816-61739c22677d9ea5",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:09.898Z"
+  },
   "1ko60hmcqs6": {
     "status": "good",
     "fp": "5760-da517d0474c7561c",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:21:45.195Z"
+  },
+  "1kuvyzqp6k": {
+    "status": "good",
+    "fp": "13392-255d34a2c13c5370",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:35.869Z"
   },
   "1kz6qzb5w2n": {
     "status": "good",
@@ -3951,14 +4249,10 @@
     "at": "2026-11-25"
   },
   "1l5cth00x8n": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ספרו. Sifru",
-    "fp": "35856-0187d123638e298e",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:01:57.664Z"
+    "status": "good",
+    "fp": "31680-61d65a34c7c21fcd",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:28.464Z"
   },
   "1l90w8gwut9": {
     "status": "good",
@@ -4046,10 +4340,22 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:32:41.747Z"
   },
+  "1lrrgfqogzf": {
+    "status": "good",
+    "fp": "10224-298fc4d792a5d869",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:02:07.384Z"
+  },
   "1lsupfikduh": {
     "status": "good",
     "fp": "30528-78a8f38a35e6eb70",
     "at": "2026-11-05"
+  },
+  "1lvdqzd4a6n": {
+    "status": "good",
+    "fp": "7488-0b3de76480180726",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:57.370Z"
   },
   "1lvpwklq887": {
     "status": "good",
@@ -4117,6 +4423,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:49:15.220Z"
   },
+  "1met12yk66w": {
+    "status": "good",
+    "fp": "25292-8824beb7a80baf48",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:31:01.320Z"
+  },
   "1mevcpphdwt": {
     "status": "good",
     "fp": "35424-44ccee46f3e347cf",
@@ -4169,6 +4481,18 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:19:53.285Z"
   },
+  "1mobcctva97": {
+    "status": "good",
+    "fp": "5760-ec19236b0850f337",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:03.269Z"
+  },
+  "1mpa7ndq8bc": {
+    "status": "good",
+    "fp": "15984-6b50dc5dabbf50de",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:25:38.133Z"
+  },
   "1mptxy2il5w": {
     "status": "good",
     "fp": "6192-d3d3049ff542a5a1",
@@ -4193,11 +4517,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:25:56.892Z"
   },
+  "1mq53yj3att": {
+    "status": "good",
+    "fp": "15984-88bad58b98b70ae3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:47:11.997Z"
+  },
   "1mrcsszmqsr": {
     "status": "good",
     "fp": "6624-86eb5f80d91cb917",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:26:44.762Z"
+  },
+  "1mt39iesjhs": {
+    "status": "good",
+    "fp": "17804-a73b6548a41770fb",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:17.187Z"
   },
   "1mtb0mv5391": {
     "status": "regenerate",
@@ -4212,6 +4548,12 @@
     "fp": "15984-98fdaadbb8c262bb",
     "at": "2026-11-05"
   },
+  "1mxxao7g686": {
+    "status": "good",
+    "fp": "13916-4bf9b4ce491ee419",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:00.586Z"
+  },
   "1mz2swc9hei": {
     "status": "good",
     "fp": "20304-e309a07626f23fb7",
@@ -4223,11 +4565,29 @@
     "fp": "10224-fe9116470802a7f4",
     "at": "2026-11-06"
   },
+  "1n30jnc75nr": {
+    "status": "good",
+    "fp": "26928-f9c900f9aa468aa1",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:21.500Z"
+  },
+  "1n50ff7aez1": {
+    "status": "good",
+    "fp": "13104-b495dcedd531a7b9",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:12.983Z"
+  },
   "1n5bvhzsb9b": {
     "status": "good",
     "fp": "27792-8d7fc7b858e90127",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:21:46.849Z"
+  },
+  "1na6o0mg3fe": {
+    "status": "good",
+    "fp": "24768-c0c41f2e45c89bb9",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:36.587Z"
   },
   "1naec1w03ta": {
     "status": "good",
@@ -4240,6 +4600,12 @@
     "fp": "21456-759cf1298b607299",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:55:29.641Z"
+  },
+  "1nc40l8u8yu": {
+    "status": "good",
+    "fp": "24912-ed7d2ecfe2a3501d",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:34.683Z"
   },
   "1nc5u1g3uqd": {
     "status": "good",
@@ -4275,6 +4641,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:28:18.265Z"
   },
+  "1ngvw0ww5so": {
+    "status": "good",
+    "fp": "7148-d5b6558b8eb66034",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:38:32.906Z"
+  },
   "1nh7svqbee2": {
     "status": "good",
     "fp": "45216-ed941c95d6e37549",
@@ -4290,6 +4662,18 @@
     "fp": "24624-9f7e38f37e92a3c3",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:46:33.656Z"
+  },
+  "1np1zoiri7v": {
+    "status": "good",
+    "fp": "45648-d670ccac202be94a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:16:55.424Z"
+  },
+  "1npt96hi28l": {
+    "status": "good",
+    "fp": "13392-18f6d513260c870d",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:21:43.713Z"
   },
   "1nrzr8woqry": {
     "status": "good",
@@ -4342,6 +4726,12 @@
     "status": "good",
     "fp": "46656-be9bc6dcc0b880b2",
     "at": "2026-11-24"
+  },
+  "1o0i8mzcfz3": {
+    "status": "good",
+    "fp": "13824-c8eb9c0cc26bf4c6",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:10.539Z"
   },
   "1o24ayh5nu2": {
     "status": "good",
@@ -4404,6 +4794,24 @@
     "fp": "11664-8ad4ba43341932a6",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:43:23.350Z"
+  },
+  "1oe8awss9m4": {
+    "status": "good",
+    "fp": "14256-d69a7375af4f5dab",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:29.564Z"
+  },
+  "1ohbnn7xgb1": {
+    "status": "good",
+    "fp": "20828-c5eb9e240b0eb392",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:24:52.941Z"
+  },
+  "1ojy9m8hbb2": {
+    "status": "good",
+    "fp": "16848-14ec71d4f7af3d5a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:16:13.945Z"
   },
   "1ok660c8lzd": {
     "status": "good",
@@ -4533,6 +4941,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:05:12.200Z"
   },
+  "1pg30r81rw5": {
+    "status": "good",
+    "fp": "42048-e5141c49eed81c59",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:31:27.408Z"
+  },
   "1phjb86ne8t": {
     "status": "good",
     "fp": "10892-86d533af03b9557e",
@@ -4543,6 +4957,12 @@
     "fp": "5040-1c31b5bb259abf22",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:17:37.436Z"
+  },
+  "1plukle52eg": {
+    "status": "good",
+    "fp": "26064-0cd4c842c3c4c81e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:42:19.826Z"
   },
   "1pn7glrzf96": {
     "status": "good",
@@ -4556,10 +4976,22 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:40:42.150Z"
   },
+  "1pos8a0le7p": {
+    "status": "good",
+    "fp": "9792-e36092e3a1af3b00",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:41:59.662Z"
+  },
   "1psh3mw0nwm": {
     "status": "good",
     "fp": "44208-dd492562b5693fee",
     "at": "2026-11-06"
+  },
+  "1pu9zzk6rmj": {
+    "status": "good",
+    "fp": "7344-9836a86226e1cd6c",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:33.337Z"
   },
   "1puxike1plm": {
     "status": "good",
@@ -4602,6 +5034,12 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:13:46.946Z"
   },
+  "1q2dr6erlwo": {
+    "status": "good",
+    "fp": "15212-288dca65a688af82",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:25.539Z"
+  },
   "1q2nwy0fsm8": {
     "status": "good",
     "fp": "37296-70e7363ce9e9204a",
@@ -4634,6 +5072,12 @@
     "fp": "11232-d252c3345fff17d7",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:29:37.101Z"
+  },
+  "1qe7oe579o4": {
+    "status": "good",
+    "fp": "12240-6445c69a8916b06c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:03.969Z"
   },
   "1qem25giybt": {
     "status": "regenerate",
@@ -4674,6 +5118,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:17:38.985Z"
   },
+  "1qjec91cgxc": {
+    "status": "good",
+    "fp": "32688-71af4de595ff20c9",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:00.692Z"
+  },
   "1qlom7s36dm": {
     "status": "good",
     "fp": "20016-28ba6ea847cb000d",
@@ -4696,6 +5146,12 @@
     "fp": "7200-e1db3846fe72b167",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:24:41.392Z"
+  },
+  "1qpp2eeahbi": {
+    "status": "good",
+    "fp": "13536-ffaef56bf54f4cf4",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:51.505Z"
   },
   "1qreldk0ith": {
     "status": "good",
@@ -4723,6 +5179,12 @@
     "fp": "19584-8139ced4783acdf2",
     "at": "2026-11-05"
   },
+  "1qvvng4i6rz": {
+    "status": "good",
+    "fp": "53856-b59e6500b9b8ef61",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:17:06.062Z"
+  },
   "1qx4wi8hr41": {
     "status": "good",
     "fp": "15696-17b7b95757a8113b",
@@ -4746,6 +5208,18 @@
     "fp": "24624-5fec3c64c524bd0f",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:38:50.405Z"
+  },
+  "1r0qs2bv14j": {
+    "status": "good",
+    "fp": "9648-ea5d8acc5ef3cd60",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:26.550Z"
+  },
+  "1r3z2rbtdm3": {
+    "status": "good",
+    "fp": "12672-4986d5cb6091fe28",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:11.921Z"
   },
   "1r5xrww3wqw": {
     "status": "good",
@@ -5000,6 +5474,18 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T12:58:30.227Z"
   },
+  "1su09n80f6e": {
+    "status": "good",
+    "fp": "13916-e306cbe69e9302d3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:07.174Z"
+  },
+  "1swicwdssu": {
+    "status": "good",
+    "fp": "10080-6bf930c3e66a72fc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:10.298Z"
+  },
   "1sx3ekiz7kn": {
     "status": "good",
     "fp": "16704-3ca92ec361a6ac63",
@@ -5035,6 +5521,12 @@
     "fp": "6048-5d231558b0d7b739",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:22:06.212Z"
+  },
+  "1t8p244igjx": {
+    "status": "good",
+    "fp": "10368-ae3333f3a60425d6",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:53.721Z"
   },
   "1taarbi5kcg": {
     "status": "good",
@@ -5113,6 +5605,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:30:01.385Z"
   },
+  "1tsl41tus2x": {
+    "status": "good",
+    "fp": "41328-2c32e9d2c26f3e59",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:11.793Z"
+  },
   "1tsmh5l7zlv": {
     "status": "good",
     "fp": "15696-067fee8b98163f41",
@@ -5134,6 +5632,12 @@
     "fp": "10656-cf33c3efca2fac22",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:35:01.987Z"
+  },
+  "1tx88xtcxko": {
+    "status": "good",
+    "fp": "26496-f4e8d539e89db77c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:19.974Z"
   },
   "1tz59g5bfpw": {
     "status": "good",
@@ -5225,6 +5729,12 @@
     "fp": "7488-bb3e1d9da9c61680",
     "at": "2026-11-28",
     "markedAt": "2026-11-28T06:37:00.379Z"
+  },
+  "1uuaz4aq7yb": {
+    "status": "good",
+    "fp": "18576-955832c0ea6f6997",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:30.913Z"
   },
   "1uzwqge7olh": {
     "status": "good",
@@ -5339,13 +5849,10 @@
     "markedAt": "2026-11-29T15:03:33.657Z"
   },
   "1vp7pfvyryb": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "22176-2ecce63258e33ecf",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:45.335Z"
+    "status": "good",
+    "fp": "23184-95c5f5702fc552e0",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:04.149Z"
   },
   "1vpz07sjlb1": {
     "status": "good",
@@ -5394,16 +5901,22 @@
     "at": "2026-11-06"
   },
   "1w3dgc965sx": {
-    "status": "regenerate",
-    "fp": "10224-0741930581e7b6fe",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:10:22.676Z"
+    "status": "good",
+    "fp": "12240-60efed8f9f03b9ca",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:36.181Z"
   },
   "1w52k9wdpk": {
     "status": "good",
     "fp": "16272-144df11798e0a712",
     "at": "2026-11-28",
     "markedAt": "2026-11-28T06:11:36.876Z"
+  },
+  "1w54lilhgk7": {
+    "status": "good",
+    "fp": "53424-6278f43629abc009",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:44:49.963Z"
   },
   "1w61yl1fnme": {
     "status": "good",
@@ -5426,6 +5939,18 @@
     "status": "good",
     "fp": "28224-59726f8a7f2f329a",
     "at": "2026-11-05"
+  },
+  "1wey7t5sm76": {
+    "status": "good",
+    "fp": "15264-e732540ac1ddf2bf",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:16.071Z"
+  },
+  "1wfb1avy5ys": {
+    "status": "good",
+    "fp": "23184-0eac2b82eb1d6aee",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:12.657Z"
   },
   "1wfuw3irkih": {
     "status": "good",
@@ -5535,6 +6060,18 @@
     "fp": "16128-f6b9c71fb86433bb",
     "at": "2026-11-06"
   },
+  "1wxqfjqshn0": {
+    "status": "good",
+    "fp": "34416-3a6f214f5f8afa1a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:45:00.858Z"
+  },
+  "1wy5pci36tp": {
+    "status": "good",
+    "fp": "15264-d86e85cfcb813ccf",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:25.852Z"
+  },
   "1wy8v34xsc0": {
     "status": "good",
     "fp": "5472-68abbb0914ad92a4",
@@ -5574,6 +6111,12 @@
     "fp": "20016-2591982e434e619f",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:43:26.569Z"
+  },
+  "1x2jsecblps": {
+    "status": "good",
+    "fp": "54720-b9528b854327939d",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:28:58.219Z"
   },
   "1x2owiwr7bv": {
     "status": "good",
@@ -5618,11 +6161,23 @@
     "fp": "20016-a39f3caac2487bb3",
     "at": "2026-11-05"
   },
+  "1xdmtabl6zg": {
+    "status": "good",
+    "fp": "19728-4d1754ca64cea894",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:08:00.950Z"
+  },
   "1xdz47ssk53": {
     "status": "good",
     "fp": "19728-9db93aa78cb2f962",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:43:37.792Z"
+  },
+  "1xe40hhsigq": {
+    "status": "good",
+    "fp": "26732-a656f1a8090abc9a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:31:16.483Z"
   },
   "1xf2am7zn29": {
     "status": "good",
@@ -5658,6 +6213,12 @@
     "fp": "27648-f669ad720b9a1b84",
     "at": "2026-11-05"
   },
+  "1xk8362f6ph": {
+    "status": "good",
+    "fp": "15264-ad353da55e9e3b1f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:19.235Z"
+  },
   "1xkohsmo04n": {
     "status": "good",
     "fp": "24480-a0e7c3468fc6684c",
@@ -5669,6 +6230,12 @@
     "fp": "22556-41e63f8c9fc547e0",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:51:41.181Z"
+  },
+  "1xn3gxb0gfl": {
+    "status": "good",
+    "fp": "10512-70623b402a77a448",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:58.855Z"
   },
   "1xnuagzwoog": {
     "status": "good",
@@ -5716,6 +6283,12 @@
     "fp": "19008-989e066120e55bde",
     "at": "2026-11-05"
   },
+  "1xroqpxw19o": {
+    "status": "good",
+    "fp": "19584-c950158b0dc0d9b2",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:38.831Z"
+  },
   "1xs2aggpta1": {
     "status": "good",
     "fp": "16848-69320aca66133ad8",
@@ -5723,20 +6296,22 @@
     "markedAt": "2026-11-25T18:34:15.882Z"
   },
   "1xsltvn2lut": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to מחבט",
-    "fp": "17280-4919ff2259ae21cc",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:06:00.252Z"
+    "status": "good",
+    "fp": "14544-354fb59e0c950643",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:56.270Z"
   },
   "1xtbvteln4v": {
     "status": "good",
     "fp": "16848-1fb012a1a73e1bcc",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:17:47.783Z"
+  },
+  "1xwnn87rnh8": {
+    "status": "good",
+    "fp": "12816-98898976ba1ea229",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:38:37.399Z"
   },
   "1xwofkp86i0": {
     "status": "good",
@@ -5794,6 +6369,12 @@
     "fp": "31248-b10679320da3654c",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:06:59.526Z"
+  },
+  "1y6yw1pqn7f": {
+    "status": "good",
+    "fp": "25056-b2bf1210d6f83a56",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:13.861Z"
   },
   "1y76gvaxlox": {
     "status": "good",
@@ -5853,6 +6434,12 @@
     "fp": "6480-a95416104238891e",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:24:21.154Z"
+  },
+  "1ymvvdzlzfc": {
+    "status": "good",
+    "fp": "14688-c6ebd2fa1f8e20db",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T10:01:32.457Z"
   },
   "1yofo38xl2y": {
     "status": "good",
@@ -5942,11 +6529,10 @@
     "at": "2026-11-05"
   },
   "1z3kbindmo3": {
-    "status": "regenerate",
-    "note": "שומעים eight פעמיים בהתחלה",
-    "fp": "20448-866ee933239c6a2f",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:09:44.857Z"
+    "status": "good",
+    "fp": "14544-3702550248b79452",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:27.944Z"
   },
   "1z4fplcwav9": {
     "status": "good",
@@ -5975,6 +6561,12 @@
     "fp": "24768-a6fd91e6919a2446",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:45:09.486Z"
+  },
+  "1zdczz2bt27": {
+    "status": "good",
+    "fp": "9504-7bf5402629460c33",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:32.883Z"
   },
   "1zdn1ohcgc4": {
     "status": "good",
@@ -6049,6 +6641,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:21:22.231Z"
   },
+  "1zo721j4of0": {
+    "status": "good",
+    "fp": "11180-b6e49a1e88ba4be7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:43.131Z"
+  },
   "1zp8bh6ag6b": {
     "status": "good",
     "fp": "17228-735f81884525af3d",
@@ -6077,6 +6675,12 @@
     "status": "good",
     "fp": "21980-441e725ec4403676",
     "at": "2026-11-25"
+  },
+  "1zsg3czq9q0": {
+    "status": "good",
+    "fp": "38016-eb0f3585bd0a04f3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:31:51.095Z"
   },
   "1zsllxivz4s": {
     "status": "good",
@@ -6120,6 +6724,12 @@
     "fp": "8064-14e51f0a67d98fe7",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:52:28.877Z"
+  },
+  "1zxnenv9g5k": {
+    "status": "good",
+    "fp": "41564-83203173c6990aa1",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:05.407Z"
   },
   "1zy5br83d9n": {
     "status": "good",
@@ -6182,6 +6792,12 @@
     "status": "good",
     "fp": "26208-f488de008f6084bd",
     "at": "2026-11-05"
+  },
+  "20oi1jfjr2l": {
+    "status": "good",
+    "fp": "5472-358b3272c5e6e5ba",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:36:33.592Z"
   },
   "20oofl6istw": {
     "status": "good",
@@ -6255,6 +6871,12 @@
     "fp": "22124-98f20043747fc7fa",
     "at": "2026-11-25"
   },
+  "214gwhexk2s": {
+    "status": "good",
+    "fp": "9936-adf4b23dd377aa17",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:15.590Z"
+  },
   "215zbqfzbeo": {
     "status": "good",
     "fp": "7488-7392eca979f1cb76",
@@ -6276,6 +6898,12 @@
     "status": "good",
     "fp": "25056-cc49f6c973bfcfc1",
     "at": "2026-11-06"
+  },
+  "21b5601xkgv": {
+    "status": "good",
+    "fp": "17568-b602b20f7433fea0",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:51.558Z"
   },
   "21b6r16jsia": {
     "status": "good",
@@ -6350,6 +6978,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:43:18.163Z"
   },
+  "21m8n0tv0ms": {
+    "status": "good",
+    "fp": "9648-d64ce5945b093b18",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:44:01.418Z"
+  },
   "21piybo048a": {
     "status": "good",
     "fp": "17568-e4d3668f0e11a585",
@@ -6384,6 +7018,18 @@
     "fp": "12528-9f22c94e10f25074",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:39:43.634Z"
+  },
+  "21vqykl4kfq": {
+    "status": "good",
+    "fp": "15984-1167194a6a09fabf",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:49.262Z"
+  },
+  "21yhghdp4ib": {
+    "status": "good",
+    "fp": "21312-6eb718488a7bc855",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:42:58.944Z"
   },
   "21zeqw61dpx": {
     "status": "regenerate",
@@ -6472,6 +7118,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:02:03.392Z"
   },
+  "22hcquk15bw": {
+    "status": "good",
+    "fp": "13104-c90ea36e6534c910",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:42:07.345Z"
+  },
   "22igl5gqk4p": {
     "status": "good",
     "fp": "13536-5e84406a9225b5b8",
@@ -6505,6 +7157,12 @@
     "status": "good",
     "fp": "24624-d1a47e71fc020b88",
     "at": "2026-11-06"
+  },
+  "22se4xoaazv": {
+    "status": "good",
+    "fp": "24768-56c6802daa59ce57",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:40.675Z"
   },
   "22th8apcuc7": {
     "status": "good",
@@ -6543,6 +7201,12 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T12:59:34.112Z"
   },
+  "22zuylurhhj": {
+    "status": "good",
+    "fp": "47468-ac71938598f19520",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:50.521Z"
+  },
   "23172pmiufs": {
     "status": "good",
     "fp": "24768-ebc13d0204c7ca83",
@@ -6569,6 +7233,24 @@
     "fp": "14256-4d07022c902de7cb",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:10:53.946Z"
+  },
+  "23eowykn20x": {
+    "status": "good",
+    "fp": "12384-a8d73ddc5b95be09",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:04.040Z"
+  },
+  "23ew7px2n1p": {
+    "status": "good",
+    "fp": "16128-3307b928809035a9",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:47:08.311Z"
+  },
+  "23i92zxqxlf": {
+    "status": "good",
+    "fp": "8064-ebfeb6cedfae9d86",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:25.734Z"
   },
   "23jzsz8pfaa": {
     "status": "good",
@@ -6598,11 +7280,23 @@
     "at": "2026-12-06",
     "markedAt": "2026-12-06T06:06:45.041Z"
   },
+  "23ojjdmrwna": {
+    "status": "good",
+    "fp": "27648-28c37e7ac67febc5",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:19.239Z"
+  },
   "23qntyjcn5p": {
     "status": "good",
     "fp": "16364-6080e797c6ba1ec2",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:56:44.257Z"
+  },
+  "23rh0c4svox": {
+    "status": "good",
+    "fp": "15984-2da6440cf3d8f234",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:53.216Z"
   },
   "23twtg1uxte": {
     "status": "good",
@@ -6637,6 +7331,12 @@
     "fp": "24716-d27e25efe9597517",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T12:58:45.984Z"
+  },
+  "244gk0cvdf0": {
+    "status": "good",
+    "fp": "12528-63eefde3ee4bb240",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:56.378Z"
   },
   "244knckavi8": {
     "status": "good",
@@ -6742,10 +7442,22 @@
     "fp": "13968-547aa29ab238f3e7",
     "at": "2026-11-05"
   },
+  "251cz5y0251": {
+    "status": "good",
+    "fp": "20016-7304ab728efe65da",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:57.641Z"
+  },
   "251org7thfu": {
     "status": "good",
     "fp": "21456-4ec320408a401976",
     "at": "2026-11-06"
+  },
+  "253snjzazix": {
+    "status": "good",
+    "fp": "18144-e64798cafc4ec5e0",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:34.705Z"
   },
   "254byp5uo47": {
     "status": "good",
@@ -6776,6 +7488,24 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:21:40.777Z"
   },
+  "25ctyfgc080": {
+    "status": "good",
+    "fp": "23564-c5bce6b119cbd216",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:19:34.434Z"
+  },
+  "25dknpen77q": {
+    "status": "good",
+    "fp": "8588-f92b51869a490524",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:08.903Z"
+  },
+  "25dtea3ekm9": {
+    "status": "good",
+    "fp": "34704-7d9f35f1f70276f3",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:28.048Z"
+  },
   "25gyyj7zsec": {
     "status": "good",
     "fp": "26732-be79d8c7b6ae978b",
@@ -6787,6 +7517,12 @@
     "fp": "7344-39caca46dc92b15d",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:48:10.532Z"
+  },
+  "25joilcqevq": {
+    "status": "good",
+    "fp": "13824-d4887d65da9bb68b",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:29.610Z"
   },
   "25jq546pk1b": {
     "status": "good",
@@ -6804,6 +7540,12 @@
     "fp": "32256-3c51187d30ead666",
     "at": "2026-11-05"
   },
+  "25ogjwsirz5": {
+    "status": "good",
+    "fp": "38448-8ee090e0c2f0b7ac",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:41.797Z"
+  },
   "25pwmey01s": {
     "status": "good",
     "fp": "8208-b87170d1de9f60df",
@@ -6811,11 +7553,10 @@
     "markedAt": "2026-11-25T18:31:31.848Z"
   },
   "25rkonlg3zq": {
-    "status": "regenerate",
-    "note": "Hebrew accent on stars",
-    "fp": "20448-4e61e8f29a5e1e02",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:13:11.501Z"
+    "status": "good",
+    "fp": "18576-64ba361be42d812a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:56.566Z"
   },
   "25sghevs4b1": {
     "status": "good",
@@ -6834,6 +7575,12 @@
     "fp": "17568-ce992c320c7bfa1c",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:48:03.195Z"
+  },
+  "25wgejjmea5": {
+    "status": "good",
+    "fp": "18144-adbf611b36b3e2ba",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:23.618Z"
   },
   "25xcottsljq": {
     "status": "good",
@@ -6934,6 +7681,12 @@
     "fp": "10368-7bd90b533e60bd8c",
     "at": "2026-11-05"
   },
+  "26ncrzm7xit": {
+    "status": "good",
+    "fp": "60048-9a54690035fa76d7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:04:23.523Z"
+  },
   "26ng0p5vuia": {
     "status": "good",
     "fp": "22032-afe63f58ca190d5c",
@@ -6945,6 +7698,12 @@
     "fp": "10368-efcc26957d96b0db",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:08:02.644Z"
+  },
+  "26o97izawhl": {
+    "status": "good",
+    "fp": "38736-f0c125cbe6f2a77f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:36.404Z"
   },
   "26oa5wim3m": {
     "status": "good",
@@ -6980,6 +7739,12 @@
     "fp": "16416-9188e3e2f567b310",
     "at": "2026-11-05"
   },
+  "272srk17dhz": {
+    "status": "good",
+    "fp": "10512-e976e4cfa33d2a73",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:51.310Z"
+  },
   "273tcmyq9y": {
     "status": "good",
     "fp": "16704-06a430945936fec5",
@@ -7009,6 +7774,12 @@
     "fp": "8208-fda933b7ed272fb0",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:26:03.963Z"
+  },
+  "27ankrbubdl": {
+    "status": "good",
+    "fp": "14544-54ec5cdf2848062c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:44:13.278Z"
   },
   "27co97oew3q": {
     "status": "good",
@@ -7151,6 +7922,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:32:17.696Z"
   },
+  "2805fsnxtvp": {
+    "status": "good",
+    "fp": "13248-cb7d6646aa038656",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:14.163Z"
+  },
   "280iurdtmsx": {
     "status": "good",
     "fp": "27216-d6b962b34c907331",
@@ -7225,11 +8002,29 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:10:07.019Z"
   },
+  "28furik7qoy": {
+    "status": "good",
+    "fp": "9072-93764e9c26fd0457",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:58.661Z"
+  },
   "28gegm96h8v": {
     "status": "good",
     "fp": "18576-61472a5533bf018c",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:45:18.732Z"
+  },
+  "28h80vzf2tc": {
+    "status": "good",
+    "fp": "38160-43b1dc0b8af6c35e",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:04:50.365Z"
+  },
+  "28i65xg5p7": {
+    "status": "good",
+    "fp": "26208-c90d3220f5af4977",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:53.056Z"
   },
   "28iwc7yi40s": {
     "status": "good",
@@ -7255,11 +8050,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:52:44.194Z"
   },
+  "28mlbso117u": {
+    "status": "good",
+    "fp": "12528-471940bbe0561726",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:29.115Z"
+  },
   "28qpqwd7xc8": {
     "status": "good",
     "fp": "22268-9459842cf1d014d4",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T17:43:00.939Z"
+  },
+  "28rqgm94px8": {
+    "status": "good",
+    "fp": "25776-0a27397e9d42e0f8",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:38.181Z"
   },
   "28sxupm9m63": {
     "status": "good",
@@ -7280,14 +8087,10 @@
     "markedAt": "2026-11-27T20:55:47.229Z"
   },
   "28w2cb7c9ga": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to מחבט",
-    "fp": "14832-6865a84da5db3da0",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:05:42.485Z"
+    "status": "good",
+    "fp": "15120-4a7733d8270dfe4a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:47.661Z"
   },
   "28ygwzk7d6f": {
     "status": "good",
@@ -7391,6 +8194,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:55:57.749Z"
   },
+  "29laj8zqhpj": {
+    "status": "good",
+    "fp": "16128-c5e42ff5c14b1532",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:45.433Z"
+  },
   "29lololtopd": {
     "status": "good",
     "fp": "7056-bee9dcb5b68b5fe0",
@@ -7413,6 +8222,12 @@
     "status": "good",
     "fp": "10748-2cd87f03c1696f09",
     "at": "2026-11-25"
+  },
+  "29n84bfunoc": {
+    "status": "good",
+    "fp": "13248-88dc1e4fa38de3cc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:34.599Z"
   },
   "29nbzfo0n23": {
     "status": "good",
@@ -7460,6 +8275,12 @@
     "fp": "6336-b9b29a2fa90b7620",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:31:10.814Z"
+  },
+  "29w8pvom8su": {
+    "status": "good",
+    "fp": "11664-3c00583591b1e0a8",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:50.350Z"
   },
   "29wy4pjtg5m": {
     "status": "good",
@@ -7513,6 +8334,12 @@
     "fp": "6624-da087f07b95a38d5",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:28:41.404Z"
+  },
+  "2a6fana6z0u": {
+    "status": "good",
+    "fp": "16796-44a2620518ccabd3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:31:52.795Z"
   },
   "2a6xblafgs3": {
     "status": "good",
@@ -7613,13 +8440,10 @@
     "markedAt": "2026-11-25T20:49:33.313Z"
   },
   "2arummgjvtb": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "19728-a8739d4d5dcd0b6a",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:12:34.234Z"
+    "status": "good",
+    "fp": "17856-7ae90575e3301e70",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:06.800Z"
   },
   "2aspaa46m9h": {
     "status": "good",
@@ -7715,6 +8539,12 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:02:40.763Z"
   },
+  "2bdfzm12af5": {
+    "status": "good",
+    "fp": "30332-5d56bc0504f1c094",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:58.943Z"
+  },
   "2bfc9s0f3ai": {
     "status": "good",
     "fp": "15264-b783817d2303f57f",
@@ -7726,6 +8556,12 @@
     "fp": "35424-be7d92662470885e",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:00:09.729Z"
+  },
+  "2bgkp4pgfjv": {
+    "status": "good",
+    "fp": "64512-369c15b0225f0972",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T10:02:17.692Z"
   },
   "2bhyp60lgvg": {
     "status": "regenerate",
@@ -7781,6 +8617,12 @@
     "fp": "20828-d45066ab26743e48",
     "at": "2026-11-25"
   },
+  "2bu3f7gbbqd": {
+    "status": "good",
+    "fp": "28368-027d231ea4214f10",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:08.207Z"
+  },
   "2buv2wzsxkk": {
     "status": "good",
     "fp": "16704-dca7e05366538185",
@@ -7797,6 +8639,12 @@
     "fp": "11036-e55d769619162993",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:05:21.291Z"
+  },
+  "2bz7yo9mmes": {
+    "status": "good",
+    "fp": "32256-27347b2d2e2eff9c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:31:57.787Z"
   },
   "2c0jue6o8eb": {
     "status": "good",
@@ -7853,6 +8701,18 @@
     "at": "2026-11-26",
     "markedAt": "2026-11-26T05:39:50.687Z"
   },
+  "2cd1toophdi": {
+    "status": "good",
+    "fp": "11520-3d8d9fc2941c5eed",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:06.584Z"
+  },
+  "2cfam3fu0tc": {
+    "status": "good",
+    "fp": "11664-2fa24483317581a7",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:03:12.317Z"
+  },
   "2cg9gyrrib0": {
     "status": "good",
     "fp": "6192-1af6884a700a66cb",
@@ -7883,6 +8743,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:32:58.710Z"
   },
+  "2cmlvqt4uvj": {
+    "status": "good",
+    "fp": "23184-ad3c4ca9e6b2c2f9",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:38.162Z"
+  },
   "2co6uo53obl": {
     "status": "good",
     "fp": "14544-951027845e5b9503",
@@ -7907,6 +8773,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:51:31.448Z"
   },
+  "2ct1bflwg7a": {
+    "status": "good",
+    "fp": "14976-1d91b060e5791d11",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:47.345Z"
+  },
   "2ctlibikkz1": {
     "status": "good",
     "fp": "25292-d26a26fbeb609aba",
@@ -7924,6 +8796,12 @@
     "fp": "19584-d79be9e88ad6797c",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:35:20.269Z"
+  },
+  "2d16zj7qxwh": {
+    "status": "good",
+    "fp": "13968-f50f969c394e6f5f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:10.885Z"
   },
   "2d2olv0xnab": {
     "status": "good",
@@ -8082,6 +8960,18 @@
     "fp": "51696-520cd1df66531ae2",
     "at": "2026-10-31"
   },
+  "2dt06v8yw9g": {
+    "status": "good",
+    "fp": "5760-2f8af02cd6d22469",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:37:54.373Z"
+  },
+  "2dukxmb5qqh": {
+    "status": "good",
+    "fp": "14256-f84f6561a810c5e6",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:47.618Z"
+  },
   "2dvxm6me62w": {
     "status": "good",
     "fp": "39024-47904cb6cd0190a7",
@@ -8134,6 +9024,18 @@
     "fp": "7580-c5cbbfeba1c1d653",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:29:20.047Z"
+  },
+  "2e40wqjjk1o": {
+    "status": "good",
+    "fp": "15264-03ece2eac34ead89",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:02:05.078Z"
+  },
+  "2e5mwr1ckyc": {
+    "status": "good",
+    "fp": "21024-f098f48e29e215ed",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:19.213Z"
   },
   "2e9b48jzem0": {
     "status": "good",
@@ -8278,6 +9180,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:00:53.957Z"
   },
+  "2f7u60skxl4": {
+    "status": "good",
+    "fp": "7056-8471a77d08c7c3be",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:38.907Z"
+  },
   "2f8uayq2903": {
     "status": "good",
     "fp": "16416-d15f99d3926bf257",
@@ -8300,15 +9208,23 @@
     "at": "2026-11-28",
     "markedAt": "2026-11-28T06:37:16.951Z"
   },
-  "2ffoezpohbe": {
-    "status": "regenerate",
-    "reasons": [
-      "bad-wording"
-    ],
-    "note": "Put niqqud on המחבט",
-    "fp": "15264-5700b13278d7275a",
+  "2ff0h0jpfyt": {
+    "status": "good",
+    "fp": "27648-ceac345c601b0a6e",
     "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:22:39.082Z"
+    "markedAt": "2026-12-06T15:46:07.215Z"
+  },
+  "2ffoezpohbe": {
+    "status": "good",
+    "fp": "11520-2673531a0e4c5cfe",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:23.592Z"
+  },
+  "2fi7ostnrnl": {
+    "status": "good",
+    "fp": "21456-e891f20417e7e188",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:36.331Z"
   },
   "2fjtv9nvxnt": {
     "status": "good",
@@ -8413,6 +9329,24 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:15:38.879Z"
   },
+  "2ggsisx85vv": {
+    "status": "good",
+    "fp": "12908-0b9cffdcf39363dc",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:31.055Z"
+  },
+  "2gh04p3f0us": {
+    "status": "good",
+    "fp": "16128-5e3908e62baa0243",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:01.182Z"
+  },
+  "2gi14opq8f": {
+    "status": "good",
+    "fp": "11088-e7ef4c8d6a8451d0",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:55.559Z"
+  },
   "2giadz8ameq": {
     "status": "good",
     "fp": "23328-f3399453347e36d6",
@@ -8424,6 +9358,18 @@
     "fp": "26496-ce075e04a3e7dc71",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:06:29.732Z"
+  },
+  "2gjib953ii9": {
+    "status": "good",
+    "fp": "12528-a035d175411d3ece",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:34.504Z"
+  },
+  "2glumvditrf": {
+    "status": "good",
+    "fp": "19584-c5384cfe8864e502",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:27.943Z"
   },
   "2gmrmg7r9ca": {
     "status": "good",
@@ -8447,6 +9393,12 @@
     "fp": "24624-2b83c46b57819e0d",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:35:35.386Z"
+  },
+  "2hnsjcflvz": {
+    "status": "good",
+    "fp": "28748-915189030b05eb93",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:21:45.562Z"
   },
   "2j0ykgw6m1": {
     "status": "good",
@@ -8505,6 +9457,12 @@
     "fp": "9504-9b7298d87e96505e",
     "at": "2026-11-06"
   },
+  "31eqqlv2lx": {
+    "status": "good",
+    "fp": "26064-11680c31b81cada2",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:31:48.837Z"
+  },
   "33vnd2fau3": {
     "status": "good",
     "fp": "15984-314148f8b68c8901",
@@ -8533,6 +9491,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:22:02.271Z"
   },
+  "39qw7qxk44": {
+    "status": "good",
+    "fp": "12960-dc9dad7f5130cd84",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:11.960Z"
+  },
   "3am9lefkw6": {
     "status": "good",
     "fp": "52848-0965e5955ce7b052",
@@ -8543,11 +9507,23 @@
     "fp": "31536-45d02b6dc1012cbe",
     "at": "2026-11-05"
   },
+  "3bbmf860qh": {
+    "status": "good",
+    "fp": "15264-b644fdb63576b9a3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:15.993Z"
+  },
   "3djyeabk8a": {
     "status": "good",
     "fp": "26784-107e0507a94bb788",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:36:32.749Z"
+  },
+  "3f48yfqghk": {
+    "status": "good",
+    "fp": "20684-a37a09c49739d4fe",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:19:27.648Z"
   },
   "3fsufhf5kh": {
     "status": "good",
@@ -8556,11 +9532,10 @@
     "markedAt": "2026-11-27T21:17:08.432Z"
   },
   "3i0q0rbm1p": {
-    "status": "regenerate",
-    "note": "A strange sound right at the beginning, you can cut it",
-    "fp": "18668-680f2607d4c35626",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:16:10.394Z"
+    "status": "good",
+    "fp": "14256-0ecade4fe90a4090",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:05.970Z"
   },
   "3iffw1auj": {
     "status": "good",
@@ -8603,11 +9578,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:35:28.773Z"
   },
+  "3rycv55f09": {
+    "status": "good",
+    "fp": "60768-892065b6e29b0b8e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:47.480Z"
+  },
   "3shvey8sgc": {
     "status": "good",
     "fp": "10028-07a508c7eb8bfa5f",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:09:48.894Z"
+  },
+  "3smx3cuf0a": {
+    "status": "good",
+    "fp": "16848-93f8441bc58ed58c",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:30.812Z"
   },
   "3sryjq77tq": {
     "status": "good",
@@ -8629,6 +9616,12 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:04:20.760Z"
   },
+  "3wn7lc317d": {
+    "status": "good",
+    "fp": "24624-2ad7116ceacf76fb",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:00.254Z"
+  },
   "3x5npjpvlw": {
     "status": "good",
     "fp": "15408-cb926bacdcc98bc3",
@@ -8645,10 +9638,22 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:05:09.256Z"
   },
+  "3yqxovhqoe": {
+    "status": "good",
+    "fp": "17568-b81aef879e5b5aa4",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:13.812Z"
+  },
   "3yxelec852": {
     "status": "good",
     "fp": "21260-00d33be5f1c01fc5",
     "at": "2026-11-25"
+  },
+  "3zlg776ymi": {
+    "status": "good",
+    "fp": "11376-cb154d40fbd28a5a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:56.361Z"
   },
   "403feqjtmd": {
     "status": "good",
@@ -8696,11 +9701,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:17:27.810Z"
   },
+  "4ec5ncs6v": {
+    "status": "good",
+    "fp": "9504-cb4ca810a62e877f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:40.246Z"
+  },
   "4eoqn2rho8": {
     "status": "good",
     "fp": "9072-1caa39376cd2393b",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:02:43.430Z"
+  },
+  "4hyo0otc44": {
+    "status": "good",
+    "fp": "17136-47d99a6f012d477e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:38:52.051Z"
   },
   "4ieftbohxk": {
     "status": "good",
@@ -8733,6 +9750,12 @@
     "status": "good",
     "fp": "24140-2b13c00945f37bf5",
     "at": "2026-11-25"
+  },
+  "4nf7m0koc4": {
+    "status": "good",
+    "fp": "8784-f2997c39d22363e9",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:27.882Z"
   },
   "4qpzu1uwnu": {
     "status": "good",
@@ -8814,6 +9837,18 @@
     "fp": "23616-f66f6c2beb3d1125",
     "at": "2026-11-24"
   },
+  "5dbcjnyif8": {
+    "status": "good",
+    "fp": "16128-8ad2bc1bd58281fc",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:47:04.819Z"
+  },
+  "5f2xmlkemn": {
+    "status": "good",
+    "fp": "14544-367f9e224cd8d22f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:38.754Z"
+  },
   "5jcbsd9yge": {
     "status": "good",
     "fp": "6192-94305d515d825312",
@@ -8882,11 +9917,29 @@
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:13:22.078Z"
   },
+  "60n71p1jof": {
+    "status": "good",
+    "fp": "11376-856503d3b70295ee",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:16:41.818Z"
+  },
   "61osi8pp98": {
     "status": "good",
     "fp": "12528-2139ca53539f006f",
     "at": "2026-12-06",
     "markedAt": "2026-12-06T06:07:00.418Z"
+  },
+  "62ggg7s9w4": {
+    "status": "good",
+    "fp": "24428-c793cf6ac74c6a58",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:49.897Z"
+  },
+  "62owmqtrqs": {
+    "status": "good",
+    "fp": "19296-3895c9825ebf8976",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:24.569Z"
   },
   "63ereetgpt": {
     "status": "good",
@@ -8910,6 +9963,24 @@
     "fp": "18864-d802cbf4ded67411",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:44:16.290Z"
+  },
+  "68i5fea49m": {
+    "status": "good",
+    "fp": "62064-f16e6575da3c684d",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:45:32.520Z"
+  },
+  "6ace0xeqns": {
+    "status": "good",
+    "fp": "24336-0f75505aa7651004",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:24.099Z"
+  },
+  "6aft4xx3vi": {
+    "status": "good",
+    "fp": "11808-b60c2a7860384c2c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:35.890Z"
   },
   "6ankvai7q9": {
     "status": "good",
@@ -8940,16 +10011,40 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:08:00.433Z"
   },
+  "6dc5809mre": {
+    "status": "good",
+    "fp": "17084-fd3292de76e60bfb",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:54.513Z"
+  },
   "6dzhe6as8l": {
     "status": "good",
     "fp": "15264-76905a8be9e09aa9",
     "at": "2026-11-05"
+  },
+  "6g4qw7n68m": {
+    "status": "good",
+    "fp": "12528-47e14c1fa161b77f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:22.351Z"
+  },
+  "6ic4v4ka81": {
+    "status": "good",
+    "fp": "19584-4d802bde598e0a1c",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:51.938Z"
   },
   "6kj3dsr55g": {
     "status": "good",
     "fp": "21024-5c8dc8d89c0ea8b9",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:44:51.093Z"
+  },
+  "6kyha65atv": {
+    "status": "good",
+    "fp": "28656-1fdff3c7669bf966",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:25.558Z"
   },
   "6kzpaqtjck": {
     "status": "good",
@@ -8981,6 +10076,12 @@
     "at": "2026-12-06",
     "markedAt": "2026-12-06T06:13:37.350Z"
   },
+  "6po0pjkfbr": {
+    "status": "good",
+    "fp": "53136-0515f23a5836c1a5",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:02.744Z"
+  },
   "6popym5acq": {
     "status": "good",
     "fp": "12908-6133ee453d725298",
@@ -8991,6 +10092,12 @@
     "status": "good",
     "fp": "3548-5929e5f966e24bbb",
     "at": "2026-11-05"
+  },
+  "6sqassuyyo": {
+    "status": "good",
+    "fp": "19296-7e7a94c7777e14ff",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:38:31.030Z"
   },
   "6tfht2xqq1": {
     "status": "good",
@@ -9061,6 +10168,18 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:52:36.684Z"
   },
+  "799lfpkh43": {
+    "status": "good",
+    "fp": "11376-864b3ec69150094c",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:16:45.357Z"
+  },
+  "7arucijuu0": {
+    "status": "good",
+    "fp": "20448-3358213cfc3ca3a0",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:52.788Z"
+  },
   "7bvvpahcce": {
     "status": "good",
     "fp": "39168-733f80fd3f99a469",
@@ -9125,6 +10244,24 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:01:36.310Z"
   },
+  "7pnfqb21vq": {
+    "status": "good",
+    "fp": "21456-4f71e2a6cad1548b",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:09.608Z"
+  },
+  "7rrd23y5d4": {
+    "status": "good",
+    "fp": "26064-6091691f7243295e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:26:30.468Z"
+  },
+  "7shb7itjq5": {
+    "status": "good",
+    "fp": "26876-d05b0cacc2c208f8",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:36:37.215Z"
+  },
   "7vutgh011a": {
     "status": "good",
     "fp": "26064-b70197aa2173b391",
@@ -9148,6 +10285,18 @@
     "fp": "21168-a5a96827ef353fde",
     "at": "2026-11-05"
   },
+  "84utwau5rf": {
+    "status": "good",
+    "fp": "24048-6df82ace9021b6d8",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:09.797Z"
+  },
+  "8610rjeyhp": {
+    "status": "good",
+    "fp": "23616-46908b4b09e61181",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:32:05.652Z"
+  },
   "86k2wyuw3p": {
     "status": "good",
     "fp": "21456-32297a99473715ff",
@@ -9159,6 +10308,18 @@
     "fp": "19008-cb30479a8e33cb62",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:35:32.956Z"
+  },
+  "8dhwga5wpa": {
+    "status": "good",
+    "fp": "14256-e87aab1dec5744e8",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:00.042Z"
+  },
+  "8do3r2tl5y": {
+    "status": "good",
+    "fp": "21168-c56b8ffaa76cd242",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:40.833Z"
   },
   "8ehq363zuu": {
     "status": "good",
@@ -9233,6 +10394,12 @@
     "fp": "26496-568a23da5ad269a9",
     "at": "2026-11-06"
   },
+  "8vyxblj2ma": {
+    "status": "good",
+    "fp": "33984-0dffc88877ecd691",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:46:45.841Z"
+  },
   "8wmgce74vu": {
     "status": "good",
     "fp": "31484-96ae90a85d7ac802",
@@ -9245,12 +10412,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:19:13.832Z"
   },
+  "8y5xy4ce3": {
+    "status": "good",
+    "fp": "52364-1f982340b96fd6ff",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:37:01.958Z"
+  },
   "8yxncvz2ff": {
-    "status": "regenerate",
-    "note": "שמונה צריך להיות בנקבה כי ציפורים זה נקבה",
-    "fp": "18576-c612884d5ece6875",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:10:54.733Z"
+    "status": "good",
+    "fp": "19296-f39adf6bd4adabfc",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:31:46.191Z"
+  },
+  "90da8iflje": {
+    "status": "good",
+    "fp": "14688-0c3d7b7734a9348e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:50.393Z"
   },
   "90iqjc9c4x": {
     "status": "good",
@@ -9288,6 +10466,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:46:40.881Z"
   },
+  "962foin47g": {
+    "status": "good",
+    "fp": "58608-c86716d7a3d973bb",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:56.948Z"
+  },
   "9695tasjof": {
     "status": "good",
     "fp": "16128-6bbf4211e59675e6",
@@ -9308,6 +10492,12 @@
     "status": "good",
     "fp": "14976-f776073ec809e3e4",
     "at": "2026-11-05"
+  },
+  "987bvjzkvo": {
+    "status": "good",
+    "fp": "15264-90ff5a5ac0598340",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:47:15.376Z"
   },
   "98khmu9ik3": {
     "status": "good",
@@ -9369,11 +10559,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:42:02.953Z"
   },
+  "9pbfosmclq": {
+    "status": "good",
+    "fp": "17856-72d1ebcadb679c7c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:25.726Z"
+  },
   "9plsbh66o5": {
     "status": "good",
     "fp": "38304-5579b00efb3cfcc6",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:11:35.734Z"
+  },
+  "9poz1yc0w3": {
+    "status": "good",
+    "fp": "12528-9612291ed2893d0a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:41.512Z"
   },
   "9pq97v96j": {
     "status": "good",
@@ -9420,6 +10622,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:45:58.262Z"
   },
+  "9z3wlmc0r5": {
+    "status": "good",
+    "fp": "58412-2d617b3f242d966a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:03.710Z"
+  },
   "a18z6pnm58": {
     "status": "good",
     "fp": "26208-b34fcc8608b5dcc3",
@@ -9431,11 +10639,23 @@
     "fp": "22268-9185d459b150784d",
     "at": "2026-11-25"
   },
+  "a2r7c0a7q7": {
+    "status": "good",
+    "fp": "20828-b0ce5bdea119c6f6",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:21.565Z"
+  },
   "a3ah91fpk2": {
     "status": "good",
     "fp": "19728-0771f355e5aa8e71",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:37:12.142Z"
+  },
+  "a6p6j6jed5": {
+    "status": "good",
+    "fp": "43056-faeca5b2c6e9486d",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:17.280Z"
   },
   "a8g1zfoyxp": {
     "status": "good",
@@ -9474,6 +10694,12 @@
     "status": "good",
     "fp": "8496-5d9b29e9912fce50",
     "at": "2026-11-06"
+  },
+  "aiklljb7vp": {
+    "status": "good",
+    "fp": "54144-791a90d2c89420af",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:11.219Z"
   },
   "al463m6rxx": {
     "status": "good",
@@ -9564,6 +10790,12 @@
     "fp": "14976-e0335e634deb167d",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:17:14.839Z"
+  },
+  "biia1uswmx": {
+    "status": "good",
+    "fp": "16128-2a59e49bba9d55d2",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:00.690Z"
   },
   "binmru10i0": {
     "status": "good",
@@ -9660,6 +10892,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:48:31.099Z"
   },
+  "c73w420ws8": {
+    "status": "good",
+    "fp": "30044-c36a5910f47845bd",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:38:23.712Z"
+  },
   "c7e0rhe1p9": {
     "status": "good",
     "fp": "24336-9765fcfb7832d578",
@@ -9694,11 +10932,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:50:03.692Z"
   },
+  "cbwbx2cwce": {
+    "status": "good",
+    "fp": "39888-4ecfd9d579195d3d",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:19.363Z"
+  },
   "cc5e2q8e02": {
     "status": "good",
     "fp": "38736-d5655d856b38534d",
     "at": "2026-12-06",
     "markedAt": "2026-12-06T06:03:38.678Z"
+  },
+  "ce30irab2m": {
+    "status": "good",
+    "fp": "8496-d013f927156fc431",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:57.677Z"
   },
   "cfntehildq": {
     "status": "good",
@@ -9711,10 +10961,22 @@
     "fp": "5564-9dc3014038fb486d",
     "at": "2026-11-05"
   },
+  "chqo94oxc4": {
+    "status": "good",
+    "fp": "9648-91b019b8fe665d6d",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:44.823Z"
+  },
   "chrpyi5wt2": {
     "status": "good",
     "fp": "38736-b8e093728e105aa1",
     "at": "2026-11-06"
+  },
+  "cim9clkaj8": {
+    "status": "good",
+    "fp": "15264-9074f65b1ba2892f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:49:06.290Z"
   },
   "ciw97qdd0p": {
     "status": "good",
@@ -9744,11 +11006,23 @@
     "fp": "11612-9a3fce535127944d",
     "at": "2026-11-25"
   },
+  "cr1c9rnlwm": {
+    "status": "good",
+    "fp": "10368-36f1480270f297db",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:37.195Z"
+  },
   "cry4vm8um2": {
     "status": "good",
     "fp": "17136-760638f88c600307",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:49:46.548Z"
+  },
+  "cx0m3jy408": {
+    "status": "good",
+    "fp": "38016-ae55d0dc827902b4",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:29.087Z"
   },
   "cx9bx9khjs": {
     "status": "good",
@@ -9788,6 +11062,18 @@
     "fp": "24048-7448df950ffc7024",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:33:22.924Z"
+  },
+  "d729nzmcve": {
+    "status": "good",
+    "fp": "28368-f2a922b38bdc2998",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:06.964Z"
+  },
+  "d9wmfp5jda": {
+    "status": "good",
+    "fp": "44496-a493d77c09abec23",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:24:48.396Z"
   },
   "d9zu8oyvqr": {
     "status": "good",
@@ -9869,6 +11155,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:40:25.279Z"
   },
+  "drdjm5y1r": {
+    "status": "good",
+    "fp": "7776-075413dfc3d05f3b",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:18.315Z"
+  },
   "dsok9m30g8": {
     "status": "good",
     "fp": "6912-04c295fafb85d06e",
@@ -9880,11 +11172,23 @@
     "fp": "11900-49f37e46ddbe4fa1",
     "at": "2026-11-05"
   },
+  "e0lmoqb9im": {
+    "status": "good",
+    "fp": "26640-633c6b97f0beac94",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:28:41.809Z"
+  },
   "e0wtygd4zy": {
     "status": "good",
     "fp": "28224-dcbb0a59d1c2c84d",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:41:34.858Z"
+  },
+  "e14mr8mcnl": {
+    "status": "good",
+    "fp": "10224-2fd6914b1d4ee9ec",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:00.169Z"
   },
   "e16s6erp9g": {
     "status": "good",
@@ -9920,6 +11224,12 @@
     "fp": "20304-e34b8e75effe2c3b",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:37:16.231Z"
+  },
+  "e57h7stv1l": {
+    "status": "good",
+    "fp": "13824-c744563c0777c166",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:43.742Z"
   },
   "e5d6k26er9": {
     "status": "good",
@@ -9986,6 +11296,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:38:00.171Z"
   },
+  "elwbcwyqsn": {
+    "status": "good",
+    "fp": "15696-f84cf6666b91f8b2",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:29:58.215Z"
+  },
   "en0nhd8nq8": {
     "status": "good",
     "fp": "21456-fb64bbf3b7d5b588",
@@ -9997,6 +11313,12 @@
     "fp": "19584-6a155adfb55653e6",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:47:13.302Z"
+  },
+  "eo4blliqjk": {
+    "status": "good",
+    "fp": "14544-40ab4a7807c8a407",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:52:33.170Z"
   },
   "eq7r8c5zy4": {
     "status": "good",
@@ -10022,6 +11344,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:24:52.903Z"
   },
+  "et1bnp00ab": {
+    "status": "good",
+    "fp": "66816-23f337c9c67b8b9b",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:31:10.812Z"
+  },
   "eujach8zie": {
     "status": "good",
     "fp": "14976-558b8f4f610bf5c0",
@@ -10044,10 +11372,22 @@
     "fp": "27936-af5c2419f757c715",
     "at": "2026-11-05"
   },
+  "f1a392sodx": {
+    "status": "good",
+    "fp": "27936-ee66b5821d7149dc",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:52.641Z"
+  },
   "f35ksjijz7": {
     "status": "good",
     "fp": "12188-949a3de50f71dad6",
     "at": "2026-11-25"
+  },
+  "f557wt7wsq": {
+    "status": "good",
+    "fp": "47808-3a7d90c42f1c9d1c",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:36:52.030Z"
   },
   "f596diwb19": {
     "status": "good",
@@ -10192,20 +11532,22 @@
     "at": "2026-11-05"
   },
   "g22us193ri": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "note": "Add niqqud to ספרו. Sifru",
-    "fp": "26064-e123baf979eec48a",
-    "at": "2026-11-30",
-    "markedAt": "2026-11-30T13:02:18.028Z"
+    "status": "good",
+    "fp": "28800-018761c7a95ebe1f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:32:39.149Z"
   },
   "g35ec7typs": {
     "status": "good",
     "fp": "24768-ba3dc060dea6e048",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:07:16.835Z"
+  },
+  "g3drxq9jrl": {
+    "status": "good",
+    "fp": "19728-02877fa6bf917039",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:24.283Z"
   },
   "g7qf055cqw": {
     "status": "good",
@@ -10295,6 +11637,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:27:20.628Z"
   },
+  "gnhpgng6wi": {
+    "status": "good",
+    "fp": "26064-c029e488b191b611",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:44.998Z"
+  },
   "go6napgyeg": {
     "status": "good",
     "fp": "23420-6ddf947bc04b7184",
@@ -10312,6 +11660,12 @@
     "fp": "16992-45e4bcaf777b30fa",
     "at": "2026-11-28",
     "markedAt": "2026-11-28T09:19:16.469Z"
+  },
+  "grc7irf0e3": {
+    "status": "good",
+    "fp": "13968-c339c8407f454e4d",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:44:53.563Z"
   },
   "gubofdlsdg": {
     "status": "good",
@@ -10334,6 +11688,12 @@
     "status": "good",
     "fp": "30096-e499ef7c6a90cb2b",
     "at": "2026-11-05"
+  },
+  "h35vni0cor": {
+    "status": "good",
+    "fp": "28656-b00c2739bd747ba1",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:19.120Z"
   },
   "h4r4d81sff": {
     "status": "good",
@@ -10383,6 +11743,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:28:07.202Z"
   },
+  "heugyarzwr": {
+    "status": "good",
+    "fp": "6192-08d5667055186f56",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:42:48.234Z"
+  },
   "hfl7z1qcvc": {
     "status": "good",
     "fp": "19296-8d0f956e6fefc8ec",
@@ -10422,6 +11788,12 @@
     "fp": "25056-7d1201e6480b4ba8",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:36:12.281Z"
+  },
+  "hnvb7baxou": {
+    "status": "good",
+    "fp": "20304-6844dd434f4e5094",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:04.769Z"
   },
   "hnx7tww483": {
     "status": "good",
@@ -10550,6 +11922,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:35:15.507Z"
   },
+  "ieip9si6ab": {
+    "status": "good",
+    "fp": "12096-f58cdbb8c94910cb",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:07.072Z"
+  },
   "ieu84wxjhe": {
     "status": "good",
     "fp": "39168-cf7105e0ed1a8faa",
@@ -10580,11 +11958,29 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:20:55.817Z"
   },
+  "ioo3q964q5": {
+    "status": "good",
+    "fp": "15788-822c72e6d32b49f4",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:36.634Z"
+  },
   "ir5qlhja3h": {
-    "status": "regenerate",
-    "fp": "9648-4ea0fbc7170b7502",
+    "status": "good",
+    "fp": "6480-16d9a20107c144d0",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T08:59:12.631Z"
+  },
+  "irmgzv7gq5": {
+    "status": "good",
+    "fp": "11808-325cbd530d75521e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:41.374Z"
+  },
+  "isehoj2wt": {
+    "status": "good",
+    "fp": "8352-589993b07c988d12",
     "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:02:09.409Z"
+    "markedAt": "2026-12-06T15:43:48.867Z"
   },
   "ismdoip1pz": {
     "status": "good",
@@ -10633,6 +12029,12 @@
     "fp": "19728-0d1987c628ed2dcf",
     "at": "2026-11-06"
   },
+  "j3idtr0vao": {
+    "status": "good",
+    "fp": "14780-3d7242d5f8c46ad7",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:10.282Z"
+  },
   "j3pk4v3rpz": {
     "status": "good",
     "fp": "10224-0d1bd926d9a2558d",
@@ -10668,13 +12070,10 @@
     "markedAt": "2026-11-25T18:36:49.443Z"
   },
   "jch56gpzg6": {
-    "status": "regenerate",
-    "reasons": [
-      "too-slow"
-    ],
-    "fp": "12528-755b4b01503299d0",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:13:33.760Z"
+    "status": "good",
+    "fp": "6480-3de631f81cf4d196",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:34:13.819Z"
   },
   "jd9e0c0wzk": {
     "status": "good",
@@ -10715,6 +12114,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:29:45.982Z"
   },
+  "jk0ncellqy": {
+    "status": "good",
+    "fp": "21888-663a80ff43def38a",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:02.892Z"
+  },
   "jmrrzj3nsy": {
     "status": "good",
     "fp": "19584-29e578af11855f37",
@@ -10749,6 +12154,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:40:03.817Z"
   },
+  "jxoyuki9vr": {
+    "status": "good",
+    "fp": "8064-b63f619cbb99bd3d",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:19.557Z"
+  },
   "jyd97uqijt": {
     "status": "good",
     "fp": "48816-d0a266dafd6f7b61",
@@ -10764,6 +12175,12 @@
     "status": "good",
     "fp": "32544-a6510f16a0bc1837",
     "at": "2026-11-05"
+  },
+  "k0epbhij1d": {
+    "status": "good",
+    "fp": "37584-ed35f5497d418f51",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:39:09.739Z"
   },
   "k1dag1zno2": {
     "status": "good",
@@ -10786,6 +12203,12 @@
     "fp": "13536-5c133a41e1174b50",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:43:37.638Z"
+  },
+  "k4sjviyas4": {
+    "status": "good",
+    "fp": "68544-7df46fcbb04b7387",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:45:58.874Z"
   },
   "k5u0gsc1d": {
     "status": "regenerate",
@@ -10817,11 +12240,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:17:31.077Z"
   },
+  "kgy9sksjk5": {
+    "status": "good",
+    "fp": "11900-46fc6ded50b94460",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:20.797Z"
+  },
   "khii7nthz1": {
     "status": "good",
     "fp": "29664-663829b46b13cd2d",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:43:10.054Z"
+  },
+  "kk2nyzhuxu": {
+    "status": "good",
+    "fp": "24048-fad788497580055e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:24:23.585Z"
   },
   "kknznrc7cv": {
     "status": "good",
@@ -10839,6 +12274,12 @@
     "fp": "26208-5bb43bea066433b4",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:42:24.415Z"
+  },
+  "konfxf8d70": {
+    "status": "good",
+    "fp": "9936-7536adf19e815c95",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:17:13.499Z"
   },
   "kp5leh9l2n": {
     "status": "regenerate",
@@ -10872,6 +12313,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:51:19.942Z"
   },
+  "kvu401gnpk": {
+    "status": "good",
+    "fp": "40896-c9401b5339fd10ba",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:45:20.981Z"
+  },
   "kvz0jyqsee": {
     "status": "good",
     "fp": "30816-cd4d244b41e328e2",
@@ -10888,6 +12335,12 @@
     "fp": "6336-d833fa71f746f4d2",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:25:23.846Z"
+  },
+  "kxexvxlzwt": {
+    "status": "good",
+    "fp": "44064-bd31a9496e102db7",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:19.604Z"
   },
   "kzbgawmdpt": {
     "status": "good",
@@ -11000,6 +12453,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T19:47:11.105Z"
   },
+  "lt7swsp5y6": {
+    "status": "good",
+    "fp": "13340-22001fcaf863c3bf",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:30:41.192Z"
+  },
   "lv1w05hrmw": {
     "status": "good",
     "fp": "23328-e8d7c08d29522778",
@@ -11010,6 +12469,12 @@
     "fp": "28316-ddec3e9a8f8e73e5",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T12:58:08.219Z"
+  },
+  "ly8yk6n2mx": {
+    "status": "good",
+    "fp": "15408-210e711cc55e96ea",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:59.031Z"
   },
   "lz42epa7ex": {
     "status": "good",
@@ -11039,6 +12504,16 @@
     "status": "good",
     "fp": "7488-30fd59ff99d91f1f",
     "at": "2026-11-06"
+  },
+  "m2liswrt9x": {
+    "status": "regenerate",
+    "reasons": [
+      "mispronounced"
+    ],
+    "note": "צ' is pronounced as chin here, it has no name in hebrew so it has to pronounce the sound it makes",
+    "fp": "65088-d63ac711a77e737c",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:42:15.222Z"
   },
   "m3gfcjrc3g": {
     "status": "good",
@@ -11084,6 +12559,18 @@
     "fp": "23472-859eeea2787ee1c0",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:49:30.188Z"
+  },
+  "meu3hs3cy8": {
+    "status": "good",
+    "fp": "13536-9981cb5ec61260c5",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:02:12.425Z"
+  },
+  "mgeluh26xt": {
+    "status": "good",
+    "fp": "52128-5d1d66381128c882",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:17.329Z"
   },
   "mgtvnk4eh0": {
     "status": "good",
@@ -11153,6 +12640,12 @@
     "fp": "14976-c7191dc899ca54f6",
     "at": "2026-11-05"
   },
+  "mwir5hp2f1": {
+    "status": "good",
+    "fp": "12476-fec289419a3a0f5f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:23.266Z"
+  },
   "mwukshc3hz": {
     "status": "good",
     "fp": "26012-4df3f8d29b5c08fb",
@@ -11212,6 +12705,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:30:59.782Z"
   },
+  "ndsk3rghp5": {
+    "status": "good",
+    "fp": "7344-fcb936b3baf81347",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:30:28.599Z"
+  },
   "ng7h6efoy1": {
     "status": "good",
     "fp": "7488-41a7eb960eaee39b",
@@ -11237,6 +12736,18 @@
     "fp": "35424-3d6380fbb75f3b2d",
     "at": "2026-12-06",
     "markedAt": "2026-12-06T05:56:35.266Z"
+  },
+  "nlig6i311f": {
+    "status": "good",
+    "fp": "24428-35b3510a90d33f05",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:29:54.860Z"
+  },
+  "no1fbdaq0r": {
+    "status": "good",
+    "fp": "23184-017e2fc641f901d9",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:38:51.002Z"
   },
   "noxs9il4vg": {
     "status": "good",
@@ -11313,6 +12824,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:31:13.401Z"
   },
+  "o6el7p77yn": {
+    "status": "good",
+    "fp": "16704-999f622733caa273",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:47:01.102Z"
+  },
   "o6wpovbjbh": {
     "status": "good",
     "fp": "29376-cacddfc2d40bc5ca",
@@ -11369,6 +12886,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:16:19.929Z"
   },
+  "olbm5oiop": {
+    "status": "good",
+    "fp": "21456-01edb8414079d770",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:15:57.281Z"
+  },
   "ooqfy477ki": {
     "status": "good",
     "fp": "33408-63bfdaf16803048e",
@@ -11386,11 +12909,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:14:21.579Z"
   },
+  "opturfalky": {
+    "status": "good",
+    "fp": "8784-86cc0ee430d61617",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:32:09.199Z"
+  },
   "oq881muir6": {
     "status": "good",
     "fp": "17136-5c5f15479e759ccc",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:17:59.227Z"
+  },
+  "oqrcl1ds1t": {
+    "status": "good",
+    "fp": "15408-5aa728e6b6bb8292",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:43.243Z"
   },
   "os7evkkzn2": {
     "status": "good",
@@ -11490,6 +13025,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:34:13.240Z"
   },
+  "paw0w385lb": {
+    "status": "good",
+    "fp": "34416-91b4f547bfdab5df",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:44.231Z"
+  },
   "pdbr3l9yrw": {
     "status": "good",
     "fp": "12528-8494ded278f08f1f",
@@ -11549,6 +13090,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:41:34.733Z"
   },
+  "pm57ehynv2": {
+    "status": "good",
+    "fp": "74016-b3433e6190d19f0f",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:05:45.533Z"
+  },
   "pn0bj85ose": {
     "status": "good",
     "fp": "16272-825e3955568a53a1",
@@ -11584,6 +13131,18 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:47:59.096Z"
   },
+  "pqwz3n1qtf": {
+    "status": "good",
+    "fp": "38448-cd364c1c242ad10f",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:28:11.377Z"
+  },
+  "prmebu2xc6": {
+    "status": "good",
+    "fp": "11088-07c208c74d571b59",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:39:53.812Z"
+  },
   "puzqbcrh86": {
     "status": "good",
     "fp": "7056-8057ce63520a4ce4",
@@ -11602,6 +13161,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:50:17.102Z"
   },
+  "pzlmpigt0v": {
+    "status": "good",
+    "fp": "17136-5355514bc4773a23",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:33:09.983Z"
+  },
   "q33fomzuew": {
     "status": "good",
     "fp": "20304-4f2f3fa7a8a8b05d",
@@ -11616,6 +13181,12 @@
     "note": "every instance of the word בנית which is intended for a girl should have the \"Shva\" niqqud on the last ת",
     "fp": "22608-f77c97753611c023",
     "at": "2026-11-05"
+  },
+  "q3rugytuxl": {
+    "status": "good",
+    "fp": "12096-19e586ac98b6ed9e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:13:52.490Z"
   },
   "q43zshsrqd": {
     "status": "good",
@@ -11639,6 +13210,12 @@
     "fp": "25344-0b1fd87c61b82f88",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:59:36.163Z"
+  },
+  "qc87kojgna": {
+    "status": "good",
+    "fp": "11612-d377d558f6ae9614",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:18:39.569Z"
   },
   "qdafnnmpe3": {
     "status": "good",
@@ -11781,6 +13358,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:20:54.635Z"
   },
+  "r40iqd30m0": {
+    "status": "good",
+    "fp": "11808-54b350ed2fb71620",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:04:00.429Z"
+  },
   "r9kap1u72y": {
     "status": "good",
     "fp": "24572-1537c425aa390b42",
@@ -11804,6 +13387,12 @@
     "fp": "9792-dd28eea59bab10e3",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:02:45.964Z"
+  },
+  "rdfd0eie5f": {
+    "status": "good",
+    "fp": "17424-c7447e591294395e",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:25:34.698Z"
   },
   "re3pi36xbo": {
     "status": "good",
@@ -11833,11 +13422,23 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:41:12.633Z"
   },
+  "rmbt2oal4w": {
+    "status": "good",
+    "fp": "9648-13b938cf205963ce",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:08.797Z"
+  },
   "rn5p47gslw": {
     "status": "good",
     "fp": "6336-e79ad1f08cc312d0",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:27:13.985Z"
+  },
+  "rnm34d60f2": {
+    "status": "good",
+    "fp": "23328-8b07aba860f78fd0",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:29:50.357Z"
   },
   "rqd9ic0r5l": {
     "status": "good",
@@ -11861,6 +13462,12 @@
     "fp": "6912-d9a27af7b6e2ff2f",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:26:12.685Z"
+  },
+  "ryppez7ty8": {
+    "status": "good",
+    "fp": "32400-f9b9cfad44220b28",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:40:28.310Z"
   },
   "rzhv3q646u": {
     "status": "good",
@@ -11983,11 +13590,23 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:52:13.465Z"
   },
+  "t510srav3v": {
+    "status": "good",
+    "fp": "16128-c964038183219283",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:40.762Z"
+  },
   "t5ath1q1ue": {
     "status": "good",
     "fp": "21980-6394ac795af71e37",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T17:58:16.708Z"
+  },
+  "t5pds5se0x": {
+    "status": "good",
+    "fp": "20448-aa55e611228efda2",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:02:01.643Z"
   },
   "t8r43pa3zl": {
     "status": "good",
@@ -12002,10 +13621,10 @@
     "markedAt": "2026-12-06T06:22:45.196Z"
   },
   "tac7uwiq7s": {
-    "status": "regenerate",
-    "fp": "26784-a83cda8c635b8449",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:08:17.208Z"
+    "status": "good",
+    "fp": "18576-d89bc00d5b81caca",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:30:47.714Z"
   },
   "tcrc1upttt": {
     "status": "good",
@@ -12070,6 +13689,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:34:16.064Z"
   },
+  "toaf7lobjy": {
+    "status": "good",
+    "fp": "13104-24bfa0f35f151d16",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:07:31.085Z"
+  },
   "tqkpf2oogq": {
     "status": "regenerate",
     "reasons": [
@@ -12096,6 +13721,12 @@
     "fp": "44732-4b419a78104c2b60",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:48:22.168Z"
+  },
+  "tuivc8610c": {
+    "status": "good",
+    "fp": "28656-dacea1981a8ed567",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:30.152Z"
   },
   "tvkbbzma36": {
     "status": "good",
@@ -12132,6 +13763,12 @@
     "fp": "9936-187d5d029526bed6",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:50:45.797Z"
+  },
+  "u9eoh6yck6": {
+    "status": "good",
+    "fp": "5328-513f79f8d8958544",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T10:10:24.786Z"
   },
   "ubiygftf3t": {
     "status": "good",
@@ -12186,6 +13823,18 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:32:05.726Z"
   },
+  "umx0bf5osr": {
+    "status": "good",
+    "fp": "38736-d2aae7d1f082893d",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:44.115Z"
+  },
+  "unhsd96lnx": {
+    "status": "good",
+    "fp": "56736-4d2e7e13c04def28",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:44:39.566Z"
+  },
   "uoc2i3uh0a": {
     "status": "good",
     "fp": "7056-33bdade68a6d23e0",
@@ -12210,13 +13859,10 @@
     "markedAt": "2026-11-25T18:33:47.058Z"
   },
   "us0wge56wh": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "27648-e3fd18e924a3a328",
-    "at": "2026-11-29",
-    "markedAt": "2026-11-29T15:02:10.456Z"
+    "status": "good",
+    "fp": "29088-7cac092b92e519a6",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T09:20:21.294Z"
   },
   "us1g2xi3vn": {
     "status": "good",
@@ -12227,6 +13873,12 @@
     "status": "good",
     "fp": "36864-b4a6f17e9490cf57",
     "at": "2026-10-31"
+  },
+  "uxij48djxy": {
+    "status": "good",
+    "fp": "27648-333fe39cf6e364dd",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:20.162Z"
   },
   "uyy8thxcnl": {
     "status": "good",
@@ -12272,6 +13924,12 @@
     "at": "2026-12-06",
     "markedAt": "2026-12-06T06:06:56.678Z"
   },
+  "v782ogpplc": {
+    "status": "good",
+    "fp": "15840-58c45534111725f0",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T10:01:38.876Z"
+  },
   "v8dk9x3qoa": {
     "status": "good",
     "fp": "17424-7fc8c325a03d64d7",
@@ -12283,6 +13941,12 @@
     "fp": "27360-d9cea6d50a3ee0b4",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T22:53:00.289Z"
+  },
+  "vaes3qi3mb": {
+    "status": "good",
+    "fp": "54576-2445182d70af1f1e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:05:30.925Z"
   },
   "vbhzwmlmo0": {
     "status": "good",
@@ -12445,10 +14109,28 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:15:43.947Z"
   },
+  "wkge3yavyz": {
+    "status": "good",
+    "fp": "56592-2d6dcb6df203f511",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:08:16.088Z"
+  },
+  "wl9tp4c3ym": {
+    "status": "good",
+    "fp": "24572-1d86f9f47a44a5e7",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:07.339Z"
+  },
   "wlu4n9c8nz": {
     "status": "good",
     "fp": "27648-fd1c26269edf960c",
     "at": "2026-11-05"
+  },
+  "wmad4k6tnz": {
+    "status": "good",
+    "fp": "32348-44f1c7478ca92ef6",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T06:32:57.703Z"
   },
   "wn0lnr3qvs": {
     "status": "good",
@@ -12473,6 +14155,12 @@
     "fp": "18288-4680a14edb9ae390",
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:04:25.678Z"
+  },
+  "wrsdbh0a8d": {
+    "status": "good",
+    "fp": "19008-00ef4ad3d3f90bc9",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:16:38.988Z"
   },
   "wt3qsoke7k": {
     "status": "good",
@@ -12521,6 +14209,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T20:34:22.966Z"
   },
+  "xa35m8dygr": {
+    "status": "good",
+    "fp": "12240-2be428070f2607dd",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:43:46.422Z"
+  },
   "xcwrgx9xxy": {
     "status": "good",
     "fp": "6912-1740f84e26a1897f",
@@ -12557,6 +14251,12 @@
     "at": "2026-11-30",
     "markedAt": "2026-11-30T13:07:30.999Z"
   },
+  "xgo21wyw1g": {
+    "status": "good",
+    "fp": "21456-77934a1dcf4e377e",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:56:56.803Z"
+  },
   "xogdnpb0sa": {
     "status": "good",
     "fp": "21024-921b45fdb7a83b4b",
@@ -12568,6 +14268,12 @@
     "fp": "17136-eb704e68abe5b825",
     "at": "2026-11-27",
     "markedAt": "2026-11-27T21:12:57.893Z"
+  },
+  "xsefqssdti": {
+    "status": "good",
+    "fp": "10656-4a1da35d8cef0f74",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:20.106Z"
   },
   "xt8e0rq3tk": {
     "status": "good",
@@ -12606,6 +14312,12 @@
     "fp": "19008-f6299b1cba338b9a",
     "at": "2026-11-05"
   },
+  "y1axe2ppfa": {
+    "status": "good",
+    "fp": "11376-d4714050bd23ba31",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:57:23.472Z"
+  },
   "y2yvucmpjq": {
     "status": "good",
     "fp": "9164-9b712b643270e0d1",
@@ -12618,6 +14330,12 @@
     "at": "2026-11-27",
     "markedAt": "2026-11-27T20:51:05.366Z"
   },
+  "y5j42v15oe": {
+    "status": "good",
+    "fp": "13248-c73dfb4160ac14ac",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:14:17.232Z"
+  },
   "y7g5s9pboq": {
     "status": "good",
     "fp": "16128-d6ea35a5c5b6333c",
@@ -12625,11 +14343,10 @@
     "markedAt": "2026-11-25T20:49:50.539Z"
   },
   "y80m0cqjou": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "17136-b1982ea69ef197ae",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T05:55:29.406Z"
+    "status": "good",
+    "fp": "16416-6e4710c74559a417",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:05.838Z"
   },
   "y8la0leo9h": {
     "status": "good",
@@ -12710,19 +14427,22 @@
     "at": "2026-11-05"
   },
   "ydvzav4gnx": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "9936-369732340b9bd669",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:07:09.790Z"
+    "status": "good",
+    "fp": "6192-9c56d0835ad13535",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:33:51.896Z"
   },
   "yfk0ubpp3i": {
     "status": "good",
     "fp": "21744-bf300ab8b1fc716b",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:36:41.252Z"
+  },
+  "ygkx5lxzn4": {
+    "status": "good",
+    "fp": "17568-f066d3e02b12f30a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:58:51.269Z"
   },
   "ygy8id62v2": {
     "status": "good",
@@ -12790,11 +14510,29 @@
     "fp": "22176-3d1a725fd5770824",
     "at": "2026-11-24"
   },
+  "ypput5kjsr": {
+    "status": "good",
+    "fp": "42912-6746d88fe8d9e58b",
+    "at": "2026-12-09",
+    "markedAt": "2026-12-09T10:01:49.208Z"
+  },
   "ypu3fy5bov": {
     "status": "good",
     "fp": "14492-ddcefa7ff7b57e74",
     "at": "2026-11-29",
     "markedAt": "2026-11-29T15:11:44.871Z"
+  },
+  "yrbw8jkk3p": {
+    "status": "good",
+    "fp": "16416-0a1d5323e92177c3",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:19:53.126Z"
+  },
+  "yrfolr0t3p": {
+    "status": "good",
+    "fp": "17424-cf462ee3ec4ade8a",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:08.181Z"
   },
   "yrtqodso0p": {
     "status": "good",
@@ -12811,6 +14549,12 @@
     "status": "good",
     "fp": "26928-67b1b611a2124924",
     "at": "2026-11-05"
+  },
+  "yx7fscm4bc": {
+    "status": "good",
+    "fp": "13824-56751c9707c6b3ae",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:41:45.495Z"
   },
   "yxg5zm7ogs": {
     "status": "good",
@@ -12829,6 +14573,18 @@
     "fp": "6480-e91163fd42ad5f10",
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:20:52.556Z"
+  },
+  "z17h591ng": {
+    "status": "good",
+    "fp": "11180-347fd86cd1448dce",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:27:11.251Z"
+  },
+  "z3gxaiw4uf": {
+    "status": "good",
+    "fp": "11664-76714c02e3785095",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:40:01.184Z"
   },
   "z3qmkrwd9m": {
     "status": "good",
@@ -12859,6 +14615,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T19:50:16.589Z"
   },
+  "zamejz4y76": {
+    "status": "good",
+    "fp": "43344-c7fec7b7b4e580a3",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:29:13.128Z"
+  },
   "zammwpwc6c": {
     "status": "good",
     "fp": "42912-c1fff2c911e1a80d",
@@ -12875,6 +14637,18 @@
     "status": "good",
     "fp": "42336-44c79ec0327e385f",
     "at": "2026-11-06"
+  },
+  "zfoo2rflvn": {
+    "status": "good",
+    "fp": "36380-99552c9565d28ad3",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T06:20:37.071Z"
+  },
+  "zgbpgop1n3": {
+    "status": "good",
+    "fp": "31968-8079271218963ba3",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T05:55:32.737Z"
   },
   "zh8qd04ui5": {
     "status": "good",
@@ -12928,6 +14702,12 @@
     "at": "2026-11-25",
     "markedAt": "2026-11-25T18:22:30.860Z"
   },
+  "zqr3lxh9tp": {
+    "status": "good",
+    "fp": "20396-108362581098c2c8",
+    "at": "2026-12-06",
+    "markedAt": "2026-12-06T15:25:01.237Z"
+  },
   "zrfsee1he4": {
     "status": "good",
     "fp": "12332-51bee115b4b85ff6",
@@ -12945,10 +14725,10 @@
     "at": "2026-11-05"
   },
   "zucwa874i": {
-    "status": "regenerate",
-    "fp": "19008-50338df1535ee0b3",
-    "at": "2026-12-06",
-    "markedAt": "2026-12-06T06:21:56.147Z"
+    "status": "good",
+    "fp": "20448-218b656c143720af",
+    "at": "2026-12-07",
+    "markedAt": "2026-12-07T15:35:15.103Z"
   },
   "zx77laemeg": {
     "status": "good",

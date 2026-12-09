@@ -25,7 +25,7 @@ const FUNCTION_WORD_TRANSLATIONS_HE: Readonly<Record<string, string>> = {
   are: 'הם / אתם (נמצאים)',
   was: 'היה / הייתה',
   were: 'היו',
-  have: 'יש / יש לי',
+  have: 'יש לי',
   has: 'יש לו / לה',
   do: 'לעשות',
   does: 'עושה',

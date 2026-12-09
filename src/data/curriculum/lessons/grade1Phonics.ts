@@ -44,7 +44,7 @@ function lettersLesson(letters: string[]): MiniLesson {
 const BLEND_IDEA_HE =
   'כדי לקרוא מילה, אומרים כל אות לפי הסדר ואז מחברים אותן מהר יותר: c... a... t, cat! לחצו על ➡️ כדי לראות איך.';
 const PAIRS_IDEA_HE =
-  'יש זוגות אותיות שנשמעים כמו צליל אחד: sh כמו ש׳, ch כמו צ׳ ו-th כמו ת׳ רכה, עם הלשון בין השיניים.';
+  'יש זוגות אותיות שנשמעים כמו צליל אחד: sh כמו ב-ship, ch כמו ב-chip ו-th כמו ב-bath, עם הלשון בין השיניים.';
 
 interface BlendLessonSpec {
   titleHe: string;

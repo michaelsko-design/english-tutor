@@ -332,7 +332,7 @@ export const GRADE_1_TOPIC_UNITS: ElementaryUnitSpec[] = [
             },
             master: {
               sentenceEn: 'I see five birds in the tree.',
-              sentenceHe: 'אני רואה חמש ציפורים בעץ.',
+              sentenceHe: 'אני רואה חמש ציפורים על העץ.',
               decoys: ['bird', 'is'],
               voiceEn: 'Two little birds sing.',
               voiceHe: 'שתי ציפורים קטנות שרות.',

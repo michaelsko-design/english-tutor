@@ -101,7 +101,36 @@ export const GEMINI_SPELLINGS: Readonly<Record<string, string>> = {
   צדף: 'צֶדֶף',
   פה: 'פֶּה',
   אמור: 'אֱמוֹר',
+  // Map, said "mipo" (from here) in the 2026-12-07 review; every מפה in the app is a map
+  מפה: 'מַפָּה',
+  למפה: 'לַמַּפָּה',
+  // Heard wrong in the 2026-12-07 review: the moon, the bat (with ו and ה), "after"
+  ירח: 'יָרֵחַ',
+  ומחבט: 'וּמַחְבֵּט',
+  המחבט: 'הַמַּחְבֵּט',
+  אחרי: 'אַחֲרֵי',
 };
+
+/**
+ * Words read by their neighbour (2026-12-07 review): ספרו is "count" (sifru) before בקול and "tell"
+ * (sapru) elsewhere; birds are counted in the feminine form; צ׳ was said by a name, not its sound.
+ */
+const PHRASE_SPELLINGS: readonly (readonly [string, string])[] = [
+  ['ספרו בקול', 'סִפְרוּ בקול'],
+  ['שמונה ציפורים', 'שְׁמוֹנֶה ציפורים'],
+  // 2026-12-09 compare: שֶׁלָּךְ at the line's end came out shelcha; the a before the kaf keeps it shelach
+  ['למפה שֶׁלָּךְ', 'למפה שֶׁלָּאךְ'],
+  // 2026-12-09 compare: a pause after בסוף, and the article "a" said by its name (the owner's choice);
+  // "Aye" was heard as "I", so the name goes in Hebrew letters, as on the "a: a bag" line
+  ['s בסוף אומר', 's בסוף, אומר'],
+  ['ואחר כך a והדבר', 'ואחר כך אֵיי והדבר'],
+];
+
+const spellPhrases = (text: string): string => PHRASE_SPELLINGS.reduce((line, [phrase, spelled]) => line.split(phrase).join(spelled), text);
+
+/** A question to the listener that opens with רוצה ("רוצה שאזכיר לך מחר?"): rotza to a girl, rotze to a boy. */
+const LISTENER_LEAD_VERB = /^רוצה(?![א-ת])/;
+const LISTENER_LEAD_FORMS: Record<ListenerGender, string> = { girl: 'רוֹצָה', boy: 'רוֹצֶה' };
 
 /**
  * Whole lines that come out with an English accent even when each word is right: all of it goes in
@@ -175,10 +204,17 @@ function sayLetterPairOnce(text: string): string {
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const NUMERAL_BEFORE_WORD = /(?<![\w.])(\d{1,2}) ([A-Za-z]+)(?![A-Za-z])/g;
 
+/** "six זה שש 6": a numeral at the end of a line that names its number in English was read as שש twice (2026-12-07). */
+const TRAILING_NUMERAL = /\s+(\d{1,2})\s*$/;
+
 function dropNumeralBeforeItsWord(text: string): string {
-  return text.replace(NUMERAL_BEFORE_WORD, (match, numeral: string, word: string) =>
+  const before = text.replace(NUMERAL_BEFORE_WORD, (match, numeral: string, word: string) =>
     NUMBER_WORDS[Number(numeral)] === word.toLowerCase() ? word : match,
   );
+  const trailing = TRAILING_NUMERAL.exec(before);
+  const word = trailing ? NUMBER_WORDS[Number(trailing[1])] : undefined;
+  const isRepeat = word !== undefined && new RegExp(`(?<![A-Za-z])${word}(?![A-Za-z])`, 'i').test(before);
+  return isRepeat && trailing ? before.slice(0, trailing.index) : before;
 }
 
 /** A line about letters ("…שייכת לאות…") has its lone Latin letters, capital or small, read by name; elsewhere "I" and "a" are words. */
@@ -212,6 +248,9 @@ const LINE_SPELLINGS: Readonly<Record<string, string>> = {
   'קרא את הסיפור הקצר. מה גדול?': 'קְרָא את הסיפור הקצר. מה גדול?',
   // Parent (horeh), voweled at the owner's request after the 2026-12-01 listen (onboarding step 8)
   'קוראים להורה! את התיבה הזאת הורה קורא ומסמן.': 'קוראים לְהוֹרֶה! את התיבה הזאת הוֹרֶה קורא ומסמן.',
+  // 2026-12-09 compare: "a" by the letter's name; "(אח)" at the end came out as a sigh, so it is not said
+  'a או an?': 'אֵיי או an?',
+  'המילה שמתאימה כאן היא "brother" (אח).': 'המילה שמתאימה כאן היא "brother".',
 };
 
 /** English words in a Hebrew line said with a Hebrew sound, spelled by their sound (2026-11-28 review). */
@@ -238,8 +277,8 @@ export function toGeminiText(clipText: string): string {
   const paired = sayLoneLettersByName(sayLetterPairOnce(dropNumeralBeforeItsWord(sayLetterCountFeminine(text))));
   const whole = applyFullNiqqud(paired);
   if (whole !== paired) return withFinalStop(whole);
-  const forListener = forms && gender ? withSpeakerForms(replaceWords(paired, forms), gender) : paired;
-  const spelled = replaceWords(forListener, GEMINI_SPELLINGS).replace(LONE_LETTER, (letter) => GEMINI_LETTER_NAMES[letter] ?? letter);
+  const forListener = forms && gender ? withSpeakerForms(replaceWords(paired, forms), gender).replace(LISTENER_LEAD_VERB, LISTENER_LEAD_FORMS[gender]) : paired;
+  const spelled = replaceWords(spellPhrases(forListener), GEMINI_SPELLINGS).replace(LONE_LETTER, (letter) => GEMINI_LETTER_NAMES[letter] ?? letter);
   return withFinalStop(sayEnglishInHebrew(spelled));
 }
 

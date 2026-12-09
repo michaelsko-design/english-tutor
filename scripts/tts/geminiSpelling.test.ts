@@ -67,6 +67,46 @@ describe('toGeminiText', () => {
     expect(toGeminiText('עז')).toBe('עֵז');
   });
 
+  it('says the words from the 2026-12-07 review in niqqud', () => {
+    expect(toGeminiText('להתראות, שמש! שלום, ירח!')).toBe('להתראות, שמש! שלום, יָרֵחַ!');
+    expect(toGeminiText('שימו את המחבט בקופסה.')).toBe('שימו את הַמַּחְבֵּט בקופסה.');
+    expect(toGeminiText('[to:girl] אני רואה חתול ומחבט.')).toBe('אני רוֹאָה חתול וּמַחְבֵּט.');
+    expect(toGeminiText('את שאר המילים קוראים אות אחרי אות.')).toBe('את שאר המילים קוראים אות אַחֲרֵי אות.');
+  });
+
+  it('says ספרו as "count" only before בקול (elsewhere it is "tell")', () => {
+    expect(toGeminiText('ספרו בקול עד ten. איזה מספר אומרים רגע לפני?')).toBe('סִפְרוּ בקול עד ten. איזה מספר אומרים רגע לפני?');
+    expect(toGeminiText('ספרו על הטיול הכי טוב.')).toBe('ספרו על הטיול הכי טוב.');
+  });
+
+  it('counts birds in the feminine form', () => {
+    expect(toGeminiText('אני סופר שמונה ציפורים קטנות.')).toBe('אני סופר שְׁמוֹנֶה ציפורים קטנות.');
+  });
+
+  it('drops a numeral after the number it repeats ("six זה שש 6" read שש twice)', () => {
+    expect(toGeminiText('six זה שש 6')).toBe('six זה שש.');
+    expect(toGeminiText('התשובה נמצאת במשפט מספר 4 בסיפור.')).toBe('התשובה נמצאת במשפט מספר 4 בסיפור.');
+  });
+
+  it('asks "רוצה…?" in the listener\'s form', () => {
+    expect(toGeminiText('[to:girl] רוצה שאזכיר לך מחר?')).toBe('רוֹצָה שאזכיר לָךְ מחר?');
+    expect(toGeminiText('[to:boy] רוצה שאזכיר לך מחר?')).toBe('רוֹצֶה שאזכיר לְךָ מחר?');
+  });
+
+  it('applies the 2026-12-09 compare fixes', () => {
+    expect(toGeminiText('[to:girl] חדש! עונה 4. יחידה חדשה נוספה למפה שלך.')).toBe('חדש! עונה 4. יחידה חדשה נוספה לַמַּפָּה שֶׁלָּאךְ.');
+    expect(toGeminiText('a או an?')).toBe('אֵיי או an?');
+    expect(toGeminiText('carrots עם s בסוף אומר יותר מגזר אחד.')).toBe('carrots עם s בסוף, אומר יותר מגזר אחד.');
+    expect(toGeminiText('המילה שמתאימה כאן היא "brother" (אח).')).toBe('המילה שמתאימה כאן היא "brother".');
+    expect(toGeminiText('[to:boy] אומרים I see ו-I have (יש לי), ואחר כך a והדבר.')).toBe('אומרים I see ו-I have (יש לי), ואחר כך אֵיי והדבר.');
+  });
+
+  it('says מפה as "mapa" (a map), not "mipo"', () => {
+    expect(toGeminiText('חדש! יחידה חדשה נוספה למפה שלך.')).toBe('חדש! יחידה חדשה נוספה לַמַּפָּה שלך.');
+    expect(toGeminiText('מפה')).toBe('מַפָּה');
+    expect(toGeminiText('מפה עתיקה של העיר.')).toBe('מַפָּה עתיקה של העיר.');
+  });
+
   it('says the lone word "ו" as "ve", but keeps ו inside a line', () => {
     expect(toGeminiText('ו')).toBe('ve');
     expect(toGeminiText('Hello ו-Goodbye')).toBe('Hello ו-Goodbye.');
