@@ -52,6 +52,7 @@ export const splitPieces = (clipText: string): string[] => labSegments('runs-niq
 /** Lines the owner wants said as one clip even with English inside (2026-12-09: the pieces sounded cut apart). */
 const WHOLE_LINES: ReadonlySet<string> = new Set([
   'בסוכה יש הרבה דברים יפים. אומרים I see (אני רואה) ו-I have (יש לי), ואחר כך a והדבר.',
+  'carrots עם s בסוף אומר יותר מגזר אחד.',
 ]);
 
 /** A line `regenerate` renders in pieces: English inside Hebrew (a Hebrew-only line stays one clip). */

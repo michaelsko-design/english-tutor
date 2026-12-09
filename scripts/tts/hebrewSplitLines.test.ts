@@ -32,6 +32,7 @@ describe('canSplit', () => {
 
   it('keeps a line the owner wants whole in one clip, for either listener', () => {
     expect(canSplit('[to:boy] בסוכה יש הרבה דברים יפים. אומרים I see (אני רואה) ו-I have (יש לי), ואחר כך a והדבר.')).toBe(false);
+    expect(canSplit('carrots עם s בסוף אומר יותר מגזר אחד.')).toBe(false);
   });
 });
 

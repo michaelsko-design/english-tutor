@@ -120,13 +120,14 @@ const PHRASE_SPELLINGS: readonly (readonly [string, string])[] = [
   ['שמונה ציפורים', 'שְׁמוֹנֶה ציפורים'],
   // צְ׳ alone was still said by a name (2026-12-07 compare): the sound in a word it knows
   ['כמו צ׳', 'כמו בְּצִ׳יפְּס'],
-  // 2026-12-09 compare: no pause between the ch example and "ו-th" (the sh example has a comma)
-  ['בְּצִ׳יפְּס ו-th', 'בְּצִ׳יפְּס, ו-th'],
+  // 2026-12-09 compare: no pause before "ו-th", then garbled with the comma; a list like "sh כמו ש׳,", so th is its own piece
+  ['בְּצִ׳יפְּס ו-th', 'בְּצִ׳יפְּס, th'],
   // 2026-12-09 compare: שֶׁלָּךְ at the line's end came out shelcha; the a before the kaf keeps it shelach
   ['למפה שֶׁלָּךְ', 'למפה שֶׁלָּאךְ'],
-  // 2026-12-09 compare: a pause after בסוף, and the article "a" said by its name (the owner's choice)
+  // 2026-12-09 compare: a pause after בסוף, and the article "a" said by its name (the owner's choice);
+  // "Aye" was heard as "I", so the name goes in Hebrew letters, as on the "a: a bag" line
   ['s בסוף אומר', 's בסוף, אומר'],
-  ['ואחר כך a והדבר', 'ואחר כך Aye והדבר'],
+  ['ואחר כך a והדבר', 'ואחר כך אֵיי והדבר'],
 ];
 
 const spellPhrases = (text: string): string => PHRASE_SPELLINGS.reduce((line, [phrase, spelled]) => line.split(phrase).join(spelled), text);
@@ -252,7 +253,7 @@ const LINE_SPELLINGS: Readonly<Record<string, string>> = {
   // Parent (horeh), voweled at the owner's request after the 2026-12-01 listen (onboarding step 8)
   'קוראים להורה! את התיבה הזאת הורה קורא ומסמן.': 'קוראים לְהוֹרֶה! את התיבה הזאת הוֹרֶה קורא ומסמן.',
   // 2026-12-09 compare: "a" by the letter's name; "(אח)" at the end came out as a sigh, so it is not said
-  'a או an?': 'Aye או an?',
+  'a או an?': 'אֵיי או an?',
   'המילה שמתאימה כאן היא "brother" (אח).': 'המילה שמתאימה כאן היא "brother".',
 };
 
