@@ -15,7 +15,7 @@ How the support address works, so it can be checked, moved or recovered. **No pa
 | How replies are sent as `support@` | _e.g. Gmail "Send mail as" through ImprovMX SMTP (`smtp.improvmx.com`)_ |
 | Domain registrar for `englishvibe.co.il` | _fill in_ |
 | Where the DNS records are managed | _fill in_ |
-| Two-step sign-in on: Gmail / ImprovMX / registrar | _fill in_ |
+| Two-step sign-in on: Gmail / ImprovMX / registrar | Gmail: _fill in_ / ImprovMX: on (authenticator app, 2026-12-09) / registrar: _fill in_ |
 
 ## Privacy
 ImprovMX and Gmail carry parents' emails (including cancellation and refund requests), so both are listed as processors in the privacy notice (`src/config/privacyNotice.ts`, `PRIVACY_VERSION` 2026-12-09) and in `docs/legal/database-definition.md` section 4. Keep ImprovMX's DPA with the others (section 5).
