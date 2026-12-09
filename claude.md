@@ -47,7 +47,7 @@ Emulator testing: never sign in or create accounts against the live Firebase pro
 **Profile sync**:
 - Every local change goes through `App.handleUpdateProfile` (activity log + diamond ledger recorded there).
 - **A new `LearnerProfile` field must be added to `mergeLearnerProfiles`** (`services/cloudSync.ts`) or a sync drops it. Dates are local calendar days (`utils/dates.ts`), never UTC.
-- Never save before the cloud profile loaded (`isCloudLoadedRef`). Diamonds merge via `diamondLedger`; streaks via `mergeStreakStats`.
+- Never save before the cloud profile loaded (`isCloudLoadedRef`). Diamonds merge via `diamondLedger`; streaks via `mergeStreakStats`. A change the cloud never got is kept on the device (`services/unsyncedProfile.ts`) and merged back at the next sign-in.
 - New Firestore access → update `firestore.rules` and run the rules smoke test. While the app is in the closed early-tester phase (`config/access.open` false), new learner-facing paths must also require `isAllowed()`; the gate, tester tools and the public-launch checklist are in `docs/early-testers.md` and `docs/architecture.md` §4.31.
 
 **Hebrew RTL & inflection**:
