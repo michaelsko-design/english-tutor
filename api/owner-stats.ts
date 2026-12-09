@@ -23,7 +23,16 @@ import {
 } from './_lib/usageStats.js';
 import { MARKETING_SOURCES } from '../src/config/marketingSources.js';
 import { FUNNEL_EVENTS, FUNNEL_SOURCE_EVENTS, funnelSourceKey } from '../src/services/analytics/events.js';
-import { computeOwnerStats, israelDateStr, proChildUidsFrom, withoutTestUsers, type LearnerRow } from './_lib/ownerStats.js';
+import { PUBLIC_LAUNCH_DAY } from '../src/config/appInfo.js';
+import {
+  computeOwnerStats,
+  israelDateStr,
+  preLaunchUids,
+  proChildUidsFrom,
+  withoutTestUsers,
+  type LearnerRow,
+  type OwnerCohort,
+} from './_lib/ownerStats.js';
 
 const LEARNER_FIELDS = ['gradeId', 'isOnboarded', 'activityLog'] as const;
 
@@ -37,6 +46,15 @@ export interface OwnerStatsDeps extends ParentRequestDeps {
 
 /** The pre-account counters per source tag, e.g. `signup_done__wa_family` */
 const FUNNEL_SOURCE_FIELDS = FUNNEL_SOURCE_EVENTS.flatMap((event) => MARKETING_SOURCES.map((src) => funnelSourceKey(event, src)));
+
+/** `?cohort=launch` shows only accounts created on or after the launch day; anything else shows everyone */
+function cohortOf(request: Request): OwnerCohort {
+  try {
+    return new URL(request.url).searchParams.get('cohort') === 'launch' ? 'launch' : 'all';
+  } catch {
+    return 'all';
+  }
+}
 
 export async function handleOwnerStatsRequest(
   request: Request,
@@ -59,11 +77,16 @@ export async function handleOwnerStatsRequest(
     const admin = createAdmin(account, projectId, { fetchImpl });
     const now = new Date(nowMs());
     // The owner's list of test accounts: every source below is read through it, so only real users are counted
-    const testUids = new Set((await admin.listFieldsOf('testUsers', ['label'])).map((row) => row.id));
+    const listedTestUids = new Set((await admin.listFieldsOf('testUsers', ['label'])).map((row) => row.id));
     const uidOf = (row: { id: string }) => [row.id];
-    const learners: LearnerRow[] = withoutTestUsers(await admin.listFieldsOf('learners', LEARNER_FIELDS), testUids, uidOf);
+    const realLearners: LearnerRow[] = withoutTestUsers(await admin.listFieldsOf('learners', LEARNER_FIELDS), listedTestUids, uidOf);
+    const { anonymousUids, createdMsByUid } = await lookupAccounts(realLearners.map((row) => row.id));
+    // The launch view also leaves out accounts from before the launch day (the early testers), everywhere below
+    const cohort = cohortOf(request);
+    const preLaunch = cohort === 'launch' ? preLaunchUids(realLearners.map((row) => row.id), createdMsByUid, PUBLIC_LAUNCH_DAY) : new Set<string>();
+    const testUids = new Set([...listedTestUids, ...preLaunch]);
+    const learners = withoutTestUsers(realLearners, preLaunch, uidOf);
     const entitlements = withoutTestUsers(await admin.listFieldsOf('entitlements', ['status', 'periodEnd', 'source']), testUids, uidOf);
-    const { anonymousUids, createdMsByUid } = await lookupAccounts(learners.map((row) => row.id));
     const [links, sends, subscriptions, analyticsDocs, errorDocs, allowedDocs, feedbackDocs, missionDocs, funnelDocs, signupDocs, checkoutDocs, planDocs] = await Promise.all([
       admin.listFieldsOf('parentLinks', ['parentUid', 'childUid']),
       admin.listFieldsOf('reminderSends', ['uid', 'dateStr', 'kind']),
@@ -79,6 +102,8 @@ export async function handleOwnerStatsRequest(
       admin.listFieldsOf('subscriptions', ['payerParentUid', 'childUids', 'status', 'periodEnd', 'createdAt']),
     ]);
     const todayStr = israelDateStr(now);
+    // The pre-account counters are per day, not per person: the launch view keeps the days from the launch on
+    const funnelRows = cohort === 'launch' ? funnelDocs.filter((row) => row.id >= PUBLIC_LAUNCH_DAY) : funnelDocs;
     const allowedRows = readAllowedRows(withoutTestUsers(allowedDocs, testUids, uidOf));
     const analyticsRows = readAnalyticsRows(withoutTestUsers(analyticsDocs, testUids, ({ fields }) => [String(fields.uid)]));
     const parentLinks = withoutTestUsers(links, testUids, ({ fields }) => [String(fields.parentUid), String(fields.childUid)]).flatMap(({ fields }) =>
@@ -95,7 +120,7 @@ export async function handleOwnerStatsRequest(
       checkouts: withoutTestUsers(checkoutDocs, testUids, ({ fields }) => [String(fields.parentUid), ...childUidsOf(fields)]),
       subscriptions: withoutTestUsers(planDocs, testUids, ({ fields }) => [String(fields.payerParentUid), ...childUidsOf(fields)]),
       entitlements,
-      funnelDocs,
+      funnelDocs: funnelRows,
       todayStr,
       nowMs: now.getTime(),
     });
@@ -106,10 +131,10 @@ export async function handleOwnerStatsRequest(
       allowedRows,
       readFeedbackRows(feedbackDocs, allowedRows),
       readMissionStruggleRows(withoutTestUsers(missionDocs, testUids, ({ fields }) => [String(fields.uid)])),
-      readFunnelRows(funnelDocs)
+      readFunnelRows(funnelRows)
     );
     const stats = computeOwnerStats({
-      excludedTestUsers: testUids.size,
+      excludedTestUsers: listedTestUids.size,
       parentLinks,
       reminderSends: withoutTestUsers(sends, testUids, ({ fields }) => [String(fields.uid)]).flatMap(({ fields }) =>
         typeof fields.uid === 'string' && typeof fields.dateStr === 'string' && (fields.kind === 'streak' || fields.kind === 'comeback')
@@ -123,7 +148,7 @@ export async function handleOwnerStatsRequest(
       todayStr: israelDateStr(now),
       now,
     });
-    return jsonResponse(200, { ...stats, usage, conversion, gatewayTasks: await listOpenGatewayTasks(admin) });
+    return jsonResponse(200, { ...stats, cohort, excludedPreLaunch: preLaunch.size, usage, conversion, gatewayTasks: await listOpenGatewayTasks(admin) });
   } catch (error) {
     // Only a status is logged: never ids, tokens or keys
     console.error(`owner-stats: failed (${error instanceof AdminError ? error.status : 'unexpected'})`);

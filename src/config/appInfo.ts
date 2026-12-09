@@ -52,3 +52,7 @@ export const SUPPORT_PHONE_DISPLAY = '055-2903310';
 
 /** The person behind the business, as the terms and the privacy notice name the data controller */
 export const BUSINESS_OWNER_HE = 'מיכאל שקולניק, בעל העסק "SHK טכנולוגיות", עוסק פטור מס׳ 310720370, החיטה 323, מאור';
+
+/** The public launch day (Israel calendar): access opened to everyone. The owner dashboard's
+ * "Since launch" view leaves out accounts created before it (the early testers). */
+export const PUBLIC_LAUNCH_DAY = '2026-12-09';
