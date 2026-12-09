@@ -3,7 +3,6 @@
  * computes every charge from these; the parent's plan picker only shows them.
  */
 import type { CompanionId, ThemeId } from '../types/learner';
-import { IS_STAGING_BUILD } from './environment.js';
 
 export type BillingPeriod = 'monthly' | 'yearly';
 
@@ -25,8 +24,8 @@ export const PRO_PRICES_AGOROT: Record<ProSeatCount, Record<BillingPeriod, numbe
   4: { monthly: 11400, yearly: 99900 },
 };
 
-/** The parent portal shows the plans on the dev server and on staging (Grow sandbox) only, until launch */
-export const IS_PRO_PLAN_VISIBLE = import.meta.env?.DEV === true || IS_STAGING_BUILD;
+/** The parent portal shows the plans everywhere (Pro launched in production 2026-12-09) */
+export const IS_PRO_PLAN_VISIBLE = true;
 
 export function parsePreviewUids(value: string | undefined): string[] {
   return (value ?? '').split(',').map((uid) => uid.trim()).filter(Boolean);
@@ -60,10 +59,10 @@ function isGatingForcedOnInEmulator(): boolean {
 }
 
 /**
- * The free/Pro limits switch (docs/feature-pro-tier.md, "Tier boundaries"). Off until payments work
- * end to end: until then every learner plays everything, and the app reads no entitlements.
+ * The free/Pro limits switch (docs/feature-pro-tier.md, "Tier boundaries"). On since the Pro launch
+ * (2026-12-09): free learners get the free units, Pro learners (paid, free week or comp) everything.
  */
-const IS_PRO_GATING_ON = false;
+const IS_PRO_GATING_ON = true;
 export const PRO_GATING_ENABLED = IS_PRO_GATING_ON || isGatingForcedOnInEmulator();
 
 /** The core units each grade gives free learners; grades not listed use `DEFAULT_FREE_CORE_UNITS` */

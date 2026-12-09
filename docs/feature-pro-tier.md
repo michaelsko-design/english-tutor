@@ -5,6 +5,8 @@
 Status (2026-10-29): **server payments layer, Phase 1, Phase 2 and Phase 3a built**: checkout, webhook, plan changes, Grow adapter and rules ("Server (built)"), the learner-side gating with its "ask a parent" sheet, switched off (`PRO_GATING_ENABLED = false`), and the parent portal's checkout and Pro lines on the mock provider (dev server only). **Paused** while the owner waits for the business registration and the Grow account to be approved. The live app is unchanged. The phases in "Implementation phases" are the build order.
 
 ## Where we stopped (start here in a new session)
+**Pro is live in production (2026-12-09):** `IS_PRO_GATING_ON` and `IS_PRO_PLAN_VISIBLE` are `true` on `main`, released together with open access (`config/access.open`). The 18 testers keep comp Pro to 2100 (checked the same day). `VITE_PRO_PLAN_PREVIEW_UIDS` is no longer needed and can be removed from Vercel Production.
+
 **Done**
 - Server layer: `api/checkout.ts`, `api/payment-webhook.ts`, `api/subscription.ts`, `api/_lib/proBilling.ts`, `api/_lib/payments/` (Grow + mock), and `firestore.rules` for `entitlements`, `subscriptions`, `checkouts` and `payments` (covered by the rules smoke test).
 - Phase 1: learner gating and the kid-safe "ask a parent" sheet, behind `PRO_GATING_ENABLED` (off). Comp grants: `scripts/grantPro.mjs`.

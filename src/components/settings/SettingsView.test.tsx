@@ -16,7 +16,7 @@ vi.mock('./ParentLinkCard', () => ({ ParentLinkCard: () => <div>parent-card</div
 vi.mock('./StreakReminderCard', () => ({ StreakReminderCard: () => <div>reminder-card</div> }));
 vi.mock('./VoiceLabCard', () => ({ VoiceLabCard: () => <div>voice-card</div> }));
 
-function renderSettings(overrides = {}, proAccess = getProAccess(false)) {
+function renderSettings(overrides = {}, proAccess = getProAccess(false, false)) {
   const onProfileChange = vi.fn();
   const onClose = vi.fn();
   const onOpenPlacement = vi.fn();
