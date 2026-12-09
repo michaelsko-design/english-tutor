@@ -10,7 +10,7 @@ How the support address works, so it can be checked, moved or recovered. **No pa
 ## Fill in (owner)
 | What | Value |
 | --- | --- |
-| Gmail account the mail is forwarded to | _fill in_ |
+| Gmail account the mail is forwarded to | The owner's personal Gmail (checked in ImprovMX 2026-12-09), not the separate EnglishVibe Google account. Aliases: `support@` and a catch-all `*@` both forward there |
 | ImprovMX account (sign-in email, plan) | _fill in_ |
 | How replies are sent as `support@` | _e.g. Gmail "Send mail as" through ImprovMX SMTP (`smtp.improvmx.com`)_ |
 | Domain registrar for `englishvibe.co.il` | _fill in_ |
