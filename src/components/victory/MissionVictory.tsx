@@ -362,7 +362,8 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
             )}
           </div>
         )}
-        <div className="sticky bottom-2 z-10 space-y-2">
+        {/* Opaque backdrop: the cards above scroll under this bar on short screens */}
+        <div className={`sticky bottom-2 z-10 space-y-2 -mx-2 px-2 pt-2 pb-1 rounded-2xl ${theme.pageBgClass}`}>
           {nextMission && (
             <p className={`text-xs ${theme.mutedTextClass}`}>
               הבאה: משימה {nextMission.unitNumber}.{nextMission.missionNumber} · {isolateEnglishRuns(nextMission.titleHe)}
