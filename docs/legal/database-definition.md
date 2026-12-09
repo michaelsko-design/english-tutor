@@ -52,7 +52,7 @@ EnglishVibe היא אפליקציית ווב ללימוד אנגלית לתלמ�
 - [x] **Vercel:** Data Processing Addendum מעמוד ה-Legal של Vercel.
 - [x] **Cloudflare:** Customer DPA מעמוד ה-Legal של Cloudflare.
 - [x] **Make (Celonis):** Data Processing Agreement מעמוד ה-Legal של Make.
-- [ ] **ImprovMX:** הסכם עיבוד המידע (DPA) ומדיניות הפרטיות מעמוד ה-Legal של ImprovMX (נוסף 2026-12-09, עדיין לא נשמר).
+- [x] **ImprovMX:** הסכם עיבוד המידע (DPA) מעמוד ה-Legal של ImprovMX (נוסף ונשמר 2026-12-09, באותה תיקייה).
 - [x] **Grow:** תנאי השימוש של Grow ומדיניות הפרטיות שלה (https://grow.business/privacy-policy/). Grow פועלת כגורם אחראי עצמאי לפרטי התשלום.
 
 ## 6. סיכונים עיקריים ואיך מטפלים בהם
