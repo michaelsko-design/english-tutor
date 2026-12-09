@@ -4670,11 +4670,10 @@
     "markedAt": "2026-12-07T06:16:55.424Z"
   },
   "1npt96hi28l": {
-    "status": "regenerate",
-    "note": "Hebrew accent",
-    "fp": "19676-974b3acec5af7f41",
+    "status": "good",
+    "fp": "13392-18f6d513260c870d",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:05:48.211Z"
+    "markedAt": "2026-12-09T09:21:43.713Z"
   },
   "1nrzr8woqry": {
     "status": "good",
@@ -4984,7 +4983,7 @@
     ],
     "fp": "16416-68e9a0bb1cc50afb",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:06:03.513Z"
+    "markedAt": "2026-12-09T09:28:30.367Z"
   },
   "1psh3mw0nwm": {
     "status": "good",
@@ -6117,10 +6116,10 @@
     "markedAt": "2026-11-25T18:43:26.569Z"
   },
   "1x2jsecblps": {
-    "status": "regenerate",
-    "fp": "51984-1163f50a75ff4443",
+    "status": "good",
+    "fp": "54720-b9528b854327939d",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:04:36.481Z"
+    "markedAt": "2026-12-09T09:28:58.219Z"
   },
   "1x2owiwr7bv": {
     "status": "good",
@@ -11165,13 +11164,10 @@
     "at": "2026-11-05"
   },
   "e0lmoqb9im": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "26876-2e43ff5d02d3cfaf",
+    "status": "good",
+    "fp": "26640-633c6b97f0beac94",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:05:57.113Z"
+    "markedAt": "2026-12-09T09:28:41.809Z"
   },
   "e0wtygd4zy": {
     "status": "good",
@@ -12508,7 +12504,7 @@
     "note": "צ' is pronounced as chin here, it has no name in hebrew so it has to pronounce the sound it makes",
     "fp": "65088-d63ac711a77e737c",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:05:43.720Z"
+    "markedAt": "2026-12-09T09:29:13.360Z"
   },
   "m3gfcjrc3g": {
     "status": "good",
@@ -13848,13 +13844,10 @@
     "markedAt": "2026-11-25T18:33:47.058Z"
   },
   "us0wge56wh": {
-    "status": "regenerate",
-    "reasons": [
-      "wrong-gender"
-    ],
-    "fp": "27648-e3fd18e924a3a328",
+    "status": "good",
+    "fp": "29088-7cac092b92e519a6",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:06:07.344Z"
+    "markedAt": "2026-12-09T09:20:21.294Z"
   },
   "us1g2xi3vn": {
     "status": "good",
