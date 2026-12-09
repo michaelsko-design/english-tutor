@@ -28,6 +28,14 @@ export interface AccountsInfo {
   createdMsByUid: Map<string, number>;
 }
 
+export interface AuthAccountDetails {
+  email: string | null;
+  isAnonymous: boolean;
+  createdMs: number | null;
+  /** Last use: the later of the last sign-in and the last token refresh (a signed-in app refreshes about hourly while open) */
+  lastActiveMs: number | null;
+}
+
 export class AdminError extends Error {
   constructor(
     message: string,
@@ -180,6 +188,43 @@ export function createAuthAdmin(account: ServiceAccount, projectId: string, { fe
         }
       }
       return { anonymousUids, createdMsByUid };
+    },
+
+    /**
+     * For the owner's users table: each existing account's sign-in email (a username account's is
+     * `<name>@peachnote.tutor.local`), creation and last use time (ms), looked up 100 at a time.
+     */
+    async lookupAccountDetails(uids: readonly string[]): Promise<Map<string, AuthAccountDetails>> {
+      const details = new Map<string, AuthAccountDetails>();
+      const toMs = (value: unknown): number | null => {
+        const ms = Number(value);
+        return Number.isFinite(ms) && ms > 0 ? ms : null;
+      };
+      const latest = (a: number | null, b: number | null): number | null => (a === null ? b : b === null ? a : Math.max(a, b));
+      for (let start = 0; start < uids.length; start += LOOKUP_BATCH) {
+        const response = await call('accounts:lookup', { localId: uids.slice(start, start + LOOKUP_BATCH) });
+        if (!response.ok) throw new AdminError('Auth lookup failed', response.status);
+        const body = (await response.json()) as {
+          users?: {
+            localId: string;
+            email?: string;
+            providerUserInfo?: unknown[];
+            createdAt?: string;
+            lastLoginAt?: string;
+            /** RFC 3339, unlike the ms strings above */
+            lastRefreshAt?: string;
+          }[];
+        };
+        for (const user of body.users ?? []) {
+          details.set(user.localId, {
+            email: typeof user.email === 'string' ? user.email : null,
+            isAnonymous: !user.providerUserInfo?.length,
+            createdMs: toMs(user.createdAt),
+            lastActiveMs: latest(toMs(user.lastLoginAt), toMs(Date.parse(user.lastRefreshAt ?? ''))),
+          });
+        }
+      }
+      return details;
     },
 
     /** Deletes the sign-in itself. An account that is already gone counts as deleted, so a retry is safe. */

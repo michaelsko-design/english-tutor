@@ -28,8 +28,10 @@ vi.mock('firebase/auth', () => ({
 }));
 
 const mockFetchOwnerStats = vi.fn();
+const mockFetchOwnerUsers = vi.fn();
 vi.mock('../../services/ownerStatsService', () => ({
   fetchOwnerStats: (...args: unknown[]) => mockFetchOwnerStats(...args),
+  fetchOwnerUsers: (...args: unknown[]) => mockFetchOwnerUsers(...args),
 }));
 
 vi.mock('../../services/ownerTestUsersService', () => ({
@@ -241,6 +243,27 @@ describe('OwnerDashboard', () => {
     expect(window.location.hash).toBe('#testers');
   });
 
+  it('lists users by sign-up date on the Users tab', async () => {
+    mockFetchOwnerUsers.mockResolvedValue({
+      ok: true,
+      users: [
+        {
+          uid: 'u1', username: 'noa12', isGuest: false, name: 'Noa', gender: 'girl', age: 9, gradeId: 'grade-3',
+          isOnboarded: true, src: 'wa_family', campaign: 'hanukkah', createdMs: Date.now(), lastActiveMs: null,
+        },
+      ],
+    });
+    await renderReady();
+    fireEvent.click(screen.getByRole('tab', { name: 'Users' }));
+
+    expect(await screen.findByText('noa12')).toBeInTheDocument();
+    for (const value of ['Noa', 'girl', '9', 'wa_family', 'hanukkah']) expect(screen.getByText(value)).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Campaign' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Active' }));
+    expect(screen.queryByText('noa12')).not.toBeInTheDocument();
+    expect(window.location.hash).toBe('#users');
+  });
+
   it('opens the tab named in the URL hash', async () => {
     window.location.hash = '#learners';
     await renderReady();
@@ -258,8 +281,8 @@ describe('OwnerDashboard', () => {
     await renderReady();
     const overview = screen.getByRole('tab', { name: 'Overview' });
     fireEvent.keyDown(overview, { key: 'ArrowRight' });
-    expect(screen.getByRole('tab', { name: 'Funnel' })).toHaveAttribute('aria-selected', 'true');
-    fireEvent.keyDown(screen.getByRole('tab', { name: 'Funnel' }), { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: 'Users' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Users' }), { key: 'ArrowLeft' });
     expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
   });
 

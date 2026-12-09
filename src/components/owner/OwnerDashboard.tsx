@@ -7,6 +7,7 @@ import { CohortSwitch, readSavedCohort, saveCohort } from './CohortSwitch';
 import { TestAccountsCard } from './TestAccountsCard';
 import { EarlyTestersCard } from './EarlyTestersCard';
 import { UsageCard } from './UsageCard';
+import { UsersCard } from './UsersCard';
 import { SuccessGatesCard } from './SuccessGatesCard';
 import { ConversionFunnelCard } from './ConversionFunnelCard';
 import { GatewayTasksCard } from './GatewayTasksCard';
@@ -27,11 +28,12 @@ type Load =
   | { status: 'error'; message: string }
   | { status: 'ready'; stats: OwnerStats };
 
-const TAB_IDS = ['overview', 'funnel', 'learners', 'engagement', 'testers'] as const;
+const TAB_IDS = ['overview', 'users', 'funnel', 'learners', 'engagement', 'testers'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 const TABS: ReadonlyArray<OwnerTabDef<TabId>> = [
   { id: 'overview', label: 'Overview' },
+  { id: 'users', label: 'Users' },
   { id: 'funnel', label: 'Funnel' },
   { id: 'learners', label: 'Learners' },
   { id: 'engagement', label: 'Engagement' },
@@ -70,6 +72,8 @@ const StatsView: React.FC<{ stats: OwnerStats; tab: TabId; onTestUsersChanged: (
             <OverviewPanel stats={stats} />
           </>
         )}
+
+        {tab === 'users' && <UsersCard />}
 
         {tab === 'funnel' &&
           (stats.conversion ? (
@@ -110,7 +114,7 @@ const StatsView: React.FC<{ stats: OwnerStats; tab: TabId; onTestUsersChanged: (
       <div className="flex flex-col items-center justify-between gap-2 border-t border-slate-200/70 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:flex-row">
         <span>Updated: {new Date(stats.generatedAt).toLocaleString('en-GB')}</span>
         <span>
-          Telemetry covers the rolling 12-week profile activity log. Aggregates only
+          Telemetry covers the rolling 12-week profile activity log.{tab === 'users' ? ' The Users tab lists accounts by name' : ' Aggregates only'}
           {stats.excludedTestUsers > 0 && ` · ${stats.excludedTestUsers} test ${stats.excludedTestUsers === 1 ? 'account' : 'accounts'} excluded`}
           {!!stats.excludedPreLaunch && ` · ${stats.excludedPreLaunch} ${stats.excludedPreLaunch === 1 ? 'account' : 'accounts'} from before launch hidden`}.
         </span>
