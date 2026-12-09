@@ -108,6 +108,8 @@ interface DashboardViewProps {
   authUser: AuthUserSummary | null;
   syncStatus: CloudSyncStatus;
   onUpdateProfile: (updated: LearnerProfile) => void;
+  /** Sends the waiting cloud save now, not after its short wait (a finished mission) */
+  onSaveNow?: () => void;
   onEditOnboarding: () => void;
   /** Signs out after the waiting cloud save (App) */
   onSignOut: () => Promise<void>;
@@ -176,6 +178,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   authUser,
   syncStatus,
   onUpdateProfile,
+  onSaveNow,
   onEditOnboarding,
   onSignOut,
   pendingInviteCode,
@@ -465,6 +468,8 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
         missionsCompleted: profile.stats.missionsCompleted + 1,
       },
     });
+    // The victory screen may be the last thing seen before a reload or a closed app
+    onSaveNow?.();
 
     const isAskDue = Boolean(reminderAskUid) && isReminderAskDue(withActivity, missionTodayStr);
     pendingVictoryRef.current = {

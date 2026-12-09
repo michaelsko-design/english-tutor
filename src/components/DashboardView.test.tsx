@@ -194,6 +194,7 @@ vi.mock('./pro/ParentInfoSheet', () => ({
 
 const AUTH_USER = { uid: 'me', email: 'me@x.test', displayName: 'נועה', isAnonymous: false };
 const onUpdateProfile = vi.fn();
+const onSaveNow = vi.fn();
 const onEditOnboarding = vi.fn();
 const onInviteHandled = vi.fn();
 const onSignOut = vi.fn(async () => undefined);
@@ -213,6 +214,7 @@ beforeEach(() => {
   roomReward.value = null;
   vocabResult.lastReturn = null;
   onUpdateProfile.mockClear();
+  onSaveNow.mockClear();
   onEditOnboarding.mockClear();
   onInviteHandled.mockClear();
   localStorage.clear();
@@ -238,6 +240,7 @@ function setup(
       authUser={extra.authUser === undefined ? AUTH_USER : extra.authUser}
       syncStatus="synced"
       onUpdateProfile={onUpdateProfile}
+      onSaveNow={onSaveNow}
       onEditOnboarding={onEditOnboarding}
       onSignOut={onSignOut}
       pendingInviteCode={extra.invite ?? null}
@@ -294,6 +297,8 @@ describe('DashboardView missions', () => {
     expect(saved.stats.diamonds).toBeGreaterThanOrEqual(5);
     expect(saved.missionTierStars?.[firstMission.id]).toBeDefined();
     expect(saved.missionRewardDates?.[firstMission.id]).toBe(toLocalDateStr(new Date()));
+    // Sent to the cloud at once, not after the save's short wait
+    expect(onSaveNow).toHaveBeenCalledTimes(1);
     // Saved as the victory screen opens: the screen stays until a button is pressed
     expect(screen.getByText(/^runner:/)).toBeInTheDocument();
     await click(user, 'leave-victory');

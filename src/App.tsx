@@ -48,6 +48,7 @@ import { getCurrentStreak } from './data/streak';
 import { toLocalDateStr } from './utils/dates';
 import { applyBasicsToProfile } from './utils/applyBasicsToProfile';
 import { isUnreadableProfile, parseStoredProfile } from './services/localProfile';
+import { forgetUnsyncedProfile, readUnsyncedProfile, rememberUnsyncedProfile, resolveLoginProfile } from './services/unsyncedProfile';
 
 // Screens most visits never open load in their own chunks
 const OnboardingView = lazyNamed(() => import('./components/OnboardingView'), 'OnboardingView');
@@ -172,6 +173,7 @@ export function App() {
         } catch {
           // ignore storage errors
         }
+        forgetUnsyncedProfile(localStorage);
         setSyncStatus('local-only');
         setIsAuthInitializing(false);
         return;
@@ -199,10 +201,19 @@ export function App() {
         setIsAuthInitializing(true);
         setSyncStatus('syncing');
         try {
-          const loadedProfile = await migrateAndSyncProfileOnLogin(firebaseUser.uid, freshDefault);
+          const cloudProfile = await migrateAndSyncProfileOnLogin(firebaseUser.uid, freshDefault);
           if (!isCurrent()) return;
+          // A change this device made just before a reload or close may not have reached the cloud
+          const { profile: loadedProfile, hasDeviceChanges } = resolveLoginProfile(
+            cloudProfile,
+            readUnsyncedProfile(localStorage, firebaseUser.uid)
+          );
           isCloudLoadedRef.current = true;
           setProfile(loadedProfile);
+          if (hasDeviceChanges) {
+            saveQueueRef.current.schedule(firebaseUser.uid, loadedProfile);
+            void saveQueueRef.current.flush();
+          }
           setIsCloudLoadFailed(false);
           setIsAccessDenied(false);
           setSyncStatus('synced');
@@ -310,6 +321,7 @@ export function App() {
 
     // Never save before the cloud profile loaded: a default profile would overwrite it
     if (authUser && isFirebaseConfigured && isCloudLoadedRef.current) {
+      rememberUnsyncedProfile(localStorage, authUser.uid, stamped);
       saveQueueRef.current.schedule(authUser.uid, stamped);
     }
   };
@@ -560,6 +572,7 @@ export function App() {
       authUser={authUser}
       syncStatus={syncStatus}
       onUpdateProfile={handleUpdateProfile}
+      onSaveNow={() => void saveQueueRef.current.flush()}
       onEditOnboarding={() => setIsEditingOnboarding(true)}
       onSignOut={signOutAfterSaving}
       pendingInviteCode={pendingInviteCode}

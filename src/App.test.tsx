@@ -94,6 +94,7 @@ vi.mock('./components/DashboardView', () => ({
     syncStatus: string;
     pendingInviteCode: string | null;
     onUpdateProfile: (p: LearnerProfile) => void;
+    onSaveNow?: () => void;
     onEditOnboarding: () => void;
     onSignOut: () => Promise<void>;
     onInviteHandled: () => void;
@@ -110,6 +111,7 @@ vi.mock('./components/DashboardView', () => ({
       {p.onNextMissionOpened && <span>next-mission-mode</span>}
       {p.onNextMissionOpened && btn('next-mission-opened', p.onNextMissionOpened)}
       {btn('update-profile', () => p.onUpdateProfile({ ...p.profile, name: 'שינוי' }))}
+      {btn('save-now', p.onSaveNow)}
       {btn('edit-profile', p.onEditOnboarding)}
       {btn('dash-sign-out', () => void p.onSignOut())}
       {btn('invite-handled', p.onInviteHandled)}
@@ -165,7 +167,7 @@ beforeEach(() => {
   authState.callback = null;
   authState.snapshotNext = null;
   authState.snapshotError = null;
-  [authState.unsubscribeAuth, authState.unsubscribeSnapshot, cloud.migrate, cloud.save, queue.schedule, queue.hold, queue.release, queue.discard, account.deleteAccount, signOut, inviteCleared].forEach((fn) => fn.mockClear());
+  [authState.unsubscribeAuth, authState.unsubscribeSnapshot, cloud.migrate, cloud.merge, cloud.save, queue.schedule, queue.hold, queue.release, queue.discard, account.deleteAccount, signOut, inviteCleared].forEach((fn) => fn.mockClear());
   queue.flush.mockClear();
   cloud.migrate.mockResolvedValue(ONBOARDED());
   account.deleteAccount.mockResolvedValue({ ok: true });
@@ -312,6 +314,51 @@ describe('App saving', () => {
     expect(await screen.findByText(/^dashboard:שינוי/)).toBeInTheDocument();
   });
 
+  it('keeps each scheduled change for this account until the cloud has it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'update-profile' }));
+    const kept = JSON.parse(localStorage.getItem('english_tutor_unsynced_profile_v1')!);
+    expect(kept.uid).toBe('u1');
+    expect(kept.profile.name).toBe('שינוי');
+  });
+
+  it('merges a device change the cloud never got (a reload right after it) and saves it at once', async () => {
+    const cloudCopy = { ...ONBOARDED(), updatedAt: '2026-12-09T10:00:00.000Z' };
+    cloud.migrate.mockResolvedValue(cloudCopy);
+    const device = { ...ONBOARDED(), missionProgress: { 'g1-u1-m3': 3 }, updatedAt: '2026-12-09T10:00:05.000Z' };
+    localStorage.setItem('english_tutor_unsynced_profile_v1', JSON.stringify({ uid: 'u1', profile: device }));
+    render(<App />);
+    await signIn();
+    await screen.findByText(/^dashboard:/);
+    expect(cloud.merge).toHaveBeenCalledWith(
+      expect.objectContaining({ missionProgress: { 'g1-u1-m3': 3 } }),
+      cloudCopy
+    );
+    expect(queue.schedule).toHaveBeenCalledWith('u1', expect.anything());
+    expect(queue.flush).toHaveBeenCalled();
+  });
+
+  it("ignores a kept change the cloud already has, or another account's", async () => {
+    const cloudCopy = { ...ONBOARDED(), updatedAt: '2026-12-09T10:00:05.000Z' };
+    cloud.migrate.mockResolvedValue(cloudCopy);
+    const older = { ...ONBOARDED(), updatedAt: '2026-12-09T10:00:00.000Z' };
+    localStorage.setItem('english_tutor_unsynced_profile_v1', JSON.stringify({ uid: 'u1', profile: older }));
+    render(<App />);
+    await signIn();
+    await screen.findByText(/^dashboard:/);
+    expect(cloud.merge).not.toHaveBeenCalled();
+    expect(queue.schedule).not.toHaveBeenCalled();
+  });
+
+  it('forgets the kept change on sign-out', async () => {
+    localStorage.setItem('english_tutor_unsynced_profile_v1', JSON.stringify({ uid: 'u1', profile: ONBOARDED() }));
+    render(<App />);
+    await signIn(null);
+    expect(localStorage.getItem('english_tutor_unsynced_profile_v1')).toBeNull();
+  });
+
   it('never saves before the cloud profile has loaded', async () => {
     cloud.migrate.mockRejectedValueOnce(new Error('offline'));
     render(<App />);
@@ -328,6 +375,15 @@ describe('App saving', () => {
     expect(queue.schedule).toHaveBeenCalledTimes(1);
     const saved = queue.schedule.mock.calls[0][1] as LearnerProfile;
     expect(JSON.stringify(saved.activityLog)).toContain('30');
+  });
+
+  it('sends the waiting save out at once when the dashboard asks (a finished mission)', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    queue.flush.mockClear();
+    await user.click(await screen.findByRole('button', { name: 'save-now' }));
+    expect(queue.flush).toHaveBeenCalledTimes(1);
   });
 
   it('sends waiting changes out when the page is hidden or closed', async () => {
