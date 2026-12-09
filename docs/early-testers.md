@@ -168,6 +168,9 @@ Later app-only changes (API and client, no rules change) need just the push. A c
 - Delete a tester's test account the same way: new invite, sign in, Settings > delete. Deleting only from the
   Firebase console leaves their `learners`, `analyticsDaily` and `feedback` rows behind.
 
+## Soft launch (done 2026-12-09)
+`config/access.open` set to `true` in production (the same write `setAccess.mjs --open` makes), together with Pro on. `noindex` and the robots `Disallow` stay until the public launch. `allowExisting.mjs --all` was **not** run: it would give comp Pro to every stray Auth account. It is only for a rollback to closed, and then only with care (it grants comp Pro to everyone it allows).
+
 ## Public launch: full deployment checklist
 Do these in order. Steps 1-4 are code or console work and can be done days before; step 5 is the switch.
 
