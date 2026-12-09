@@ -21,8 +21,24 @@ describe('buildSsml', () => {
     expect(ssml).toContain('<prosody rate="-8%">cat</prosody>');
   });
 
-  it('reads a letter token as the letter name', () => {
-    expect(buildSsml('[letter:a]', 'female', 'normal')).toContain('<say-as interpret-as="characters">A</say-as>');
+  it('says a lone letter by its name in IPA, at the normal speed, never spelled out', () => {
+    const ssml = buildSsml('[letter:d]', 'female', 'slow');
+    expect(ssml).toContain('<prosody rate="-8%"><phoneme alphabet="ipa" ph="diː">D</phoneme></prosody>');
+    expect(ssml).not.toContain('say-as');
+  });
+
+  it('says a lone vowel as a short word', () => {
+    expect(buildSsml('[letter:a]', 'female', 'normal')).toContain(
+      '<prosody rate="-20%"><phoneme alphabet="ipa" ph="ˈeːɪj">A</phoneme>.</prosody>',
+    );
+    expect(buildSsml('[letter:o]', 'female', 'normal')).toContain('<prosody rate="-8%">Oh.</prosody>');
+    expect(buildSsml('[letter:o]', 'female', 'normal')).not.toContain('<phoneme');
+  });
+
+  it('says each letter of a two-letter token as its own name', () => {
+    expect(buildSsml('[letter:sh]', 'female', 'normal')).toContain(
+      '<phoneme alphabet="ipa" ph="ɛs">S</phoneme> <phoneme alphabet="ipa" ph="eɪtʃ">H</phoneme>',
+    );
   });
 
   it('reads Hebrew with the multilingual voice and switches to English for English words', () => {
@@ -62,6 +78,7 @@ describe('buildSsml', () => {
     expect(hasEnglishLexiconWord('We sat in the Sukkah.')).toBe(true);
     expect(hasEnglishLexiconWord('Sukkot is a holiday.')).toBe(false);
     expect(buildSsml('[letter:b]', 'female', 'normal')).toContain('<say-as interpret-as="characters">B</say-as>');
+    expect(buildSsml('A cat and I', 'female', 'normal')).not.toContain('<phoneme');
     expect(buildSsml('zebra and Zz', 'female', 'normal')).not.toContain('<phoneme');
   });
 

@@ -12,9 +12,6 @@ interface PhonicsCardsProps {
   onSpeakEnglish: (text: string, rate?: number) => void;
 }
 
-/** Word pictures are read a little slowly, like the vault's words */
-const WORD_RATE = 0.8;
-
 /**
  * Feature 48: the examples card of a grade 1 letters lesson. One card per letter: its capital and
  * small form very large (tap to hear its name) and three pictures that start with it (tap to hear
@@ -51,7 +48,7 @@ export const LetterCards: React.FC<PhonicsCardsProps & { letters: string[] }> = 
                 <button
                   key={word.en}
                   type="button"
-                  onClick={() => onSpeakEnglish(word.en, WORD_RATE)}
+                  onClick={() => onSpeakEnglish(word.en)}
                   aria-label={`${word.en}, ${word.he}`}
                   className="btn-chunky min-h-20 rounded-2xl bg-black/5 dark:bg-white/10 flex flex-col items-center justify-center gap-0.5 p-1"
                 >

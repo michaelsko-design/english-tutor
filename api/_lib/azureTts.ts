@@ -97,6 +97,49 @@ function sayLetterName(letter: string): string {
   return ipa ? `<phoneme alphabet="ipa" ph="${ipa}">${letter}</phoneme>` : letter;
 }
 
+/**
+ * Every letter's name in IPA, for a letter said alone (`[letter:a]`). Read as a spelled-out
+ * character, a lone letter came out clipped and odd ("A" above all); said as a word with its
+ * pronunciation given, it gets a word's natural shape. Z stays "zed" (LETTER_NAME_IPA).
+ */
+const LONE_LETTER_IPA: Readonly<Record<string, string>> = {
+  A: 'eɪ', B: 'biː', C: 'siː', D: 'diː', E: 'iː', F: 'ɛf', G: 'dʒiː', H: 'eɪtʃ', I: 'aɪ',
+  J: 'dʒeɪ', K: 'keɪ', L: 'ɛl', M: 'ɛm', N: 'ɛn', O: 'oʊ', P: 'piː', Q: 'kjuː', R: 'ɑɹ',
+  S: 'ɛs', T: 'tiː', U: 'juː', V: 'viː', W: 'ˈdʌ.bəl.juː', X: 'ɛks', Y: 'waɪ',
+  ...LETTER_NAME_IPA,
+};
+
+/**
+ * A vowel said alone is a single long sound, and the voice made it odd even in IPA (by ear,
+ * 2026-12-09); written as a short word it gets a word's natural shape.
+ */
+const LONE_VOWEL_WORDS: Readonly<Record<string, string>> = {
+  // "Ay." was read "eye"; plain IPA came out short ("eh"), and a long vowel lost the glide: so a
+  // long vowel, said slower, ending on an explicit "y".
+  A: '<prosody rate="-20%"><phoneme alphabet="ipa" ph="ˈeːɪj">A</phoneme>.</prosody>',
+  E: 'Ee.',
+  I: 'Eye.',
+  O: 'Oh.',
+  U: 'You.',
+};
+
+/**
+ * Letters kept as first rendered (spelled out as a character): every other take of B ("biː",
+ * "Bee.", slower) sounded more like "P" to the owner's ear, 2026-12-09.
+ */
+const SPELLED_OUT_LETTERS: ReadonlySet<string> = new Set(['B']);
+
+/** A letter token's letters ("SH") as their names, one word each, at the normal clip speed. */
+function sayLoneLetters(letters: string): string {
+  if (SPELLED_OUT_LETTERS.has(letters)) return `<say-as interpret-as="characters">${letters}</say-as>`;
+  const vowelWord = LONE_VOWEL_WORDS[letters];
+  if (vowelWord) return `<prosody rate="${PROSODY_RATE.normal}">${vowelWord}</prosody>`;
+  const names = [...letters]
+    .map((letter) => `<phoneme alphabet="ipa" ph="${LONE_LETTER_IPA[letter]}">${letter}</phoneme>`)
+    .join(' ');
+  return `<prosody rate="${PROSODY_RATE.normal}">${names}</prosody>`;
+}
+
 /** English (already XML-escaped) with a lone capital letter said by its taught name ("Z is for zebra"). */
 function withLetterNames(escaped: string): string {
   return escaped.replace(LONE_CAPITAL, (letter) => sayLetterName(letter));
@@ -135,9 +178,8 @@ export interface SynthesizeOptions {
 export function buildSsml(text: string, voice: TtsVoiceId, speed: TtsSpeed, voiceName: string = AZURE_VOICE_NAMES[voice]): string {
   const isHebrew = voice === 'he-female';
   const letters = parseLetterToken(text);
-  const letterName = letters && LETTER_NAME_IPA[letters] ? sayLetterName(letters) : null;
   const english = letters
-    ? (letterName ?? `<say-as interpret-as="characters">${letters}</say-as>`)
+    ? sayLoneLetters(letters)
     : `<prosody rate="${PROSODY_RATE[speed]}">${withEnglishPronunciations(escapeXml(text))}</prosody>`;
   const body = isHebrew ? buildHebrewBody(text, speed) : english;
   return (

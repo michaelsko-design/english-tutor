@@ -123,8 +123,13 @@ async function main(): Promise<void> {
   const corpus = scope === 'live' ? collectReleasedEnglishCorpus() : collectCorpus('female');
   const redoWord = readArg('redo');
   const redoPattern = redoWord ? new RegExp(`\\b${redoWord.replace(/[^a-z]/gi, '')}\\b`, 'i') : null;
-  const rendered = redoPattern ? new Set<string>() : listMp3Keys(NEXT_CLIP_DIR);
-  const candidates = redoPattern ? corpus.filter((phrase) => redoPattern.test(phrase.text)) : corpus;
+  // --redo-exact "<text>" (repeatable): render again only phrases written exactly so, e.g. "[letter:a]".
+  const redoExact = new Set(process.argv.flatMap((arg, i) => (process.argv[i - 1] === '--redo-exact' ? [arg] : [])));
+  const isRedo = redoPattern !== null || redoExact.size > 0;
+  const rendered = isRedo ? new Set<string>() : listMp3Keys(NEXT_CLIP_DIR);
+  const candidates = isRedo
+    ? corpus.filter((phrase) => redoExact.has(phrase.text) || (redoPattern?.test(phrase.text) ?? false))
+    : corpus;
   const maxChars = parseMaxChars(readArg('max-chars'));
   const plan = planBatch(candidates, rendered, maxChars ?? Infinity);
   console.log(`English v${ENGLISH_SOUND.version} (${ENGLISH_SOUND.azure.voiceName}), scope ${scope}: ${corpus.length} phrases, ${rendered.size} clips rendered.`);
@@ -136,14 +141,14 @@ async function main(): Promise<void> {
 
   const config = readAzureConfig(loadEnv('development', process.cwd(), 'AZURE_'));
   if (!config) throw new Error('Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in .env.local.');
-  const { done, failed, chars } = await renderBatch(plan.todo, config, redoPattern !== null);
+  const { done, failed, chars } = await renderBatch(plan.todo, config, isRedo);
   console.log(`Rendered ${done.length}, failed ${failed}, ${chars} characters used.`);
 
   if (!isEnglishSoundLive()) {
     console.log('The app still plays v1: manifest.json left as it is. Upload with npm run tts:upload -- --english-next.');
     return;
   }
-  if (redoPattern && done.length > 0) {
+  if (isRedo && done.length > 0) {
     bumpClipRevisions('female', done);
     console.log(`Bumped ${done.length} clip revisions; upload them with npm run tts:upload -- --revised --voice female.`);
   }
