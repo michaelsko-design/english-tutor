@@ -44,13 +44,13 @@ EnglishVibe היא אפליקציית ווב ללימוד אנגלית לתלמ�
 שירותי הדחיפה של הדפדפנים (Google, Apple, Mozilla, Microsoft) וזיהוי הדיבור של הדפדפן מופעלים על ידי המכשיר של המשתמש, ולא בהסכם איתנו.
 
 ## 5. הסכמי עיבוד מידע (DPA): עותק שמור מקומית
-בעל השליטה שומר עותק PDF של כל הסכם, עם תאריך ההורדה, בתיקייה מקומית (לא ב-git), ובודק פעם בשנה שלא התעדכן:
-- [ ] **Google Cloud / Firebase:** Cloud Data Processing Addendum (מתקבל בקונסולה: Project settings → Privacy, או Google Cloud console → Legal). לוודא שפרטי איש הקשר לפרטיות מולאו.
-- [ ] **Microsoft Azure:** Microsoft Products and Services Data Protection Addendum (חלק מההסכם של המנוי, בלי חתימה נפרדת).
-- [ ] **Vercel:** Data Processing Addendum מעמוד ה-Legal של Vercel.
-- [ ] **Cloudflare:** Customer DPA מעמוד ה-Legal של Cloudflare.
-- [ ] **Make (Celonis):** Data Processing Agreement מעמוד ה-Legal של Make.
-- [ ] **Grow:** תנאי השימוש של Grow ומדיניות הפרטיות שלה (https://grow.business/privacy-policy/). Grow פועלת כגורם אחראי עצמאי לפרטי התשלום.
+בעל השליטה שומר עותק PDF של כל הסכם, עם תאריך ההורדה, בתיקייה מקומית (לא ב-git), ובודק פעם בשנה שלא התעדכן. כל ששת ההסכמים נשמרו ב-2026-12-09 (בתיקייה ב-Google Drive של הבעלים):
+- [x] **Google Cloud / Firebase:** Cloud Data Processing Addendum (מתקבל בקונסולה: Project settings → Privacy, או Google Cloud console → Legal). לוודא שפרטי איש הקשר לפרטיות מולאו.
+- [x] **Microsoft Azure:** Microsoft Products and Services Data Protection Addendum (חלק מההסכם של המנוי, בלי חתימה נפרדת).
+- [x] **Vercel:** Data Processing Addendum מעמוד ה-Legal של Vercel.
+- [x] **Cloudflare:** Customer DPA מעמוד ה-Legal של Cloudflare.
+- [x] **Make (Celonis):** Data Processing Agreement מעמוד ה-Legal של Make.
+- [x] **Grow:** תנאי השימוש של Grow ומדיניות הפרטיות שלה (https://grow.business/privacy-policy/). Grow פועלת כגורם אחראי עצמאי לפרטי התשלום.
 
 ## 6. סיכונים עיקריים ואיך מטפלים בהם
 | סיכון | טיפול |
