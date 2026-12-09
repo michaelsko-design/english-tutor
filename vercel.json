@@ -56,7 +56,8 @@
     { "source": "/terms", "destination": "/terms/", "permanent": true },
     { "source": "/privacy", "destination": "/privacy/", "permanent": true },
     { "source": "/refunds", "destination": "/refunds/", "permanent": true },
-    { "source": "/accessibility", "destination": "/accessibility/", "permanent": true }
+    { "source": "/accessibility", "destination": "/accessibility/", "permanent": true },
+    { "source": "/go", "destination": "/?src=wa-parents&c=launch", "permanent": false }
   ],
   "rewrites": [
     { "source": "/__/auth/:path*", "destination": "https://english-tutor-il-7.firebaseapp.com/__/auth/:path*" }
