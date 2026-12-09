@@ -4977,13 +4977,10 @@
     "markedAt": "2026-11-25T18:40:42.150Z"
   },
   "1pos8a0le7p": {
-    "status": "regenerate",
-    "reasons": [
-      "mispronounced"
-    ],
-    "fp": "16416-68e9a0bb1cc50afb",
+    "status": "good",
+    "fp": "9792-e36092e3a1af3b00",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:28:30.367Z"
+    "markedAt": "2026-12-09T09:41:59.662Z"
   },
   "1psh3mw0nwm": {
     "status": "good",
@@ -12504,7 +12501,7 @@
     "note": "צ' is pronounced as chin here, it has no name in hebrew so it has to pronounce the sound it makes",
     "fp": "65088-d63ac711a77e737c",
     "at": "2026-12-09",
-    "markedAt": "2026-12-09T09:29:13.360Z"
+    "markedAt": "2026-12-09T09:42:15.222Z"
   },
   "m3gfcjrc3g": {
     "status": "good",
