@@ -6,6 +6,7 @@ const row = (uid: string, createdMs: number | null, overrides: Partial<OwnerUser
   uid,
   username: uid,
   isGuest: false,
+  isGoogle: false,
   name: '',
   gender: null,
   age: null,

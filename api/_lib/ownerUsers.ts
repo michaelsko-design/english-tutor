@@ -14,6 +14,8 @@ export interface OwnerUserRow {
   /** The sign-in username; a Google account shows its email; null for a guest */
   username: string | null;
   isGuest: boolean;
+  /** Signed up with Google, so `username` is the Google email (often a parent's), not a typed name */
+  isGoogle: boolean;
   name: string;
   gender: 'girl' | 'boy' | null;
   age: number | null;
@@ -55,6 +57,7 @@ export function buildOwnerUserRows(
         uid: id,
         username: email ? (usernameFromEmail(email) ?? email) : null,
         isGuest: account?.isAnonymous ?? false,
+        isGoogle: account?.isGoogle ?? false,
         name: text(fields.name) ?? '',
         gender,
         age: positiveNumber(fields.age),

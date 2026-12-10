@@ -157,7 +157,7 @@ describe('handleOwnerStatsRequest', () => {
     fake.seed('learners', 'kid1', { name: 'Noa', gender: 'girl', age: 9, gradeId: 'grade-4', isOnboarded: true });
     fake.seed('signups', 'kid1', { src: 'wa_family', campaign: 'launch' });
     const lookupAccountDetails = vi.fn(async (uids: string[]) =>
-      new Map(uids.map((uid) => [uid, { email: `${uid}@peachnote.tutor.local`, isAnonymous: uid === 'guest1', createdMs: NOW, lastActiveMs: null }]))
+      new Map(uids.map((uid) => [uid, { email: `${uid}@peachnote.tutor.local`, isAnonymous: uid === 'guest1', isGoogle: false, createdMs: NOW, lastActiveMs: null }]))
     );
     const usersCall = (uid: string) =>
       new Request('https://app.test/api/owner-stats?view=users', { headers: { 'X-Firebase-Token': idToken(uid, 'google.com') } });

@@ -189,20 +189,23 @@ describe('createAuthAdmin', () => {
         lastRefreshAt: '2026-12-09T10:00:00.000Z',
       },
       { localId: 'guest1', createdAt: '1500', lastLoginAt: '3000' },
+      { localId: 'g1', email: 'dad@gmail.com', providerUserInfo: [{ providerId: 'google.com' }], createdAt: '1200' },
     ];
     const fetchImpl = tokenFetch((url) =>
       url.endsWith('accounts:lookup') ? new Response(JSON.stringify({ users }), { status: 200 }) : undefined
     );
     const admin = createAuthAdmin(account, 'proj', { fetchImpl: fetchImpl as typeof fetch, nowMs: () => NOW_MS });
 
-    const details = await admin.lookupAccountDetails(['kid1', 'guest1']);
+    const details = await admin.lookupAccountDetails(['kid1', 'guest1', 'g1']);
 
     expect(details.get('kid1')).toEqual({
       email: 'noa@peachnote.tutor.local',
       isAnonymous: false,
+      isGoogle: false,
       createdMs: 1000,
       lastActiveMs: Date.parse('2026-12-09T10:00:00.000Z'),
     });
-    expect(details.get('guest1')).toEqual({ email: null, isAnonymous: true, createdMs: 1500, lastActiveMs: 3000 });
+    expect(details.get('guest1')).toEqual({ email: null, isAnonymous: true, isGoogle: false, createdMs: 1500, lastActiveMs: 3000 });
+    expect(details.get('g1')).toMatchObject({ email: 'dad@gmail.com', isAnonymous: false, isGoogle: true });
   });
 });
