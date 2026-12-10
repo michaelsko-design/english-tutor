@@ -31,6 +31,9 @@ import { useReminderSync } from './hooks/useReminderSync';
 import { useStickerImageSync } from './hooks/useStickerImageSync';
 import { usePendingInvite } from './hooks/usePendingInvite';
 import { CloudLoadErrorScreen } from './components/CloudLoadErrorScreen';
+import { WhoseGoogleAccountScreen } from './components/auth/WhoseGoogleAccountScreen';
+import { checkGoogleAccount } from './services/googleAccountCheck';
+import { writeAccountRole } from './services/accountRole';
 import { AccessGateScreen } from './components/AccessGateScreen';
 import { isAccessDeniedError } from './services/accessService';
 import { ScreenLoading } from './components/ScreenLoading';
@@ -95,6 +98,9 @@ export function App() {
   const [isAccessDenied, setIsAccessDenied] = useState<boolean>(false);
   const isCloudLoadedRef = useRef<boolean>(false);
   const retryCloudLoadRef = useRef<(() => void) | null>(null);
+  /** A new Google account waits for "whose account is this?" before its profile is loaded (and made) */
+  const [isAskingWhoseAccount, setIsAskingWhoseAccount] = useState<boolean>(false);
+  const continueAsLearnerRef = useRef<(() => void) | null>(null);
   const [pendingInviteCode, clearPendingInvite] = usePendingInvite();
 
   const profileRef = useRef<LearnerProfile>(profile);
@@ -162,6 +168,8 @@ export function App() {
       retryCloudLoadRef.current = null;
       setIsCloudLoadFailed(false);
       setIsAccessDenied(false);
+      setIsAskingWhoseAccount(false);
+      continueAsLearnerRef.current = null;
       // Sign-out lives on the profile screen: whoever signs in next starts on the dashboard
       setIsEditingOnboarding(false);
 
@@ -233,9 +241,6 @@ export function App() {
           if (isCurrent()) setIsAuthInitializing(false);
         }
       };
-      retryCloudLoadRef.current = () => void loadCloudProfile();
-      await loadCloudProfile();
-      if (!isCurrent()) return;
 
       // 2. Real-time cross-device sync via Firestore onSnapshot
       const startListener = () => {
@@ -273,9 +278,32 @@ export function App() {
           }
         );
       };
-      // After a successful invite redeem the listener (ended by the refusal) starts again
-      retryCloudLoadRef.current = () => void loadCloudProfile().then(() => startListener());
-      startListener();
+      const startLearner = async () => {
+        retryCloudLoadRef.current = () => void loadCloudProfile();
+        await loadCloudProfile();
+        if (!isCurrent()) return;
+        // After a successful invite redeem the listener (ended by the refusal) starts again
+        retryCloudLoadRef.current = () => void loadCloudProfile().then(() => startListener());
+        startListener();
+      };
+
+      // 0. A Google account with no learner profile may be a parent's Gmail: ask before anything is made
+      setIsAuthInitializing(true);
+      const accountCheck = await checkGoogleAccount(firebaseUser);
+      if (!isCurrent()) return;
+      // A parent account: AppRoot opens the parent area; the learner app never loads a profile for it
+      if (accountCheck === 'parent') return;
+      if (accountCheck === 'ask') {
+        continueAsLearnerRef.current = () => {
+          writeAccountRole(firebaseUser.uid, 'learner');
+          setIsAskingWhoseAccount(false);
+          void startLearner();
+        };
+        setIsAskingWhoseAccount(true);
+        setIsAuthInitializing(false);
+        return;
+      }
+      await startLearner();
     });
 
     return () => {
@@ -439,6 +467,19 @@ export function App() {
           onSignOut={signOutAfterSaving}
         />
       </div>
+    );
+  }
+
+  if (isAskingWhoseAccount) {
+    return (
+      <WhoseGoogleAccountScreen
+        theme={activeTheme}
+        email={authUser.email}
+        onMine={() => continueAsLearnerRef.current?.()}
+        onSignOut={() =>
+          signOutAfterSaving().catch((error: unknown) => console.warn('Signing out failed:', error))
+        }
+      />
     );
   }
 

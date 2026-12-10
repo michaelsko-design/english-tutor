@@ -155,8 +155,11 @@ describe('AuthModal username form', () => {
 });
 
 describe('AuthModal Google sign-in', () => {
-  const clickGoogle = (user: ReturnType<typeof userEvent.setup>) =>
-    user.click(screen.getByRole('button', { name: /כניסה עם Google/ }));
+  // Google sits behind the "own Google account" link (a parent's Gmail belongs in the parent area)
+  const clickGoogle = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ }));
+    await user.click(screen.getByRole('button', { name: /כניסה עם Google/ }));
+  };
 
   it('confirms a successful sign-in', async () => {
     const user = userEvent.setup();
@@ -212,7 +215,8 @@ describe('AuthModal around the form', () => {
     renderGate({ isMandatory: true });
 
     expect(screen.getByRole('tab', { name: /ילד\/ה/ })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('button', { name: /כניסה עם Google/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /חדש\/ה כאן/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Guest Cloud/ })).not.toBeInTheDocument();
   });
 
@@ -223,7 +227,7 @@ describe('AuthModal around the form', () => {
     await user.click(screen.getByRole('tab', { name: /הורה/ }));
 
     expect(screen.getByRole('link', { name: 'לאזור ההורים' })).toHaveAttribute('href', '/?parent');
-    expect(screen.queryByRole('button', { name: /כניסה עם Google/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Google/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /חדש\/ה כאן/ })).not.toBeInTheDocument();
   });
 
@@ -231,7 +235,7 @@ describe('AuthModal around the form', () => {
     renderGate({ isMandatory: false });
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /כניסה עם Google/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ })).toBeInTheDocument();
   });
 
   it('opens the privacy notice', async () => {

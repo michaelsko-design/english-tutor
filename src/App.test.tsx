@@ -32,6 +32,8 @@ const tracker = vi.hoisted(() => ({ onSeconds: null as null | ((s: number) => vo
 const account = vi.hoisted(() => ({ deleteAccount: vi.fn() }));
 const signOut = vi.hoisted(() => vi.fn(async () => undefined));
 const inviteCleared = vi.hoisted(() => vi.fn());
+const googleCheck = vi.hoisted(() => ({ check: vi.fn() }));
+const funnel = vi.hoisted(() => ({ track: vi.fn() }));
 
 vi.mock('./services/firebase', () => ({
   get isFirebaseConfigured() {
@@ -69,6 +71,8 @@ vi.mock('./services/cloudSync', () => ({
   migrateAndSyncProfileOnLogin: cloud.migrate,
   saveProfileToFirestore: cloud.save,
 }));
+vi.mock('./services/googleAccountCheck', () => ({ checkGoogleAccount: googleCheck.check }));
+vi.mock('./services/analytics/funnel', () => ({ trackFunnel: funnel.track }));
 vi.mock('./services/profileSaveQueue', () => ({ createProfileSaveQueue: () => queue }));
 vi.mock('./services/accountService', () => ({ deleteAccount: account.deleteAccount }));
 vi.mock('./hooks/useActiveTimeTracker', () => ({ useActiveTimeTracker: (cb: (s: number) => void) => void (tracker.onSeconds = cb) }));
@@ -170,6 +174,8 @@ beforeEach(() => {
   [authState.unsubscribeAuth, authState.unsubscribeSnapshot, cloud.migrate, cloud.merge, cloud.save, queue.schedule, queue.hold, queue.release, queue.discard, account.deleteAccount, signOut, inviteCleared].forEach((fn) => fn.mockClear());
   queue.flush.mockClear();
   cloud.migrate.mockResolvedValue(ONBOARDED());
+  googleCheck.check.mockReset().mockResolvedValue('load');
+  funnel.track.mockClear();
   account.deleteAccount.mockResolvedValue({ ok: true });
   tracker.onSeconds = null;
   localStorage.clear();
@@ -238,6 +244,8 @@ describe('App cloud load', () => {
     cloud.migrate.mockImplementationOnce(() => new Promise<LearnerProfile>((resolve) => { finishFirst = resolve; }));
     render(<App />);
     const first = authState.callback!(USER);
+    // The slow load has started (after the account check) before the account changes
+    await waitFor(() => expect(cloud.migrate).toHaveBeenCalledTimes(1));
     await act(async () => {
       await authState.callback!(null);
     });
@@ -574,5 +582,78 @@ describe('App local profile', () => {
     await signIn(null);
     expect(screen.getByText('auth-gate:true')).toBeInTheDocument();
     expect(DEFAULT_PROFILE.isOnboarded).toBe(false);
+  });
+});
+
+describe('App: whose Google account is this?', () => {
+  it('asks before anything is loaded or saved when a new Google account signs in', async () => {
+    googleCheck.check.mockResolvedValue('ask');
+    render(<App />);
+    await signIn();
+
+    expect(screen.getByRole('heading', { name: 'של מי חשבון ה-Google הזה?' })).toBeInTheDocument();
+    expect(screen.getByText('n@x.test')).toBeInTheDocument();
+    expect(cloud.migrate).not.toHaveBeenCalled();
+  });
+
+  it("goes on as a learner after 'mine', and remembers it on this device", async () => {
+    googleCheck.check.mockResolvedValue('ask');
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+
+    await user.click(screen.getByRole('button', { name: /שלי, אני הלומד\/ת/ }));
+
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+    expect(cloud.migrate).toHaveBeenCalledWith('u1', expect.anything());
+    expect(localStorage.getItem('english_tutor_account_role_u1')).toBe('learner');
+    expect(funnel.track).toHaveBeenCalledWith('google_whose_mine');
+  });
+
+  it("sends a parent's account to the parent area, with no learner profile made", async () => {
+    googleCheck.check.mockResolvedValue('ask');
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+
+    const link = screen.getByRole('link', { name: /של הורה/ });
+    expect(link).toHaveAttribute('href', '/?parent');
+    link.addEventListener('click', (event) => event.preventDefault());
+    await user.click(link);
+
+    expect(funnel.track).toHaveBeenCalledWith('google_whose_parent');
+    expect(cloud.migrate).not.toHaveBeenCalled();
+    expect(localStorage.getItem('english_tutor_account_role_u1')).toBeNull();
+  });
+
+  it('signs out from the question', async () => {
+    googleCheck.check.mockResolvedValue('ask');
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+
+    await user.click(screen.getByRole('button', { name: 'חזרה' }));
+
+    expect(signOut).toHaveBeenCalledTimes(1);
+    expect(cloud.migrate).not.toHaveBeenCalled();
+  });
+
+  it("leaves a parent account to the parent area and never loads a learner profile for it", async () => {
+    googleCheck.check.mockResolvedValue('parent');
+    render(<App />);
+    await signIn();
+
+    expect(screen.getByText('בודק חיבור לחשבון...')).toBeInTheDocument();
+    expect(cloud.migrate).not.toHaveBeenCalled();
+  });
+
+  it('forgets an open question when the account signs out', async () => {
+    googleCheck.check.mockResolvedValue('ask');
+    render(<App />);
+    await signIn();
+    await signIn(null);
+
+    expect(screen.getByText('auth-gate:true')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'של מי חשבון ה-Google הזה?' })).not.toBeInTheDocument();
   });
 });
