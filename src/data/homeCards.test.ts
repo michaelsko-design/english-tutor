@@ -23,7 +23,7 @@ describe('pickHomeCard', () => {
 
   it('puts earned gifts first and the optional asks last', () => {
     expect(HOME_CARD_PRIORITY[0]).toBe('welcome-back');
-    expect(HOME_CARD_PRIORITY.slice(-2)).toEqual(['reminder-nudge', 'parent-nudge']);
+    expect(HOME_CARD_PRIORITY.slice(-3)).toEqual(['reminder-nudge', 'parent-nudge', 'app-share']);
     expect(new Set(HOME_CARD_PRIORITY).size).toBe(HOME_CARD_PRIORITY.length);
   });
 });

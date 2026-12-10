@@ -11,6 +11,8 @@ export const MARKETING_SOURCES = [
   'wa-teachers',
   'wa-parents',
   'wa-students',
+  // A learner shared the app with friends (data/appShare.ts)
+  'kid-share',
   'qr',
   'ig',
   'fb',

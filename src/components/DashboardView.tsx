@@ -86,6 +86,7 @@ import { useEntitlement, useProAccess } from '../hooks/useProAccess';
 import { getProWeekState } from '../data/proWeek';
 import { ProWeekCard } from './pro/ProWeekCards';
 import { StreakRewardCard } from './home/StreakRewardCard';
+import { AppShareCard } from './home/AppShareCard';
 import { getPackAccess, getPlayableUnits, hasFinishedFreeMissions, hasFullAccess, resolveLearnerTheme } from '../data/proGate';
 import { ProUpsellContext, type ProUpsellFocus } from './pro/proUpsellContext';
 import { ParentInfoSheet } from './pro/ParentInfoSheet';
@@ -781,6 +782,15 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
 
         {/* AN OPTIONAL, CLOSABLE OFFER OF THE DAILY REMINDER */}
         <ReminderNudgeCard profile={profile} theme={theme} />
+
+        {/* ONCE, FROM A FEW DAYS' STREAK: SHARE THE APP WITH FRIENDS (no reward, data/appShare.ts) */}
+        <AppShareCard
+          accountKey={authUser?.uid ?? 'guest'}
+          currentStreak={currentStreak}
+          gender={profile.gender}
+          theme={theme}
+          readsHebrewAloud={playsHebrewAloud(profile)}
+        />
         </HomeCardSlot>
 
         {/* FEATURE 27: MAP PEEK, THEN THE FULL MAP (wide screens show the map beside it, no peek) */}

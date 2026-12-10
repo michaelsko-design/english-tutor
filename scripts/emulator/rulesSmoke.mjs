@@ -374,7 +374,7 @@ await expect('a learner can count the growth asks (reminder by place, declines, 
     reminder_opt_in_reask: increment(1), reminder_ask_declined: increment(1), reminder_permission_denied: increment(1),
     reminder_opt_in_ask2: increment(1), reminder_opt_in_ask3: increment(1), reminder_opt_in_installed: increment(1),
     reminder_ask_shown: increment(1),
-    show_off_shared: increment(1), placement_shared: increment(1), pro_ask_resent: increment(1),
+    show_off_shared: increment(1), placement_shared: increment(1), pro_ask_resent: increment(1), app_share_card: increment(1),
   }), { merge: true }));
 await expect('a learner can count the onboarding drop-off steps', true, () =>
   setDoc(dayDoc(ua.uid), dayData(ua.uid, {
@@ -387,7 +387,7 @@ await expect('a sign-up source outside the list is rejected', false, () => setDo
 await expect('a sign-up with a badly shaped campaign is rejected', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { campaign: 'Dec Soft!' })));
 await expect('a sign-up with an extra field is rejected', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { name: 'Dana' })));
 await expect('a learner cannot store a sign-up source for another account', false, () => setDoc(doc(a.db, 'signups', ub.uid), signup(ub.uid)));
-await expect('a learner can store their own sign-up source once', true, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { campaign: 'dec-soft' })));
+await expect('a learner can store their own sign-up source once', true, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'kid-share', campaign: 'dec-soft' })));
 await expect('a stored sign-up source cannot be changed', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'landing' })));
 await expect('a learner cannot read a sign-up source', false, () => getDoc(doc(a.db, 'signups', ua.uid)));
 await expect('a client cannot write or read the anonymous sign-up counters', false, () =>

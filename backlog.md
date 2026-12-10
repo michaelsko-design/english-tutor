@@ -38,6 +38,7 @@
 - [ ] **Weekly funnel review and tuning** (from the soft launch; first review after 2 weeks) - Every week against the gates. Tune `FREE_CORE_UNITS_BY_GRADE` per grade from days-to-first-wall (most active children should hit the wall within 10 to 21 days), and the offers. Benchmarks to judge against: freemium apps convert about 2% of installs to paid; for this app expect 1 to 3% of activated children within 90 days (4 to 6% is good), 0.5 to 1.5% of all sign-ups. Also compare the "Growth asks" counts after two weeks of the soft launch, and how many parents start the free Pro week.
 
 ### Marketing and acquisition
+- [ ] **Share the app: release and follow-ups** (built 2026-12-10, uncommitted) - The card's Hebrew clip was rendered, re-rendered after the owner's ear review (revision 2, picked by the owner) and uploaded 2026-12-10. Deploy `firestore.rules` to staging and production **before** the app (new counters + the `kid-share` sign-up tag; an older rules file rejects the whole analytics write). Try it on staging, then on a real phone (the native share sheet). Owner's decision: the Spam Law point in `docs/legal/child-facing-pro-review.md`. After two weeks, read `app_share_*` in the Growth asks and `kid-share` in the funnel.
 - [ ] **Extend the channels** (mid-Jan onward, once the funnel numbers are in) -
   - Teacher class codes: 20% off, one per teacher (needs a coupon type that works with Grow; its coupons don't work on standing orders).
   - 5 to 10 parent micro-influencers on Instagram and TikTok; parent-committee leaders.
@@ -126,6 +127,7 @@ A trial of a game-like home screen: the mission map becomes a real-time 3D world
 
 
 ## Completed Features
+- [x] **Share the app with friends** (built 2026-12-10) - A reward-free "send the app to friends" for learners: the avatar's stats sheet, Settings > Friends, and a one-time home card from a 3-day streak (last in the home-card order). The message links to `/home/?src=kid-share`, with no Pro, price, reward or sharer's details. Counted per place. `docs/architecture.md` §4.19 "Share the app". Release steps are under Marketing and acquisition.
 - [x] **Soft-launch outreach and the WhatsApp templates** (2026-12-09) - The revised founder post went to the family and friend groups and the private-teachers message to the teachers, each with a plain `?src=` link to the open app (no invite codes, no cap). Done per the owner, 2026-12-09.
 - [x] **Soft launch** (opened 2026-12-09) - Access is open and Pro is on in production ("Soft launch opened and Pro switched on" below). The revised WhatsApp templates and the outreach are done (owner, 2026-12-09). `noindex` and the robots `Disallow` stay until the public launch. Rollback: `setAccess.mjs --closed`, but do not run `allowExisting.mjs --all` blindly first (it gives comp Pro to every account it allows).
 - [x] **Content packs: Pro never promises "all new packs"** (checked 2026-12-09) - The Pro drafts promise only the packs released as Pro packs (`docs/legal/pro-legal-drafts.md`), and the site text makes no pack promise; free and part-free packs exist.

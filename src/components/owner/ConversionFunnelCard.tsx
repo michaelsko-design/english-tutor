@@ -31,6 +31,7 @@ const SOURCE_LABELS: Record<string, string> = {
   'wa-teachers': 'WhatsApp: teachers',
   'wa-parents': 'WhatsApp: parent groups',
   'wa-students': 'WhatsApp: students',
+  'kid-share': 'A learner shared the app',
   qr: 'QR code',
   ig: 'Instagram',
   fb: 'Facebook',

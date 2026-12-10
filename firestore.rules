@@ -618,6 +618,7 @@ service cloud.firestore {
           'reminder_opt_in_ask2', 'reminder_opt_in_ask3', 'reminder_opt_in_installed', 'reminder_ask_shown',
           'reminder_ask_declined', 'reminder_permission_denied',
           'show_off_shared', 'placement_shared', 'pro_ask_resent',
+          'app_share_menu', 'app_share_settings', 'app_share_card', 'app_share_card_declined',
           'first_mission_start', 'first_mission_abandon', 'first_win_shown', 'show_off_skipped',
           'mini_lesson_skipped', 'voice_step_skipped', 'mic_denied'])
         && request.resource.data.counts.get('session_start', 0) <= 1000000
@@ -635,7 +636,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'day', 'src', 'campaign'])
         && request.resource.data.uid == uid
         && isNearToday(request.resource.data.day)
-        && request.resource.data.src in ['direct', 'landing', 'wa-family', 'wa-teachers', 'wa-parents', 'wa-students', 'qr', 'ig', 'fb', 'tiktok', 'ad', 'other']
+        && request.resource.data.src in ['direct', 'landing', 'wa-family', 'wa-teachers', 'wa-parents', 'wa-students', 'kid-share', 'qr', 'ig', 'fb', 'tiktok', 'ad', 'other']
         && (!('campaign' in request.resource.data)
           || (request.resource.data.campaign is string && request.resource.data.campaign.matches('^[a-z0-9-]{1,24}$')));
     }

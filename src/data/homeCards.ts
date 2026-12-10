@@ -29,6 +29,8 @@ export const HOME_CARD_PRIORITY = [
   // Optional asks last
   'reminder-nudge',
   'parent-nudge',
+  // Sharing the app with friends: once, from a streak of a few days (data/appShare.ts)
+  'app-share',
 ] as const;
 
 export type HomeCardId = (typeof HOME_CARD_PRIORITY)[number];

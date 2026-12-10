@@ -53,6 +53,11 @@ export const ANALYTICS_EVENTS = [
   'show_off_shared',
   'placement_shared',
   'pro_ask_resent',
+  // "Share the app" taps by place (data/appShare.ts), and "not now" on its one-time home card
+  'app_share_menu',
+  'app_share_settings',
+  'app_share_card',
+  'app_share_card_declined',
   // Onboarding drop-off: the first mission started and left, the first-win screen, "maybe later" on the
   // show-off step, and the skips a new learner can take (the mini-lesson, the voice step, a refused mic)
   'first_mission_start',
@@ -92,6 +97,10 @@ export const GROWTH_EVENTS = [
   'show_off_shared',
   'placement_shared',
   'pro_ask_resent',
+  'app_share_menu',
+  'app_share_settings',
+  'app_share_card',
+  'app_share_card_declined',
 ] as const satisfies readonly (typeof ANALYTICS_EVENTS)[number][];
 
 export type GrowthEvent = (typeof GROWTH_EVENTS)[number];
