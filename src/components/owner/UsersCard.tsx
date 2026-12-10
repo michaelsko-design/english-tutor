@@ -101,6 +101,14 @@ const UserRow: React.FC<{ user: OwnerUserRow }> = ({ user }) => (
     <td className={`${CELL} text-slate-500 dark:text-slate-400`}>{formatDateTime(user.createdMs)}</td>
     <td className={`${CELL} font-mono text-xs`}>
       {user.isGuest ? <span className="font-sans text-slate-400">Guest</span> : (user.username ?? '–')}
+      {user.isGoogle && (
+        <span
+          title="Signed up with Google: this is the Google account's email, not a typed username"
+          className="ms-2 rounded-full bg-sky-100 px-2 py-0.5 font-sans text-xs font-semibold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300"
+        >
+          Google
+        </span>
+      )}
     </td>
     <td className={`${CELL} font-semibold`} dir="auto">
       {user.name || <span className="font-normal text-slate-400">{user.isOnboarded ? '–' : 'Not set up yet'}</span>}

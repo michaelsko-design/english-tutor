@@ -248,8 +248,12 @@ describe('OwnerDashboard', () => {
       ok: true,
       users: [
         {
-          uid: 'u1', username: 'noa12', isGuest: false, name: 'Noa', gender: 'girl', age: 9, gradeId: 'grade-3',
+          uid: 'u1', username: 'noa12', isGuest: false, isGoogle: false, name: 'Noa', gender: 'girl', age: 9, gradeId: 'grade-3',
           isOnboarded: true, src: 'wa_family', campaign: 'hanukkah', createdMs: Date.now(), lastActiveMs: null,
+        },
+        {
+          uid: 'u2', username: 'dad@gmail.com', isGuest: false, isGoogle: true, name: 'Dan', gender: 'boy', age: 8, gradeId: 'grade-2',
+          isOnboarded: true, src: 'landing', campaign: null, createdMs: Date.now(), lastActiveMs: null,
         },
       ],
     });
@@ -257,6 +261,9 @@ describe('OwnerDashboard', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Users' }));
 
     expect(await screen.findByText('noa12')).toBeInTheDocument();
+    // Only the Google sign-up carries the badge, so its email isn't mistaken for a typed username
+    expect(screen.getAllByText('Google')).toHaveLength(1);
+    expect(screen.getByText('dad@gmail.com').closest('td')).toHaveTextContent('Google');
     for (const value of ['Noa', 'girl', '9', 'wa_family', 'hanukkah']) expect(screen.getByText(value)).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'Campaign' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Active' }));

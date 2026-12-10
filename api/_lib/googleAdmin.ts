@@ -28,9 +28,13 @@ export interface AccountsInfo {
   createdMsByUid: Map<string, number>;
 }
 
+const GOOGLE_PROVIDER_ID = 'google.com';
+
 export interface AuthAccountDetails {
   email: string | null;
   isAnonymous: boolean;
+  /** Signs in with Google (its email is a real Google address, often a parent's) */
+  isGoogle: boolean;
   createdMs: number | null;
   /** Last use: the later of the last sign-in and the last token refresh (a signed-in app refreshes about hourly while open) */
   lastActiveMs: number | null;
@@ -208,7 +212,7 @@ export function createAuthAdmin(account: ServiceAccount, projectId: string, { fe
           users?: {
             localId: string;
             email?: string;
-            providerUserInfo?: unknown[];
+            providerUserInfo?: { providerId?: string }[];
             createdAt?: string;
             lastLoginAt?: string;
             /** RFC 3339, unlike the ms strings above */
@@ -219,6 +223,7 @@ export function createAuthAdmin(account: ServiceAccount, projectId: string, { fe
           details.set(user.localId, {
             email: typeof user.email === 'string' ? user.email : null,
             isAnonymous: !user.providerUserInfo?.length,
+            isGoogle: (user.providerUserInfo ?? []).some((provider) => provider.providerId === GOOGLE_PROVIDER_ID),
             createdMs: toMs(user.createdAt),
             lastActiveMs: latest(toMs(user.lastLoginAt), toMs(Date.parse(user.lastRefreshAt ?? ''))),
           });
