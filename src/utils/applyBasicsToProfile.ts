@@ -19,15 +19,32 @@ export function getStartingGradeId(schoolGradeId: GradeId): GradeId {
   return EARLY_GRADES.includes(schoolGradeId) ? EARLY_START_GRADE : schoolGradeId;
 }
 
+const DEFAULT_THEME_ID: ThemeId = 'cozy-studio';
+const OLDER_STARTER_THEME_ID: ThemeId = 'urban-night';
+/** Junior high (grade 7, age 12) and up start on the grown-up free theme */
+export const OLDER_STARTER_MIN_AGE = 12;
+
+/** The free theme a new learner starts on, given the grade they are in at school. */
+export function getStartingThemeId(schoolGradeId: GradeId): ThemeId {
+  return getAgeForGrade(schoolGradeId) >= OLDER_STARTER_MIN_AGE ? OLDER_STARTER_THEME_ID : DEFAULT_THEME_ID;
+}
+
+function pickThemeId(initialProfile: LearnerProfile, schoolGradeId: GradeId): ThemeId {
+  const saved = initialProfile.themeId || DEFAULT_THEME_ID;
+  const isStillDefault = saved === DEFAULT_THEME_ID;
+  return !initialProfile.isOnboarded && isStillDefault ? getStartingThemeId(schoolGradeId) : saved;
+}
+
 /**
  * The onboarded profile a learner gets from the basics they gave (name, gender, grade, consent).
- * The age follows from the grade; theme and Shabbat are not asked, so the saved or default choice
- * stays and the settings change it later. A learner onboarding for the first time starts on the
- * starting grade and the easiest tier. Ticking the consent box records the agreement to the terms
- * and the privacy notice, with their versions (`termsConsent`).
+ * The age follows from the grade. Theme and Shabbat are not asked: a learner onboarding for the
+ * first time on the default theme starts on the theme for their grade (`getStartingThemeId`),
+ * otherwise the saved choice stays, and the settings change it later. A learner onboarding for
+ * the first time starts on the starting grade and the easiest tier. Ticking the consent box
+ * records the agreement to the terms and the privacy notice, with their versions (`termsConsent`).
  */
 export function applyBasicsToProfile(initialProfile: LearnerProfile, basics: SignupDraft, now: Date): LearnerProfile {
-  const themeId: ThemeId = initialProfile.themeId || 'cozy-studio';
+  const themeId = pickThemeId(initialProfile, basics.gradeId);
   const saved = buildSavedProfile(
     initialProfile,
     {
