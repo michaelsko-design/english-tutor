@@ -38,7 +38,7 @@
 - [ ] **Weekly funnel review and tuning** (from the soft launch; first review after 2 weeks) - Every week against the gates. Tune `FREE_CORE_UNITS_BY_GRADE` per grade from days-to-first-wall (most active children should hit the wall within 10 to 21 days), and the offers. Benchmarks to judge against: freemium apps convert about 2% of installs to paid; for this app expect 1 to 3% of activated children within 90 days (4 to 6% is good), 0.5 to 1.5% of all sign-ups. Also compare the "Growth asks" counts after two weeks of the soft launch, and how many parents start the free Pro week.
 
 ### Marketing and acquisition
-- [ ] **Share the app: follow-ups** (released to production 2026-12-10, ba9dd807; native share sheet confirmed on the owner's phone) - Owner's decision: the Spam Law point in `docs/legal/child-facing-pro-review.md`. After two weeks, read `app_share_*` in the Growth asks and `kid-share` in the funnel.
+- [ ] **Share the app: follow-ups** (released to production 2026-12-10, ba9dd807; native share sheet confirmed on the owner's phone; Spam Law point decided: the message keeps its line) - After two weeks, read `app_share_*` in the Growth asks and `kid-share` in the funnel.
 - [ ] **Extend the channels** (mid-Jan onward, once the funnel numbers are in) -
   - Teacher class codes: 20% off, one per teacher (needs a coupon type that works with Grow; its coupons don't work on standing orders).
   - 5 to 10 parent micro-influencers on Instagram and TikTok; parent-committee leaders.
