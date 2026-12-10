@@ -63,15 +63,16 @@ function renderGate({ isMandatory = true, authUser = null, onSignOut = async () 
   );
 }
 
-/** Opens the new-account or sign-in form ("חדש/ה כאן" / "כבר רשום/ה"), fills it and submits */
+/** Fills the sign-in form (or opens the new-account steps with "חדש/ה כאן?"), and submits */
 async function fillAndSubmit(
   user: ReturnType<typeof userEvent.setup>,
   username: string,
   pin: string,
   mode: 'new' | 'existing' = 'existing'
 ) {
-  await user.click(screen.getByRole('button', { name: mode === 'new' ? /חדש\/ה כאן/ : /כבר רשום\/ה/ }));
+  // The screen opens on the sign-in form; a new learner taps "חדש/ה כאן?" under it
   if (mode === 'new') {
+    await user.click(screen.getByRole('button', { name: /חדש\/ה כאן/ }));
     // A new learner first says who they are (grade 10: no parent consent), then picks the username
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
     await user.click(screen.getByRole('button', { name: /בת/ }));
@@ -140,17 +141,17 @@ describe('AuthModal username form', () => {
     expect(await screen.findByText(/משהו השתבש בכניסה/)).toBeInTheDocument();
   });
 
-  it('clears an old error when the learner goes back', async () => {
+  it('clears an old sign-in error when the learner switches to a new account', async () => {
     const user = userEvent.setup();
     vi.mocked(signInWithEmailAndPassword).mockRejectedValue({ code: 'auth/wrong-password' });
     renderGate();
     await fillAndSubmit(user, 'noa12', PIN);
     expect(await screen.findByText(/לא נכונים/)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'חזרה' }));
+    await user.click(screen.getByRole('button', { name: /חדש\/ה כאן/ }));
 
     expect(screen.queryByText(/לא נכונים/)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /חדש\/ה כאן/ })).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('למשל: נועה')).toBeInTheDocument();
   });
 });
 
@@ -211,13 +212,16 @@ describe('AuthModal Google sign-in', () => {
 });
 
 describe('AuthModal around the form', () => {
-  it('shows a child the two ways in first, with no child / parent switch', () => {
+  it('opens straight on the sign-in form, with "new here?" under the sign-in button', () => {
     renderGate({ isMandatory: true });
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
-    expect(screen.queryByText('מי נכנס?')).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/שם משתמש/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^כניסה$/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /חדש\/ה כאן/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /כבר רשום\/ה/ })).toBeInTheDocument();
+    // Nowhere to go back to
+    expect(screen.queryByRole('button', { name: 'חזרה' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /כבר רשום\/ה/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Guest Cloud/ })).not.toBeInTheDocument();
   });

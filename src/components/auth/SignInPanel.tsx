@@ -11,7 +11,6 @@ import { SCREEN_PICTURE_IDS } from '../art/mapPictureIds';
 import { EmojiIcon } from '../art/EmojiIcon';
 
 const NEW_ACCOUNT_PICTURE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="1.5em" isInline />;
-const NEW_ACCOUNT_PICTURE_LARGE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="2rem" />;
 
 const PARENT_AREA_URL = '/?parent';
 
@@ -76,7 +75,8 @@ function ParentLink() {
 }
 
 /**
- * The signed-out part of the sign-in screen, for a child: a username + PIN (new or existing), Google
+ * The signed-out part of the sign-in screen, for a child: it opens on the username + PIN sign-in form,
+ * with "חדש/ה כאן?" under its button for a new account, Google
  * behind a small link for a learner's own Google account, and on the sign-in gate a small link to the
  * parent area (parents sign in there with their own Google account, never here).
  */
@@ -90,13 +90,14 @@ export function SignInPanel({
   onSubmitCredentials,
   onClearMessages,
 }: SignInPanelProps) {
-  const [form, setForm] = useState<CredentialMode | null>(null);
+  // The screen opens on the sign-in form; "חדש/ה כאן?" under it starts a new account
+  const [form, setForm] = useState<CredentialMode>('existing');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   // A new learner first says who they are (before the account exists); the answer waits in memory
   const [basics, setBasics] = useState<SignupDraft | null>(null);
 
-  const openForm = (next: CredentialMode | null) => {
+  const openForm = (next: CredentialMode) => {
     onClearMessages();
     if (next !== 'new') {
       setBasics(null);
@@ -114,6 +115,13 @@ export function SignInPanel({
     setUsername(suggestUsername(answered.name));
   };
 
+  const newAccountButton = (
+    <Button theme={theme} variant="secondary" size="lg" className="w-full" onClick={() => openForm('new')}>
+      <span aria-hidden="true" className="leading-none">{NEW_ACCOUNT_PICTURE}</span>
+      <span>חדש/ה כאן? פתיחת חשבון</span>
+    </Button>
+  );
+
   const childContent = (
     <div className="space-y-4">
       {form === 'new' && !basics ? (
@@ -125,11 +133,11 @@ export function SignInPanel({
             submitLabel="המשך"
             onSubmit={finishBasics}
           />
-          <button type="button" onClick={() => openForm(null)} className="text-xs font-bold underline opacity-80 hover:opacity-100">
+          <button type="button" onClick={() => openForm('existing')} className="text-xs font-bold underline opacity-80 hover:opacity-100">
             חזרה
           </button>
         </div>
-      ) : form ? (
+      ) : (
         <CredentialsForm
           mode={form}
           theme={theme}
@@ -140,22 +148,12 @@ export function SignInPanel({
           onPasswordChange={setPassword}
           onSubmit={() => onSubmitCredentials(form, username, password)}
           onSuggestUsername={form === 'new' && basics ? () => setUsername(suggestUsername(basics.name)) : undefined}
-          onBack={() => (form === 'new' ? setBasics(null) : openForm(null))}
+          secondaryAction={form === 'existing' ? newAccountButton : undefined}
+          onBack={form === 'new' ? () => setBasics(null) : undefined}
         />
-      ) : (
-        <div className="grid grid-cols-2 gap-2">
-          <Button theme={theme} variant="secondary" size="lg" className="flex-col !gap-1 whitespace-nowrap" onClick={() => openForm('new')}>
-            <span aria-hidden="true" className="leading-none">{NEW_ACCOUNT_PICTURE_LARGE}</span>
-            <span>חדש/ה כאן</span>
-          </Button>
-          <Button theme={theme} variant="secondary" size="lg" className="flex-col !gap-1 whitespace-nowrap" onClick={() => openForm('existing')}>
-            <span aria-hidden="true" className="text-xl leading-none">🔑</span>
-            <span>כבר רשום/ה</span>
-          </Button>
-        </div>
       )}
 
-      {!form && <GoogleOption theme={theme} isBusy={isBusy} onGoogle={onGoogle} />}
+      {form === 'existing' && <GoogleOption theme={theme} isBusy={isBusy} onGoogle={onGoogle} />}
 
       {messages}
 

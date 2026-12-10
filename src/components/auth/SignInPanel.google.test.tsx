@@ -29,8 +29,7 @@ describe('SignInPanel: Google is only for a learner’s own account', () => {
   it('leads with a username and keeps Google behind a small link', () => {
     setup();
 
-    expect(screen.getByRole('button', { name: /חדש\/ה כאן/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /כבר רשום\/ה/ })).toBeInTheDocument();
+    expect(screen.getByLabelText(/שם משתמש/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /כניסה עם Google/ })).not.toBeInTheDocument();
     expect(googleLink()).toHaveAttribute('aria-expanded', 'false');
   });
@@ -49,10 +48,10 @@ describe('SignInPanel: Google is only for a learner’s own account', () => {
     expect(onGoogle).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the link out of the way while a username form is open', async () => {
+  it('keeps the link out of the way while a new learner signs up', async () => {
     const { user } = setup();
 
-    await user.click(screen.getByRole('button', { name: /כבר רשום\/ה/ }));
+    await user.click(screen.getByRole('button', { name: /חדש\/ה כאן/ }));
 
     expect(screen.queryByRole('button', { name: /יש לך חשבון Google משלך/ })).not.toBeInTheDocument();
   });

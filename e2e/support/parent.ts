@@ -38,6 +38,11 @@ async function saveSignIn(page: Page, account: SavedSignIn): Promise<void> {
     apiKey: API_KEY,
     appName: '[DEFAULT]',
   };
+  // Firebase opens its own sign-in store while the app starts; written before that, the saved
+  // sign-in can be overwritten by the start-up, and the page stays signed out
+  await page.waitForFunction(async () => (await indexedDB.databases()).some((db) => db.name === 'firebaseLocalStorageDb'), undefined, {
+    timeout: 60_000,
+  });
   await page.evaluate(
     ({ key, value }) =>
       new Promise<void>((resolve, reject) => {

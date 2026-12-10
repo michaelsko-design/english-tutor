@@ -18,7 +18,10 @@ interface CredentialsFormProps {
   onSubmit: () => void;
   /** A new account only: offers another username made from the learner's name */
   onSuggestUsername?: () => void;
-  onBack: () => void;
+  /** Shown right under the submit button (the sign-in form's "new here?" button) */
+  secondaryAction?: React.ReactNode;
+  /** The back link; the sign-in form has none, since the screen opens on it */
+  onBack?: () => void;
 }
 
 /** The two-field username + password form, for a new account or an existing one. */
@@ -32,6 +35,7 @@ export function CredentialsForm({
   onPasswordChange,
   onSubmit,
   onSuggestUsername,
+  secondaryAction,
   onBack,
 }: CredentialsFormProps) {
   const [isPasswordShown, setIsPasswordShown] = useState(false);
@@ -121,15 +125,19 @@ export function CredentialsForm({
         {isNew ? 'יצירת חשבון 🚀' : 'כניסה'}
       </Button>
 
+      {secondaryAction}
+
       {!isNew && (
         <p className={`text-xs ${theme.mutedTextClass}`}>
           שכחת את הסיסמה? הורה שמחובר לחשבון יכול לאפס אותה באזור ההורים.
         </p>
       )}
 
-      <button type="button" onClick={onBack} className="text-xs font-bold underline opacity-80 hover:opacity-100">
-        חזרה
-      </button>
+      {onBack && (
+        <button type="button" onClick={onBack} className="text-xs font-bold underline opacity-80 hover:opacity-100">
+          חזרה
+        </button>
+      )}
     </form>
   );
 }

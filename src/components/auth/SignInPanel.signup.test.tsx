@@ -112,8 +112,10 @@ describe('SignInPanel: a new learner', () => {
     await user.click(screen.getByRole('button', { name: 'המשך' }));
     await user.click(screen.getByRole('button', { name: 'חזרה' }));
     await user.click(screen.getByRole('button', { name: 'חזרה' }));
-    await user.click(screen.getByRole('button', { name: /כבר רשום\/ה/ }));
 
+    // Back on the sign-in form, with no back link of its own
+    expect(screen.getByRole('button', { name: /^כניסה$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'חזרה' })).not.toBeInTheDocument();
     expect(takeSignupDraft()).toBeNull();
   });
 });
