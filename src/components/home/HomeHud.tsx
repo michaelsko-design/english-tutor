@@ -11,6 +11,7 @@ import { useShownDiamonds } from '../../hooks/useDiamondFlight';
 import { EmojiIcon } from '../art/EmojiIcon';
 import { HudIcon } from '../hud/HudIcon';
 import { SoundToggle } from '../hud/SoundToggle';
+import { HudShareButton } from '../hud/HudShareButton';
 import { ProgressRing } from './ProgressRing';
 import { APP_NAME } from '../../config/appInfo';
 import { VibeAmount } from '../ui/VibeAmount';
@@ -169,6 +170,12 @@ export const HomeHud: React.FC<HomeHudProps> = ({
         >
           <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
         </button>
+
+        <HudShareButton
+          gender={profile.gender}
+          theme={theme}
+          className={`h-9 w-9 rounded-xl flex items-center justify-center ${theme.secondaryBtnClass}`}
+        />
 
         <SoundToggle className={`h-9 w-9 flex items-center justify-center ${theme.secondaryBtnClass}`} />
 

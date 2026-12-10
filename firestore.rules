@@ -618,7 +618,7 @@ service cloud.firestore {
           'reminder_opt_in_ask2', 'reminder_opt_in_ask3', 'reminder_opt_in_installed', 'reminder_ask_shown',
           'reminder_ask_declined', 'reminder_permission_denied',
           'show_off_shared', 'placement_shared', 'pro_ask_resent',
-          'app_share_menu', 'app_share_settings', 'app_share_card', 'app_share_card_declined',
+          'app_share_menu', 'app_share_settings', 'app_share_card', 'app_share_card_declined', 'app_share_hud',
           'first_mission_start', 'first_mission_abandon', 'first_win_shown', 'show_off_skipped',
           'mini_lesson_skipped', 'voice_step_skipped', 'mic_denied'])
         && request.resource.data.counts.get('session_start', 0) <= 1000000

@@ -14,11 +14,11 @@ import { STREAK_REWARD_DAYS } from './streakReward';
 export const APP_SHARE_SOURCE = 'kid-share';
 
 /** Where the share was tapped; each place is its own analytics counter (services/analytics/events.ts) */
-export type AppSharePlace = 'menu' | 'settings' | 'card';
+export type AppSharePlace = 'menu' | 'settings' | 'card' | 'hud';
 
-/** The landing page, so the friend's parent first sees what the app is; the tag survives into sign-up */
+/** The app itself: the friend is usually a child who wants to play. Sign-up still asks under-13s for a parent, and the tag is kept (main.tsx) */
 export function buildAppShareUrl(origin: string): string {
-  return `${origin.replace(/\/+$/, '')}/home/?${SOURCE_PARAM}=${APP_SHARE_SOURCE}`;
+  return `${origin.replace(/\/+$/, '')}/?${SOURCE_PARAM}=${APP_SHARE_SOURCE}`;
 }
 
 /** The message in the sender's own voice; the reader's gender is unknown, so the invite is plural */

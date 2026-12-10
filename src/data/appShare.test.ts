@@ -14,8 +14,8 @@ import {
 const SALES_WORDS = ['Pro', 'פרו', '₪', 'מחיר', 'חינם', 'הנחה', 'מבצע', 'יהלומים מתנה', 'פרס'];
 
 describe('buildAppShareUrl', () => {
-  it('links to the landing page with the kid-share tag', () => {
-    expect(buildAppShareUrl('https://example.com/')).toBe('https://example.com/home/?src=kid-share');
+  it('links straight into the app with the kid-share tag', () => {
+    expect(buildAppShareUrl('https://example.com/')).toBe('https://example.com/?src=kid-share');
   });
 
   it('uses a tag the sign-up records accept', () => {
