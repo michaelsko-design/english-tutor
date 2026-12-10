@@ -133,15 +133,22 @@ export const AccountPrivacyCard: React.FC<AccountPrivacyCardProps> = ({ profile,
         </>
       )}
       {canLinkGoogle && (
-        <button
-          type="button"
-          disabled={isBusy}
-          onClick={handleLinkGoogle}
-          className={`w-full min-h-11 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 ${theme.secondaryBtnClass}`}
-        >
-          <UserPlus className="w-4 h-4" aria-hidden="true" />
-          חיבור חשבון Google (גיבוי אם שוכחים את הקוד)
-        </button>
+        <>
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={handleLinkGoogle}
+            aria-describedby="link-google-note"
+            className={`w-full min-h-11 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 ${theme.secondaryBtnClass}`}
+          >
+            <UserPlus className="w-4 h-4" aria-hidden="true" />
+            חיבור חשבון Google (גיבוי אם שוכחים את הקוד)
+          </button>
+          {/* A parent's Gmail joined here becomes a learner sign-in and can't open the parent area */}
+          <p id="link-google-note" className={`text-xs text-center ${theme.mutedTextClass}`}>
+            רק חשבון Google של הלומד או הלומדת עצמם, לא של הורה.
+          </p>
+        </>
       )}
       {accountKind === 'password' && isGoogleLinked && (
         <p className={`text-xs sm:text-sm font-bold text-center ${theme.mutedTextClass}`}>

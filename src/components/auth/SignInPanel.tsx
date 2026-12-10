@@ -38,17 +38,39 @@ interface SignInPanelProps {
   onClearMessages: () => void;
 }
 
-/** Big Google button for a child: the quickest way in */
-function GoogleButton({ theme, isBusy, onGoogle }: Pick<SignInPanelProps, 'theme' | 'isBusy' | 'onGoogle'>) {
+const GOOGLE_NOTE_ID = 'sign-in-google-note';
+
+/**
+ * Google is for a learner's own Google account only, so it sits behind a small link with a note: a
+ * parent's Gmail that becomes a learner can't open the parent area any more. Older learners with
+ * their own account (and learners who signed up with Google before) still use it.
+ */
+function GoogleOption({ theme, isBusy, onGoogle }: Pick<SignInPanelProps, 'theme' | 'isBusy' | 'onGoogle'>) {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="space-y-1">
-      <Button theme={theme} size="lg" className="w-full" disabled={isBusy} onClick={onGoogle}>
-        <span aria-hidden="true" className="w-6 h-6 rounded-full bg-white text-blue-600 font-black flex items-center justify-center">
-          G
-        </span>
-        <span>כניסה עם Google</span>
-      </Button>
-      <p className={`text-xs text-center ${theme.mutedTextClass}`}>אם יש לך חשבון <bdi>Google (Gmail)</bdi></p>
+    <div className="space-y-2 text-center">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(true)}
+        className="min-h-[44px] px-2 text-xs font-bold underline opacity-80 hover:opacity-100"
+      >
+        יש לך חשבון <bdi>Google</bdi> משלך?
+      </button>
+      {isOpen && (
+        <div className={`p-3 rounded-2xl space-y-3 ${theme.cardBgClass}`}>
+          <p id={GOOGLE_NOTE_ID} className="text-xs font-bold text-start">
+            רק חשבון <bdi>Google</bdi> של הלומד או הלומדת עצמם. חשבון של הורה? פותחים לילד או לילדה שם משתמש, וההורה
+            נכנס עם ה־<bdi>Google</bdi> שלו לאזור ההורים.
+          </p>
+          <Button theme={theme} size="lg" className="w-full" disabled={isBusy} onClick={onGoogle} aria-describedby={GOOGLE_NOTE_ID}>
+            <span aria-hidden="true" className="w-6 h-6 rounded-full bg-white text-blue-600 font-black flex items-center justify-center">
+              G
+            </span>
+            <span>כניסה עם Google</span>
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -73,8 +95,9 @@ function ParentContent({ theme }: { theme: ThemeDefinition }) {
 }
 
 /**
- * The signed-out part of the sign-in screen: a child/grown-up switch, then either Google or a
- * username + password (new or existing) for a child, or the way to the parent area for a parent.
+ * The signed-out part of the sign-in screen: a child/grown-up switch, then a username + PIN (new or
+ * existing) for a child, with Google behind a small link for a learner's own Google account, or the
+ * way to the parent area for a parent.
  * A parent never signs in here, so a parent's Google account can't become a learner by mistake.
  */
 export function SignInPanel({
@@ -119,14 +142,6 @@ export function SignInPanel({
 
   const childContent = (
     <div className="space-y-4">
-      <GoogleButton theme={theme} isBusy={isBusy} onGoogle={onGoogle} />
-
-      <div className="flex items-center gap-3 text-xs font-bold opacity-70">
-        <div className="h-px flex-1 bg-current" />
-        <span>או שם משתמש וסיסמה</span>
-        <div className="h-px flex-1 bg-current" />
-      </div>
-
       {form === 'new' && !basics ? (
         <div className={`p-4 rounded-2xl space-y-3 ${theme.cardBgClass}`}>
           <h3 className="text-sm font-extrabold">{NEW_ACCOUNT_PICTURE} קודם נכיר: מי לומד?</h3>
@@ -165,6 +180,8 @@ export function SignInPanel({
           </Button>
         </div>
       )}
+
+      {!form && <GoogleOption theme={theme} isBusy={isBusy} onGoogle={onGoogle} />}
 
       {messages}
 

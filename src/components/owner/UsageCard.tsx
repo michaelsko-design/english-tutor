@@ -38,6 +38,8 @@ const PRE_AUTH_LABELS: Record<string, string> = {
   pro_plans_view: 'A parent saw the Pro plans',
   pro_checkout_submit: 'A parent pressed pay',
   pro_trial_start: 'A parent started a free Pro week',
+  google_whose_mine: 'New Google sign-in: "mine, I\'m the learner"',
+  google_whose_parent: 'New Google sign-in: "a parent\'s" (sent to the parent area)',
 };
 
 const FEATURE_LABELS: Record<string, string> = {

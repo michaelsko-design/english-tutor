@@ -166,6 +166,9 @@ export const FUNNEL_EVENTS = [
   'pro_plans_view',
   'pro_checkout_submit',
   'pro_trial_start',
+  // A Google account with no learner profile signed in to the learner app and said whose it is
+  'google_whose_mine',
+  'google_whose_parent',
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
