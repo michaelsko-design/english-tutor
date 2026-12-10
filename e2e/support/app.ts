@@ -61,8 +61,11 @@ async function submitAuthForm(
   choices: OnboardingChoices = DEFAULT_CHOICES
 ) {
   const gate = page.getByRole('dialog', { name: 'התחברות' });
-  await gate.getByRole('button', { name: mode === 'register' ? /חדש\/ה כאן/ : /כבר רשום\/ה/ }).click();
-  if (mode === 'register') await fillWhoAreYou(gate, choices);
+  // The gate opens on the sign-in form; a new learner taps "חדש/ה כאן?" under it
+  if (mode === 'register') {
+    await gate.getByRole('button', { name: /חדש\/ה כאן/ }).click();
+    await fillWhoAreYou(gate, choices);
+  }
   await gate.getByLabel(/שם משתמש/).fill(learner.username);
   await gate.getByLabel(/^(בחר )?קוד סודי/).fill(learner.pin);
   await gate.getByRole('button', { name: mode === 'register' ? /יצירת חשבון/ : /^כניסה$/ }).click();

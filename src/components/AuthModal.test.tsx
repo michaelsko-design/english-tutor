@@ -46,15 +46,16 @@ function renderGate(props: { isMandatory?: boolean; onClose?: () => void } = {})
   );
 }
 
-/** Opens the new-account or sign-in form ("חדש/ה כאן" / "כבר רשום/ה"), fills it and submits */
+/** Fills the sign-in form (or opens the new-account steps with "חדש/ה כאן?"), and submits */
 async function fillAndSubmit(
   user: ReturnType<typeof userEvent.setup>,
   username: string,
   pin: string,
   mode: 'new' | 'existing' = 'existing'
 ) {
-  await user.click(screen.getByRole('button', { name: mode === 'new' ? /חדש\/ה כאן/ : /כבר רשום\/ה/ }));
+  // The screen opens on the sign-in form; a new learner taps "חדש/ה כאן?" under it
   if (mode === 'new') {
+    await user.click(screen.getByRole('button', { name: /חדש\/ה כאן/ }));
     // A new learner first says who they are (grade 10: no parent consent), then picks the username
     await user.type(screen.getByPlaceholderText('למשל: נועה'), 'נועה');
     await user.click(screen.getByRole('button', { name: /בת/ }));
