@@ -74,6 +74,17 @@ describe('HomeHud', () => {
     expect(fns.onOpenFeedback).toHaveBeenCalledTimes(1);
   });
 
+  it('has a share-the-app button on every screen size', () => {
+    setup();
+    expect(screen.getByRole('button', { name: 'שיתוף האפליקציה עם חברים' })).toHaveClass('flex');
+  });
+
+  it('leaves the phone top bar to the cloud button while it needs the learner (share stays in the avatar menu)', () => {
+    setup({ syncStatus: 'offline-error' });
+    const share = screen.getByRole('button', { name: 'שיתוף האפליקציה עם חברים', hidden: true });
+    expect(share).toHaveClass('hidden', 'sm:flex');
+  });
+
   it('shows the learner’s name, or the app name without one', () => {
     setup({ profile: makeProfile({ name: 'נועה' }) });
     expect(screen.getByText('נועה')).toBeInTheDocument();

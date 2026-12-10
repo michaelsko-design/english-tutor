@@ -88,11 +88,13 @@ export const HomeHud: React.FC<HomeHudProps> = ({
   // The cloud button shows only when something needs the learner: a sync problem, or a guest
   // account that isn't saved yet. Logout lives in the profile settings.
   const needsSyncAttention = shouldShowSyncButton(syncStatus, authUser);
-  const pillClass =`h-9 px-2.5 rounded-xl text-sm font-extrabold flex items-center gap-1 ${theme.secondaryBtnClass}`;
+  // A phone's top bar has no room for both: while the sync button shows, share stays in the avatar menu there
+  const shareDisplayClass = needsSyncAttention ? 'hidden sm:flex' : 'flex';
+  const pillClass =`h-9 px-2 sm:px-2.5 rounded-xl text-sm font-extrabold flex items-center gap-1 ${theme.secondaryBtnClass}`;
 
   return (
     <header className={`sticky top-0 z-30 ${theme.hudBgClass} px-3 md:px-8 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))]`}>
-      <div className="max-w-6xl wide:max-w-[1600px] mx-auto flex items-center gap-2">
+      <div className="max-w-6xl wide:max-w-[1600px] mx-auto flex items-center gap-1.5 sm:gap-2">
         {/* Avatar in the level ring */}
         <button
           type="button"
@@ -174,7 +176,7 @@ export const HomeHud: React.FC<HomeHudProps> = ({
         <HudShareButton
           gender={profile.gender}
           theme={theme}
-          className={`h-9 w-9 rounded-xl flex items-center justify-center ${theme.secondaryBtnClass}`}
+          className={`h-9 w-9 rounded-xl ${shareDisplayClass} items-center justify-center ${theme.secondaryBtnClass}`}
         />
 
         <SoundToggle className={`h-9 w-9 flex items-center justify-center ${theme.secondaryBtnClass}`} />
