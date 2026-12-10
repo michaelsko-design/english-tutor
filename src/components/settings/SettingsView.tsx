@@ -27,6 +27,8 @@ import { ParentLinkCard } from './ParentLinkCard';
 import { StreakReminderCard } from './StreakReminderCard';
 import { VoiceLabCard } from './VoiceLabCard';
 import { Button } from '../ui/Button';
+import { AppShareActions } from '../AppShareActions';
+import { APP_SHARE_MENU_LABEL_HE } from '../../data/appShare';
 import { GradeSelect } from './GradeSelect';
 import { PLACEMENT_BUTTON_HE } from '../../data/placementOffer';
 import { FriendsHubFields, GenderAgeFields, NameField, ShabbatToggle, ThemePicker } from './ProfileFields';
@@ -327,6 +329,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onParentApprovalChange={handleParentApproval}
             onUsernameSearchChange={(isUsernameSearchOn) => commit({ isUsernameSearchOn })}
           />
+          {/* Sharing the app doesn't use the friends hub, so it is here even with the hub off */}
+          <section aria-label={APP_SHARE_MENU_LABEL_HE} className="space-y-1.5">
+            <span className="block text-xs sm:text-sm font-bold">📣 {APP_SHARE_MENU_LABEL_HE}:</span>
+            <AppShareActions gender={draft.gender} place="settings" theme={activeTheme} />
+          </section>
         </div>
 
         <div {...panelProps('account')}>

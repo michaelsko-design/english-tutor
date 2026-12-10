@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, Compass, Settings, ShieldCheck, Zap } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, Compass, Megaphone, Settings, ShieldCheck, Zap } from 'lucide-react';
 import { GradeId, LearnerProfile, SUPPORTED_GRADES } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { getLevelProgress } from '../../utils/rewardFeedback';
@@ -14,6 +14,8 @@ import { LevelBadge } from '../hud/LevelBadge';
 import { ProgressRing } from './ProgressRing';
 import { Button } from '../ui/Button';
 import { VibeAmount } from '../ui/VibeAmount';
+import { AppShareActions } from '../AppShareActions';
+import { APP_SHARE_MENU_LABEL_HE } from '../../data/appShare';
 
 const STATS_LEVEL_BADGE_SIZE = 52;
 
@@ -76,7 +78,7 @@ const StatTile: React.FC<StatTileProps> = ({ icon, value, labelHe, theme, titleH
 /**
  * Feature 27: the learner's numbers, moved off the home screen. Opened from the avatar in the
  * HUD: level, the five stat tiles (the words tile opens the Vocabulary Vault), the grade, the
- * Shabbat shield, the placement test and the app tour (Feature 45).
+ * Shabbat shield, the placement test, the app tour (Feature 45) and "share the app" (data/appShare.ts).
  */
 export const StatsSheet: React.FC<StatsSheetProps> = ({
   profile,
@@ -94,6 +96,7 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
 }) => {
   const diamondsShown = useCountUp(profile.stats.diamonds);
   const level = getLevelProgress(profile.stats.xp, profile.stats.level);
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   return (
     <ExamModalShell
@@ -198,6 +201,20 @@ export const StatsSheet: React.FC<StatsSheetProps> = ({
             פרופיל, עיצוב והגדרות
           </Button>
         </div>
+
+        <section aria-label={APP_SHARE_MENU_LABEL_HE} className="space-y-2">
+          <Button
+            theme={theme}
+            variant="secondary"
+            className="w-full"
+            aria-expanded={isShareOpen}
+            onClick={() => setIsShareOpen((open) => !open)}
+          >
+            <Megaphone className="w-4 h-4 shrink-0" />
+            {APP_SHARE_MENU_LABEL_HE}
+          </Button>
+          {isShareOpen && <AppShareActions gender={profile.gender} place="menu" theme={theme} />}
+        </section>
       </div>
     </ExamModalShell>
   );

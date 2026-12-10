@@ -30,6 +30,7 @@ import { getNewPackCopy } from '../../src/data/contentPacks';
 import { PARENT_INFO_SPOKEN_HE } from '../../src/data/proAsk';
 import { PRO_WEEK_ENDED_SPOKEN_HE, PRO_WEEK_ON_SPOKEN_HE } from '../../src/data/proWeek';
 import { STREAK_REWARD_SPOKEN_HE } from '../../src/data/streakReward';
+import { APP_SHARE_CARD_SPOKEN_HE } from '../../src/data/appShare';
 import { COMEBACK_SPOKEN_HE } from '../../src/data/comeback';
 import { REMINDER_ASK_COPY } from '../../src/data/reminderAskCopy';
 import { MIC_SPOKEN_LINES_HE } from '../../src/data/micPrompt';
@@ -172,7 +173,7 @@ function addFixedFeedback(corpus: CorpusBuilder): void {
     });
   }
   // The parents' info at a Pro part, and the Pro week's home lines
-  [PARENT_INFO_SPOKEN_HE, PRO_WEEK_ON_SPOKEN_HE, PRO_WEEK_ENDED_SPOKEN_HE, STREAK_REWARD_SPOKEN_HE, COMEBACK_SPOKEN_HE, REMINDER_ASK_COPY.spokenHe].forEach((line) =>
+  [PARENT_INFO_SPOKEN_HE, PRO_WEEK_ON_SPOKEN_HE, PRO_WEEK_ENDED_SPOKEN_HE, STREAK_REWARD_SPOKEN_HE, COMEBACK_SPOKEN_HE, REMINDER_ASK_COPY.spokenHe, APP_SHARE_CARD_SPOKEN_HE].forEach((line) =>
     corpus.add(line)
   );
   // The voice step's mic intro and kind refusal (onboarding audit step 5)

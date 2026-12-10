@@ -64,6 +64,10 @@ const GROWTH_LABELS: Record<string, string> = {
   show_off_shared: 'Shared the first win with a parent',
   placement_shared: 'Shared the placement level with a parent',
   pro_ask_resent: 'Resent an unanswered Pro ask',
+  app_share_menu: 'Shared the app: avatar menu',
+  app_share_settings: 'Shared the app: settings',
+  app_share_card: 'Shared the app: streak card',
+  app_share_card_declined: 'Said "not now" to the share card',
 };
 
 const ONBOARDING_LABELS: Record<string, string> = {
