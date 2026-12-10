@@ -404,7 +404,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <SignInPanel
                 theme={theme}
                 isBusy={isBusy}
-                showAudienceSwitch={isMandatory}
+                showParentLink={isMandatory}
                 isUsernameTaken={isUsernameTaken}
                 messages={statusMessages}
                 onGoogle={() => void handleGoogleSignIn()}

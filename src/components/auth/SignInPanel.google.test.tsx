@@ -12,7 +12,7 @@ function setup() {
     <SignInPanel
       theme={theme}
       isBusy={false}
-      showAudienceSwitch={false}
+      showParentLink={false}
       isUsernameTaken={false}
       messages={null}
       onGoogle={onGoogle}

@@ -211,31 +211,30 @@ describe('AuthModal Google sign-in', () => {
 });
 
 describe('AuthModal around the form', () => {
-  it('starts on the child tab, with the ways for a child to sign in', () => {
+  it('shows a child the two ways in first, with no child / parent switch', () => {
     renderGate({ isMandatory: true });
 
-    expect(screen.getByRole('tab', { name: /ילד\/ה/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByText('מי נכנס?')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /חדש\/ה כאן/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /כבר רשום\/ה/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Guest Cloud/ })).not.toBeInTheDocument();
   });
 
-  it('sends a parent to the parent area, with no way to sign in here', async () => {
-    const user = userEvent.setup();
+  it('sends a parent to the parent area with a small link', () => {
     renderGate({ isMandatory: true });
 
-    await user.click(screen.getByRole('tab', { name: /הורה/ }));
-
-    expect(screen.getByRole('link', { name: 'לאזור ההורים' })).toHaveAttribute('href', '/?parent');
-    expect(screen.queryByRole('button', { name: /Google/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /חדש\/ה כאן/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /הורים\? לאזור ההורים/ })).toHaveAttribute('href', '/?parent');
   });
 
-  it('the cloud panel has no child / parent switch', () => {
+  it('the cloud panel has no parent link', () => {
     renderGate({ isMandatory: false });
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /יש לך חשבון Google משלך/ })).toBeInTheDocument();
+    // Already in the learner app: no way to the parent area here
+    expect(screen.queryByRole('link', { name: /לאזור ההורים/ })).not.toBeInTheDocument();
   });
 
   it('opens the privacy notice', async () => {

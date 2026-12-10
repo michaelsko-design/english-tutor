@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
 import { Button } from '../ui/Button';
-import { SettingsTabs, tabButtonId, tabPanelId } from '../settings/SettingsTabs';
 import { CredentialsForm } from './CredentialsForm';
 import type { CredentialMode } from './credentialValidation';
 import { EMPTY_LEARNER_BASICS, LearnerBasicsForm } from '../LearnerBasicsForm';
@@ -14,21 +13,13 @@ import { EmojiIcon } from '../art/EmojiIcon';
 const NEW_ACCOUNT_PICTURE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="1.5em" isInline />;
 const NEW_ACCOUNT_PICTURE_LARGE = <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="2rem" />;
 
-type Audience = 'child' | 'parent';
-
-const AUDIENCE_TABS = [
-  { id: 'child' as const, labelHe: 'ילד/ה', icon: '🧒', pictureId: SCREEN_PICTURE_IDS['ui-role-child'] },
-  { id: 'parent' as const, labelHe: 'הורה', icon: '🧑', pictureId: SCREEN_PICTURE_IDS['ui-role-parent'] },
-];
-
-const TABS_ID = 'sign-in-audience';
 const PARENT_AREA_URL = '/?parent';
 
 interface SignInPanelProps {
   theme: ThemeDefinition;
   isBusy: boolean;
-  /** The sign-in gate asks who is entering; the cloud panel (already in the learner app) doesn't */
-  showAudienceSwitch: boolean;
+  /** The sign-in gate links parents to the parent area; the cloud panel (already in the learner app) doesn't */
+  showParentLink: boolean;
   /** Opening a new account failed because the name is taken: offers signing in with it */
   isUsernameTaken: boolean;
   /** The error or success line, shown under the form it is about */
@@ -75,42 +66,30 @@ function GoogleOption({ theme, isBusy, onGoogle }: Pick<SignInPanelProps, 'theme
   );
 }
 
-function ParentContent({ theme }: { theme: ThemeDefinition }) {
+/** The way to the parent area: small, since most people on this screen are children */
+function ParentLink() {
   return (
-    <div className="space-y-3">
-      <p className="p-3.5 rounded-2xl border border-amber-500/50 bg-amber-500/10 text-sm font-extrabold">
-        הורים נכנסים עם חשבון ה־Google <u>שלהם</u>, לא עם החשבון של הילד או הילדה.
-      </p>
-      <a
-        href={PARENT_AREA_URL}
-        className={`w-full min-h-[44px] px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold flex items-center justify-center ${theme.primaryBtnClass}`}
-      >
-        לאזור ההורים
-      </a>
-      <p className={`text-xs text-center ${theme.mutedTextClass}`}>
-        שם רואים דוח שבועי על ההתקדמות ומחברים את הילד או הילדה עם קוד.
-      </p>
-    </div>
+    <a href={PARENT_AREA_URL} className="block min-h-[44px] py-3 text-center text-xs font-bold underline opacity-80 hover:opacity-100">
+      הורים? לאזור ההורים
+    </a>
   );
 }
 
 /**
- * The signed-out part of the sign-in screen: a child/grown-up switch, then a username + PIN (new or
- * existing) for a child, with Google behind a small link for a learner's own Google account, or the
- * way to the parent area for a parent.
- * A parent never signs in here, so a parent's Google account can't become a learner by mistake.
+ * The signed-out part of the sign-in screen, for a child: a username + PIN (new or existing), Google
+ * behind a small link for a learner's own Google account, and on the sign-in gate a small link to the
+ * parent area (parents sign in there with their own Google account, never here).
  */
 export function SignInPanel({
   theme,
   isBusy,
-  showAudienceSwitch,
+  showParentLink,
   isUsernameTaken,
   messages,
   onGoogle,
   onSubmitCredentials,
   onClearMessages,
 }: SignInPanelProps) {
-  const [audience, setAudience] = useState<Audience>('child');
   const [form, setForm] = useState<CredentialMode | null>(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -133,11 +112,6 @@ export function SignInPanel({
     setSignupDraft(answered);
     setBasics(answered);
     setUsername(suggestUsername(answered.name));
-  };
-
-  const changeAudience = (next: Audience) => {
-    onClearMessages();
-    setAudience(next);
   };
 
   const childContent = (
@@ -193,23 +167,12 @@ export function SignInPanel({
     </div>
   );
 
-  if (!showAudienceSwitch) return childContent;
+  if (!showParentLink) return childContent;
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-base font-extrabold text-center">מי נכנס?</h3>
-      <SettingsTabs
-        tabs={AUDIENCE_TABS}
-        activeId={audience}
-        theme={theme}
-        idPrefix={TABS_ID}
-        onChange={changeAudience}
-        ariaLabel="מי נכנס?"
-        isLarge
-      />
-      <div role="tabpanel" id={tabPanelId(TABS_ID, audience)} aria-labelledby={tabButtonId(TABS_ID, audience)}>
-        {audience === 'child' ? childContent : <ParentContent theme={theme} />}
-      </div>
+    <div className="space-y-2">
+      {childContent}
+      <ParentLink />
     </div>
   );
 }
