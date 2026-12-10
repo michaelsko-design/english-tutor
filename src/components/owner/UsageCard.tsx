@@ -68,6 +68,7 @@ const GROWTH_LABELS: Record<string, string> = {
   app_share_settings: 'Shared the app: settings',
   app_share_card: 'Shared the app: streak card',
   app_share_card_declined: 'Said "not now" to the share card',
+  app_share_hud: 'Shared the app: top bar',
 };
 
 const ONBOARDING_LABELS: Record<string, string> = {

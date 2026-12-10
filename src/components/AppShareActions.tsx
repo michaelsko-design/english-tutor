@@ -10,6 +10,7 @@ const PLACE_EVENTS: Record<AppSharePlace, AnalyticsEvent> = {
   menu: 'app_share_menu',
   settings: 'app_share_settings',
   card: 'app_share_card',
+  hud: 'app_share_hud',
 };
 
 interface AppShareActionsProps {

@@ -30,7 +30,7 @@ describe('AppShareCard', () => {
     expect(card).not.toHaveTextContent(/Pro|פרו|₪|יהלומים/);
     // jsdom has no share sheet, so the WhatsApp link carries the message
     const link = screen.getByRole('link', { name: 'שליחה בוואטסאפ' });
-    expect(decodeURIComponent(link.getAttribute('href') ?? '')).toContain('/home/?src=kid-share');
+    expect(decodeURIComponent(link.getAttribute('href') ?? '')).toMatch(/\/\?src=kid-share$/);
   });
 
   it('closes for good on "not now" and counts it', async () => {

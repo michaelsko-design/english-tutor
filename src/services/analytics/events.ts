@@ -58,6 +58,7 @@ export const ANALYTICS_EVENTS = [
   'app_share_settings',
   'app_share_card',
   'app_share_card_declined',
+  'app_share_hud',
   // Onboarding drop-off: the first mission started and left, the first-win screen, "maybe later" on the
   // show-off step, and the skips a new learner can take (the mini-lesson, the voice step, a refused mic)
   'first_mission_start',
@@ -101,6 +102,7 @@ export const GROWTH_EVENTS = [
   'app_share_settings',
   'app_share_card',
   'app_share_card_declined',
+  'app_share_hud',
 ] as const satisfies readonly (typeof ANALYTICS_EVENTS)[number][];
 
 export type GrowthEvent = (typeof GROWTH_EVENTS)[number];
