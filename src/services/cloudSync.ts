@@ -57,6 +57,65 @@ function mergeDailyQuestFields(
   return { ...(kinds.size > 0 ? { kindCounts } : {}), ...(questIds ? { questIds } : {}) };
 }
 
+const emptyDay = (dateStr: string): DailyActivityCounters => ({
+  dateStr,
+  missionsCompletedToday: 0,
+  voiceWordsPracticedToday: 0,
+  threeStarMissionsToday: 0,
+});
+
+/** Whether the counters hold any activity (the fresh default is today's date with nothing in it) */
+function hasDayActivity(counters: DailyActivityCounters): boolean {
+  return (
+    counters.missionsCompletedToday > 0 ||
+    counters.voiceWordsPracticedToday > 0 ||
+    counters.threeStarMissionsToday > 0 ||
+    Object.keys(counters.kindCounts ?? {}).length > 0 ||
+    (counters.questIds?.length ?? 0) > 0 ||
+    (counters.surprisesToday ?? 0) > 0
+  );
+}
+
+type DailyState = Pick<LearnerProfile, 'dailyCounters' | 'claimedDailyQuestIds'>;
+
+function mergeDailyState(
+  local: Partial<LearnerProfile>,
+  cloud: Partial<LearnerProfile>,
+  todayStr: string
+): DailyState {
+  const sides = [local, cloud];
+  const todaySides = sides.filter((side) => side.dailyCounters?.dateStr === todayStr);
+  const hasTodayActivity = todaySides.some((side) => hasDayActivity(side.dailyCounters!));
+
+  if (!hasTodayActivity) {
+    const latestEarlier = sides
+      .filter((side) => side.dailyCounters && side.dailyCounters.dateStr < todayStr && hasDayActivity(side.dailyCounters))
+      .sort((a, b) => b.dailyCounters!.dateStr.localeCompare(a.dailyCounters!.dateStr))[0];
+    if (latestEarlier) {
+      return {
+        dailyCounters: latestEarlier.dailyCounters!,
+        claimedDailyQuestIds: latestEarlier.claimedDailyQuestIds || [],
+      };
+    }
+  }
+
+  const localDaily = local.dailyCounters?.dateStr === todayStr ? local.dailyCounters : emptyDay(todayStr);
+  const cloudDaily = cloud.dailyCounters?.dateStr === todayStr ? cloud.dailyCounters : emptyDay(todayStr);
+  return {
+    dailyCounters: {
+      dateStr: todayStr,
+      missionsCompletedToday: Math.max(localDaily.missionsCompletedToday, cloudDaily.missionsCompletedToday),
+      voiceWordsPracticedToday: Math.max(localDaily.voiceWordsPracticedToday, cloudDaily.voiceWordsPracticedToday),
+      threeStarMissionsToday: Math.max(localDaily.threeStarMissionsToday, cloudDaily.threeStarMissionsToday),
+      ...mergeDailyQuestFields(localDaily, cloudDaily),
+      ...(localDaily.surprisesToday || cloudDaily.surprisesToday
+        ? { surprisesToday: Math.max(localDaily.surprisesToday ?? 0, cloudDaily.surprisesToday ?? 0) }
+        : {}),
+    },
+    claimedDailyQuestIds: Array.from(new Set(todaySides.flatMap((side) => side.claimedDailyQuestIds || []))),
+  };
+}
+
 export function mergeLearnerProfiles(
   local: LearnerProfile,
   cloud: Partial<LearnerProfile> | null | undefined
@@ -98,57 +157,12 @@ export function mergeLearnerProfiles(
     ])
   );
 
-  // Merge daily counters for today's (local) date
+  // Merge daily counters for today's (local) date. With no activity today on either device, the
+  // latest earlier day is kept whole, so its uncollected quests can still be paid
+  // (settleEarlierDayQuests, data/progressRewards.ts)
   const todayStr = toLocalDateStr(new Date());
-  const localDaily: DailyActivityCounters =
-    local.dailyCounters?.dateStr === todayStr
-      ? local.dailyCounters
-      : {
-          dateStr: todayStr,
-          missionsCompletedToday: 0,
-          voiceWordsPracticedToday: 0,
-          threeStarMissionsToday: 0,
-        };
-  const cloudDaily: DailyActivityCounters =
-    cloud.dailyCounters?.dateStr === todayStr
-      ? cloud.dailyCounters
-      : {
-          dateStr: todayStr,
-          missionsCompletedToday: 0,
-          voiceWordsPracticedToday: 0,
-          threeStarMissionsToday: 0,
-        };
-
-  const mergedDailyCounters = {
-    dateStr: todayStr,
-    missionsCompletedToday: Math.max(
-      localDaily.missionsCompletedToday,
-      cloudDaily.missionsCompletedToday
-    ),
-    voiceWordsPracticedToday: Math.max(
-      localDaily.voiceWordsPracticedToday,
-      cloudDaily.voiceWordsPracticedToday
-    ),
-    threeStarMissionsToday: Math.max(
-      localDaily.threeStarMissionsToday,
-      cloudDaily.threeStarMissionsToday
-    ),
-    ...mergeDailyQuestFields(localDaily, cloudDaily),
-    ...(localDaily.surprisesToday || cloudDaily.surprisesToday
-      ? { surprisesToday: Math.max(localDaily.surprisesToday ?? 0, cloudDaily.surprisesToday ?? 0) }
-      : {}),
-  };
-
-  const mergedClaimedQuests = Array.from(
-    new Set([
-      ...(local.dailyCounters?.dateStr === todayStr
-        ? local.claimedDailyQuestIds || []
-        : []),
-      ...(cloud.dailyCounters?.dateStr === todayStr
-        ? cloud.claimedDailyQuestIds || []
-        : []),
-    ])
-  );
+  const { dailyCounters: mergedDailyCounters, claimedDailyQuestIds: mergedClaimedQuests } =
+    mergeDailyState(local, cloud, todayStr);
 
   // Determine which profile has more recent preference updates
   // Always prefer an onboarded cloud profile over an unonboarded local default
@@ -717,9 +731,13 @@ export async function saveProfileToFirestore(
   batch.set(docRef, sanitized, { merge: true });
   // A merge keeps keys the profile no longer has, so an item taken out of the room (or moved to a
   // new placement key) or a piece of clothing taken off would come back from the cloud, and a new
-  // exam plan would keep the old plan's archive and certificate. These maps are written as a whole.
+  // exam plan would keep the old plan's archive and certificate. A new day's counters would keep
+  // yesterday's quest list and kind counts under today's date. These maps are written as a whole.
   if (sanitized.examPrep) {
     batch.update(docRef, { examPrep: sanitized.examPrep });
+  }
+  if (sanitized.dailyCounters) {
+    batch.update(docRef, { dailyCounters: sanitized.dailyCounters });
   }
   if (sanitized.room) {
     batch.update(docRef, {

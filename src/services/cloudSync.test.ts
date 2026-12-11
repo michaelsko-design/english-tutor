@@ -11,6 +11,7 @@ import {
 } from '../types/learner';
 import { MAX_DRAWN_STICKERS } from '../data/stickers';
 import { toLocalDateStr } from '../data/examPrep';
+import { settleEarlierDayQuests } from '../data/progressRewards';
 
 vi.mock('./firebase', () => ({ db: null }));
 
@@ -85,11 +86,33 @@ describe('mergeLearnerProfiles daily quest counters', () => {
     expect(mergeLearnerProfiles(withCounters({}), withCounters({})).dailyCounters.surprisesToday).toBeUndefined();
   });
 
-  it("drops an earlier day's kinds and quests", () => {
-    const old = { ...baseProfile, dailyCounters: { ...baseProfile.dailyCounters, dateStr: '2026-01-01', kindCounts: { contest: 3 }, questIds: ['quest-contest'] } };
-    const merged = mergeLearnerProfiles(old, old);
-    expect(merged.dailyCounters.kindCounts).toBeUndefined();
-    expect(merged.dailyCounters.questIds).toBeUndefined();
+  const earlierDay = (dateStr: string, claimed: string[] = []): LearnerProfile => ({
+    ...baseProfile,
+    claimedDailyQuestIds: claimed,
+    dailyCounters: { ...baseProfile.dailyCounters, dateStr, missionsCompletedToday: 1, kindCounts: { contest: 3 }, questIds: ['quest-contest'] },
+  });
+  const emptyToday = (): LearnerProfile => ({ ...baseProfile, dailyCounters: { ...baseProfile.dailyCounters, dateStr: today } });
+
+  it("keeps an earlier day whole when no device has today's activity, so its uncollected quests can be paid", () => {
+    const merged = mergeLearnerProfiles(emptyToday(), earlierDay('2026-01-01', ['quest-daily-mission']));
+
+    expect(merged.dailyCounters).toEqual(earlierDay('2026-01-01').dailyCounters);
+    expect(merged.claimedDailyQuestIds).toEqual(['quest-daily-mission']);
+  });
+
+  it('keeps the later of two earlier days', () => {
+    const merged = mergeLearnerProfiles(earlierDay('2026-01-01'), earlierDay('2026-01-02', ['quest-contest']));
+
+    expect(merged.dailyCounters.dateStr).toBe('2026-01-02');
+    expect(merged.claimedDailyQuestIds).toEqual(['quest-contest']);
+  });
+
+  it("drops an earlier day once a device has today's activity", () => {
+    const merged = mergeLearnerProfiles(withCounters({ kindCounts: { 'word-list': 1 } }), earlierDay('2026-01-01', ['quest-contest']));
+
+    expect(merged.dailyCounters.dateStr).toBe(today);
+    expect(merged.dailyCounters.kindCounts).toEqual({ 'word-list': 1 });
+    expect(merged.claimedDailyQuestIds).toEqual([]);
   });
 });
 
@@ -848,5 +871,21 @@ describe('mergeLearnerProfiles growth-ask fields', () => {
     expect('reminderDeclinedAtStr' in merged).toBe(false);
     expect('reminderAskCount' in merged).toBe(false);
     expect('reminderLastAskedAtStr' in merged).toBe(false);
+  });
+});
+
+describe('mergeLearnerProfiles after the new day was settled', () => {
+  it("keeps the settled day when the cloud still has yesterday, so yesterday's quests are not paid twice", () => {
+    const today = toLocalDateStr(new Date());
+    const yesterdayCloud: LearnerProfile = {
+      ...baseProfile,
+      dailyCounters: { dateStr: '2000-01-01', missionsCompletedToday: 2, voiceWordsPracticedToday: 0, threeStarMissionsToday: 0, kindCounts: { 'word-game': 1 }, questIds: ['quest-daily-mission', 'quest-word-game'] },
+    };
+    const settledLocal = settleEarlierDayQuests(yesterdayCloud, today).profile;
+
+    const merged = mergeLearnerProfiles(settledLocal, yesterdayCloud);
+
+    expect(merged.dailyCounters.dateStr).toBe(today);
+    expect(settleEarlierDayQuests(merged, today).carriedDiamonds).toBe(0);
   });
 });

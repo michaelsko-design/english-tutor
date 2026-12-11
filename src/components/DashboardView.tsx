@@ -32,7 +32,7 @@ import { AuthModal } from './AuthModal';
 import { applyPlacementToProfile, gradeIdToNumber } from '../data/placementTest';
 import type { WordDeck } from '../data/wordDecks/types';
 import { rollMissionSurprise } from '../data/victorySurprise';
-import { applyVocabPracticeReward, getTodayCounters, levelForXp, recordDailyActivity } from '../data/progressRewards';
+import { applyVocabPracticeReward, getTodayCounters, levelForXp, recordDailyActivity, settleEarlierDayQuests } from '../data/progressRewards';
 import { STREAK_SHIELD_ITEM_ID, addStreakShield, getCurrentStreak, getStreakShieldsLeft } from '../data/streak';
 import { toLocalDateStr } from '../utils/dates';
 
@@ -512,7 +512,14 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   };
 
   const handleClaimDailyQuest = (quest: DailyQuestDefinition) => {
-    const today = getTodayCounters(profile, toLocalDateStr(new Date()));
+    const todayStr = toLocalDateStr(new Date());
+    // A button from before midnight: the last day's uncollected quests (this one too) are paid instead
+    const settled = settleEarlierDayQuests(profile, todayStr);
+    if (settled.profile !== profile) {
+      onUpdateProfile(settled.profile);
+      return;
+    }
+    const today = getTodayCounters(profile, todayStr);
     if (today.claimedQuestIds.includes(quest.id)) return;
     if (quest.getCurrentCount(today.counters) < quest.targetCount) return;
     const newXp = profile.stats.xp + quest.rewardXp;

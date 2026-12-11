@@ -14,6 +14,8 @@ import {
   saveProfileToFirestore,
 } from './services/cloudSync';
 import { recordDiamondChange } from './data/diamondLedger';
+import { useDailyQuestCarryOver } from './hooks/useDailyQuestCarryOver';
+import { QuestCarryOverToast } from './components/home/QuestCarryOverToast';
 import { createProfileSaveQueue } from './services/profileSaveQueue';
 import { getDeviceId } from './utils/deviceId';
 import { DashboardView } from './components/DashboardView';
@@ -435,6 +437,14 @@ export function App() {
     onUpdateProfile: handleUpdateProfile,
   });
 
+  // A new day pays the last day's uncollected quests (owner decision 2026-12-11)
+  const { carriedDiamonds, dismiss: dismissCarriedDiamonds } = useDailyQuestCarryOver({
+    isReady: !isAuthInitializing && !isCloudLoadFailed && !isAccessDenied && (!authUser || isCloudLoadedRef.current),
+    countersDateStr: profile.dailyCounters?.dateStr,
+    getLatestProfile: () => profileRef.current,
+    onUpdateProfile: handleUpdateProfile,
+  });
+
   useReportSnapshotPublisher({ authUser, profile, isSynced: !isAuthInitializing && syncStatus === 'synced' });
   useReminderSync({ authUser, profile, isSynced: !isAuthInitializing && syncStatus === 'synced', proAccess });
 
@@ -629,6 +639,7 @@ export function App() {
       onNextMissionOpened={isOpeningNextMission ? () => setIsOpeningNextMission(false) : undefined}
       onPlacementOpened={isOpeningPlacement ? () => setIsOpeningPlacement(false) : undefined}
     />
+    <QuestCarryOverToast diamonds={carriedDiamonds} theme={activeTheme} onClose={dismissCarriedDiamonds} />
     </HebrewAudioContext.Provider>
     </ProAccessContext.Provider>
   );

@@ -1,5 +1,5 @@
 import { DailyActivityCounters, DailyActivityKind, LearnerProfile } from '../types/learner';
-import { pickDailyQuestIds } from './dailyQuests';
+import { DailyQuestDefinition, getQuestById, pickDailyQuestIds } from './dailyQuests';
 import { advanceStreak } from './streak';
 import { applyStreakReward } from './streakReward';
 
@@ -37,6 +37,48 @@ export function getTodayCounters(
   };
 }
 
+/**
+ * A new day settles the last one (owner decision 2026-12-11): its quests that were finished but not
+ * collected are paid now, and the counters and claims start empty for today. Today's quests are
+ * frozen at once: the settled day then counts as today's data in the sync merge
+ * (services/cloudSync.ts), so a cloud copy still on the last day can't bring it back to be paid
+ * twice. Same day: unchanged.
+ */
+export function settleEarlierDayQuests(
+  profile: LearnerProfile,
+  todayStr: string
+): { profile: LearnerProfile; carriedDiamonds: number } {
+  const previous = profile.dailyCounters;
+  if (!previous || previous.dateStr >= todayStr) return { profile, carriedDiamonds: 0 };
+
+  const claimed = profile.claimedDailyQuestIds || [];
+  const unpaid = (previous.questIds ?? [])
+    .filter((id) => !claimed.includes(id))
+    .map(getQuestById)
+    .filter((quest): quest is DailyQuestDefinition => quest !== undefined && quest.getCurrentCount(previous) >= quest.targetCount);
+  const carriedDiamonds = unpaid.reduce((sum, quest) => sum + quest.rewardDiamonds, 0);
+  const carriedXp = unpaid.reduce((sum, quest) => sum + quest.rewardXp, 0);
+  const xp = profile.stats.xp + carriedXp;
+
+  return {
+    carriedDiamonds,
+    profile: {
+      ...profile,
+      claimedDailyQuestIds: [],
+      dailyCounters: { ...getTodayCounters(profile, todayStr).counters, questIds: pickDailyQuestIds(profile, todayStr) },
+      stats:
+        unpaid.length === 0
+          ? profile.stats
+          : {
+              ...profile.stats,
+              xp,
+              level: levelForXp(xp, profile.stats.level),
+              diamonds: profile.stats.diamonds + carriedDiamonds,
+            },
+    },
+  };
+}
+
 /** Today's session counts by kind with one more session of `kind` (none added for a non-session). */
 function addKindCount(counters: DailyActivityCounters, activity: DailyActivity): DailyActivityCounters['kindCounts'] {
   if (!activity.kind || activity.missions <= 0) return counters.kindCounts;
@@ -51,10 +93,12 @@ function addKindCount(counters: DailyActivityCounters, activity: DailyActivity):
  * first recorded activity (data/dailyQuests.ts), picked from the profile as it was before it.
  */
 export function recordDailyActivity(
-  profile: LearnerProfile,
+  unsettledProfile: LearnerProfile,
   activity: DailyActivity,
   todayStr: string
 ): LearnerProfile {
+  // A tab left open past midnight still pays the last day's uncollected quests
+  const profile = settleEarlierDayQuests(unsettledProfile, todayStr).profile;
   const { counters, claimedQuestIds } = getTodayCounters(profile, todayStr);
   const isFirstMissionToday = counters.missionsCompletedToday === 0 && activity.missions > 0;
   const kindCounts = addKindCount(counters, activity);
