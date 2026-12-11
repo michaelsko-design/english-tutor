@@ -29,6 +29,7 @@ import {
   toLocalDateStr,
 } from './examPrep';
 import { ExamPrepPlan, ExamSkill, LearnerProfile } from '../types/learner';
+import { settleEarlierDayQuests } from './progressRewards';
 import { GRADE_7_EXAM_BANK } from './curriculum/examBank/grade7';
 import { EXAM_MOCK_RESERVED_PER_LIST, EXAM_BANK_ITEMS_PER_LIST } from './curriculum/examBank/types';
 import { preloadCurriculum } from '../test/curriculum';
@@ -401,7 +402,8 @@ describe('applyExamResultToProfile', () => {
     const retake = applyExamResultToProfile(passed, mockIdx, answers('grammar', 10, 10), new Date('2026-10-19T10:00:00.000Z'));
     expect(retake.examPrep?.certificateEarnedAt).toBe(now.toISOString());
     expect(retake.examPrep?.bestMockScore).toBe(100);
-    expect(retake.stats.diamonds).toBe(passed.stats.diamonds);
+    // No second bonus: only the first day's uncollected daily quests, paid on the new day
+    expect(retake.stats.diamonds).toBe(settleEarlierDayQuests(passed, '2026-10-19').profile.stats.diamonds);
   });
 
   it('does not grant the certificate below the exam-ready score', () => {

@@ -155,6 +155,11 @@ export const ROTATING_QUESTS: readonly RotatingQuest[] = [
 
 const ALL_QUESTS: readonly DailyQuestDefinition[] = [ANCHOR_QUEST, ...ROTATING_QUESTS];
 
+/** A quest by id (a retired id gives undefined) */
+export function getQuestById(id: string): DailyQuestDefinition | undefined {
+  return ALL_QUESTS.find((quest) => quest.id === id);
+}
+
 /** The ids of the day's quests: the anchor, then the first open rotating quests in the day's order. */
 export function pickDailyQuestIds(profile: LearnerProfile, todayStr: string): string[] {
   const rotating = seededShuffle(ROTATING_QUESTS, `daily-quests:${todayStr}`)
@@ -170,7 +175,7 @@ export function getDailyQuests(profile: LearnerProfile, todayStr: string): Daily
   const frozen = counters?.dateStr === todayStr ? counters.questIds : undefined;
   const ids = frozen && frozen.length > 0 ? frozen : pickDailyQuestIds(profile, todayStr);
   return ids
-    .map((id) => ALL_QUESTS.find((quest) => quest.id === id))
+    .map(getQuestById)
     .filter((quest): quest is DailyQuestDefinition => quest !== undefined)
     .map((quest) => ({ ...quest, titleHe: inflectHebrew(quest.titleHe, profile.gender) }));
 }

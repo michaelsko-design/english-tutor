@@ -48,6 +48,20 @@ describe('saveProfileToFirestore examPrep', () => {
   });
 });
 
+describe('saveProfileToFirestore dailyCounters', () => {
+  beforeEach(() => {
+    mocks.batch.update.mockClear();
+  });
+
+  it("writes the day's counters as a whole, so yesterday's quest list and kind counts don't stay under today's date", async () => {
+    const dailyCounters = { dateStr: '2026-12-11', missionsCompletedToday: 0, voiceWordsPracticedToday: 0, threeStarMissionsToday: 0 };
+
+    await saveProfileToFirestore('uid-1', { dailyCounters } as LearnerProfile);
+
+    expect(mocks.batch.update).toHaveBeenCalledWith(expect.anything(), { dailyCounters });
+  });
+});
+
 describe('saveProfileToFirestore room outfit', () => {
   const baseRoom = { placements: {}, namedItemIds: [], updatedAt: '2026-11-12T10:00:00.000Z' };
 
