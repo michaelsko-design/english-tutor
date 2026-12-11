@@ -34,6 +34,16 @@ describe('SignInPanel: Google is only for a learner’s own account', () => {
     expect(googleLink()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('puts the link right under the sign-in button, above "new here?"', () => {
+    setup();
+
+    const enter = screen.getByRole('button', { name: /^כניסה$/ });
+    const newHere = screen.getByRole('button', { name: /חדש\/ה כאן/ });
+    expect(enter.compareDocumentPosition(googleLink()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(googleLink().compareDocumentPosition(newHere) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /כבר רשום\? היכנס עם שם המשתמש והקוד הסודי שלך/ })).toBeInTheDocument();
+  });
+
   it('opens the Google button with a note that a parent’s account goes to the parent area', async () => {
     const { onGoogle, user } = setup();
 

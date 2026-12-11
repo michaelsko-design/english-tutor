@@ -148,12 +148,17 @@ export function SignInPanel({
           onPasswordChange={setPassword}
           onSubmit={() => onSubmitCredentials(form, username, password)}
           onSuggestUsername={form === 'new' && basics ? () => setUsername(suggestUsername(basics.name)) : undefined}
-          secondaryAction={form === 'existing' ? newAccountButton : undefined}
+          secondaryAction={
+            form === 'existing' ? (
+              <>
+                <GoogleOption theme={theme} isBusy={isBusy} onGoogle={onGoogle} />
+                {newAccountButton}
+              </>
+            ) : undefined
+          }
           onBack={form === 'new' ? () => setBasics(null) : undefined}
         />
       )}
-
-      {form === 'existing' && <GoogleOption theme={theme} isBusy={isBusy} onGoogle={onGoogle} />}
 
       {messages}
 

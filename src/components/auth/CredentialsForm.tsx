@@ -18,7 +18,7 @@ interface CredentialsFormProps {
   onSubmit: () => void;
   /** A new account only: offers another username made from the learner's name */
   onSuggestUsername?: () => void;
-  /** Shown right under the submit button (the sign-in form's "new here?" button) */
+  /** Shown right under the submit button (the sign-in form's Google link and "new here?" button) */
   secondaryAction?: React.ReactNode;
   /** The back link; the sign-in form has none, since the screen opens on it */
   onBack?: () => void;
@@ -56,7 +56,7 @@ export function CredentialsForm({
             <EmojiIcon emoji="🆕" pictureId={SCREEN_PICTURE_IDS['ui-new-account']} size="1.5em" isInline /> בוחרים שם משתמש וסיסמה
           </>
         ) : (
-          '🔑 כניסה עם שם משתמש'
+          '🔑 כבר רשום? היכנס עם שם המשתמש והקוד הסודי שלך'
         )}
       </h3>
 
