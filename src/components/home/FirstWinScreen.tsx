@@ -4,13 +4,11 @@ import { LearnerProfile } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { auth } from '../../services/firebase';
 import { trackEvent } from '../../services/analytics';
-import { useReminderAskFlow } from '../../hooks/useReminderAskFlow';
 import { applyShowOffReward, buildFirstWinSummaryHe, SHOW_OFF_DIAMONDS } from '../../data/showOff';
 import { WELCOME_BACK_DIAMONDS } from '../../data/welcomeBack';
 import { Companion } from '../companion/Companion';
 import { ParentShareBlock, prepareParentLink, type ParentLinkResult } from '../parent/ParentShareBlock';
 import { Button } from '../ui/Button';
-import { ReminderAskBody } from './ReminderAskBody';
 
 /** Where the learner goes after the first win: home, or straight into the next mission */
 export type FirstWinExit = 'home' | 'nextMission';
@@ -24,8 +22,7 @@ interface FirstWinScreenProps {
   onContinue: (exit: FirstWinExit) => void;
 }
 
-/** Smaller than the other full screens: the celebration also holds the reminder ask, on a phone */
-const COMPANION_PX = 96;
+const COMPANION_PX = 112;
 const SHOW_OFF_COMPANION_PX = 128;
 
 const MAX_STARS = 3;
@@ -41,14 +38,13 @@ function getAvatar(profile: LearnerProfile, theme: ThemeDefinition): string {
 }
 
 /**
- * The first win (the first mission done), while the learner is happiest. Two screens (onboarding audit
- * step 6, 2026-12-01; it was three):
- * 1. the celebration with the first streak day, and on it ask 1 for the daily reminder (yes / not now;
- *    hooks/useReminderAskFlow.ts). Where it cannot work (unsupported or blocked browser, reminder
- *    already on) a plain "go on" shows instead; on iPhone outside the Home Screen app, the install steps;
+ * The first win (the learner's first mission done, the onboarding one or, if that was left, the first
+ * one finished later), while the learner is happiest. Two screens:
+ * 1. the celebration with the first streak day and "go on". The daily-reminder ask is no longer here:
+ *    it comes at sign-up and every login (hooks/useLoginReminderAsk.ts, 2026-12-12);
  * 2. "show your parents": a message with the parent link (asked for while the celebration shows, so it
  *    is ready), one-time diamonds for sending it, and the way on: the next mission, or home.
- * An old guest account (no real uid) gets neither ask, only the celebration.
+ * An old guest account (no real uid) gets only the celebration.
  */
 export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, streakDays, onUpdateProfile, onContinue }) => {
   const user = auth?.currentUser ?? null;
@@ -56,7 +52,6 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
   const [isShowingOff, setIsShowingOff] = useState(false);
   const [preparedLink, setPreparedLink] = useState<Promise<ParentLinkResult> | undefined>(undefined);
   const earnedStars = getFirstWinStars(profile);
-  const reminderAsk = useReminderAskFlow({ profile, source: 'firstwin', onUpdateProfile, onFinished: () => setIsShowingOff(true) });
 
   // Counted once per screen, also under React's double-run of effects in development
   const hasCountedRef = useRef(false);
@@ -89,9 +84,6 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
     );
   }
 
-  const { view } = reminderAsk;
-  const isPlainContinue = !uid || view === 'unavailable';
-
   return (
     <div className={`min-h-screen w-full ${theme.pageBgClass} flex items-center justify-center p-3 sm:p-6`}>
       <div className={`w-full max-w-md rounded-3xl p-5 sm:p-6 text-center space-y-3 ${theme.cardBgClass}`}>
@@ -112,20 +104,9 @@ export const FirstWinScreen: React.FC<FirstWinScreenProps> = ({ profile, theme, 
             מחר מחכה לכם מתנה: {WELCOME_BACK_DIAMONDS} {theme.currencyNameHe} 🎁
           </p>
         )}
-        {isPlainContinue ? (
-          <Button theme={theme} size="lg" className="w-full" onClick={() => (uid ? setIsShowingOff(true) : onContinue('home'))}>
-            ממשיכים
-          </Button>
-        ) : (
-          <section
-            aria-labelledby="first-win-reminder-title"
-            aria-busy={view === 'checking'}
-            // The ask's height is kept while the server is checked, so the card does not jump
-            className={`border-t border-current/10 pt-3 space-y-2 ${view === 'checking' ? 'min-h-[11rem]' : ''}`}
-          >
-            <ReminderAskBody flow={reminderAsk} profile={profile} theme={theme} titleId="first-win-reminder-title" isInline />
-          </section>
-        )}
+        <Button theme={theme} size="lg" className="w-full" onClick={() => (uid ? setIsShowingOff(true) : onContinue('home'))}>
+          ממשיכים
+        </Button>
       </div>
     </div>
   );

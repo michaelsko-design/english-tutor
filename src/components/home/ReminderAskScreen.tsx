@@ -19,10 +19,9 @@ interface ReminderAskScreenProps {
 }
 
 /**
- * The full-screen ask for the daily reminder: over the home screen after a mission (asks 2 and 3,
- * data/reminderAsk.ts), and on the first open of the iPhone Home Screen app. (Ask 1 is part of the
- * first-win celebration, FirstWinScreen.) For a child: a title, one line on why it helps, and two
- * buttons. The browser's own prompt only comes after "yes", never on its own, and the yes button then
+ * The full-screen ask for the daily reminder, at sign-up and at every later login until the reminder is
+ * on (owner decision 2026-12-12; App + hooks/useLoginReminderAsk.ts). For a child: a title, one line
+ * on why it helps, and two buttons. The browser's own prompt only comes after "yes", never on its own, and the yes button then
  * says to tap "Allow". Every way out counts as one ask; X, Escape and the backdrop count as "not now".
  * Closes by itself where there is nothing to ask (hooks/useReminderAskFlow.ts).
  */

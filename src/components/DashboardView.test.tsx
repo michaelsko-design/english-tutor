@@ -14,6 +14,13 @@ const packOffer = vi.hoisted(() => ({ value: null as unknown, calls: [] as unkno
 const roomReward = vi.hoisted(() => ({ value: null as unknown }));
 const vocabResult = vi.hoisted(() => ({ lastReturn: null as boolean | null }));
 
+vi.mock('./home/ReminderAskScreen', () => ({
+  ReminderAskScreen: (p: { onClose: () => void }) => (
+    <button type="button" onClick={p.onClose}>
+      reminder-ask-close
+    </button>
+  ),
+}));
 vi.mock('../hooks/useGradeCurricula', () => ({ useGradeCurricula: () => curricula }));
 vi.mock('../hooks/useProAccess', () => ({ useProAccess: () => ({ isPro: true, isGatingOn: false }), useEntitlement: () => null }));
 vi.mock('../hooks/useStickerImages', () => ({ useStickerImages: () => undefined }));
@@ -73,7 +80,6 @@ vi.mock('./home/NewPackCard', () => ({
 }));
 vi.mock('./home/ParentNoticeCard', () => ({ ParentNoticeCard: () => null }));
 vi.mock('./home/ParentNudgeCard', () => ({ ParentNudgeCard: () => null }));
-vi.mock('./home/ReminderNudgeCard', () => ({ ReminderNudgeCard: () => null }));
 vi.mock('./pro/FreeMissionsDoneCard', () => ({ FreeMissionsDoneCard: (p: { onAsk: () => void }) => btn('free-done', p.onAsk) }));
 vi.mock('./room/StickerBackground', () => ({ StickerBackground: () => null }));
 vi.mock('./room/RoomHub', () => ({
@@ -227,6 +233,8 @@ function setup(
     authUser?: typeof AUTH_USER | null;
     invite?: string | null;
     onFirstMissionDone?: (isFinished: boolean) => void;
+    onFirstEverWin?: () => void;
+    loginReminderAsk?: { isDue: boolean; finish: () => void };
     onNextMissionOpened?: () => void;
     onPlacementOpened?: () => void;
   } = {}
@@ -234,6 +242,8 @@ function setup(
   render(
     <DashboardView
       onFirstMissionDone={extra.onFirstMissionDone}
+      onFirstEverWin={extra.onFirstEverWin}
+      loginReminderAsk={extra.loginReminderAsk}
       onNextMissionOpened={extra.onNextMissionOpened}
       onPlacementOpened={extra.onPlacementOpened}
       profile={profile}
@@ -417,6 +427,58 @@ describe('DashboardView welcome-back gift', () => {
   it('shows no gift on an ordinary visit', () => {
     setup();
     expect(screen.queryByRole('region', { name: 'מתנת ברוכים השבים' })).not.toBeInTheDocument();
+  });
+});
+
+describe("DashboardView this login's reminder ask", () => {
+  it('shows the ask on the home screen and closes it through the hook', async () => {
+    const finish = vi.fn();
+    const user = setup(makeProfile({}), { loginReminderAsk: { isDue: true, finish } });
+    await user.click(screen.getByRole('button', { name: 'reminder-ask-close' }));
+    expect(finish).toHaveBeenCalledTimes(1);
+  });
+
+  it('never covers an open mission', async () => {
+    const user = setup(makeProfile({}), { loginReminderAsk: { isDue: true, finish: vi.fn() } });
+    await click(user, 'map-start');
+    expect(screen.queryByRole('button', { name: 'reminder-ask-close' })).not.toBeInTheDocument();
+  });
+});
+
+describe('DashboardView first-ever win outside the onboarding mission', () => {
+  const withMissions = (missionsCompleted: number) => {
+    const base = makeProfile({});
+    return { ...base, stats: { ...base.stats, missionsCompleted } };
+  };
+
+  it('hands the first mission a learner ever finishes to the first win, closing the runner', async () => {
+    const onFirstEverWin = vi.fn();
+    const user = setup(withMissions(0), { onFirstEverWin });
+    await click(user, 'map-start');
+    await click(user, 'complete-mission');
+    expect(onFirstEverWin).not.toHaveBeenCalled();
+    await click(user, 'leave-victory');
+    expect(onFirstEverWin).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/^runner:/)).not.toBeInTheDocument();
+  });
+
+  it('does nothing extra for a learner who already won a mission', async () => {
+    const onFirstEverWin = vi.fn();
+    const user = setup(withMissions(1), { onFirstEverWin });
+    await click(user, 'map-start');
+    await click(user, 'complete-mission');
+    await click(user, 'leave-victory');
+    expect(onFirstEverWin).not.toHaveBeenCalled();
+  });
+
+  it('leaves the onboarding mission to onFirstMissionDone', async () => {
+    const onFirstEverWin = vi.fn();
+    const onFirstMissionDone = vi.fn();
+    const user = setup(withMissions(0), { onFirstEverWin, onFirstMissionDone });
+    await click(user, 'complete-mission');
+    await click(user, 'leave-victory');
+    expect(onFirstMissionDone).toHaveBeenCalledWith(true);
+    expect(onFirstEverWin).not.toHaveBeenCalled();
   });
 });
 

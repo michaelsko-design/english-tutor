@@ -35,7 +35,7 @@ beforeEach(() => {
   onClose.mockReset();
 });
 
-function renderScreen(source: ReminderAskScreenSource = 'ask2', profile = makeProfile({ gender: 'girl' })) {
+function renderScreen(source: ReminderAskScreenSource = 'login', profile = makeProfile({ gender: 'girl' })) {
   render(<ReminderAskScreen profile={profile} theme={TEST_THEME} source={source} onUpdateProfile={onUpdateProfile} onClose={onClose} />);
   return userEvent.setup();
 }
@@ -51,7 +51,7 @@ describe('ReminderAskScreen', () => {
 
     await user.click(screen.getByRole('button', { name: 'כן, תזכירו לי' }));
     expect(push.enableReminder).toHaveBeenCalled();
-    expect(analytics.trackEvent).toHaveBeenCalledWith('reminder_opt_in_ask2');
+    expect(analytics.trackEvent).toHaveBeenCalledWith('reminder_opt_in_login');
     expect(await screen.findByText(/נתראה מחר/)).toBeInTheDocument();
     expect(screen.queryByText(/יהלומים/)).not.toBeInTheDocument();
 
@@ -59,12 +59,6 @@ describe('ReminderAskScreen', () => {
     expect(onUpdateProfile).toHaveBeenCalledWith(expect.objectContaining({ reminderAskCount: 1, reminderLastAskedAtStr: expect.any(String) }));
     expect(onUpdateProfile.mock.calls[0][0].reminderDeclinedAtStr).toBeUndefined();
     expect(onClose).toHaveBeenCalled();
-  });
-
-  it('counts the source of the ask', async () => {
-    const user = renderScreen('installed');
-    await user.click(await screen.findByRole('button', { name: 'כן, תזכירו לי' }));
-    expect(analytics.trackEvent).toHaveBeenCalledWith('reminder_opt_in_installed');
   });
 
   it('records "not now" as an ask and a decline', async () => {

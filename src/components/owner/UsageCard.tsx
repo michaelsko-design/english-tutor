@@ -53,13 +53,15 @@ const FEATURE_LABELS: Record<string, string> = {
 };
 
 const GROWTH_LABELS: Record<string, string> = {
-  reminder_opt_in_firstwin: 'Reminder on: first-win screen',
-  reminder_opt_in_card: 'Reminder on: home card',
+  reminder_opt_in_firstwin: 'Reminder on: first-win screen (until 2026-12)',
+  reminder_opt_in_card: 'Reminder on: home card (until 2026-12)',
   reminder_opt_in_settings: 'Reminder on: settings',
   reminder_opt_in_reask: 'Reminder on: old second ask (until 2026-11)',
-  reminder_opt_in_ask2: 'Reminder on: full-screen ask 2 (day 2+)',
-  reminder_opt_in_ask3: 'Reminder on: full-screen ask 3 (3-day streak)',
-  reminder_opt_in_installed: 'Reminder on: first open of the iPhone app',
+  reminder_opt_in_ask2: 'Reminder on: full-screen ask 2 (until 2026-12)',
+  reminder_opt_in_ask3: 'Reminder on: full-screen ask 3 (until 2026-12)',
+  reminder_opt_in_installed: 'Reminder on: first open of the iPhone app (until 2026-12)',
+  reminder_opt_in_login: 'Reminder on: ask at sign-up / login',
+  reminder_enable_failed: 'Turning the reminder on failed (not a block)',
   reminder_ask_shown: 'Full-screen reminder ask shown',
   reminder_ask_declined: 'Said "not now" to the reminder',
   reminder_permission_denied: 'Browser blocked notifications',

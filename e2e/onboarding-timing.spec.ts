@@ -99,8 +99,8 @@ async function playSteps(page: Page, mission: Locator, track: Tracker): Promise<
 async function passFirstWin(page: Page, track: Tracker): Promise<void> {
   await expect(page.getByRole('heading', { name: /כל הכבוד/ })).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   await track.mark('first-win celebration');
-  // The reminder ask is on the celebration itself (onboarding step 6); headless Chromium gets "go on"
-  await page.getByRole('button', { name: /^(ממשיכים|לא עכשיו)$/ }).click();
+  // The reminder ask came at sign-up, not here (headless Chromium is never asked: it reports a block)
+  await page.getByRole('button', { name: 'ממשיכים' }).click();
   const showOff = page.getByRole('heading', { name: /שלחו להורים/ });
   await expect(showOff).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
   await track.mark('show-off to parents');

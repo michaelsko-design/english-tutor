@@ -6,6 +6,7 @@ import { DEFAULT_PROFILE } from './data/defaultProfile';
 import { makeProfile } from './test/fixtures';
 import type { LearnerProfile } from './types/learner';
 import { App } from './App';
+import { markAskedThisSession, resetReminderAskSessionForTests } from './services/push/reminderAskSession';
 
 const fb = vi.hoisted(() => ({ configured: true }));
 const authState = vi.hoisted(() => ({
@@ -103,6 +104,8 @@ vi.mock('./components/DashboardView', () => ({
     onSignOut: () => Promise<void>;
     onInviteHandled: () => void;
     onFirstMissionDone?: (isFinished: boolean) => void;
+    onFirstEverWin?: () => void;
+    loginReminderAsk?: { isDue: boolean; finish: () => void };
     onNextMissionOpened?: () => void;
     onPlacementOpened?: () => void;
   }) => (
@@ -111,6 +114,9 @@ vi.mock('./components/DashboardView', () => ({
       {p.onFirstMissionDone && <span>first-mission-mode</span>}
       {p.onFirstMissionDone && btn('first-mission-finished', () => p.onFirstMissionDone?.(true))}
       {p.onFirstMissionDone && btn('first-mission-abandoned', () => p.onFirstMissionDone?.(false))}
+      {p.onFirstEverWin && btn('first-ever-win', p.onFirstEverWin)}
+      {p.loginReminderAsk?.isDue && <span>home-reminder-ask</span>}
+      {p.loginReminderAsk?.isDue && btn('home-reminder-ask-close', p.loginReminderAsk.finish)}
       {p.onPlacementOpened && btn('placement-opened', p.onPlacementOpened)}
       {p.onNextMissionOpened && <span>next-mission-mode</span>}
       {p.onNextMissionOpened && btn('next-mission-opened', p.onNextMissionOpened)}
@@ -152,6 +158,15 @@ vi.mock('./components/settings/SettingsView', () => ({
   },
 }));
 vi.mock('./components/home/FirstLaunchGreeting', () => ({ FirstLaunchGreeting: (p: { onDone: () => void }) => btn('greeting-done', p.onDone) }));
+// The login reminder ask: a stand-in with its two ways out (its own logic is tested in ReminderAskScreen.test)
+vi.mock('./components/home/ReminderAskScreen', () => ({
+  ReminderAskScreen: (p: { source: string; onClose: () => void }) => (
+    <div>
+      <span>{`reminder-ask:${p.source}`}</span>
+      {btn('reminder-ask-close', p.onClose)}
+    </div>
+  ),
+}));
 vi.mock('./components/home/FirstWinScreen', () => ({
   FirstWinScreen: (p: { onContinue: (next: 'home' | 'nextMission') => void }) => (
     <div>
@@ -179,6 +194,10 @@ beforeEach(() => {
   account.deleteAccount.mockResolvedValue({ ok: true });
   tracker.onSeconds = null;
   localStorage.clear();
+  sessionStorage.clear();
+  resetReminderAskSessionForTests();
+  // Most tests are about other screens: this session's reminder ask is already behind them
+  markAskedThisSession(USER.uid);
   document.head.innerHTML = '<meta name="theme-color" content="#000000">';
   vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 });
@@ -655,5 +674,85 @@ describe('App: whose Google account is this?', () => {
 
     expect(screen.getByText('auth-gate:true')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'של מי חשבון ה-Google הזה?' })).not.toBeInTheDocument();
+  });
+});
+
+describe('App reminder ask at sign-up and every login (owner decision 2026-12-12)', () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    resetReminderAskSessionForTests();
+  });
+
+  it("asks a returning learner over the home screen (no wait in front of it), once per session", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+    expect(screen.getByText('home-reminder-ask')).toBeInTheDocument();
+    expect(screen.queryByText('reminder-ask:login')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'home-reminder-ask-close' }));
+    expect(screen.queryByText('home-reminder-ask')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'update-profile' }));
+    expect(screen.queryByText('home-reminder-ask')).not.toBeInTheDocument();
+  });
+
+  it('asks again on the next app open (a new session)', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'home-reminder-ask-close' }));
+    unmount();
+    // Closing the app ends the session: its storage and in-memory marks are gone
+    sessionStorage.clear();
+    resetReminderAskSessionForTests();
+    render(<App />);
+    await signIn();
+    expect(await screen.findByText('home-reminder-ask')).toBeInTheDocument();
+  });
+
+  it('asks again after a sign-out and a new sign-in in the same tab', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'home-reminder-ask-close' }));
+    await user.click(screen.getByRole('button', { name: 'dash-sign-out' }));
+    await signIn(null);
+    await signIn();
+    expect(await screen.findByText('home-reminder-ask')).toBeInTheDocument();
+  });
+
+  it('asks a new learner right after onboarding, before the welcome chest', async () => {
+    const user = userEvent.setup();
+    cloud.migrate.mockResolvedValue(makeProfile({ isOnboarded: false, name: '' }));
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'finish-onboarding' }));
+    expect(await screen.findByText('reminder-ask:login')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'greeting-done' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'reminder-ask-close' }));
+    expect(await screen.findByRole('button', { name: 'greeting-done' })).toBeInTheDocument();
+    // Asked once: not again on the home screen in this session
+    await user.click(screen.getByRole('button', { name: 'greeting-done' }));
+    await user.click(await screen.findByRole('button', { name: 'first-mission-abandoned' }));
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+    expect(screen.queryByText('home-reminder-ask')).not.toBeInTheDocument();
+  });
+
+  it('never asks a guest, who cannot receive reminders', async () => {
+    render(<App />);
+    await signIn({ ...USER, uid: 'guest-1', isAnonymous: true });
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
+    expect(screen.queryByText('home-reminder-ask')).not.toBeInTheDocument();
+  });
+});
+
+describe('App first win after the first mission finished outside the onboarding one', () => {
+  it('shows the celebration when the dashboard reports a first-ever win, then goes home', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await signIn();
+    await user.click(await screen.findByRole('button', { name: 'first-ever-win' }));
+    await user.click(await screen.findByRole('button', { name: 'first-win-continue' }));
+    expect(await screen.findByText(/^dashboard:/)).toBeInTheDocument();
   });
 });

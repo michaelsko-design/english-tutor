@@ -87,11 +87,10 @@ test.describe('onboarding', () => {
     }
     expect(stepsPlayed).toBe(3);
     await page.getByRole('button', { name: /איסוף פרסים/ }).click();
-    // The first win: a celebration with the first streak day and, on the same screen, the reminder ask
-    // (where the browser can; headless Chromium cannot, so a plain "go on" shows instead)
+    // The first win: a celebration with the first streak day (the reminder ask came at sign-up)
     await expect(page.getByRole('heading', { name: /כל הכבוד/ })).toBeVisible();
     await expect(page.getByText(/יום 1 ברצף/)).toBeVisible();
-    await page.getByRole('button', { name: /^(ממשיכים|לא עכשיו)$/ }).click();
+    await page.getByRole('button', { name: 'ממשיכים' }).click();
     // Then "show your parents": a message with a new parent link, ready to send (or skip)
     await expect(page.getByRole('heading', { name: /שלחו להורים/ })).toBeVisible();
     await expect(page.getByRole('button', { name: 'העתקת ההודעה' })).toBeVisible();

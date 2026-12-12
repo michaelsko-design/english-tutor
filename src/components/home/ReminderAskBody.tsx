@@ -14,23 +14,21 @@ interface ReminderAskBodyProps {
   profile: LearnerProfile;
   theme: ThemeDefinition;
   titleId: string;
-  /** Inside the first-win celebration: a smaller title and benefit line, so it all fits a phone */
-  isInline?: boolean;
 }
 
 /**
  * The daily-reminder ask itself: the title (read aloud for grades 1–2), one line on why it helps, and
- * the buttons for where the ask stands. Shown in the full-screen ask (ReminderAskScreen) and inside
- * the first-win celebration. Renders nothing while checking or when there is nothing to ask.
+ * the buttons for where the ask stands. Shown in the full-screen ask (ReminderAskScreen) at sign-up
+ * and every login. Renders nothing while checking or when there is nothing to ask.
  */
-export const ReminderAskBody: React.FC<ReminderAskBodyProps> = ({ flow, profile, theme, titleId, isInline = false }) => {
+export const ReminderAskBody: React.FC<ReminderAskBodyProps> = ({ flow, profile, theme, titleId }) => {
   const { view, isBusy, errorHe, enable, finish } = flow;
   if (view === 'checking' || view === 'unavailable') return null;
 
   return (
     <>
       <div className="flex items-center justify-center gap-1.5">
-        <h2 id={titleId} className={`${isInline ? 'text-lg' : 'text-xl'} font-extrabold flex items-center gap-1.5`}>
+        <h2 id={titleId} className="text-xl font-extrabold flex items-center gap-1.5">
           <Bell className="w-5 h-5" aria-hidden="true" />
           {view === 'done' ? copy.doneHe : copy.titleHe}
         </h2>
@@ -42,7 +40,7 @@ export const ReminderAskBody: React.FC<ReminderAskBodyProps> = ({ flow, profile,
       </div>
 
       {(view === 'ask' || view === 'install') && (
-        <p className={isInline ? `text-sm font-bold ${theme.mutedTextClass}` : 'text-base font-bold'}>{copy.benefitHe}</p>
+        <p className="text-base font-bold">{copy.benefitHe}</p>
       )}
 
       {view === 'ask' && (
