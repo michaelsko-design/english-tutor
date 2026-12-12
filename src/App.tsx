@@ -47,7 +47,7 @@ import { setListenerGender } from './services/tts';
 import { HebrewAudioContext, playsHebrewAloud, startsWithLettersLesson } from './data/hebrewAudio';
 import { AccountResult, deleteAccount } from './services/accountService';
 import { DEFAULT_PROFILE, WELCOME_GIFT_DIAMONDS } from './data/defaultProfile';
-import { setAnalyticsContext, trackEvent } from './services/analytics';
+import { flushAnalytics, setAnalyticsContext, trackEvent } from './services/analytics';
 import { trackFunnel } from './services/analytics/funnel';
 import { currentNewAccount, recordSignup } from './services/signupService';
 import { getStoredAttribution } from './data/attribution';
@@ -320,6 +320,8 @@ export function App() {
   /** Signs out once the waiting cloud save went out: after the sign-out, Firestore refuses it */
   const signOutAfterSaving = async (): Promise<void> => {
     await saveQueueRef.current.flush();
+    // The last minute of analytics too, while the account may still write it
+    await flushAnalytics();
     if (auth) await signOut(auth);
     // The next sign-in on this device is a login: the reminder ask comes up again
     clearReminderAskSession();

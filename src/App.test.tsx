@@ -74,6 +74,11 @@ vi.mock('./services/cloudSync', () => ({
 }));
 vi.mock('./services/googleAccountCheck', () => ({ checkGoogleAccount: googleCheck.check }));
 vi.mock('./services/analytics/funnel', () => ({ trackFunnel: funnel.track }));
+const analyticsFlush = vi.hoisted(() => vi.fn(async () => undefined));
+vi.mock('./services/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./services/analytics')>()),
+  flushAnalytics: analyticsFlush,
+}));
 vi.mock('./services/profileSaveQueue', () => ({ createProfileSaveQueue: () => queue }));
 vi.mock('./services/accountService', () => ({ deleteAccount: account.deleteAccount }));
 vi.mock('./hooks/useActiveTimeTracker', () => ({ useActiveTimeTracker: (cb: (s: number) => void) => void (tracker.onSeconds = cb) }));
@@ -256,6 +261,18 @@ describe('App cloud load', () => {
     });
     expect(queue.flush).toHaveBeenCalled();
     expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends the waiting analytics before signing out, while the account can still write them', async () => {
+    cloud.migrate.mockRejectedValueOnce(new Error('offline'));
+    render(<App />);
+    await signIn();
+    analyticsFlush.mockClear();
+    await act(async () => {
+      screen.getByRole('button', { name: 'load-sign-out' }).click();
+    });
+    expect(analyticsFlush).toHaveBeenCalledTimes(1);
+    expect(analyticsFlush.mock.invocationCallOrder[0]).toBeLessThan(signOut.mock.invocationCallOrder[0]);
   });
 
   it('ignores a slow load of an earlier sign-in once the account changed', async () => {
