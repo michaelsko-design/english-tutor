@@ -84,6 +84,16 @@ describe('AppRoot', () => {
     vi.useRealTimers();
   });
 
+  it('opens the parent area for a parent sign-up still being finished in another tab, remembering nothing', async () => {
+    window.localStorage.setItem('english_tutor_parent_signup_pending', JSON.stringify({ email: 'dana@peachnote.tutor.local', atMs: Date.now() }));
+    render(<AppRoot />);
+    firebase.listener?.({ uid: 'p2', isAnonymous: false, kind: 'password', email: 'dana@peachnote.tutor.local' });
+
+    expect(await screen.findByText('parent area')).toBeInTheDocument();
+    expect(parentService.isParentAccount).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem('english_tutor_account_role_p2')).toBeNull();
+  });
+
   it('opens the parent area for a parent username account (2026-12-12)', async () => {
     parentService.isParentAccount.mockResolvedValue(true);
     render(<AppRoot />);

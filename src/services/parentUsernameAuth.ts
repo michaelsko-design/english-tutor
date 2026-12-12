@@ -1,4 +1,5 @@
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { clearParentSignupPending, markParentSignupPending } from './parentSignupPending';
 import { auth } from './firebase';
 import { normalizeIdentifierToEmail, toUsernameSlug } from '../utils/username';
 
@@ -50,10 +51,16 @@ export async function submitParentCredentials(
   if (!auth) return { ok: false, errorHe: describeParentAuthError('', mode) };
   const email = normalizeIdentifierToEmail(username);
   try {
-    if (mode === 'signup') await createUserWithEmailAndPassword(auth, email, password);
-    else await signInWithEmailAndPassword(auth, email, password);
+    if (mode === 'signup') {
+      // Before the account exists, so a learner tab on this phone never takes it for a learner's
+      markParentSignupPending(username);
+      await createUserWithEmailAndPassword(auth, email, password);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
     return { ok: true };
   } catch (error) {
+    if (mode === 'signup') clearParentSignupPending();
     const code = (error as { code?: string })?.code ?? '';
     return { ok: false, errorHe: describeParentAuthError(code, mode), isNameTaken: code === 'auth/email-already-in-use' };
   }

@@ -683,6 +683,16 @@ describe('App: whose Google account is this?', () => {
     expect(cloud.migrate).not.toHaveBeenCalled();
   });
 
+  it('never loads (and so never creates) a learner profile for a parent sign-up finishing in another tab', async () => {
+    googleCheck.check.mockResolvedValue('load');
+    localStorage.setItem('english_tutor_parent_signup_pending', JSON.stringify({ email: 'dana@peachnote.tutor.local', atMs: Date.now() }));
+    render(<App />);
+    await signIn({ uid: 'p9', displayName: null, email: 'dana@peachnote.tutor.local', isAnonymous: false });
+
+    expect(cloud.migrate).not.toHaveBeenCalled();
+    localStorage.removeItem('english_tutor_parent_signup_pending');
+  });
+
   it('forgets an open question when the account signs out', async () => {
     googleCheck.check.mockResolvedValue('ask');
     render(<App />);

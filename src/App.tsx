@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
+import { isParentSignupPending } from './services/parentSignupPending';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import {
@@ -296,8 +297,9 @@ export function App() {
       setIsAuthInitializing(true);
       const accountCheck = await checkGoogleAccount(firebaseUser);
       if (!isCurrent()) return;
-      // A parent account: AppRoot opens the parent area; the learner app never loads a profile for it
-      if (accountCheck === 'parent') return;
+      // A parent account: AppRoot opens the parent area; the learner app never loads a profile for it.
+      // A parent sign-up in progress in another tab too: loading would create a learner profile for it
+      if (accountCheck === 'parent' || isParentSignupPending(firebaseUser.email)) return;
       if (accountCheck === 'ask') {
         continueAsLearnerRef.current = () => {
           writeAccountRole(firebaseUser.uid, 'learner');

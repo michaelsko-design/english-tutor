@@ -164,17 +164,52 @@ export async function isParentAccount(uid: string): Promise<boolean> {
   return (await getDoc(doc(db, 'parents', uid))).exists();
 }
 
-/**
- * Whether the account has a learner profile, so it can't also be a parent account. While access is
- * closed (early testers), the rules refuse this read to an account that is not allowed: such an
- * account has no usable learner profile, so a parent's Google account is not blocked by it.
- */
 /** Whether a learner registered this username (`usernames/{slug}`); a parent username account has none. */
 export async function hasLearnerUsername(username: string): Promise<boolean> {
   if (!db) return false;
   return (await getDoc(doc(db, 'usernames', toUsernameSlug(username)))).exists();
 }
 
+/**
+ * `empty`: a learner profile nobody ever used (not onboarded, no name, no mission). An older learner
+ * app open in another tab makes one for a parent account signed up beside it (staging, 2026-12-12).
+ */
+export type LearnerProfileState = 'none' | 'empty' | 'used';
+
+export async function readLearnerProfileState(uid: string): Promise<LearnerProfileState> {
+  if (!db) return 'none';
+  try {
+    const snapshot = await getDoc(doc(db, 'learners', uid));
+    if (!snapshot.exists()) return 'none';
+    const data = snapshot.data() as { isOnboarded?: boolean; name?: string; stats?: { missionsCompleted?: number } };
+    const isUnused = !data.isOnboarded && !data.name?.trim() && !(data.stats?.missionsCompleted ?? 0);
+    return isUnused ? 'empty' : 'used';
+  } catch (error) {
+    if ((error as { code?: unknown })?.code === 'permission-denied') return 'none';
+    throw error;
+  }
+}
+
+/**
+ * Makes a username account a parent's: the marker with the parent's agreement, then the unused learner
+ * profile an old learner tab may have made for it is deleted (an adult's account keeps no child profile).
+ */
+export async function finishParentAccount(uid: string, consent: ParentConsent, now: Date = new Date()): Promise<void> {
+  await markParentAccount(uid, now, consent);
+  if (!db || (await readLearnerProfileState(uid)) !== 'empty') return;
+  try {
+    await deleteDoc(doc(db, 'learners', uid));
+  } catch (error) {
+    // The marker already wins over the profile (AppRoot, rules), so the parent is not held up by it
+    console.warn('Removing the unused learner profile failed:', (error as { code?: string })?.code ?? 'unknown');
+  }
+}
+
+/**
+ * Whether the account has a learner profile, so it can't also be a parent account. While access is
+ * closed (early testers), the rules refuse this read to an account that is not allowed: such an
+ * account has no usable learner profile, so a parent's Google account is not blocked by it.
+ */
 export async function hasLearnerProfile(uid: string): Promise<boolean> {
   if (!db) return false;
   try {

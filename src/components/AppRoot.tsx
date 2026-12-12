@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { isParentSignupPending } from '../services/parentSignupPending';
 import { User, onAuthStateChanged } from 'firebase/auth';
 import App from '../App';
 import { isParentRoute, parseParentParam } from '../data/parentLink';
@@ -57,6 +58,8 @@ async function resolveScreen(user: User | null): Promise<Screen> {
     // A slow or offline phone does not keep a learner waiting: past the limit the app opens, nothing is
     // remembered, and the next open asks again
     if (getAccountKind(user) === 'password') {
+      // A parent sign-up still being finished (here or in another tab): never a learner
+      if (isParentSignupPending(user.email)) return 'parent';
       const isParent = await withTimeout(isParentAccount(user.uid), PASSWORD_ROLE_CHECK_MS);
       if (isParent === null) return 'app';
       writeAccountRole(user.uid, isParent ? 'parent' : 'learner');
