@@ -50,6 +50,22 @@ describe('handleResetPinRequest', () => {
     expect(init.headers).toMatchObject({ Authorization: `Bearer ${idToken('parent1')}`, 'X-Firebase-AppCheck': 'ac' });
   });
 
+  it('accepts a parent username account only with its parent marker (2026-12-12)', async () => {
+    const marked = setup();
+    const response = await handleResetPinRequest(makeRequest(VALID, { 'X-Firebase-Token': idToken('parent1', 'password') }), ENV, marked.deps);
+    expect(response.status).toBe(200);
+    const [markerUrl] = marked.fetchImpl.mock.calls[0] as unknown as [string];
+    expect(markerUrl).toContain('/documents/parents/parent1');
+
+    const learner = setup();
+    learner.fetchImpl.mockImplementation(async (url: unknown) =>
+      new Response('{}', { status: String(url).includes('/documents/parents/') ? 403 : 200 })
+    );
+    const refused = await handleResetPinRequest(makeRequest(VALID, { 'X-Firebase-Token': idToken('kid1', 'password') }), ENV, learner.deps);
+    expect(refused.status).toBe(403);
+    expect(learner.admin.setPassword).not.toHaveBeenCalled();
+  });
+
   it('leaves a reset time on the link, as the parent, before it changes the PIN', async () => {
     const { fetchImpl, admin, deps } = setup();
     const order: string[] = [];
@@ -93,10 +109,10 @@ describe('handleResetPinRequest', () => {
     expect(admin.setPassword).not.toHaveBeenCalled();
   });
 
-  it('refuses a caller that is not signed in with Google', async () => {
+  it('refuses a guest caller (neither Google nor a parent username account)', async () => {
     const { admin, deps } = setup();
 
-    const response = await handleResetPinRequest(makeRequest(VALID, { 'X-Firebase-Token': idToken('child2', 'password') }), ENV, deps);
+    const response = await handleResetPinRequest(makeRequest(VALID, { 'X-Firebase-Token': idToken('child2', 'anonymous') }), ENV, deps);
 
     expect(response.status).toBe(403);
     expect(admin.setPassword).not.toHaveBeenCalled();

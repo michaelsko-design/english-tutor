@@ -699,6 +699,16 @@ await expect('an account that is already both can still update its learner profi
   setDoc(doc(p.db, 'learners', up.uid), { name: 'Dana', updatedAt: nowIso() }, { merge: true }));
 await deleteDoc(doc(p.db, 'parents', up.uid)).catch(() => {});
 await serverDelete(`learners/${up.uid}`);
+// The parent sign-up's own agreement (2026-12-12) is saved with the marker, whole or not at all
+const consent = { termsVersion: '2026-11-29', privacyVersion: '2026-12-09', acceptedAt: nowIso() };
+await expect('a parent marker can carry the parent agreement', true, () =>
+  setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), ...consent }));
+await deleteDoc(doc(p.db, 'parents', up.uid)).catch(() => {});
+await expect('a parent agreement without its time is refused', false, () =>
+  setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), termsVersion: '2026-11-29', privacyVersion: '2026-12-09' }));
+await expect('a parent marker with another field is refused', false, () =>
+  setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), ...consent, isAdmin: true }));
+await deleteDoc(doc(p.db, 'parents', up.uid)).catch(() => {});
 await serverDelete(`allowed/${up.uid}`);
 
 // The launch switch: once config/access.open is true, everyone signed in is let in; closing it shuts them out again

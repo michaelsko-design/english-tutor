@@ -62,12 +62,43 @@ describe('AppRoot', () => {
     expect(window.localStorage.getItem('english_tutor_account_role_g1')).toBe('learner');
   });
 
-  it('opens the app without any lookup for signed-out visitors, guests and PIN accounts', async () => {
+  it('opens the app for a username learner, checking the parent marker once per device', async () => {
     render(<AppRoot />);
     firebase.listener?.({ uid: 'x', isAnonymous: false, kind: 'password' });
 
     expect(await screen.findByText('learner app')).toBeInTheDocument();
+    expect(parentService.isParentAccount).toHaveBeenCalledTimes(1);
     expect(parentService.hasLearnerProfile).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem('english_tutor_account_role_x')).toBe('learner');
+  });
+
+  it('does not keep a username learner waiting on a slow parent check, and remembers nothing', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    parentService.isParentAccount.mockReturnValue(new Promise(() => {}));
+    render(<AppRoot />);
+    firebase.listener?.({ uid: 'slow', isAnonymous: false, kind: 'password' });
+    await vi.advanceTimersByTimeAsync(3000);
+
+    expect(await screen.findByText('learner app')).toBeInTheDocument();
+    expect(window.localStorage.getItem('english_tutor_account_role_slow')).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('opens the parent area for a parent username account (2026-12-12)', async () => {
+    parentService.isParentAccount.mockResolvedValue(true);
+    render(<AppRoot />);
+    firebase.listener?.({ uid: 'p', isAnonymous: false, kind: 'password' });
+
+    expect(await screen.findByText('parent area')).toBeInTheDocument();
+    expect(window.localStorage.getItem('english_tutor_account_role_p')).toBe('parent');
+  });
+
+  it('opens the app without any lookup for guests', async () => {
+    render(<AppRoot />);
+    firebase.listener?.({ uid: 'x', isAnonymous: true, kind: 'guest' });
+
+    expect(await screen.findByText('learner app')).toBeInTheDocument();
+    expect(parentService.isParentAccount).not.toHaveBeenCalled();
   });
 
   it('opens the app when the check fails, such as offline', async () => {

@@ -1,4 +1,5 @@
 import { DEFAULT_PROFILE } from './defaultProfile';
+import { USERNAME_EMAIL_DOMAIN } from '../utils/username';
 import { addDays, daysBetween, parseDateStr, toLocalDateStr } from '../utils/dates';
 import { currentExamPitch, getExamPitch, type ExamPitch } from './examPitch';
 import { stripOwnerFields } from './activityLog';
@@ -20,10 +21,14 @@ export const PARENT_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const PARENT_CODE_DAYS = 2;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** The parent's email with most of it hidden (m***@gmail.com), so the learner can tell who is linked. */
+/**
+ * The parent's email with most of it hidden (m***@gmail.com), so the learner can tell who is linked.
+ * A parent username account has no real email: only its username's first letter shows (d***).
+ */
 export function maskParentEmail(email: string | null | undefined): string {
   const [local, domain] = (email ?? '').trim().split('@');
   if (!local || !domain) return '';
+  if (domain === USERNAME_EMAIL_DOMAIN) return `${local.slice(0, 1)}***`;
   return `${local.slice(0, 1)}***@${domain}`;
 }
 
@@ -108,6 +113,12 @@ export function parseParentParam(search: string): string | null {
   if (!value) return null;
   const code = normalizeParentCode(value);
   return isParentCode(code) ? code : null;
+}
+
+/** `/?parent&signup=1` (the parents' landing page): the parent area opens on the sign-up */
+export function isParentSignupRoute(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return params.has(PARENT_PARAM) && params.get('signup') === '1';
 }
 
 /** Whether the address asks for the parent portal. */

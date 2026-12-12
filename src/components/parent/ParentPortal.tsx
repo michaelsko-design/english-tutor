@@ -3,13 +3,17 @@ import { User, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut 
 import { auth, googleProvider } from '../../services/firebase';
 import { getAccountKind } from '../../services/accountService';
 import { writeAccountRole } from '../../services/accountRole';
-import { hasLearnerProfile, isParentAccount, markParentAccount } from '../../services/parentService';
+import { hasLearnerProfile, hasLearnerUsername, isParentAccount, markParentAccount, type ParentConsent } from '../../services/parentService';
+import { usernameFromEmail } from '../../utils/username';
+import { isParentSignupRoute } from '../../data/parentLink';
 import { resolveTheme } from '../../themes/themeRegistry';
 import { IS_PRO_PLAN_VISIBLE } from '../../config/proTier';
 import { parseParentProRoute } from '../../data/parentProRoute';
 import { trackFunnel } from '../../services/analytics/funnel';
 import { ParentHome } from './ParentHome';
-import { LegalQuickLinks } from '../LegalQuickLinks';
+import { ParentSignIn } from './ParentSignIn';
+import { FinishParentSignup } from './FinishParentSignup';
+import { buildParentConsent, readPendingConsent, savePendingConsent } from './pendingParentConsent';
 
 interface ParentPortalProps {
   /** The code from the link (`/?parent=CODE`), when there is one */
@@ -18,19 +22,42 @@ interface ParentPortalProps {
 
 const theme = resolveTheme('cozy-studio');
 
-type AccountCheck = 'checking' | 'ok' | 'not-google' | 'is-learner' | 'error';
+/** `unfinished`: a parent username account whose marker was never saved (closed tab, failed write) */
+type AccountCheck = 'checking' | 'ok' | 'not-google' | 'is-learner' | 'unfinished' | 'error';
 
 const messageClass = 'p-5 rounded-3xl text-center space-y-3';
 
-async function checkParentAccount(user: User): Promise<AccountCheck> {
-  if (getAccountKind(user) !== 'google') return 'not-google';
+/**
+ * Google accounts become parents on their first sign-in here (as before). A username account is a
+ * parent's only when it already has the marker, or was just opened on this page's parent sign-up
+ * (`consent` given): a learner's username account (it has a profile or a registered name) is never
+ * turned into a parent. One with neither was a parent sign-up cut short: it may finish with the agreement.
+ */
+async function checkParentAccount(user: User, consent: ParentConsent | null): Promise<AccountCheck> {
+  const kind = getAccountKind(user);
+  if (kind === 'guest') return 'not-google';
   try {
+    if (kind === 'password') {
+      if (await isParentAccount(user.uid)) {
+        writeAccountRole(user.uid, 'parent');
+        return 'ok';
+      }
+      if (await hasLearnerProfile(user.uid)) return 'not-google';
+      if (!consent) {
+        // A learner registers its name; a parent username account never does
+        const username = usernameFromEmail(user.email);
+        return !username || (await hasLearnerUsername(username)) ? 'not-google' : 'unfinished';
+      }
+      await markParentAccount(user.uid, new Date(), consent);
+      writeAccountRole(user.uid, 'parent');
+      return 'ok';
+    }
     // A Google learner has a profile; a real parent account has the marker instead
     if ((await hasLearnerProfile(user.uid)) && !(await isParentAccount(user.uid))) {
       writeAccountRole(user.uid, 'learner');
       return 'is-learner';
     }
-    await markParentAccount(user.uid);
+    await markParentAccount(user.uid, new Date(), consent);
     // The app icon now opens this screen for this account (AppRoot)
     writeAccountRole(user.uid, 'parent');
     return 'ok';
@@ -40,7 +67,8 @@ async function checkParentAccount(user: User): Promise<AccountCheck> {
 }
 
 /**
- * The parent area (`/?parent`): a parent signs in with their own Google account, joins a learner
+ * The parent area (`/?parent`): a parent signs in or signs up with their own Google account, or a
+ * parent username + password (`ParentSignIn`; `/?parent&signup=1` opens on the sign-up), joins a learner
  * with the code from the learner's settings, and reads the learner's weekly report. It is separate
  * from the learner app and never creates a learner profile.
  */
@@ -51,6 +79,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   const [errorHe, setErrorHe] = useState<string | null>(null);
   // A learner's Pro ask link: the parent's sign-in is counted as a step to paying
   const [isProLink] = useState(() => IS_PRO_PLAN_VISIBLE && parseParentProRoute(window.location.search).hasProIntent);
+  const [isSignupStart] = useState(() => isParentSignupRoute(window.location.search));
 
   useEffect(() => {
     if (!auth) {
@@ -66,7 +95,10 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   useEffect(() => {
     if (!user) return undefined;
     let isCancelled = false;
-    void checkParentAccount(user).then((result) => {
+    // The agreement ticked on the sign-up (kept through Google's redirect); dropped only once it is saved
+    const consent = readPendingConsent();
+    void checkParentAccount(user, consent).then((result) => {
+      if (result === 'ok') savePendingConsent(null);
       if (isCancelled) return;
       if (result === 'ok' && isProLink) trackFunnel('parent_pro_signin_done');
       setCheck(result);
@@ -76,8 +108,9 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     };
   }, [user, isProLink]);
 
-  const handleSignIn = async () => {
+  const handleSignIn = async (isSignup: boolean) => {
     if (!auth || !googleProvider) return;
+    savePendingConsent(isSignup ? buildParentConsent() : null);
     setIsBusy(true);
     setErrorHe(null);
     try {
@@ -118,35 +151,32 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
 
   if (!user) {
     return shell(
-      <section className={`${messageClass} ${theme.cardBgClass}`}>
-        <p className="font-bold text-sm">
-          כאן הורים רואים דוח שבועי של ההתקדמות באנגלית. נכנסים עם חשבון Google של ההורה (לא של הילד או הילדה).
-        </p>
-        {initialCode && (
-          <p className="text-sm font-bold">
-            קוד ההורים: <span dir="ltr" lang="en" className="font-black tracking-widest">{initialCode}</span>
-          </p>
-        )}
-        {errorHe && (
-          <p role="alert" className="text-xs font-extrabold text-rose-700 dark:text-rose-300">
-            {errorHe}
-          </p>
-        )}
-        <button
-          type="button"
-          disabled={isBusy || !auth}
-          onClick={() => void handleSignIn()}
-          className={`w-full min-h-11 p-2.5 rounded-2xl text-sm font-extrabold ${theme.primaryBtnClass}`}
-        >
-          כניסה עם Google
-        </button>
-        <a href="/" className="block text-xs underline opacity-75">
-          חזרה לאפליקציה
-        </a>
-        <div className="flex flex-wrap justify-center gap-x-4 empty:hidden">
-          <LegalQuickLinks />
-        </div>
-      </section>
+      <ParentSignIn
+        theme={theme}
+        isSignupStart={isSignupStart}
+        initialCode={initialCode}
+        isGoogleBusy={isBusy || !auth}
+        googleErrorHe={errorHe}
+        onGoogle={(isSignup) => void handleSignIn(isSignup)}
+        onUsernameSubmit={(isSignup) => {
+          savePendingConsent(isSignup ? buildParentConsent() : null);
+        }}
+      />
+    );
+  }
+
+  if (check === 'unfinished') {
+    return shell(
+      <FinishParentSignup
+        theme={theme}
+        onFinish={async (consent: ParentConsent) => {
+          await markParentAccount(user.uid, new Date(), consent);
+          writeAccountRole(user.uid, 'parent');
+          savePendingConsent(null);
+          setCheck('ok');
+        }}
+        onSignOut={handleSignOut}
+      />
     );
   }
 
@@ -155,7 +185,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
       check === 'is-learner'
         ? 'חשבון ה-Google הזה משמש כחשבון של לומד או לומדת. כדי להיות הורה צריך להיכנס עם חשבון Google אחר.'
         : check === 'not-google'
-          ? 'מחוברים כרגע לחשבון של לומד או לומדת. כדי להיכנס כהורה צריך להתנתק ולהיכנס עם חשבון Google של ההורה.'
+          ? 'מחוברים כרגע לחשבון של לומד או לומדת. כדי להיכנס כהורה צריך להתנתק ולהיכנס עם החשבון של ההורה.'
           : 'לא הצלחנו לבדוק את החשבון. בדקו את החיבור ונסו שוב.';
     return shell(
       <section role="alert" className={`${messageClass} ${theme.cardBgClass}`}>

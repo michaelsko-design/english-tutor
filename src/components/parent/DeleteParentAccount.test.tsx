@@ -18,6 +18,18 @@ describe('DeleteParentAccount', () => {
     expect(onDelete).toHaveBeenCalledTimes(1);
   });
 
+  it('asks a parent username account for its password before deleting (2026-12-12)', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn(async () => ({ ok: true as const }));
+    render(<DeleteParentAccount theme={TEST_THEME} hasRenewingPlan={false} isPasswordAccount onDelete={onDelete} />);
+
+    await user.click(screen.getByRole('button', { name: 'מחיקת חשבון ההורה' }));
+    expect(screen.getByRole('button', { name: 'מחיקה לצמיתות' })).toBeDisabled();
+    await user.type(screen.getByLabelText(/הסיסמה של חשבון ההורה/), 'long-pass-1');
+    await user.click(screen.getByRole('button', { name: 'מחיקה לצמיתות' }));
+    expect(onDelete).toHaveBeenCalledWith('long-pass-1');
+  });
+
   it('asks to cancel a renewing plan first, and will not delete until then', async () => {
     const user = userEvent.setup();
     const onDelete = vi.fn(async () => ({ ok: true as const }));

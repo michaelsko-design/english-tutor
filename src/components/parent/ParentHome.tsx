@@ -19,7 +19,7 @@ import {
   unlinkParent,
 } from '../../services/parentService';
 import { getTtsService } from '../../services/tts';
-import { deleteParentAccount } from '../../services/accountService';
+import { deleteParentAccount, getAccountKind } from '../../services/accountService';
 import { toLocalDateStr } from '../../utils/dates';
 import { lazyNamed } from '../../utils/lazyNamed';
 import { ScreenLoading } from '../ScreenLoading';
@@ -305,7 +305,12 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
         התנתקות
       </button>
 
-      <DeleteParentAccount theme={theme} hasRenewingPlan={pro.hasRenewingPlan} onDelete={deleteParentAccount} />
+      <DeleteParentAccount
+        theme={theme}
+        hasRenewingPlan={pro.hasRenewingPlan}
+        isPasswordAccount={getAccountKind(user) === 'password'}
+        onDelete={deleteParentAccount}
+      />
 
       {openReport?.profile && (
         <Suspense fallback={<ScreenLoading />}>
