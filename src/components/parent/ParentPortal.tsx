@@ -31,13 +31,20 @@ interface ParentPortalProps {
 
 const theme = resolveTheme('cozy-studio');
 
-/** `unfinished`: a parent username account whose marker was never saved (closed tab, failed write) */
-type AccountCheck = 'checking' | 'ok' | 'not-google' | 'is-learner' | 'unfinished' | 'error';
+/**
+ * `unfinished`: a parent username account whose marker was never saved (closed tab, failed write).
+ * `denied`: the rules refused a read, which right after a sign-in is often only another open tab of
+ * this browser that has not seen the new sign-in yet (the tabs share one Firestore connection).
+ */
+type AccountCheck = 'checking' | 'ok' | 'not-google' | 'is-learner' | 'unfinished' | 'denied' | 'error';
 
 const messageClass = 'p-5 rounded-3xl text-center space-y-3';
 /** Another tab of this browser is finishing the parent sign-up: look again this often, this many times */
 export const SIGNUP_RECHECK_MS = 1500;
 const SIGNUP_RECHECK_LIMIT = 8;
+/** A refused read right after a sign-in: try again this often, this many times, before the error */
+export const DENIED_RETRY_MS = 1000;
+const DENIED_RETRY_LIMIT = 3;
 
 /**
  * Google accounts become parents on their first sign-in here (as before). A username account is a
@@ -75,8 +82,9 @@ async function checkParentAccount(user: User, consent: ParentConsent | null): Pr
     return 'ok';
   } catch (error) {
     // Only the error's code: it says which step failed, without anything about the account
-    console.warn('[parent] account check failed:', (error as { code?: string })?.code ?? 'unknown');
-    return 'error';
+    const code = (error as { code?: string })?.code ?? 'unknown';
+    console.warn('[parent] account check failed:', code);
+    return code === 'permission-denied' ? 'denied' : 'error';
   }
 }
 
@@ -95,6 +103,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   const [isProLink] = useState(() => IS_PRO_PLAN_VISIBLE && parseParentProRoute(window.location.search).hasProIntent);
   const [isSignupStart] = useState(() => isParentSignupRoute(window.location.search));
   const [recheckCount, setRecheckCount] = useState(0);
+  const [deniedCount, setDeniedCount] = useState(0);
 
   useEffect(() => {
     if (!auth) {
@@ -103,6 +112,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     }
     return onAuthStateChanged(auth, (next) => {
       setCheck('checking');
+      setDeniedCount(0);
       setUser(next);
     });
   }, []);
@@ -125,14 +135,18 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
         timer = setTimeout(() => setRecheckCount((count) => count + 1), SIGNUP_RECHECK_MS);
         return;
       }
+      if (result === 'denied' && deniedCount < DENIED_RETRY_LIMIT) {
+        timer = setTimeout(() => setDeniedCount((count) => count + 1), DENIED_RETRY_MS);
+        return;
+      }
       if (result === 'ok' && isProLink) trackFunnel('parent_pro_signin_done');
-      setCheck(result);
+      setCheck(result === 'denied' ? 'error' : result);
     });
     return () => {
       isCancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [user, isProLink, recheckCount]);
+  }, [user, isProLink, recheckCount, deniedCount]);
 
   const handleSignIn = async (isSignup: boolean) => {
     if (!auth || !googleProvider) return;
@@ -217,6 +231,19 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     return shell(
       <section role="alert" className={`${messageClass} ${theme.cardBgClass}`}>
         <p className="font-bold text-sm">{text}</p>
+        {check === 'error' && (
+          <button
+            type="button"
+            onClick={() => {
+              setCheck('checking');
+              setDeniedCount(0);
+              setRecheckCount((count) => count + 1);
+            }}
+            className={`w-full min-h-11 p-2.5 rounded-2xl text-sm font-extrabold ${theme.primaryBtnClass}`}
+          >
+            נסו שוב
+          </button>
+        )}
         <button
           type="button"
           onClick={handleSignOut}

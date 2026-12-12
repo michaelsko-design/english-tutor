@@ -225,6 +225,32 @@ describe('ParentPortal signed in', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('לא הצלחנו לבדוק את החשבון');
   });
 
+  it('reads again when a read is refused right after the sign-in (another tab not caught up yet)', async () => {
+    vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(isParentAccount)
+      .mockRejectedValueOnce(Object.assign(new Error('denied'), { code: 'permission-denied' }))
+      .mockResolvedValue(true);
+    renderPortal();
+    await signIn(USERNAME_PARENT);
+
+    expect(await screen.findByText(/בית ההורים/, {}, { timeout: 2500 })).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(isParentAccount).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks the account again from the error screen', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(isParentAccount).mockRejectedValueOnce({ code: 'unavailable' }).mockResolvedValue(true);
+    renderPortal();
+    await signIn(USERNAME_PARENT);
+    expect(await screen.findByRole('alert')).toHaveTextContent('לא הצלחנו לבדוק את החשבון');
+
+    await user.click(screen.getByRole('button', { name: 'נסו שוב' }));
+
+    expect(await screen.findByText(/בית ההורים/)).toBeInTheDocument();
+  });
+
   it('signs out from the refusal screen and forgets the role', async () => {
     const user = userEvent.setup();
     vi.mocked(getAccountKind).mockReturnValue('password' as never);
