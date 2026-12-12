@@ -49,6 +49,14 @@ export function trackMissionFinish(tier: ProficiencyTier, stars: 1 | 2 | 3): voi
 
 export const reportRenderError = (error: unknown): void => void reportError(error, 'render');
 
+/**
+ * Sends the waiting counters now. Called before a sign-out: once signed out, the database refuses the
+ * write, so the last minute of events (sent once a minute) would be lost. Never throws.
+ */
+export function flushAnalytics(): Promise<void> {
+  return analytics.flush().catch(() => undefined);
+}
+
 /** Called when the signed-in learner (or their grade) changes; `null` on sign-out */
 export function setAnalyticsContext(context: AnalyticsContext | null): void {
   currentUid = context?.uid ?? null;
