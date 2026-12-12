@@ -10,6 +10,7 @@ import { getAccountKind } from '../services/accountService';
 import { readAccountRole, writeAccountRole } from '../services/accountRole';
 import { hasLearnerProfile, isParentAccount } from '../services/parentService';
 import { lazyNamed } from '../utils/lazyNamed';
+import { retryOnDenied } from '../utils/retryOnDenied';
 import { ScreenLoading } from './ScreenLoading';
 
 // The parent area is a separate, lazy screen: it never starts the learner app or its cloud sync
@@ -30,6 +31,11 @@ type Screen = 'checking' | 'app' | 'parent';
  */
 /** How long a username account's open waits for the parent-marker check */
 export const PASSWORD_ROLE_CHECK_MS = 2500;
+/** A refused marker read right after a sign-in (another tab not caught up yet): read again this often */
+const ROLE_DENIED_RETRY_MS = 700;
+const ROLE_DENIED_RETRIES = 2;
+const readParentMarker = (uid: string) =>
+  retryOnDenied(() => isParentAccount(uid), ROLE_DENIED_RETRIES, ROLE_DENIED_RETRY_MS);
 
 /** The promise's value, or null when it takes longer than `ms` */
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
@@ -60,14 +66,14 @@ async function resolveScreen(user: User | null): Promise<Screen> {
     if (getAccountKind(user) === 'password') {
       // A parent sign-up still being finished (here or in another tab): never a learner
       if (isParentSignupPending(user.email)) return 'parent';
-      const isParent = await withTimeout(isParentAccount(user.uid), PASSWORD_ROLE_CHECK_MS);
+      const isParent = await withTimeout(readParentMarker(user.uid), PASSWORD_ROLE_CHECK_MS);
       if (isParent === null) return 'app';
       writeAccountRole(user.uid, isParent ? 'parent' : 'learner');
       return isParent ? 'parent' : 'app';
     }
     // The parent marker wins: a parent account never becomes a learner (firestore.rules refuses it
     // a new learner profile), even one that got a profile before that rule
-    if (await isParentAccount(user.uid)) {
+    if (await readParentMarker(user.uid)) {
       writeAccountRole(user.uid, 'parent');
       return 'parent';
     }
