@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { submitParentCredentials, validateParentCredentials } from './parentUsernameAuth';
+import { clearParentSignupPending, markParentSignupPending } from './parentSignupPending';
+
+vi.mock('./parentSignupPending', () => ({ markParentSignupPending: vi.fn(), clearParentSignupPending: vi.fn() }));
 
 vi.mock('./firebase', () => ({ auth: {} }));
 vi.mock('firebase/auth', () => ({ createUserWithEmailAndPassword: vi.fn(), signInWithEmailAndPassword: vi.fn() }));
@@ -30,6 +33,18 @@ describe('submitParentCredentials', () => {
   it('opens the account under the username email, with the password as typed', async () => {
     expect(await submitParentCredentials('signup', 'Dana.Levi', 'long-pass-1')).toEqual({ ok: true });
     expect(createUserWithEmailAndPassword).toHaveBeenCalledWith({}, 'dana.levi@peachnote.tutor.local', 'long-pass-1');
+  });
+
+  it('tells other tabs about the sign-up before the account exists, and takes it back on failure', async () => {
+    const order: string[] = [];
+    vi.mocked(markParentSignupPending).mockImplementation(() => void order.push('note'));
+    vi.mocked(createUserWithEmailAndPassword).mockImplementation(async () => {
+      order.push('create');
+      throw { code: 'auth/network-request-failed' };
+    });
+    await submitParentCredentials('signup', 'dana.levi', 'long-pass-1');
+    expect(order).toEqual(['note', 'create']);
+    expect(clearParentSignupPending).toHaveBeenCalled();
   });
 
   it('signs in an existing parent', async () => {

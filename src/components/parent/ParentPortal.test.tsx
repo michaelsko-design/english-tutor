@@ -4,7 +4,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { writeAccountRole } from '../../services/accountRole';
 import { getAccountKind } from '../../services/accountService';
-import { hasLearnerProfile, hasLearnerUsername, isParentAccount, markParentAccount } from '../../services/parentService';
+import {
+  finishParentAccount,
+  hasLearnerProfile,
+  hasLearnerUsername,
+  isParentAccount,
+  markParentAccount,
+  readLearnerProfileState,
+} from '../../services/parentService';
+import { PARENT_SIGNUP_PENDING_KEY } from '../../services/parentSignupPending';
 import { PENDING_PARENT_CONSENT_KEY } from './pendingParentConsent';
 import { ParentPortal } from './ParentPortal';
 
@@ -33,6 +41,8 @@ vi.mock('../../services/parentService', () => ({
   hasLearnerUsername: vi.fn(),
   isParentAccount: vi.fn(),
   markParentAccount: vi.fn(),
+  finishParentAccount: vi.fn(),
+  readLearnerProfileState: vi.fn(),
 }));
 const funnel = vi.hoisted(() => ({ trackFunnel: vi.fn() }));
 vi.mock('../../services/analytics/funnel', () => funnel);
@@ -46,6 +56,7 @@ vi.mock('./ParentHome', () => ({
 }));
 
 const PARENT = { uid: 'parent-1' };
+const USERNAME_PARENT = { uid: 'parent-1', email: 'dana.levi@peachnote.tutor.local' };
 let emitAuth: (user: unknown) => void;
 
 function renderPortal(initialCode: string | null = null) {
@@ -56,7 +67,7 @@ const signIn = (user: unknown) => act(async () => { emitAuth(user); });
 beforeEach(() => {
   firebase.auth = {};
   [onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, writeAccountRole, getAccountKind,
-    hasLearnerProfile, hasLearnerUsername, isParentAccount, markParentAccount].forEach((fn) => vi.mocked(fn).mockReset());
+    hasLearnerProfile, hasLearnerUsername, isParentAccount, markParentAccount, finishParentAccount, readLearnerProfileState].forEach((fn) => vi.mocked(fn).mockReset());
   vi.mocked(onAuthStateChanged).mockImplementation(((_auth: unknown, next: (user: unknown) => void) => {
     emitAuth = next;
     return () => undefined;
@@ -67,6 +78,9 @@ beforeEach(() => {
   window.sessionStorage.clear();
   vi.mocked(isParentAccount).mockResolvedValue(false);
   vi.mocked(markParentAccount).mockResolvedValue(undefined);
+  vi.mocked(finishParentAccount).mockResolvedValue(undefined);
+  vi.mocked(readLearnerProfileState).mockResolvedValue('none');
+  window.localStorage.clear();
   funnel.trackFunnel.mockReset();
   window.history.replaceState(null, '', '/?parent');
 });
@@ -276,6 +290,7 @@ describe('ParentPortal sign-up (parents page, owner decision 2026-12-12)', () =>
   it('opens a username parent account and marks it with the agreement', async () => {
     const user = userEvent.setup();
     vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(hasLearnerUsername).mockResolvedValue(false);
     renderPortal();
     await signIn(null);
     await user.click(screen.getByRole('checkbox'));
@@ -284,11 +299,14 @@ describe('ParentPortal sign-up (parents page, owner decision 2026-12-12)', () =>
     await user.type(screen.getByLabelText(/סיסמה/), 'long-pass-1');
     await user.click(screen.getByRole('button', { name: 'פתיחת חשבון הורה' }));
     expect(usernameAuth.submitParentCredentials).toHaveBeenCalledWith('signup', 'dana.levi', 'long-pass-1');
-    await signIn(PARENT);
+    window.localStorage.setItem(PARENT_SIGNUP_PENDING_KEY, '{}');
+    await signIn(USERNAME_PARENT);
 
     expect(await screen.findByText(/בית ההורים/)).toBeInTheDocument();
-    expect(markParentAccount).toHaveBeenCalledWith('parent-1', expect.any(Date), expect.objectContaining({ termsVersion: expect.any(String) }));
+    expect(finishParentAccount).toHaveBeenCalledWith('parent-1', expect.objectContaining({ termsVersion: expect.any(String) }));
     expect(writeAccountRole).toHaveBeenCalledWith('parent-1', 'parent');
+    // The note that kept other tabs off this account is gone once it is a parent's
+    expect(window.localStorage.getItem(PARENT_SIGNUP_PENDING_KEY)).toBeNull();
   });
 
   it('shows why a username sign-up failed and stays on the form', async () => {
@@ -362,7 +380,7 @@ describe('ParentPortal sign-up (parents page, owner decision 2026-12-12)', () =>
     vi.mocked(getAccountKind).mockReturnValue('password' as never);
     vi.mocked(hasLearnerUsername).mockResolvedValue(false);
     renderPortal();
-    await signIn({ uid: 'parent-1', email: 'dana.levi@peachnote.tutor.local' });
+    await signIn(USERNAME_PARENT);
 
     expect(await screen.findByRole('heading', { name: 'עוד צעד אחד' })).toBeInTheDocument();
     const finish = screen.getByRole('button', { name: 'סיום פתיחת החשבון' });
@@ -371,8 +389,50 @@ describe('ParentPortal sign-up (parents page, owner decision 2026-12-12)', () =>
     await user.click(finish);
 
     expect(await screen.findByText(/בית ההורים/)).toBeInTheDocument();
-    expect(markParentAccount).toHaveBeenCalledWith('parent-1', expect.any(Date), expect.objectContaining({ termsVersion: expect.any(String) }));
+    expect(finishParentAccount).toHaveBeenCalledWith('parent-1', expect.objectContaining({ termsVersion: expect.any(String) }));
     expect(writeAccountRole).toHaveBeenCalledWith('parent-1', 'parent');
+  });
+
+  it('waits for a sign-up another tab is finishing, instead of asking to finish it here', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(hasLearnerUsername).mockResolvedValue(false);
+    window.localStorage.setItem(PARENT_SIGNUP_PENDING_KEY, JSON.stringify({ email: USERNAME_PARENT.email, atMs: Date.now() }));
+    renderPortal();
+    await signIn(USERNAME_PARENT);
+    expect(screen.queryByRole('heading', { name: 'עוד צעד אחד' })).not.toBeInTheDocument();
+
+    // The other tab saved the marker
+    vi.mocked(isParentAccount).mockResolvedValue(true);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1600); });
+
+    expect(await screen.findByText(/בית ההורים/)).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('lets a parent whose account an older learner tab gave an unused profile finish too', async () => {
+    vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(hasLearnerUsername).mockResolvedValue(false);
+    vi.mocked(readLearnerProfileState).mockResolvedValue('empty');
+    renderPortal();
+    await signIn(USERNAME_PARENT);
+
+    expect(await screen.findByRole('heading', { name: 'עוד צעד אחד' })).toBeInTheDocument();
+  });
+
+  it('never lets a username learner who played become a parent', async () => {
+    vi.mocked(getAccountKind).mockReturnValue('password' as never);
+    vi.mocked(hasLearnerUsername).mockResolvedValue(false);
+    vi.mocked(readLearnerProfileState).mockResolvedValue('used');
+    window.sessionStorage.setItem(
+      PENDING_PARENT_CONSENT_KEY,
+      JSON.stringify({ termsVersion: 't', privacyVersion: 'p', acceptedAt: new Date().toISOString() })
+    );
+    renderPortal();
+    await signIn(USERNAME_PARENT);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('מחוברים כרגע לחשבון של לומד');
+    expect(finishParentAccount).not.toHaveBeenCalled();
   });
 
   it('never turns a username learner who signs in here into a parent', async () => {

@@ -3,7 +3,16 @@ import { User, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut 
 import { auth, googleProvider } from '../../services/firebase';
 import { getAccountKind } from '../../services/accountService';
 import { writeAccountRole } from '../../services/accountRole';
-import { hasLearnerProfile, hasLearnerUsername, isParentAccount, markParentAccount, type ParentConsent } from '../../services/parentService';
+import {
+  finishParentAccount,
+  hasLearnerProfile,
+  hasLearnerUsername,
+  isParentAccount,
+  markParentAccount,
+  readLearnerProfileState,
+  type ParentConsent,
+} from '../../services/parentService';
+import { clearParentSignupPending, isParentSignupPending } from '../../services/parentSignupPending';
 import { usernameFromEmail } from '../../utils/username';
 import { isParentSignupRoute } from '../../data/parentLink';
 import { resolveTheme } from '../../themes/themeRegistry';
@@ -26,12 +35,16 @@ const theme = resolveTheme('cozy-studio');
 type AccountCheck = 'checking' | 'ok' | 'not-google' | 'is-learner' | 'unfinished' | 'error';
 
 const messageClass = 'p-5 rounded-3xl text-center space-y-3';
+/** Another tab of this browser is finishing the parent sign-up: look again this often, this many times */
+export const SIGNUP_RECHECK_MS = 1500;
+const SIGNUP_RECHECK_LIMIT = 8;
 
 /**
  * Google accounts become parents on their first sign-in here (as before). A username account is a
  * parent's only when it already has the marker, or was just opened on this page's parent sign-up
- * (`consent` given): a learner's username account (it has a profile or a registered name) is never
- * turned into a parent. One with neither was a parent sign-up cut short: it may finish with the agreement.
+ * (`consent` given): a learner's username account (a profile it played with, or a registered name) is
+ * never turned into a parent. One with neither was a parent sign-up cut short, or one an older learner
+ * tab gave an unused profile: it may finish with the agreement, and the unused profile is removed.
  */
 async function checkParentAccount(user: User, consent: ParentConsent | null): Promise<AccountCheck> {
   const kind = getAccountKind(user);
@@ -42,13 +55,12 @@ async function checkParentAccount(user: User, consent: ParentConsent | null): Pr
         writeAccountRole(user.uid, 'parent');
         return 'ok';
       }
-      if (await hasLearnerProfile(user.uid)) return 'not-google';
-      if (!consent) {
-        // A learner registers its name; a parent username account never does
-        const username = usernameFromEmail(user.email);
-        return !username || (await hasLearnerUsername(username)) ? 'not-google' : 'unfinished';
-      }
-      await markParentAccount(user.uid, new Date(), consent);
+      // A learner who played has a used profile; one who registered a name is a learner too
+      if ((await readLearnerProfileState(user.uid)) === 'used') return 'not-google';
+      const username = usernameFromEmail(user.email);
+      if (!username || (await hasLearnerUsername(username))) return 'not-google';
+      if (!consent) return 'unfinished';
+      await finishParentAccount(user.uid, consent);
       writeAccountRole(user.uid, 'parent');
       return 'ok';
     }
@@ -61,7 +73,9 @@ async function checkParentAccount(user: User, consent: ParentConsent | null): Pr
     // The app icon now opens this screen for this account (AppRoot)
     writeAccountRole(user.uid, 'parent');
     return 'ok';
-  } catch {
+  } catch (error) {
+    // Only the error's code: it says which step failed, without anything about the account
+    console.warn('[parent] account check failed:', (error as { code?: string })?.code ?? 'unknown');
     return 'error';
   }
 }
@@ -80,6 +94,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   // A learner's Pro ask link: the parent's sign-in is counted as a step to paying
   const [isProLink] = useState(() => IS_PRO_PLAN_VISIBLE && parseParentProRoute(window.location.search).hasProIntent);
   const [isSignupStart] = useState(() => isParentSignupRoute(window.location.search));
+  const [recheckCount, setRecheckCount] = useState(0);
 
   useEffect(() => {
     if (!auth) {
@@ -97,16 +112,27 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     let isCancelled = false;
     // The agreement ticked on the sign-up (kept through Google's redirect); dropped only once it is saved
     const consent = readPendingConsent();
+    let timer: ReturnType<typeof setTimeout> | undefined;
     void checkParentAccount(user, consent).then((result) => {
-      if (result === 'ok') savePendingConsent(null);
+      if (result === 'ok') {
+        savePendingConsent(null);
+        clearParentSignupPending();
+      }
       if (isCancelled) return;
+      // The sign-up is still being finished in another tab (its marker is on the way): wait for it
+      // instead of asking this tab to finish it again
+      if (result === 'unfinished' && isParentSignupPending(user.email) && recheckCount < SIGNUP_RECHECK_LIMIT) {
+        timer = setTimeout(() => setRecheckCount((count) => count + 1), SIGNUP_RECHECK_MS);
+        return;
+      }
       if (result === 'ok' && isProLink) trackFunnel('parent_pro_signin_done');
       setCheck(result);
     });
     return () => {
       isCancelled = true;
+      if (timer) clearTimeout(timer);
     };
-  }, [user, isProLink]);
+  }, [user, isProLink, recheckCount]);
 
   const handleSignIn = async (isSignup: boolean) => {
     if (!auth || !googleProvider) return;
@@ -170,9 +196,10 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
       <FinishParentSignup
         theme={theme}
         onFinish={async (consent: ParentConsent) => {
-          await markParentAccount(user.uid, new Date(), consent);
+          await finishParentAccount(user.uid, consent);
           writeAccountRole(user.uid, 'parent');
           savePendingConsent(null);
+          clearParentSignupPending();
           setCheck('ok');
         }}
         onSignOut={handleSignOut}
