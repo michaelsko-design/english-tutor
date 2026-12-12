@@ -30,6 +30,9 @@ import { useFriendPresence } from './hooks/useFriendPresence';
 import { useStopSpeechOnButtonPress } from './hooks/useSpeech';
 import { useReportSnapshotPublisher } from './hooks/useReportSnapshotPublisher';
 import { useReminderSync } from './hooks/useReminderSync';
+import { useLoginReminderAsk } from './hooks/useLoginReminderAsk';
+import { clearReminderAskSession } from './services/push/reminderAskSession';
+import { ReminderAskScreen } from './components/home/ReminderAskScreen';
 import { useStickerImageSync } from './hooks/useStickerImageSync';
 import { usePendingInvite } from './hooks/usePendingInvite';
 import { CloudLoadErrorScreen } from './components/CloudLoadErrorScreen';
@@ -318,6 +321,8 @@ export function App() {
   const signOutAfterSaving = async (): Promise<void> => {
     await saveQueueRef.current.flush();
     if (auth) await signOut(auth);
+    // The next sign-in on this device is a login: the reminder ask comes up again
+    clearReminderAskSession();
   };
 
   /**
@@ -447,6 +452,12 @@ export function App() {
 
   useReportSnapshotPublisher({ authUser, profile, isSynced: !isAuthInitializing && syncStatus === 'synced' });
   useReminderSync({ authUser, profile, isSynced: !isAuthInitializing && syncStatus === 'synced', proAccess });
+  // The daily-reminder ask at sign-up and every login (owner decision 2026-12-12): at sign-up before the
+  // welcome chest; later over the home screen, once no mission or toast is in front (DashboardView)
+  const loginReminderAsk = useLoginReminderAsk({
+    uid: authUser && !authUser.isAnonymous ? authUser.uid : null,
+    isReady: !isAuthInitializing && profile.isOnboarded && isCloudLoadedRef.current && !isCloudLoadFailed && !isAccessDenied,
+  });
 
   if (isAuthInitializing) {
     return (
@@ -562,6 +573,27 @@ export function App() {
     );
   }
 
+  // A new learner's ask comes right after the sign-up, before the welcome chest and the first mission.
+  // It closes by itself when there is nothing to ask. (A returning learner's is over the home screen,
+  // so one whose reminder is on never waits for the check.)
+  if (loginReminderAsk.isDue && !profile.hasSeenWelcomeGiftModal) {
+    return (
+      <ProAccessContext.Provider value={proAccess}>
+        {/* The app's own page behind the ask (it shows nothing for the moment the server is checked) */}
+        <div className={`min-h-screen w-full ${activeTheme.pageBgClass} flex items-center justify-center p-6`}>
+          <AppLogo size={80} className="mx-auto shadow-xl" />
+        </div>
+        <ReminderAskScreen
+          profile={profile}
+          theme={activeTheme}
+          source="login"
+          onUpdateProfile={handleUpdateProfile}
+          onClose={loginReminderAsk.finish}
+        />
+      </ProAccessContext.Provider>
+    );
+  }
+
   // First launch, one screen after another: the companion's greeting with the welcome chest, then the
   // first mission (grades 1–3: the A, B, C letters mission cut short, data/firstMission.ts), then the first win. The app tour and the
   // placement test are home-screen tips now (data/homeTips.ts).
@@ -636,6 +668,8 @@ export function App() {
             }
           : undefined
       }
+      onFirstEverWin={() => setIsOfferingFirstWin(true)}
+      loginReminderAsk={loginReminderAsk}
       onNextMissionOpened={isOpeningNextMission ? () => setIsOpeningNextMission(false) : undefined}
       onPlacementOpened={isOpeningPlacement ? () => setIsOpeningPlacement(false) : undefined}
     />

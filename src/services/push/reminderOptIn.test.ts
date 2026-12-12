@@ -13,6 +13,7 @@ describe('trackReminderResult', () => {
   });
 
   it.each([
+    ['login', 'reminder_opt_in_login'],
     ['firstwin', 'reminder_opt_in_firstwin'],
     ['card', 'reminder_opt_in_card'],
     ['reask', 'reminder_opt_in_reask'],
@@ -26,9 +27,14 @@ describe('trackReminderResult', () => {
     expect(analytics.trackEvent.mock.calls).toEqual([['reminder_permission_denied']]);
   });
 
-  it('counts nothing for any other failure', () => {
-    trackReminderResult('card', { ok: false, errorHe: 'x', reason: 'failed' });
-    expect(analytics.trackEvent).not.toHaveBeenCalled();
+  it('counts any other failure apart from a refusal', () => {
+    trackReminderResult('login', { ok: false, errorHe: 'x', reason: 'failed' });
+    expect(analytics.trackEvent.mock.calls).toEqual([['reminder_enable_failed']]);
+  });
+
+  it('counts a failure with no reason as a failure, not a refusal', () => {
+    trackReminderResult('login', { ok: false, errorHe: 'x' });
+    expect(analytics.trackEvent.mock.calls).toEqual([['reminder_enable_failed']]);
   });
 });
 

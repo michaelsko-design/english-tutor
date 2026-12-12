@@ -60,11 +60,6 @@ import { MapPeek } from './home/MapPeek';
 import { NewPackCard } from './home/NewPackCard';
 import { ParentNoticeCard } from './home/ParentNoticeCard';
 import { ParentNudgeCard } from './home/ParentNudgeCard';
-import { ReminderNudgeCard } from './home/ReminderNudgeCard';
-import { ReminderAskScreen } from './home/ReminderAskScreen';
-import { getReminderAskCount, isReminderAskDue, MAX_REMINDER_ASKS } from '../data/reminderAsk';
-import { isInstalledAppAskDue, markInstalledAppAsked } from '../services/push/installedAppAsk';
-import type { ReminderAskScreenSource } from '../services/push/reminderOptIn';
 import { WelcomeBackCard } from './home/WelcomeBackCard';
 import type { MissionResult } from './MissionRunner';
 import { QuickReviewCard } from './home/QuickReviewCard';
@@ -92,6 +87,8 @@ import { ProUpsellContext, type ProUpsellFocus } from './pro/proUpsellContext';
 import { ParentInfoSheet } from './pro/ParentInfoSheet';
 import { FreeMissionsDoneCard } from './pro/FreeMissionsDoneCard';
 import { ScreenLoading } from './ScreenLoading';
+import { ReminderAskScreen } from './home/ReminderAskScreen';
+import type { LoginReminderAsk } from '../hooks/useLoginReminderAsk';
 import { trackEvent, trackMissionFinish, trackMissionSignal } from '../services/analytics';
 import { useTrackFeature } from '../hooks/useTrackFeature';
 import { FIRST_TIER_CLEAR_DIAMONDS, getMissionLadder, recordTierStars } from '../data/tierProgress';
@@ -122,6 +119,10 @@ interface DashboardViewProps {
    * already chosen), and this is called once when they close it (`isFinished`: it was completed).
    */
   onFirstMissionDone?: (isFinished: boolean) => void;
+  /** The learner's first mission ever was won outside the onboarding mission: App shows the first win */
+  onFirstEverWin?: () => void;
+  /** The reminder ask of this login (hooks/useLoginReminderAsk.ts): shown here once nothing else is in front */
+  loginReminderAsk?: LoginReminderAsk;
   /**
    * The first win's "next mission" button: given, the suggested mission opens by itself with its intro
    * (tier choice), as after any victory's next mission, and this is called once so App forgets it.
@@ -185,6 +186,8 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   pendingInviteCode,
   onInviteHandled,
   onFirstMissionDone,
+  onFirstEverWin,
+  loginReminderAsk,
   onNextMissionOpened,
   onPlacementOpened,
 }) => {
@@ -207,16 +210,6 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const [isPlacementOpen, setIsPlacementOpen] = useState(false);
   const [isTourOpen, setIsTourOpen] = useState(false);
   const [roomRewardToast, setRoomRewardToast] = useState<RoomRewardItem | null>(null);
-  // The full-screen reminder ask: after a mission (asks 2 and 3, data/reminderAsk.ts), or on the first
-  // open of the iPhone Home Screen app (services/push/installedAppAsk.ts)
-  const [reminderAskSource, setReminderAskSource] = useState<ReminderAskScreenSource | null>(null);
-  const reminderAskUid = authUser && !authUser.isAnonymous ? authUser.uid : null;
-  useEffect(() => {
-    if (!reminderAskUid || !profile.isOnboarded || !isInstalledAppAskDue(reminderAskUid)) return;
-    markInstalledAppAsked(reminderAskUid);
-    setReminderAskSource('installed');
-    // Once per account and device, on the first home render of the installed app (the flag stops repeats)
-  }, [reminderAskUid, profile.isOnboarded]);
   const [isRoomOpen, setIsRoomOpen] = useState(false);
   useTrackFeature('feature_room', isRoomOpen);
   const [openSheet, setOpenSheet] = useState<HomeSheet | null>(null);
@@ -251,10 +244,12 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const theme = resolveLearnerTheme(profile.themeId, profile.companionId, proAccess);
 
   // One-time pointers on Play, the shop and the room (onboarding audit step 7), only while nothing covers home
-  const isHomeInFront =
+  const isNothingOpen =
     !activePracticeMission && !isVocabVaultOpen && !deckRun && !quickReviewRun && !isRewardShopOpen && !isAuthModalOpen &&
-    !isPlacementOpen && !isTourOpen && !roomRewardToast && !reminderAskSource && !isRoomOpen && !openSheet &&
-    !isQuestNudgeOpen && !upsellFocus;
+    !isPlacementOpen && !isTourOpen && !roomRewardToast && !isRoomOpen;
+  // This login's reminder ask waits for the home screen: never over a mission, the shop or a toast
+  const isReminderAskInFront = Boolean(loginReminderAsk?.isDue) && isNothingOpen;
+  const isHomeInFront = isNothingOpen && !openSheet && !isQuestNudgeOpen && !upsellFocus && !isReminderAskInFront;
   const pointer = usePointerHint({ profile, uid: authUser?.uid ?? null, isHomeInFront, visitKey: homeVisit });
   const pointerFor = (id: 'play' | 'shop' | 'room', side: 'above' | 'below', align: 'start' | 'center' | 'end') =>
     pointer.hintId === id ? (
@@ -400,8 +395,9 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
     });
   };
 
-  // What the victory screen's buttons still do after the result was saved: the room-item toast and the reminder ask
-  const pendingVictoryRef = useRef<{ roomReward: RoomRewardItem | null; reminderAsk: ReminderAskScreenSource | null } | null>(null);
+  // What the victory screen's buttons still do after the result was saved: the room-item toast, and the
+  // first-win celebration when this was the learner's first mission ever
+  const pendingVictoryRef = useRef<{ roomReward: RoomRewardItem | null; isFirstEverWin: boolean } | null>(null);
 
   // Saves a finished mission as its victory screen opens (a reload there keeps it)
   const handleCompleteMission = (result: MissionResult) => {
@@ -472,17 +468,21 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
     // The victory screen may be the last thing seen before a reload or a closed app
     onSaveNow?.();
 
-    const isAskDue = Boolean(reminderAskUid) && isReminderAskDue(withActivity, missionTodayStr);
-    pendingVictoryRef.current = {
-      roomReward,
-      reminderAsk: isAskDue ? (getReminderAskCount(withActivity) >= MAX_REMINDER_ASKS - 1 ? 'ask3' : 'ask2') : null,
-    };
+    pendingVictoryRef.current = { roomReward, isFirstEverWin: profile.stats.missionsCompleted === 0 };
   };
 
   // A victory button (or Escape there): the result is already saved, so this only moves on
   const handleLeaveVictory = (nextMission?: MissionNode) => {
     const pending = pendingVictoryRef.current;
     pendingVictoryRef.current = null;
+    // A learner who left the onboarding mission still gets the celebration (and its parent share) after
+    // the first mission they finish. It has its own "next mission" button, so it replaces either way out.
+    // The onboarding mission itself reports through onFirstMissionDone instead.
+    if (pending?.isFirstEverWin && onFirstEverWin && !isFirstMissionPendingRef.current) {
+      setActivePracticeMission(null);
+      onFirstEverWin();
+      return;
+    }
     if (nextMission) {
       // The room item waits in the room (its dock dot); the toast would only flash behind the mission
       handleLaunchMission(nextMission);
@@ -490,7 +490,6 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
       setActivePracticeMission(null);
       if (pending?.roomReward) setRoomRewardToast(pending.roomReward);
     }
-    if (pending?.reminderAsk) setReminderAskSource(pending.reminderAsk);
     reportFirstMission(true);
   };
 
@@ -787,9 +786,6 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
         {/* AN OPTIONAL, CLOSABLE INVITE FOR A PARENT */}
         <ParentNudgeCard profile={profile} theme={theme} />
 
-        {/* AN OPTIONAL, CLOSABLE OFFER OF THE DAILY REMINDER */}
-        <ReminderNudgeCard profile={profile} theme={theme} />
-
         {/* ONCE, FROM A FEW DAYS' STREAK: SHARE THE APP WITH FRIENDS (no reward, data/appShare.ts) */}
         <AppShareCard
           accountKey={authUser?.uid ?? 'guest'}
@@ -1082,18 +1078,18 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
       )}
 
       {/* DAILY QUEST REWARD WAITING: NUDGE TOAST */}
-      {/* THE SECOND REMINDER ASK: after the room toast, before the quest nudge */}
-      {reminderAskSource && !roomRewardToast && !activePracticeMission && (
+      {/* THE REMINDER ASK OF THIS LOGIN: after a mission and the room toast, before the quest nudge */}
+      {isReminderAskInFront && (
         <ReminderAskScreen
           profile={profile}
           theme={theme}
-          source={reminderAskSource}
+          source="login"
           onUpdateProfile={onUpdateProfile}
-          onClose={() => setReminderAskSource(null)}
+          onClose={() => loginReminderAsk?.finish()}
         />
       )}
 
-      {isQuestNudgeOpen && !roomRewardToast && !reminderAskSource && !activePracticeMission && openSheet !== 'quests' && (
+      {isQuestNudgeOpen && !roomRewardToast && !isReminderAskInFront && !activePracticeMission && openSheet !== 'quests' && (
         <div className="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 flex justify-center px-4 pointer-events-none">
           <button
             type="button"

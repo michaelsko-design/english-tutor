@@ -2,12 +2,17 @@ import { trackEvent } from '../analytics';
 import type { ReminderResult } from './pushSubscription';
 
 /** Where the daily reminder was offered, for the owner dashboard's growth counters */
-export type ReminderAskSource = 'firstwin' | 'card' | 'settings' | 'reask' | 'ask2' | 'ask3' | 'installed';
+export type ReminderAskSource = 'login' | 'settings' | 'firstwin' | 'card' | 'reask' | 'ask2' | 'ask3' | 'installed';
 
-/** The full-screen ask's sources (data/reminderAsk.ts; 'installed' is the first open of the iPhone app) */
-export type ReminderAskScreenSource = 'firstwin' | 'ask2' | 'ask3' | 'installed';
+/**
+ * The full-screen ask's source: since 2026-12-12 only the ask at sign-up and every login
+ * (hooks/useLoginReminderAsk.ts). 'firstwin', 'card', 'reask', 'ask2', 'ask3' and 'installed' are the
+ * older asks, kept so their counters still read on the owner dashboard.
+ */
+export type ReminderAskScreenSource = 'login';
 
 const OPT_IN_EVENTS = {
+  login: 'reminder_opt_in_login',
   firstwin: 'reminder_opt_in_firstwin',
   card: 'reminder_opt_in_card',
   settings: 'reminder_opt_in_settings',
@@ -28,7 +33,8 @@ export function trackReminderResult(source: ReminderAskSource, result: ReminderR
     trackEvent(OPT_IN_EVENTS[source]);
     return;
   }
-  if (result.reason === 'denied') trackEvent('reminder_permission_denied');
+  // A refusal is counted on its own; any other failure too, so a bug is not mistaken for a "no"
+  trackEvent(result.reason === 'denied' ? 'reminder_permission_denied' : 'reminder_enable_failed');
 }
 
 export const trackReminderDeclined = (): void => trackEvent('reminder_ask_declined');
