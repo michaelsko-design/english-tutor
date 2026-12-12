@@ -451,10 +451,18 @@ service cloud.firestore {
     // Marks a Google account as a parent account, so the learner app can tell them apart
     match /parents/{userId} {
       allow read, delete: if isRealAccount() && request.auth.uid == userId;
+      // The parent's own agreement from the parent sign-up (2026-12-12) comes whole or not at all
       allow create: if isRealAccount()
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['createdAt'])
-        && isIsoTime(request.resource.data.createdAt);
+        && request.resource.data.keys().hasOnly(['createdAt', 'termsVersion', 'privacyVersion', 'acceptedAt'])
+        && isIsoTime(request.resource.data.createdAt)
+        && (!('acceptedAt' in request.resource.data) || (
+          request.resource.data.keys().hasAll(['termsVersion', 'privacyVersion', 'acceptedAt'])
+          && isIsoTime(request.resource.data.acceptedAt)
+          && request.resource.data.termsVersion is string && request.resource.data.termsVersion.size() <= 20
+          && request.resource.data.privacyVersion is string && request.resource.data.privacyVersion.size() <= 20))
+        && (('acceptedAt' in request.resource.data)
+          || !request.resource.data.keys().hasAny(['termsVersion', 'privacyVersion']));
     }
 
     // Only what the weekly report reads (src/data/parentLink.ts buildReportSnapshot): no age,

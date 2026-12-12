@@ -12,6 +12,7 @@ import {
   isInviteExpired,
   isParentCode,
   isParentRoute,
+  isParentSignupRoute,
   maskParentEmail,
   normalizeParentCode,
   parentLinkId,
@@ -53,6 +54,9 @@ describe('parent code', () => {
     expect(isParentRoute('?parent')).toBe(true);
     expect(isParentRoute('?parent=ABCD2345')).toBe(true);
     expect(isParentRoute('?invite=ABCD23')).toBe(false);
+    expect(isParentSignupRoute('?parent&signup=1&src=wa-parents')).toBe(true);
+    expect(isParentSignupRoute('?parent')).toBe(false);
+    expect(isParentSignupRoute('?signup=1')).toBe(false);
     expect(buildParentUrl('https://app.example/', 'ABCD2345')).toBe('https://app.example/?parent=ABCD2345');
   });
 
@@ -66,6 +70,8 @@ describe('parent code', () => {
   it('hides most of the parent email', () => {
     expect(maskParentEmail('maya.cohen@gmail.com')).toBe('m***@gmail.com');
     expect(maskParentEmail(null)).toBe('');
+    // A parent username account (2026-12-12) has no real email to show
+    expect(maskParentEmail('dana.levi@peachnote.tutor.local')).toBe('d***');
     expect(maskParentEmail('no-at-sign')).toBe('');
   });
 

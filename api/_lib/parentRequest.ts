@@ -37,24 +37,41 @@ export interface ParentCaller {
   projectId: string;
 }
 
-/** The signed-in parent (a Google account) and their tokens, or the error response to send. */
+/**
+ * The signed-in parent and their tokens, or the error response to send. A parent is a Google account,
+ * or (2026-12-12) a username account with the `parents/{uid}` marker, read as that account.
+ */
 export async function authenticateParent(
   request: Request,
   env: Record<string, string | undefined>,
-  { verifyToken = verifyFirebaseIdToken, verifyAppCheck = verifyAppCheckToken }: ParentRequestDeps = {}
+  { verifyToken = verifyFirebaseIdToken, verifyAppCheck = verifyAppCheckToken, fetchImpl = fetch }: ParentRequestDeps = {}
 ): Promise<ParentCaller | Response> {
   const projectId = firebaseProjectId(env);
   const idToken = request.headers.get(TTS_TOKEN_HEADER) ?? '';
   if (!idToken || !(await verifyToken(idToken, projectId))) return errorResponse(401, 'Sign in as a parent');
   const claims = readFirebaseClaims(idToken);
-  if (!claims || claims.signInProvider !== 'google.com') return errorResponse(403, 'Only a parent account can do this');
+  const provider = claims?.signInProvider;
+  if (!claims || (provider !== 'google.com' && provider !== 'password')) return errorResponse(403, 'Only a parent account can do this');
 
   const appCheckToken = request.headers.get(APP_CHECK_HEADER) ?? '';
   if (env.APPCHECK_ENFORCE === 'on') {
     const projectNumber = env.FIREBASE_PROJECT_NUMBER || DEFAULT_FIREBASE_PROJECT_NUMBER;
     if (!appCheckToken || !(await verifyAppCheck(appCheckToken, projectNumber))) return errorResponse(401, 'App check failed');
   }
-  return { parentUid: claims.uid, idToken, appCheckToken, projectId };
+  const caller = { parentUid: claims.uid, idToken, appCheckToken, projectId };
+  if (provider === 'password' && !(await hasParentMarker(caller, fetchImpl))) return errorResponse(403, 'Only a parent account can do this');
+  return caller;
+}
+
+/** Whether a username account is a parent's: its own `parents/{uid}` marker, read as that account. */
+async function hasParentMarker(caller: ParentCaller, fetchImpl: typeof fetch): Promise<boolean> {
+  const url = `https://firestore.googleapis.com/v1/projects/${caller.projectId}/databases/(default)/documents/parents/${caller.parentUid}`;
+  try {
+    const response = await fetchImpl(url, { headers: callerHeaders(caller) });
+    return response.status === 200;
+  } catch {
+    return false;
+  }
 }
 
 function linkUrl(caller: ParentCaller, childUid: string): string {

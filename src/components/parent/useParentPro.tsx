@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { usernameFromEmail } from '../../utils/username';
 import type { User } from 'firebase/auth';
 import type { BillingPeriod } from '../../config/proTier';
 import type { ParentLink } from '../../data/parentLink';
@@ -224,7 +225,8 @@ export function useParentPro({ user, theme, links, isEnabled, examByChild, onNot
         initialPeriod={start.period}
         eligibleChildren={eligible}
         initialChildUids={start.childUids}
-        parentEmail={user.email}
+        // A parent username account's address is not a real mailbox: the parent types one for the receipt
+        parentEmail={usernameFromEmail(user.email) ? null : user.email}
         parentName={user.displayName}
         examByChild={examByChild}
       />

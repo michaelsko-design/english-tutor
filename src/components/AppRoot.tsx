@@ -23,15 +23,45 @@ export const isOwnerRoute = (pathname: string, search: string): boolean =>
 type Screen = 'checking' | 'app' | 'parent';
 
 /**
- * A Google account that is a parent's (marked when it signed in to the parent area) opens the
- * parent area, not the learner's onboarding. Everyone else, including
+ * An account that is a parent's (marked when it signed in to the parent area: Google, or a parent
+ * username account) opens the parent area, not the learner's onboarding. Everyone else, including
  * signed-out visitors, guests and username + PIN learners, goes straight to the app.
  */
+/** How long a username account's open waits for the parent-marker check */
+export const PASSWORD_ROLE_CHECK_MS = 2500;
+
+/** The promise's value, or null when it takes longer than `ms` */
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(null), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
+}
+
 async function resolveScreen(user: User | null): Promise<Screen> {
-  if (!user || user.isAnonymous || getAccountKind(user) !== 'google') return 'app';
+  if (!user || user.isAnonymous) return 'app';
   const cached = readAccountRole(user.uid);
   if (cached) return cached === 'parent' ? 'parent' : 'app';
   try {
+    // A username account is a learner's unless it carries the parent marker (parent username
+    // accounts, 2026-12-12); checked once per device, then remembered
+    // A slow or offline phone does not keep a learner waiting: past the limit the app opens, nothing is
+    // remembered, and the next open asks again
+    if (getAccountKind(user) === 'password') {
+      const isParent = await withTimeout(isParentAccount(user.uid), PASSWORD_ROLE_CHECK_MS);
+      if (isParent === null) return 'app';
+      writeAccountRole(user.uid, isParent ? 'parent' : 'learner');
+      return isParent ? 'parent' : 'app';
+    }
     // The parent marker wins: a parent account never becomes a learner (firestore.rules refuses it
     // a new learner profile), even one that got a profile before that rule
     if (await isParentAccount(user.uid)) {

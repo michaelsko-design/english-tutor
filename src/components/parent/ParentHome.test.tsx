@@ -20,7 +20,7 @@ vi.mock('../progressReport/WeeklyReportScreen', () => ({
   WeeklyReportScreen: ({ profile }: { profile: { name: string } }) => <div role="dialog">דוח של {profile.name}</div>,
 }));
 
-const USER = { uid: 'parent-1', email: 'parent@example.com' } as User;
+const USER = { uid: 'parent-1', email: 'parent@example.com', isAnonymous: false, providerData: [{ providerId: 'google.com' }] } as unknown as User;
 const LINK: ParentLink = {
   parentUid: 'parent-1', childUid: 'child-1', childName: 'נועה', childAvatar: '🐱', inviteCode: 'ABCD2345',
   linkedAt: '2026-03-04T10:00:00.000Z',

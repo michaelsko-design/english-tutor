@@ -1,6 +1,6 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where, writeBatch, type Firestore } from 'firebase/firestore';
 import { auth, db, getAppCheckToken } from './firebase';
-import { isNewPin } from '../utils/username';
+import { isNewPin, toUsernameSlug } from '../utils/username';
 import { APP_CHECK_HEADER, TTS_TOKEN_HEADER } from './tts/ttsText';
 import {
   ParentInvite,
@@ -142,11 +142,21 @@ export async function unlinkParent(link: Pick<ParentLink, 'parentUid' | 'childUi
   }
 }
 
-/** Marks the signed-in Google account as a parent account (so the learner app can tell). */
-export async function markParentAccount(uid: string, now: Date = new Date()): Promise<void> {
+/** The parent's own agreement on the parent sign-up (2026-12-12): the versions and when */
+export interface ParentConsent {
+  termsVersion: string;
+  privacyVersion: string;
+  acceptedAt: string;
+}
+
+/**
+ * Marks the signed-in account as a parent account (so the learner app can tell), with the parent's
+ * agreement when they signed up on the parent sign-up. An existing marker is left as it is.
+ */
+export async function markParentAccount(uid: string, now: Date = new Date(), consent: ParentConsent | null = null): Promise<void> {
   if (!db) return;
   const ref = doc(db, 'parents', uid);
-  if (!(await getDoc(ref)).exists()) await setDoc(ref, { createdAt: now.toISOString() });
+  if (!(await getDoc(ref)).exists()) await setDoc(ref, { createdAt: now.toISOString(), ...(consent ?? {}) });
 }
 
 export async function isParentAccount(uid: string): Promise<boolean> {
@@ -159,6 +169,12 @@ export async function isParentAccount(uid: string): Promise<boolean> {
  * closed (early testers), the rules refuse this read to an account that is not allowed: such an
  * account has no usable learner profile, so a parent's Google account is not blocked by it.
  */
+/** Whether a learner registered this username (`usernames/{slug}`); a parent username account has none. */
+export async function hasLearnerUsername(username: string): Promise<boolean> {
+  if (!db) return false;
+  return (await getDoc(doc(db, 'usernames', toUsernameSlug(username)))).exists();
+}
+
 export async function hasLearnerProfile(uid: string): Promise<boolean> {
   if (!db) return false;
   try {

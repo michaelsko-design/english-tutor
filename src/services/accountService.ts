@@ -141,11 +141,21 @@ export async function deleteAccount(friendCode: string | undefined, pin: string)
  * children, the parent marker, the server records and the sign-in go, and this device is cleared.
  * The children's accounts stay. Payment records stay with the account id only (tax law).
  */
-export async function deleteParentAccount(): Promise<AccountResult> {
+/**
+ * Deletes the parent account. A Google parent confirms in Google's window; a parent username account
+ * (2026-12-12) with its password, used as typed (not a learner PIN).
+ */
+export async function deleteParentAccount(password = ''): Promise<AccountResult> {
   const user = auth?.currentUser;
-  if (!user || getAccountKind(user) !== 'google') return { ok: false, errorHe: 'צריך להיות מחוברים לחשבון ההורה.' };
+  const kind = user ? getAccountKind(user) : 'guest';
+  if (!user || kind === 'guest') return { ok: false, errorHe: 'צריך להיות מחוברים לחשבון ההורה.' };
+  if (kind === 'password' && !password) return { ok: false, errorHe: 'כדי למחוק צריך להקליד את הסיסמה של חשבון ההורה.' };
   try {
-    await reauthenticate(user, '');
+    if (kind === 'password' && user.email) {
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    } else {
+      await reauthenticate(user, '');
+    }
     await deleteParentAccountData(user.uid);
     // Needs the sign-in, so it runs before the account itself is deleted; on failure the sign-in stays so it can be retried
     if (!(await eraseServerAccountData())) return { ok: false, errorHe: SERVER_ERASE_FAILED_HE };
