@@ -394,7 +394,8 @@ service cloud.firestore {
         && isAvatar(data.childAvatar)
         && data.expiresAtMs is int
         && data.expiresAtMs > request.time.toMillis()
-        && data.expiresAtMs <= request.time.toMillis() + 3 * 24 * 60 * 60 * 1000;
+        // PARENT_CODE_DAYS (7) plus a day of clock slack
+        && data.expiresAtMs <= request.time.toMillis() + 8 * 24 * 60 * 60 * 1000;
     }
 
     match /parentInvites/{code} {

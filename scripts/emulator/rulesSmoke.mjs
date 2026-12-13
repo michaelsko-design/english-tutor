@@ -187,8 +187,11 @@ await deleteDoc(doc(a.db, 'reportSnapshots', ua.uid)).catch(() => {});
 
 await expect('a parent code naming another learner is denied', false, () =>
   setDoc(doc(a.db, 'parentInvites', CODE), invite({ childUid: ub.uid })));
-await expect('a parent code that lives 4 days is denied', false, () =>
-  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 4 * 24 * 3600 * 1000 })));
+await expect('a parent code that lives 9 days is denied', false, () =>
+  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 9 * 24 * 3600 * 1000 })));
+await expect('a parent code that lives 7 days is allowed (PARENT_CODE_DAYS)', true, () =>
+  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 7 * 24 * 3600 * 1000 })));
+await deleteDoc(doc(a.db, 'parentInvites', CODE)).catch(() => {});
 await expect('a parent code that expires in a month is denied', false, () =>
   setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 30 * 24 * 3600 * 1000 })));
 await expect('a malformed parent code is denied', false, () =>
