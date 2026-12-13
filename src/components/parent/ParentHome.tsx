@@ -261,35 +261,89 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     void getTtsService().speak(text, { rate });
   };
 
+  // Close the settings popover on Escape
+  useEffect(() => {
+    if (!isSettingsOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCloseSettings?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isSettingsOpen, onCloseSettings]);
+
   const selectedLink = children?.find((link) => link.childUid === selectedChildUid) ?? children?.[0] ?? null;
+
+  const codeLookupForm = (
+    <form onSubmit={handleLookup} className={`${sectionClass} ${theme.cardBgClass}`}>
+      <label className="block text-sm font-bold">
+        חיבור לומד חדש: קוד ההורים
+        <input
+          type="text"
+          dir="ltr"
+          lang="en"
+          autoCapitalize="characters"
+          autoComplete="off"
+          value={codeInput}
+          onChange={(e) => setCodeInput(e.target.value)}
+          className={`mt-1 w-full px-3 py-2.5 rounded-xl text-base font-bold tracking-widest outline-none ${theme.inputBgClass}`}
+        />
+      </label>
+      <div className="flex gap-2">
+        <button
+          type="submit"
+          disabled={isBusy || codeInput.trim().length === 0}
+          className={`${buttonClass} flex-1 ${theme.secondaryBtnClass} disabled:opacity-50`}
+        >
+          בדיקת הקוד
+        </button>
+        {isCodeFormOpen && !!children?.length && (
+          <button
+            type="button"
+            onClick={() => setIsCodeFormOpen(false)}
+            className={`${buttonClass} ${theme.secondaryBtnClass}`}
+          >
+            סגירה
+          </button>
+        )}
+      </div>
+    </form>
+  );
 
   return (
     <>
       {isSettingsOpen && (
-        <section
-          role="region"
-          aria-label="הגדרות חשבון ההורה"
-          className="p-2.5 rounded-2xl bg-white border border-[#E7E2D8] shadow-lg text-xs space-y-1.5"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setIsCodeFormOpen(true);
-              onCloseSettings?.();
-            }}
-            className="w-full min-h-11 flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8F4] font-bold text-[#44403C] text-right"
-          >
-            <Link2 className="w-4 h-4 text-[#78716C] shrink-0" aria-hidden="true" />
-            <span>חיבור לומד קיים עם קוד הורים</span>
-          </button>
-          <div className="border-t border-[#F0ECE4]" />
-          <DeleteParentAccount
-            theme={theme}
-            hasRenewingPlan={pro.hasRenewingPlan}
-            isPasswordAccount={getAccountKind(user) === 'password'}
-            onDelete={deleteParentAccount}
-          />
-        </section>
+        <>
+          <div className="fixed inset-0 z-20" aria-hidden="true" onClick={() => onCloseSettings?.()} />
+          <div className="fixed top-[66px] inset-x-0 z-30 px-4 pointer-events-none">
+            <div className="max-w-xl mx-auto flex justify-end">
+              <section
+                role="region"
+                aria-label="הגדרות חשבון ההורה"
+                className="pointer-events-auto w-full max-w-xs max-h-[calc(100vh-84px)] overflow-y-auto p-2.5 rounded-2xl bg-white border border-[#E7E2D8] shadow-xl text-xs space-y-1.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCodeFormOpen(true);
+                    onCloseSettings?.();
+                    window.scrollTo?.({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full min-h-11 flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8F4] font-bold text-[#44403C] text-right"
+                >
+                  <Link2 className="w-4 h-4 text-[#78716C] shrink-0" aria-hidden="true" />
+                  <span>חיבור לומד קיים עם קוד הורים</span>
+                </button>
+                <div className="border-t border-[#F0ECE4]" />
+                <DeleteParentAccount
+                  theme={theme}
+                  hasRenewingPlan={pro.hasRenewingPlan}
+                  isPasswordAccount={getAccountKind(user) === 'password'}
+                  onDelete={deleteParentAccount}
+                />
+              </section>
+            </div>
+          </div>
+        </>
       )}
 
       {pro.topArea}
@@ -303,6 +357,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
           {errorHe}
         </p>
       )}
+      {isCodeFormOpen && codeLookupForm}
 
       {preview && pendingCode && (
         <section className={`${sectionClass} ${theme.cardBgClass}`}>
@@ -460,41 +515,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
 
       {pro.plansArea}
 
-      {(isCodeFormOpen || children?.length === 0) && (
-        <form onSubmit={handleLookup} className={`${sectionClass} ${theme.cardBgClass}`}>
-          <label className="block text-sm font-bold">
-            חיבור לומד חדש: קוד ההורים
-            <input
-              type="text"
-              dir="ltr"
-              lang="en"
-              autoCapitalize="characters"
-              autoComplete="off"
-              value={codeInput}
-              onChange={(e) => setCodeInput(e.target.value)}
-              className={`mt-1 w-full px-3 py-2.5 rounded-xl text-base font-bold tracking-widest outline-none ${theme.inputBgClass}`}
-            />
-          </label>
-          <div className="flex gap-2">
-            <button
-              type="submit"
-              disabled={isBusy || codeInput.trim().length === 0}
-              className={`${buttonClass} flex-1 ${theme.secondaryBtnClass} disabled:opacity-50`}
-            >
-              בדיקת הקוד
-            </button>
-            {isCodeFormOpen && !!children?.length && (
-              <button
-                type="button"
-                onClick={() => setIsCodeFormOpen(false)}
-                className={`${buttonClass} ${theme.secondaryBtnClass}`}
-              >
-                סגירה
-              </button>
-            )}
-          </div>
-        </form>
-      )}
+      {!isCodeFormOpen && children?.length === 0 && codeLookupForm}
 
       {openReport?.profile && (
         <Suspense fallback={<ScreenLoading />}>

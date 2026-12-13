@@ -213,4 +213,19 @@ describe('ParentHome', () => {
     expect(childName).toBeInTheDocument();
     expect(add).toBeInTheDocument();
   });
+
+  it('opens the parent-code form above the children list when chosen from settings', async () => {
+    const user = userEvent.setup();
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(null);
+    const onCloseSettings = vi.fn();
+    render(<ParentHome user={USER} theme={TEST_THEME} initialCode={null} isSettingsOpen onCloseSettings={onCloseSettings} />);
+
+    await user.click(await screen.findByRole('button', { name: 'חיבור לומד קיים עם קוד הורים' }));
+
+    expect(onCloseSettings).toHaveBeenCalledTimes(1);
+    const codeInput = screen.getByLabelText(/חיבור לומד חדש: קוד ההורים/);
+    const childrenHeading = screen.getByRole('heading', { name: 'הלומדים המחוברים' });
+    expect(codeInput.compareDocumentPosition(childrenHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
