@@ -36,6 +36,15 @@ export function buildHandoverMessage(
   ].join('\n');
 }
 
+/** Sign-in reminder message when sharing from the child's card without resetting the PIN. */
+export function buildSignInLinkMessage(childName: string, origin: string): string {
+  return [
+    `${childName}, הנה הקישור לכניסה ל-${APP_NAME}:`,
+    `${origin}/`,
+    'נכנסים עם שם המשתמש והקוד הסודי שלך.',
+  ].join('\n');
+}
+
 /**
  * Right after the parent opened the child's account (step 4 of the parent-first plan): start the
  * child here, on this phone (the app signs in as the child and opens the learner app, where the

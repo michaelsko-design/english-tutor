@@ -163,26 +163,21 @@ describe('ParentHome', () => {
     expect(screen.getByRole('region', { name: 'פרטי הכניסה' })).toHaveTextContent('noa12');
   });
 
-  it('sends the sign-in details from the child\'s card at any time, with a new PIN (2026-12-13)', async () => {
+  it('opens the native share menu directly from "שלח פרטי כניסה לילד" without resetting the PIN', async () => {
     const user = userEvent.setup();
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true });
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
     parentService.loadReportSnapshot.mockResolvedValue(null);
-    parentService.resetChildPin.mockResolvedValue({ ok: true, value: { username: 'noa12' } });
     renderHome();
 
-    await user.click(await screen.findByRole('button', { name: 'שליחת פרטי הכניסה' }));
-    expect(screen.getByText(/הקוד הסודי לא נשמר אצלנו/)).toBeInTheDocument();
-    await user.type(screen.getByLabelText('הקוד החדש:'), '2468');
-    await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
-    await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
+    await user.click(await screen.findByRole('button', { name: 'שלח פרטי כניסה לילד' }));
 
-    const details = await screen.findByRole('region', { name: 'פרטי הכניסה' });
-    expect(details).toHaveTextContent('פרטי הכניסה של נועה');
-    expect(details).toHaveTextContent('noa12');
-    expect(details).toHaveTextContent('2468');
-    expect(screen.getByRole('button', { name: 'מתחילים כאן, בטלפון הזה' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'סיום, חזרה לאזור ההורים' }));
-    expect(screen.queryByRole('region', { name: 'פרטי הכניסה' })).not.toBeInTheDocument();
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(share.mock.calls[0][0].text).toContain('נועה');
+    expect(share.mock.calls[0][0].text).toContain(window.location.origin);
+    expect(parentService.resetChildPin).not.toHaveBeenCalled();
+    expect(screen.queryByLabelText('הקוד החדש:')).not.toBeInTheDocument();
   });
 
   it('closes the sent details when the parent opens the form for another child', async () => {
@@ -192,7 +187,7 @@ describe('ParentHome', () => {
     parentService.resetChildPin.mockResolvedValue({ ok: true, value: { username: 'noa12' } });
     renderHome();
 
-    await user.click(await screen.findByRole('button', { name: 'שליחת פרטי הכניסה' }));
+    await user.click(await screen.findByRole('button', { name: 'החלפת קוד סודי' }));
     await user.type(screen.getByLabelText('הקוד החדש:'), '2468');
     await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
     await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
