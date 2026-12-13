@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Crown, Gift } from 'lucide-react';
 import type { ChildProStatus, OpenPlan } from '../../data/proPlanStatus';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
 import type { CancelQuote } from '../../services/proBillingService';
@@ -79,16 +80,18 @@ export const ChildProSection: React.FC<ChildProSectionProps> = ({
 
   if (status.kind === 'comp') {
     return (
-      <p className="text-sm font-extrabold" data-testid="child-pro-status">
-        <ProLabel /> פעיל (מתנה)
-      </p>
+      <div className="rounded-2xl bg-[#F0F4F8] border border-[#D4DFEA] p-3" data-testid="child-pro-status">
+        <p className="text-sm font-extrabold text-[#1E3A5F]">
+          <ProLabel /> פעיל (מתנה)
+        </p>
+      </div>
     );
   }
 
   if (status.kind === 'trial') {
     return (
-      <div className="space-y-2" data-testid="child-pro-status">
-        <p className="text-sm font-extrabold">
+      <div className="rounded-2xl bg-[#F0F4F8] border border-[#D4DFEA] p-3 space-y-2" data-testid="child-pro-status">
+        <p className="text-sm font-extrabold text-[#1E3A5F]">
           {status.hasEnded ? (
             <>
               שבוע ה-<bdi dir="ltr" lang="en">Pro</bdi> החינמי הסתיים ב-{formatDateHe(status.endsAt)}
@@ -117,15 +120,40 @@ export const ChildProSection: React.FC<ChildProSectionProps> = ({
     const onAddClick = () => (nextMonthly != null ? setConfirming('add') : onAddToPlan());
     return (
       <div className="space-y-2" data-testid="child-pro-status">
-        <p className={`text-sm font-bold ${theme.mutedTextClass}`}>חשבון חינמי</p>
         {canStartTrial && (
-          <div className={`p-2.5 rounded-2xl space-y-2 ${theme.inputBgClass}`}>
-            <p className="text-xs sm:text-sm font-bold">
-              שבוע <bdi dir="ltr" lang="en">Pro</bdi> חינם: 7 ימים, בלי כרטיס אשראי ובלי התחייבות. בסוף השבוע החשבון חוזר לחינמי לבד.
-            </p>
-            <button type="button" disabled={isBusy} onClick={onStartTrial} className={`${actionClass} w-full ${theme.primaryBtnClass}`}>
-              {`שבוע Pro חינם ל${childName}`}
-            </button>
+          <div className="rounded-2xl bg-[#FDF6E9] border border-[#F0D9B5] p-3.5 space-y-2.5">
+            <div className="flex items-start gap-2.5">
+              <Gift className="w-[18px] h-[18px] text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="text-xs font-extrabold text-[#78350F]">שבוע Pro במתנה — 7 ימים חינם</p>
+                <p className="text-xs text-[#92400E]/85 mt-0.5 leading-snug">
+                  שבוע <bdi dir="ltr" lang="en">Pro</bdi> חינם: 7 ימים, בלי כרטיס אשראי ובלי התחייבות. בסוף השבוע החשבון חוזר לחינמי לבד.
+                </p>
+              </div>
+            </div>
+            <div className={openPlan ? 'space-y-2' : 'grid grid-cols-2 gap-2'}>
+              <button
+                type="button"
+                disabled={isBusy}
+                onClick={onStartTrial}
+                className="min-h-11 px-2.5 w-full rounded-xl bg-white hover:bg-[#FAF8F4] border border-[#E5C185] text-[#78350F] text-xs font-extrabold transition disabled:opacity-50"
+              >
+                {`שבוע Pro חינם ל${childName}`}
+              </button>
+              {!openPlan && (
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={onUpgrade}
+                  className="min-h-11 px-2.5 w-full rounded-xl bg-[#1E3A5F] hover:bg-[#172E4C] text-white text-xs font-extrabold flex items-center justify-center gap-1 transition disabled:opacity-50"
+                >
+                  <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    שדרוג ל-<bdi dir="ltr" lang="en">Pro</bdi>
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
         )}
         {openPlan && confirming === 'add' && nextMonthly != null ? (
@@ -154,17 +182,17 @@ export const ChildProSection: React.FC<ChildProSectionProps> = ({
           <button type="button" disabled={isBusy} onClick={onAddClick} className={`${actionClass} w-full ${theme.secondaryBtnClass}`}>
             {addLabel}
           </button>
-        ) : (
-          <button type="button" disabled={isBusy} onClick={onUpgrade} className={`${actionClass} w-full ${theme.secondaryBtnClass}`}>
+        ) : !canStartTrial ? (
+          <button type="button" disabled={isBusy} onClick={onUpgrade} className={`${actionClass} w-full ${theme.primaryBtnClass}`}>
             שדרוג ל-<ProLabel />
           </button>
-        )}
+        ) : null}
       </div>
     );
   }
 
   return (
-    <div className="space-y-2" data-testid="child-pro-status">
+    <div className="rounded-2xl bg-[#F0F4F8] border border-[#D4DFEA] p-3 space-y-2" data-testid="child-pro-status">
       <p className="text-sm font-extrabold">
         <ProLabel /> פעיל · <span className="font-bold">{planLineHe(status)}</span>
       </p>

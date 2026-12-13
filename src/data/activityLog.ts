@@ -133,11 +133,10 @@ export function addActiveSeconds(profile: LearnerProfile, seconds: number, now: 
   return { ...profile, activityLog: pruneActivityLog([...others, updatedToday], todayStr) };
 }
 
-/** The log without owner-only fields (active time, session hours), for anything a learner or parent can see. */
+/** The log without owner-only fields (session hours), for anything a learner or parent can see. */
 export function stripOwnerFields(log: ActivityLogEntry[]): ActivityLogEntry[] {
   return log.map((entry) => {
     const visible = { ...entry };
-    delete visible.activeSeconds;
     delete visible.sessionHours;
     return visible;
   });

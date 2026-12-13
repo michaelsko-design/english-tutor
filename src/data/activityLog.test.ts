@@ -239,9 +239,10 @@ describe('active time (owner analytics)', () => {
     expect(merged?.[0].activeSeconds).toBe(300);
   });
 
-  it('strips the field for anything a parent can see', () => {
-    const log = withEntry({ activeSeconds: 100 }).activityLog!;
-    expect(stripOwnerFields(log)[0]).not.toHaveProperty('activeSeconds');
-    expect(log[0].activeSeconds).toBe(100);
+  it('keeps activeSeconds for the parent summary while stripping sessionHours', () => {
+    const log = withEntry({ activeSeconds: 100, sessionHours: { '12': 1 } }).activityLog!;
+    const stripped = stripOwnerFields(log)[0];
+    expect(stripped.activeSeconds).toBe(100);
+    expect(stripped).not.toHaveProperty('sessionHours');
   });
 });

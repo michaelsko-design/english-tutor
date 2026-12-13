@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LogOut, Settings } from 'lucide-react';
 import { User, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { auth, googleProvider } from '../../services/firebase';
 import { getAccountKind } from '../../services/accountService';
@@ -15,10 +16,11 @@ import {
 import { clearParentSignupPending, isParentSignupPending } from '../../services/parentSignupPending';
 import { usernameFromEmail } from '../../utils/username';
 import { isParentSignupRoute } from '../../data/parentLink';
-import { resolveTheme } from '../../themes/themeRegistry';
+import { APP_NAME } from '../../config/appInfo';
 import { IS_PRO_PLAN_VISIBLE } from '../../config/proTier';
 import { parseParentProRoute } from '../../data/parentProRoute';
 import { trackFunnel } from '../../services/analytics/funnel';
+import { PARENT_THEME } from './parentTheme';
 import { ParentHome } from './ParentHome';
 import { ParentSignIn } from './ParentSignIn';
 import { FinishParentSignup } from './FinishParentSignup';
@@ -29,7 +31,7 @@ interface ParentPortalProps {
   initialCode: string | null;
 }
 
-const theme = resolveTheme('cozy-studio');
+const theme = PARENT_THEME;
 
 /**
  * `unfinished`: a parent username account whose marker was never saved (closed tab, failed write).
@@ -104,6 +106,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   const [isSignupStart] = useState(() => isParentSignupRoute(window.location.search));
   const [recheckCount, setRecheckCount] = useState(0);
   const [deniedCount, setDeniedCount] = useState(0);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   useEffect(() => {
     if (!auth) {
@@ -170,16 +173,47 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
   };
 
   const handleSignOut = () => {
+    setIsSettingsOpen(false);
     if (user) writeAccountRole(user.uid, null);
     if (auth) void signOut(auth);
   };
 
-  const shell = (children: React.ReactNode) => (
+  const shell = (children: React.ReactNode, showTopActions = false) => (
     <div className={`min-h-screen w-full ${theme.pageBgClass}`}>
-      <main className="max-w-xl mx-auto p-4 space-y-4">
-        <h1 className="text-xl font-extrabold">אזור הורים</h1>
-        {children}
-      </main>
+      <header className={`sticky top-0 z-20 ${theme.hudBgClass}`}>
+        <div className="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+          <div>
+            <bdi dir="ltr" lang="en" className="block text-xs font-extrabold tracking-wide text-[#78716C] leading-none">
+              {APP_NAME}
+            </bdi>
+            <h1 className="text-base font-extrabold text-[#1C1917] leading-tight mt-0.5">אזור הורים</h1>
+          </div>
+          {showTopActions && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="הגדרות"
+                aria-expanded={isSettingsOpen}
+                onClick={() => setIsSettingsOpen((open) => !open)}
+                className={`h-10 w-10 rounded-full flex items-center justify-center text-[#57534E] hover:bg-[#EFEAE0] transition ${
+                  isSettingsOpen ? 'bg-[#EFEAE0]' : ''
+                }`}
+              >
+                <Settings className="w-[18px] h-[18px]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="h-10 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold text-[#44403C] bg-[#EFEAE0] hover:bg-[#E5DEC9] transition"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span>התנתקות</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+      <main className="max-w-xl mx-auto p-4 space-y-4">{children}</main>
     </div>
   );
 
@@ -258,5 +292,15 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     );
   }
 
-  return shell(<ParentHome user={user} theme={theme} initialCode={initialCode} onSignOut={handleSignOut} />);
+  return shell(
+    <ParentHome
+      user={user}
+      theme={theme}
+      initialCode={initialCode}
+      isSettingsOpen={isSettingsOpen}
+      onCloseSettings={() => setIsSettingsOpen(false)}
+      onSignOut={handleSignOut}
+    />,
+    true
+  );
 };

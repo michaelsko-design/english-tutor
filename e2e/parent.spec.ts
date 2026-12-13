@@ -50,7 +50,7 @@ test.describe('parent', () => {
       await parent.page.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }).check();
       await parent.page.getByRole('button', { name: 'אישור החיבור' }).click();
       await expect(parent.page.getByRole('status').filter({ hasText: 'מחובר/ת' })).toBeVisible();
-      await expect(parent.page.getByRole('button', { name: 'הדוח השבועי' })).toBeVisible();
+      await expect(parent.page.getByRole('button', { name: 'לדוח המלא' })).toBeVisible();
 
       // The code is used up, and the parent has no learner profile of their own
       expect(await readDocument(`parentInvites/${code}`)).toBeNull();
@@ -58,7 +58,7 @@ test.describe('parent', () => {
       expect(await readDocument(`parents/${parentAccount.uid}`)).not.toBeNull();
 
       // No report until the learner's app has seen the new link
-      await parent.page.getByRole('button', { name: 'הדוח השבועי' }).click();
+      await parent.page.getByRole('button', { name: 'לדוח המלא' }).click();
       await expect(parent.page.getByRole('status').filter({ hasText: 'עדיין אין דוח' })).toBeVisible();
 
       // The learner's app finds the link on its next start and publishes the report snapshot
@@ -66,17 +66,18 @@ test.describe('parent', () => {
       await page.reload();
       await expect.poll(() => readDocument(`reportSnapshots/${childUid}`), { timeout: SNAPSHOT_TIMEOUT_MS }).not.toBeNull();
 
-      await parent.page.getByRole('button', { name: 'הדוח השבועי' }).click();
+      await parent.page.getByRole('button', { name: 'לדוח המלא' }).click();
       await expect(parent.page.getByRole('dialog', { name: 'דוח התקדמות שבועי' })).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
       await expect(parent.page.getByRole('dialog')).toContainText('נועה');
       await parent.page.getByRole('button', { name: 'סגירה' }).click();
 
       // The parent can end the link, and then can't read the report any more
-      await parent.page.getByRole('button', { name: 'ניתוק' }).click();
+      await parent.page.getByRole('button', { name: 'ניתוק הילד/ה מהחשבון' }).click();
       await expect(parent.page.getByText(/עוד לא חובר אף לומד/)).toBeVisible();
 
       // The parent can delete the parent account; it explains what goes and what stays, and can be closed
       // (the deletion itself asks Google again in a popup, which the tests can't open)
+      await parent.page.getByRole('button', { name: 'הגדרות' }).click();
       await parent.page.getByRole('button', { name: 'מחיקת חשבון ההורה' }).click();
       const deleteCard = parent.page.getByRole('region', { name: 'מחיקת חשבון ההורה' });
       await expect(deleteCard).toContainText('החשבונות של הילדים וההתקדמות שלהם נשארים');

@@ -147,8 +147,8 @@ export interface ActivityLogEntry {
   /** Missions that got their first star that day */
   firstCompletedIds: string[];
   /**
-   * Seconds the app was in active use that day. Owner analytics only: never shown to learners,
-   * left out of the parent report snapshot (`toReportSnapshot`).
+   * Seconds the app was in active use that day. Never shown to learners; included in the parent
+   * report snapshot for the weekly learning-time summary.
    */
   activeSeconds?: number;
   /**

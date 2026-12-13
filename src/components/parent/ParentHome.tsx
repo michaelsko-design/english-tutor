@@ -1,14 +1,18 @@
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Link2 } from 'lucide-react';
 import { User } from 'firebase/auth';
 import {
   ChildGlance,
   ParentInvite,
   ParentLink,
+  ReportSnapshot,
   buildChildGlance,
   maskParentEmail,
   normalizeParentCode,
   snapshotToProfile,
 } from '../../data/parentLink';
+import { getReportGradeIds } from '../../data/progressReport';
+import type { ChildProStatus } from '../../data/proPlanStatus';
 import { LearnerProfile } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import {
@@ -20,6 +24,7 @@ import {
 } from '../../services/parentService';
 import { getTtsService } from '../../services/tts';
 import { deleteParentAccount, getAccountKind } from '../../services/accountService';
+import { useGradeCurricula } from '../../hooks/useGradeCurricula';
 import { toLocalDateStr } from '../../utils/dates';
 import { lazyNamed } from '../../utils/lazyNamed';
 import { ScreenLoading } from '../ScreenLoading';
@@ -37,7 +42,9 @@ interface ParentHomeProps {
   user: User;
   theme: ThemeDefinition;
   initialCode: string | null;
-  onSignOut: () => void;
+  isSettingsOpen?: boolean;
+  onCloseSettings?: () => void;
+  onSignOut?: () => void;
 }
 
 interface OpenReport {
@@ -58,20 +65,36 @@ function clearCodeFromAddress(): void {
   window.history.replaceState(null, '', `${window.location.pathname}?parent`);
 }
 
+function planLabelFor(status: ChildProStatus | undefined): string | undefined {
+  if (!status) return undefined;
+  if (status.kind === 'free') return 'חשבון חינמי';
+  if (status.kind === 'trial') return status.hasEnded ? 'חשבון חינמי' : 'שבוע Pro חינם';
+  if (status.kind === 'comp') return 'Pro פעיל (מתנה)';
+  return 'Pro פעיל';
+}
+
 /**
  * The signed-in parent: open a child's account (linked at once) or join a learner with a code, see
  * the paired learners, open a weekly report.
  */
-export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode, onSignOut }) => {
+export const ParentHome: React.FC<ParentHomeProps> = ({
+  user,
+  theme,
+  initialCode,
+  isSettingsOpen = false,
+  onCloseSettings,
+}) => {
   const [children, setChildren] = useState<ParentLink[] | null>(null);
+  const [selectedChildUid, setSelectedChildUid] = useState<string | null>(null);
   const [pendingCode, setPendingCode] = useState<string | null>(initialCode);
   const [preview, setPreview] = useState<ParentInvite | null>(null);
   const [codeInput, setCodeInput] = useState('');
+  const [isCodeFormOpen, setIsCodeFormOpen] = useState(false);
   const [openReport, setOpenReport] = useState<OpenReport | null>(null);
   // The PIN form under a child's card: a plain reset, or a new PIN to send the sign-in details (2026-12-13)
   const [pinForm, setPinForm] = useState<PinFormTarget | null>(null);
   const [resentChild, setResentChild] = useState<NewChildAccount | null>(null);
-  const [glances, setGlances] = useState<Record<string, ChildGlance | null>>({});
+  const [snapshots, setSnapshots] = useState<Record<string, ReportSnapshot | null>>({});
   const [isAdultConfirmed, setIsAdultConfirmed] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [errorHe, setErrorHe] = useState<string | null>(null);
@@ -84,6 +107,27 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
     setResentChild(null);
     setPinForm(pinForm?.childUid === childUid && pinForm.purpose === purpose ? null : { childUid, purpose });
   };
+
+  // Load grade curricula for the snapshots so newWordsThisWeek counts 3-star mission words accurately
+  const snapshotGradeIds = useMemo(() => {
+    const ids = new Set<ReturnType<typeof getReportGradeIds>[number]>();
+    for (const snap of Object.values(snapshots)) {
+      if (!snap) continue;
+      for (const id of getReportGradeIds(snapshotToProfile(snap))) ids.add(id);
+    }
+    return Array.from(ids);
+  }, [snapshots]);
+  const { packs: loadedCurricula } = useGradeCurricula(snapshotGradeIds);
+
+  const today = toLocalDateStr(new Date());
+  const glances = useMemo<Record<string, ChildGlance | null>>(() => {
+    void loadedCurricula;
+    const entries: Array<[string, ChildGlance | null]> = [];
+    for (const [uid, snap] of Object.entries(snapshots)) {
+      entries.push([uid, snap ? buildChildGlance(snap, today) : null]);
+    }
+    return Object.fromEntries(entries);
+  }, [snapshots, today, loadedCurricula]);
 
   const pro = useParentPro({
     user,
@@ -111,22 +155,31 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
     void refresh();
   }, [refresh]);
 
-  // Each learner's one-line summary comes from the same report snapshot as the weekly report
+  // Keep selectedChildUid pointing at an existing linked child
+  useEffect(() => {
+    if (!children?.length) {
+      setSelectedChildUid(null);
+      return;
+    }
+    if (!selectedChildUid || !children.some((link) => link.childUid === selectedChildUid)) {
+      setSelectedChildUid(children[0].childUid);
+    }
+  }, [children, selectedChildUid]);
+
+  // Each learner's weekly summary comes from the same report snapshot as the weekly report
   useEffect(() => {
     if (!children?.length) return undefined;
     let isCancelled = false;
-    const today = toLocalDateStr(new Date());
     void Promise.all(
-      children.map(async (link): Promise<[string, ChildGlance | null]> => {
+      children.map(async (link): Promise<[string, ReportSnapshot | null]> => {
         try {
-          const snapshot = await loadReportSnapshot(link.childUid);
-          return [link.childUid, snapshot ? buildChildGlance(snapshot, today) : null];
+          return [link.childUid, await loadReportSnapshot(link.childUid)];
         } catch {
           return [link.childUid, null];
         }
       })
     ).then((entries) => {
-      if (!isCancelled) setGlances(Object.fromEntries(entries));
+      if (!isCancelled) setSnapshots(Object.fromEntries(entries));
     });
     return () => {
       isCancelled = true;
@@ -173,6 +226,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
       setNoticeHe(`${result.value.childName} מחובר/ת. הדוח יופיע אחרי שייכנסו לאפליקציה.`);
       setPendingCode(null);
       setCodeInput('');
+      setIsCodeFormOpen(false);
+      setSelectedChildUid(result.value.childUid);
       clearCodeFromAddress();
       await refresh();
     } else {
@@ -206,8 +261,37 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
     void getTtsService().speak(text, { rate });
   };
 
+  const selectedLink = children?.find((link) => link.childUid === selectedChildUid) ?? children?.[0] ?? null;
+
   return (
     <>
+      {isSettingsOpen && (
+        <section
+          role="region"
+          aria-label="הגדרות חשבון ההורה"
+          className="p-2.5 rounded-2xl bg-white border border-[#E7E2D8] shadow-lg text-xs space-y-1.5"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setIsCodeFormOpen(true);
+              onCloseSettings?.();
+            }}
+            className="w-full min-h-11 flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8F4] font-bold text-[#44403C] text-right"
+          >
+            <Link2 className="w-4 h-4 text-[#78716C] shrink-0" aria-hidden="true" />
+            <span>חיבור לומד קיים עם קוד הורים</span>
+          </button>
+          <div className="border-t border-[#F0ECE4]" />
+          <DeleteParentAccount
+            theme={theme}
+            hasRenewingPlan={pro.hasRenewingPlan}
+            isPasswordAccount={getAccountKind(user) === 'password'}
+            onDelete={deleteParentAccount}
+          />
+        </section>
+      )}
+
       {pro.topArea}
       {noticeHe && (
         <p role="status" className={`${sectionClass} ${theme.cardBgClass} text-sm font-bold`}>
@@ -215,7 +299,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
         </p>
       )}
       {errorHe && (
-        <p role="alert" className="text-sm font-extrabold text-rose-700 dark:text-rose-300">
+        <p role="alert" className="text-sm font-extrabold text-rose-700">
           {errorHe}
         </p>
       )}
@@ -274,55 +358,87 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
           theme={theme}
           onCreated={(child) => {
             setNewChild(child);
+            setSelectedChildUid(child.childUid);
             void refresh();
           }}
           onCancel={children.length > 0 ? () => setIsAddChildOpen(false) : undefined}
         />
       )}
 
-      <section className={`${sectionClass} ${theme.cardBgClass}`} aria-label="הילדים שלי">
-        <h2 className="text-base font-extrabold">הלומדים המחוברים</h2>
-        {!!children?.length && !isAddChildOpen && !newChild && (
-          <button
-            type="button"
-            onClick={() => {
-              // One panel at a time: a resent PIN does not stay on screen under the new form
-              setResentChild(null);
-              setPinForm(null);
-              setIsAddChildOpen(true);
-            }}
-            className={`${buttonClass} w-full ${theme.primaryBtnClass}`}
-          >
-            <span aria-hidden="true">➕ </span>
-            פתיחת חשבון לילד או ילדה נוספים
-          </button>
-        )}
+      <section className="space-y-3" aria-label="הילדים שלי">
+        <h2 className="text-xs font-bold text-[#78716C]">הלומדים המחוברים</h2>
         {children === null && <p role="status">טוענים…</p>}
         {children?.length === 0 && (
-          <p className={`text-sm font-bold ${theme.mutedTextClass}`}>
+          <p className={`p-4 rounded-3xl ${theme.cardBgClass} text-sm font-bold ${theme.mutedTextClass}`}>
             עוד לא חובר אף לומד. אפשר לפתוח כאן חשבון לילד או לילדה, או לחבר חשבון שכבר קיים עם קוד ההורים מההגדרות של
             האפליקציה (״הורים״).
           </p>
         )}
-        {children?.map((link) => (
+
+        {!!children?.length && (
+          <div className="flex gap-2 overflow-x-auto pb-0.5">
+            {children.map((link) => {
+              const isSelected = link.childUid === selectedLink?.childUid;
+              return (
+                <button
+                  key={link.childUid}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    setSelectedChildUid(link.childUid);
+                    setPinForm(null);
+                    setResentChild(null);
+                  }}
+                  className={`shrink-0 min-h-11 px-3.5 py-2 rounded-full border text-xs font-extrabold transition flex items-center gap-2 ${
+                    isSelected
+                      ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-sm'
+                      : 'bg-white text-[#44403C] border-[#E7E2D8] hover:border-[#D6CFC2]'
+                  }`}
+                >
+                  <span aria-hidden="true" className="text-base leading-none">
+                    {link.childAvatar}
+                  </span>
+                  <span>{link.childName}</span>
+                </button>
+              );
+            })}
+            {!isAddChildOpen && !newChild && (
+              <button
+                type="button"
+                onClick={() => {
+                  // One panel at a time: a resent PIN does not stay on screen under the new form
+                  setResentChild(null);
+                  setPinForm(null);
+                  setIsAddChildOpen(true);
+                }}
+                className="shrink-0 min-h-11 px-3.5 py-2 rounded-full border border-dashed border-[#A8A29E] text-[#57534E] hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-xs font-bold flex items-center gap-1 bg-transparent transition"
+              >
+                + הוספת ילד/ה
+              </button>
+            )}
+          </div>
+        )}
+
+        {selectedLink && (
           <ChildCard
-            key={link.childUid}
-            link={link}
-            glance={glances[link.childUid]}
+            key={selectedLink.childUid}
+            link={selectedLink}
+            glance={glances[selectedLink.childUid]}
+            planLabelHe={planLabelFor(pro.statuses[selectedLink.childUid])}
             theme={theme}
             isBusy={isBusy}
-            isResetOpen={pinForm?.childUid === link.childUid && pinForm.purpose === 'reset'}
-            isShareOpen={pinForm?.childUid === link.childUid && pinForm.purpose === 'share'}
-            onOpenReport={() => void handleOpenReport(link)}
-            onToggleReset={() => togglePinForm(link.childUid, 'reset')}
-            onToggleShare={() => togglePinForm(link.childUid, 'share')}
-            onUnlink={() => void handleUnlink(link)}
-            proSection={pro.renderChildSection(link)}
+            isResetOpen={pinForm?.childUid === selectedLink.childUid && pinForm.purpose === 'reset'}
+            isShareOpen={pinForm?.childUid === selectedLink.childUid && pinForm.purpose === 'share'}
+            onOpenReport={() => void handleOpenReport(selectedLink)}
+            onToggleReset={() => togglePinForm(selectedLink.childUid, 'reset')}
+            onToggleShare={() => togglePinForm(selectedLink.childUid, 'share')}
+            onUnlink={() => void handleUnlink(selectedLink)}
+            proSection={pro.renderChildSection(selectedLink)}
           >
-            {pinForm?.childUid === link.childUid && (
+            {pinForm?.childUid === selectedLink.childUid && (
               <ResetPinForm
-                childUid={link.childUid}
-                childName={link.childName}
+                childUid={selectedLink.childUid}
+                childName={selectedLink.childName}
                 theme={theme}
                 purpose={pinForm.purpose}
                 onDone={(message, { pin, username }) => {
@@ -330,60 +446,62 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
                   setErrorHe(null);
                   setNoticeHe(message);
                   // With the username back, the new details can go to the child at once
-                  if (username) setResentChild({ childUid: link.childUid, name: link.childName, username, pin });
+                  if (username) setResentChild({ childUid: selectedLink.childUid, name: selectedLink.childName, username, pin });
                 }}
                 onCancel={() => setPinForm(null)}
               />
             )}
-            {resentChild?.childUid === link.childUid && (
+            {resentChild?.childUid === selectedLink.childUid && (
               <ChildHandover child={resentChild} theme={theme} variant="resend" onDone={() => setResentChild(null)} />
             )}
           </ChildCard>
-        ))}
+        )}
       </section>
 
       {pro.plansArea}
 
-      <form onSubmit={handleLookup} className={`${sectionClass} ${theme.cardBgClass}`}>
-        <label className="block text-sm font-bold">
-          חיבור לומד חדש: קוד ההורים
-          <input
-            type="text"
-            dir="ltr"
-            lang="en"
-            autoCapitalize="characters"
-            autoComplete="off"
-            value={codeInput}
-            onChange={(e) => setCodeInput(e.target.value)}
-            className={`mt-1 w-full px-3 py-2.5 rounded-xl text-base font-bold tracking-widest outline-none ${theme.inputBgClass}`}
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={isBusy || codeInput.trim().length === 0}
-          className={`${buttonClass} w-full ${theme.secondaryBtnClass} disabled:opacity-50`}
-        >
-          בדיקת הקוד
-        </button>
-      </form>
-
-      <button type="button" onClick={onSignOut} className={`${buttonClass} w-full ${theme.secondaryBtnClass}`}>
-        התנתקות
-      </button>
-
-      <DeleteParentAccount
-        theme={theme}
-        hasRenewingPlan={pro.hasRenewingPlan}
-        isPasswordAccount={getAccountKind(user) === 'password'}
-        onDelete={deleteParentAccount}
-      />
+      {(isCodeFormOpen || children?.length === 0) && (
+        <form onSubmit={handleLookup} className={`${sectionClass} ${theme.cardBgClass}`}>
+          <label className="block text-sm font-bold">
+            חיבור לומד חדש: קוד ההורים
+            <input
+              type="text"
+              dir="ltr"
+              lang="en"
+              autoCapitalize="characters"
+              autoComplete="off"
+              value={codeInput}
+              onChange={(e) => setCodeInput(e.target.value)}
+              className={`mt-1 w-full px-3 py-2.5 rounded-xl text-base font-bold tracking-widest outline-none ${theme.inputBgClass}`}
+            />
+          </label>
+          <div className="flex gap-2">
+            <button
+              type="submit"
+              disabled={isBusy || codeInput.trim().length === 0}
+              className={`${buttonClass} flex-1 ${theme.secondaryBtnClass} disabled:opacity-50`}
+            >
+              בדיקת הקוד
+            </button>
+            {isCodeFormOpen && !!children?.length && (
+              <button
+                type="button"
+                onClick={() => setIsCodeFormOpen(false)}
+                className={`${buttonClass} ${theme.secondaryBtnClass}`}
+              >
+                סגירה
+              </button>
+            )}
+          </div>
+        </form>
+      )}
 
       {openReport?.profile && (
         <Suspense fallback={<ScreenLoading />}>
           <WeeklyReportScreen
             profile={openReport.profile}
             theme={theme}
-            todayStr={toLocalDateStr(new Date())}
+            todayStr={today}
             onSpeakEnglish={speakEnglish}
             onClose={() => setOpenReport(null)}
           />
