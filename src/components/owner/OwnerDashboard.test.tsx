@@ -220,7 +220,7 @@ describe('OwnerDashboard', () => {
     expect(screen.getByText('Grade 3')).toBeInTheDocument();
     expect(screen.getByText('Top Velocity: Grade 2')).toBeInTheDocument();
     expect(screen.getByText('Family & Parent Ecosystem')).toBeInTheDocument();
-    expect(screen.getByText('18')).toBeInTheDocument();
+    expect(screen.getAllByText('18').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('1.39')).toBeInTheDocument();
   });
 

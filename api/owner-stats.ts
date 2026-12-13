@@ -114,8 +114,9 @@ export async function handleOwnerStatsRequest(
     const testUids = new Set([...listedTestUids, ...preLaunch]);
     const learners = withoutTestUsers(realLearners, preLaunch, uidOf);
     const entitlements = withoutTestUsers(await admin.listFieldsOf('entitlements', ['status', 'periodEnd', 'source']), testUids, uidOf);
-    const [links, sends, subscriptions, analyticsDocs, errorDocs, allowedDocs, feedbackDocs, missionDocs, funnelDocs, signupDocs, checkoutDocs, planDocs, reminderHealthDoc] = await Promise.all([
-      admin.listFieldsOf('parentLinks', ['parentUid', 'childUid']),
+    const [links, parentDocs, sends, subscriptions, analyticsDocs, errorDocs, allowedDocs, feedbackDocs, missionDocs, funnelDocs, signupDocs, checkoutDocs, planDocs, reminderHealthDoc] = await Promise.all([
+      admin.listFieldsOf('parentLinks', ['parentUid', 'childUid', 'linkedAt']),
+      admin.listFieldsOf('parents', ['createdAt']),
       admin.listFieldsOf('reminderSends', ['uid', 'dateStr', 'kind']),
       admin.listFieldsOf('pushSubscriptions', ['streakDays']),
       admin.listFieldsOf('analyticsDaily', ['uid', 'day', 'counts', 'device']),
@@ -135,14 +136,34 @@ export async function handleOwnerStatsRequest(
     const allowedRows = readAllowedRows(withoutTestUsers(allowedDocs, testUids, uidOf));
     const analyticsRows = readAnalyticsRows(withoutTestUsers(analyticsDocs, testUids, ({ fields }) => [String(fields.uid)]));
     const parentLinks = withoutTestUsers(links, testUids, ({ fields }) => [String(fields.parentUid), String(fields.childUid)]).flatMap(({ fields }) =>
-      typeof fields.parentUid === 'string' && typeof fields.childUid === 'string' ? [{ parentUid: fields.parentUid, childUid: fields.childUid }] : []
+      typeof fields.parentUid === 'string' && typeof fields.childUid === 'string'
+        ? [
+            {
+              parentUid: fields.parentUid,
+              childUid: fields.childUid,
+              ...(typeof fields.linkedAt === 'string' ? { linkedAt: fields.linkedAt } : {}),
+            },
+          ]
+        : []
+    );
+    const parentAccounts = withoutTestUsers(parentDocs, listedTestUids, uidOf).flatMap((row) => {
+      const createdAt = typeof row.fields.createdAt === 'string' ? row.fields.createdAt : undefined;
+      if (cohort === 'launch' && createdAt) {
+        const parsed = new Date(createdAt);
+        if (!Number.isNaN(parsed.getTime()) && israelDateStr(parsed) < PUBLIC_LAUNCH_DAY) return [];
+      }
+      return [{ uid: row.id, ...(createdAt ? { createdAt } : {}) }];
+    });
+    const visibleSignups = withoutTestUsers(signupDocs, testUids, uidOf);
+    const parentCreatedChildren = visibleSignups.flatMap((row) =>
+      row.fields.src === 'parent' ? [{ childUid: row.id, createdMs: createdMsByUid.get(row.id) }] : []
     );
     const childUidsOf = (fields: Record<string, unknown>): string[] => (Array.isArray(fields.childUids) ? fields.childUids.map(String) : []);
     const conversion = computeConversionFunnel({
       learners,
       anonymousUids,
       createdMsByUid,
-      signups: withoutTestUsers(signupDocs, testUids, uidOf),
+      signups: visibleSignups,
       analytics: analyticsRows,
       parentLinks,
       checkouts: withoutTestUsers(checkoutDocs, testUids, ({ fields }) => [String(fields.parentUid), ...childUidsOf(fields)]),
@@ -164,6 +185,8 @@ export async function handleOwnerStatsRequest(
     const stats = computeOwnerStats({
       excludedTestUsers: listedTestUids.size,
       parentLinks,
+      parentAccounts,
+      parentCreatedChildren,
       reminderSends: withoutTestUsers(sends, testUids, ({ fields }) => [String(fields.uid)]).flatMap(({ fields }) =>
         typeof fields.uid === 'string' && typeof fields.dateStr === 'string' && (fields.kind === 'streak' || fields.kind === 'comeback')
           ? [{ uid: fields.uid, dateStr: fields.dateStr, kind: fields.kind }]

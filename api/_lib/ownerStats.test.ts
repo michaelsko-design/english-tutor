@@ -79,8 +79,8 @@ describe('computeOwnerStats', () => {
         { parentUid: 'p2', childUid: 'c' },
       ],
     });
-    expect(result.parents).toEqual({ withChildren: 2, links: 3, avgKidsPerParent: 1.5 });
-    expect(stats([]).parents).toEqual({ withChildren: 0, links: 0, avgKidsPerParent: 0 });
+    expect(result.parents).toMatchObject({ withChildren: 2, links: 3, avgKidsPerParent: 1.5 });
+    expect(stats([]).parents).toMatchObject({ withChildren: 0, links: 0, avgKidsPerParent: 0 });
   });
 
   it('counts a reminder as working when the learner finished a mission the same day', () => {
@@ -164,6 +164,47 @@ describe('computeOwnerStats excluded test users', () => {
     });
     expect(result.excludedTestUsers).toBe(3);
     expect(stats([]).excludedTestUsers).toBe(0);
+  });
+
+  it('computes parent totals, 7d signups, parent-created kids and 14-day daily buckets', () => {
+    const result = computeOwnerStats({
+      learners: [],
+      anonymousUids: new Set(),
+      proChildUids: new Set(),
+      todayStr: TODAY,
+      now: NOW,
+      parentAccounts: [
+        { uid: 'p1', createdAt: '2026-10-29T08:00:00.000Z' },
+        { uid: 'p2', createdAt: '2026-10-25T08:00:00.000Z' },
+        { uid: 'p3', createdAt: '2026-10-01T08:00:00.000Z' }, // outside 7d and 14d
+      ],
+      parentLinks: [
+        { parentUid: 'p1', childUid: 'c1', linkedAt: '2026-10-29T09:00:00.000Z' },
+        { parentUid: 'p1', childUid: 'c2', linkedAt: '2026-10-29T09:05:00.000Z' },
+        { parentUid: 'p2', childUid: 'c3', linkedAt: '2026-10-26T10:00:00.000Z' },
+      ],
+      parentCreatedChildren: [
+        { childUid: 'c1', createdMs: Date.UTC(2026, 9, 29, 9) },
+        { childUid: 'c2', createdMs: Date.UTC(2026, 9, 29, 9, 5) },
+      ],
+    });
+    expect(result.parents).toMatchObject({
+      total: 3,
+      createdLast7d: 2,
+      withChildren: 2,
+      withoutChildren: 1,
+      links: 3,
+      avgKidsPerParent: 1.5,
+      childrenCreatedByParents: 2,
+      childrenLinkedByCode: 1,
+    });
+    expect(result.parents.daily).toHaveLength(14);
+    expect(result.parents.daily?.[13]).toEqual({
+      dateStr: TODAY,
+      parentsCreated: 1,
+      childrenCreatedByParents: 2,
+      linksCreated: 2,
+    });
   });
 });
 
