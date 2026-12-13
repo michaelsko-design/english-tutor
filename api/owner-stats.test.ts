@@ -173,4 +173,18 @@ describe('handleOwnerStatsRequest', () => {
     });
     expect(lookupAccountDetails.mock.calls[0][0]).not.toContain('tester1');
   });
+
+  it('returns notification service health from config/reminderHealth', async () => {
+    const { deps, fake } = setup();
+    const lastRunAt = new Date(NOW - 10 * 60 * 1000).toISOString();
+    fake.seed('config', 'reminderHealth', { lastRunAt, lastStatus: 'ok', sent: 1, removed: 0, failed: 0 });
+    const body = await (await handleOwnerStatsRequest(call('owner1'), ENV, deps)).json();
+    expect(body.reminders.health).toEqual({
+      status: 'healthy',
+      lastRunAt,
+      lastStatus: 'ok',
+      lastRunSent: 1,
+      lastRunFailed: 0,
+    });
+  });
 });

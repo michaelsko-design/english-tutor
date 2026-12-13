@@ -114,7 +114,7 @@ export async function handleOwnerStatsRequest(
     const testUids = new Set([...listedTestUids, ...preLaunch]);
     const learners = withoutTestUsers(realLearners, preLaunch, uidOf);
     const entitlements = withoutTestUsers(await admin.listFieldsOf('entitlements', ['status', 'periodEnd', 'source']), testUids, uidOf);
-    const [links, sends, subscriptions, analyticsDocs, errorDocs, allowedDocs, feedbackDocs, missionDocs, funnelDocs, signupDocs, checkoutDocs, planDocs] = await Promise.all([
+    const [links, sends, subscriptions, analyticsDocs, errorDocs, allowedDocs, feedbackDocs, missionDocs, funnelDocs, signupDocs, checkoutDocs, planDocs, reminderHealthDoc] = await Promise.all([
       admin.listFieldsOf('parentLinks', ['parentUid', 'childUid']),
       admin.listFieldsOf('reminderSends', ['uid', 'dateStr', 'kind']),
       admin.listFieldsOf('pushSubscriptions', ['streakDays']),
@@ -127,6 +127,7 @@ export async function handleOwnerStatsRequest(
       admin.listFieldsOf('signups', ['src', 'campaign']),
       admin.listFieldsOf('checkouts', ['parentUid', 'childUids', 'status']),
       admin.listFieldsOf('subscriptions', ['payerParentUid', 'childUids', 'status', 'periodEnd', 'createdAt']),
+      admin.getDocument('config', 'reminderHealth'),
     ]);
     const todayStr = israelDateStr(now);
     // The pre-account counters are per day, not per person: the launch view keeps the days from the launch on
@@ -169,6 +170,7 @@ export async function handleOwnerStatsRequest(
           : []
       ),
       reminderSubscribers: withoutTestUsers(subscriptions, testUids, uidOf).length,
+      reminderHealth: reminderHealthDoc?.fields ?? null,
       learners,
       anonymousUids,
       proChildUids: proChildUidsFrom(entitlements, now.getTime()),

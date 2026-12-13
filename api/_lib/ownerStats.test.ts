@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { computeOwnerStats, preLaunchUids, proChildUidsFrom, withoutTestUsers, type LearnerRow } from './ownerStats';
+import {
+  REMINDER_HEALTH_MAX_AGE_MS,
+  computeOwnerStats,
+  computeReminderHealth,
+  preLaunchUids,
+  proChildUidsFrom,
+  withoutTestUsers,
+  type LearnerRow,
+} from './ownerStats';
 
 const NOW = new Date('2026-10-29T10:00:00Z');
 const TODAY = '2026-10-29';
@@ -173,5 +181,42 @@ describe('preLaunchUids', () => {
 
   it('keeps an account whose creation time is unknown', () => {
     expect(preLaunchUids(['unknown'], created, '2026-12-09').size).toBe(0);
+  });
+});
+
+describe('computeReminderHealth', () => {
+  const nowMs = Date.UTC(2026, 11, 13, 15, 0);
+
+  it('returns healthy when the last run was recent, ok, and had zero failures', () => {
+    const lastRunAt = new Date(nowMs - 60 * 60 * 1000).toISOString();
+    expect(computeReminderHealth({ lastRunAt, lastStatus: 'ok', sent: 3, failed: 0 }, nowMs)).toEqual({
+      status: 'healthy',
+      lastRunAt,
+      lastStatus: 'ok',
+      lastRunSent: 3,
+      lastRunFailed: 0,
+    });
+  });
+
+  it('returns degraded when the last run was ok and recent, but had push failures', () => {
+    const lastRunAt = new Date(nowMs - 30 * 60 * 1000).toISOString();
+    expect(computeReminderHealth({ lastRunAt, lastStatus: 'ok', sent: 2, failed: 1 }, nowMs)).toMatchObject({
+      status: 'degraded',
+      lastRunSent: 2,
+      lastRunFailed: 1,
+    });
+  });
+
+  it('returns unhealthy when missing, stale (>26h), or lastStatus is error', () => {
+    expect(computeReminderHealth(null, nowMs)).toMatchObject({ status: 'unhealthy', lastRunAt: null });
+    const staleAt = new Date(nowMs - REMINDER_HEALTH_MAX_AGE_MS - 1000).toISOString();
+    expect(computeReminderHealth({ lastRunAt: staleAt, lastStatus: 'ok', sent: 0, failed: 0 }, nowMs)).toMatchObject({
+      status: 'unhealthy',
+    });
+    const recentAt = new Date(nowMs - 1000).toISOString();
+    expect(computeReminderHealth({ lastRunAt: recentAt, lastStatus: 'error', sent: 0, failed: 0 }, nowMs)).toMatchObject({
+      status: 'unhealthy',
+      lastStatus: 'error',
+    });
   });
 });
