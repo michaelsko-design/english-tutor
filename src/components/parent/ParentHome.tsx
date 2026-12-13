@@ -283,7 +283,16 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
       <section className={`${sectionClass} ${theme.cardBgClass}`} aria-label="הילדים שלי">
         <h2 className="text-base font-extrabold">הלומדים המחוברים</h2>
         {!!children?.length && !isAddChildOpen && !newChild && (
-          <button type="button" onClick={() => setIsAddChildOpen(true)} className={`${buttonClass} w-full ${theme.primaryBtnClass}`}>
+          <button
+            type="button"
+            onClick={() => {
+              // One panel at a time: a resent PIN does not stay on screen under the new form
+              setResentChild(null);
+              setPinForm(null);
+              setIsAddChildOpen(true);
+            }}
+            className={`${buttonClass} w-full ${theme.primaryBtnClass}`}
+          >
             <span aria-hidden="true">➕ </span>
             פתיחת חשבון לילד או ילדה נוספים
           </button>
