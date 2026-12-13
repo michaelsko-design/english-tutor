@@ -185,6 +185,24 @@ describe('ParentHome', () => {
     expect(screen.queryByRole('region', { name: 'פרטי הכניסה' })).not.toBeInTheDocument();
   });
 
+  it('closes the sent details when the parent opens the form for another child', async () => {
+    const user = userEvent.setup();
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(null);
+    parentService.resetChildPin.mockResolvedValue({ ok: true, value: { username: 'noa12' } });
+    renderHome();
+
+    await user.click(await screen.findByRole('button', { name: 'שליחת פרטי הכניסה' }));
+    await user.type(screen.getByLabelText('הקוד החדש:'), '2468');
+    await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
+    await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
+    await screen.findByRole('region', { name: 'פרטי הכניסה' });
+    await user.click(screen.getByRole('button', { name: /פתיחת חשבון לילד או ילדה נוספים/ }));
+
+    expect(screen.queryByRole('region', { name: 'פרטי הכניסה' })).not.toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).toBeInTheDocument();
+  });
+
   it('puts "another child" at the top of the children list', async () => {
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
     parentService.loadReportSnapshot.mockResolvedValue(null);
