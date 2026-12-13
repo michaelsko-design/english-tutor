@@ -1,5 +1,5 @@
 /**
- * Build-time HTML for the public landing site. The pages (home/, terms/, privacy/, refunds/ at the
+ * Build-time HTML for the public landing site. The pages (home/, parents/, terms/, privacy/, refunds/ at the
  * repo root) are plain HTML with `<!--site:name-->` markers; the `site-pages` Vite plugin replaces
  * each marker with the block below, so prices, contact details and legal text have one source.
  * Runs in Node (vite.config.ts) and in the unit tests, never in the browser.
@@ -15,9 +15,13 @@ import {
   FREE_PLAN_FEATURES,
   FREE_START_LINE_HE,
   LEGAL_PAGES_LIVE,
+  PARENT_BENEFITS,
+  PARENT_SIGNUP_URL,
   PRICE_ROWS,
   PRO_PLAN_FEATURES,
   SHOW_PHONE_ON_SITE,
+  TRUST_CARDS,
+  type SiteCard,
 } from './siteContent';
 
 export const TERMS_DOC_PATH = 'docs/legal/pro-legal-drafts.md';
@@ -143,6 +147,28 @@ function renderFaq(): string {
   ).join('');
 }
 
+/** The parents' page's benefit cards: an icon, a heading and a line each */
+function renderBenefits(): string {
+  const cards = PARENT_BENEFITS.map(
+    (card) =>
+      `<article class="benefit"><span class="benefit-icon" aria-hidden="true">${card.icon ?? ''}</span><h3>${escapeHtml(card.titleHe)}</h3><p>${escapeHtml(card.bodyHe)}</p></article>`,
+  ).join('');
+  return `<div class="benefits">${cards}</div>`;
+}
+
+/** The trust cards; the app's name stays left to right inside the Hebrew */
+function renderTrust(privacyMore: string): string {
+  const renderCard = (card: SiteCard): string => {
+    const body = escapeHtml(card.bodyHe).split(APP_NAME).join(`<bdi>${APP_NAME}</bdi>`);
+    return `<article><h3>${escapeHtml(card.titleHe)}</h3><p>${body}${card.linksPrivacy ? privacyMore : ''}</p></article>`;
+  };
+  return `<div class="trust">${TRUST_CARDS.map(renderCard).join('')}</div>`;
+}
+
+/** Under the prices: only a parent pays, in the parent area */
+const WHO_PAYS_NOTE_HE =
+  '<p class="site-note">רק הורה משלם, דרך פורטל ההורים, והילדים לא רואים מחירים. התשלום בעמוד המאובטח של <bdi>Grow</bdi>, פרטי הכרטיס לא מגיעים אלינו, וקבלה נשלחת באימייל.</p>';
+
 function renderContact(): string {
   return [
     '<ul class="site-contact">',
@@ -209,13 +235,18 @@ function stripTitle(markdown: string): string {
 
 /** Every block the site's pages can use */
 export function buildSiteBlocks(readRepoText: ReadRepoText): Readonly<Record<string, () => string>> {
+  const privacyMore = LEGAL_PAGES_LIVE ? ' <a href="/privacy/">למדיניות הפרטיות המלאה</a>' : '';
   return {
     'app-link': () => APP_ENTRY_URL,
+    'parent-signup-link': () => escapeHtml(PARENT_SIGNUP_URL),
+    'parent-benefits': renderBenefits,
+    trust: () => renderTrust(privacyMore),
+    'who-pays': () => WHO_PAYS_NOTE_HE,
     'free-line': () => escapeHtml(FREE_START_LINE_HE),
     pricing: renderPricing,
     faq: renderFaq,
     contact: renderContact,
-    'privacy-more': () => (LEGAL_PAGES_LIVE ? ' <a href="/privacy/">למדיניות הפרטיות המלאה</a>' : ''),
+    'privacy-more': () => privacyMore,
     'email-link': () => `<a href="mailto:${CONTACT.email}" dir="ltr">${CONTACT.email}</a>`,
     footer: renderFooter,
     'legal-head': renderLegalHead,

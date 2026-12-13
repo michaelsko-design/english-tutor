@@ -33,16 +33,16 @@ export const LEGAL_PAGES_LIVE = true;
  * The terms a parent accepts at checkout, saved on the checkout as `termsVersion`: the terms' "עודכן
  * לאחרונה" date. Change it with every change to the terms' text.
  */
-export const TERMS_VERSION = '2026-11-29';
+export const TERMS_VERSION = '2026-12-13';
 
 /**
  * The privacy notice's version (config/privacyNotice.ts), saved next to `TERMS_VERSION` wherever
  * consent is recorded. Change it, and `PRIVACY_UPDATED_HE`, with every change to the notice's text.
  */
-export const PRIVACY_VERSION = '2026-12-09';
+export const PRIVACY_VERSION = '2026-12-13';
 
 /** `PRIVACY_VERSION` as the notice's "עודכן לאחרונה" line shows it */
-export const PRIVACY_UPDATED_HE = '9 בדצמבר 2026';
+export const PRIVACY_UPDATED_HE = '13 בדצמבר 2026';
 
 /** Where parents send privacy questions and requests (shown in the privacy notice). */
 export const PRIVACY_CONTACT_EMAIL = 'support@englishvibe.co.il';

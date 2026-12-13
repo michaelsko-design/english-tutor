@@ -173,6 +173,13 @@ export const FUNNEL_EVENTS = [
   // A Google account with no learner profile signed in to the learner app and said whose it is
   'google_whose_mine',
   'google_whose_parent',
+  // The parent-first way (2026-12-12): the parent sign-up seen and done, a child's account opened in
+  // the parent area, and how it reached the child (started on this phone, or sent to the child's)
+  'parent_signup_view',
+  'parent_signup_done',
+  'parent_child_created',
+  'parent_handover_here',
+  'parent_handover_share',
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

@@ -1,12 +1,13 @@
-import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, deleteApp, FirebaseApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken, AppCheck } from 'firebase/app-check';
-import { getAuth, connectAuthEmulator, GoogleAuthProvider, Auth } from 'firebase/auth';
+import { getAuth, initializeAuth, inMemoryPersistence, connectAuthEmulator, GoogleAuthProvider, Auth } from 'firebase/auth';
 import {
   initializeFirestore,
   getFirestore,
   connectFirestoreEmulator,
   persistentLocalCache,
   persistentMultipleTabManager,
+  memoryLocalCache,
   Firestore,
 } from 'firebase/firestore';
 
@@ -138,6 +139,47 @@ export async function getAppCheckToken(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/** A second Firebase connection, signed in apart from the app's own (`openSecondaryFirebase`) */
+export interface SecondaryFirebase {
+  auth: Auth;
+  db: Firestore;
+  /** Signs out and removes the connection; never throws */
+  close: () => Promise<void>;
+}
+
+/**
+ * A separate Firebase app instance whose sign-in lives only in memory: a parent creates a child's
+ * account through it and stays signed in on the main one (the main sign-in is shared by every tab,
+ * this one by none). It carries App Check like the main app, and uses the emulators in emulator mode.
+ * Null when Firebase is not configured.
+ */
+export function openSecondaryFirebase(): SecondaryFirebase | null {
+  if (!isFirebaseConfigured) return null;
+  const secondary = initializeApp(firebaseConfig, `secondary-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+  if (appCheckSiteKey && !isEmulatorMode) {
+    try {
+      initializeAppCheck(secondary, { provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey), isTokenAutoRefreshEnabled: false });
+    } catch (err) {
+      console.warn('Firebase App Check could not start on the second connection:', err);
+    }
+  }
+  const secondaryAuth = initializeAuth(secondary, { persistence: inMemoryPersistence });
+  const secondaryDb = initializeFirestore(secondary, { ignoreUndefinedProperties: true, localCache: memoryLocalCache() });
+  if (isEmulatorMode) {
+    connectAuthEmulator(secondaryAuth, `http://${EMULATOR_HOST}:${EMULATOR_AUTH_PORT}`, { disableWarnings: true });
+    connectFirestoreEmulator(secondaryDb, EMULATOR_HOST, EMULATOR_FIRESTORE_PORT);
+  }
+  const close = async () => {
+    try {
+      await secondaryAuth.signOut();
+      await deleteApp(secondary);
+    } catch (err) {
+      console.warn('Closing the second Firebase connection failed:', err);
+    }
+  };
+  return { auth: secondaryAuth, db: secondaryDb, close };
 }
 
 export { app, appCheck, auth, db, googleProvider };

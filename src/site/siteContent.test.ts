@@ -25,14 +25,17 @@ import {
   PRO_WORD_LISTS,
   FREE_START_LINE_HE,
   LEGAL_PAGES_LIVE,
+  PARENT_BENEFITS,
+  PARENT_SIGNUP_URL,
   PRICE_ROWS,
+  TRUST_CARDS,
   formatIsraeliPhone,
   formatShekels,
 } from './siteContent';
 
 const REPO_ROOT = resolve(__dirname, '../..');
 const readRepoText = (path: string): string => readFileSync(resolve(REPO_ROOT, path), 'utf8');
-const SITE_PAGES = ['home', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
+const SITE_PAGES = ['home', 'parents', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
 const blocks = buildSiteBlocks(readRepoText);
 
 describe('siteContent', () => {
@@ -67,7 +70,7 @@ describe('siteContent', () => {
   });
 
   it('shows only real app screens that exist', () => {
-    const home = readFileSync(resolve(REPO_ROOT, 'home/index.html'), 'utf-8');
+    const home = ['home', 'parents'].map((page) => readFileSync(resolve(REPO_ROOT, `${page}/index.html`), 'utf-8')).join('');
     const screens = [...home.matchAll(/\/site\/screens\/([a-z-]+\.webp)/g)].map((match) => match[1]);
     expect(screens.length).toBeGreaterThan(0);
     for (const file of new Set(screens)) expect(existsSync(resolve(REPO_ROOT, 'public/site/screens', file)), file).toBe(true);
@@ -172,5 +175,47 @@ describe('renderSite', () => {
   it('gives the refund page a cancellation anchor and a ready cancellation email', () => {
     expect(blocks.refunds()).toContain('id="cancel"');
     expect(blocks.refunds()).toContain('mailto:support@englishvibe.co.il?subject=');
+  });
+
+  it("sends every start button on the parents' page to the parent sign-up, never the child's game", () => {
+    const parents = fillSiteMarkers(readRepoText('parents/index.html'), blocks);
+    expect(PARENT_SIGNUP_URL).toBe('/?parent&signup=1&src=landing&c=parents');
+    const startLinks = [...parents.matchAll(/class="site-button[^"]*" href="([^"]+)"/g)].map((match) => match[1]);
+    expect(startLinks).toHaveLength(3);
+    for (const href of startLinks) expect(href).toBe('/?parent&amp;signup=1&amp;src=landing&amp;c=parents');
+    expect(parents).not.toContain('href="/?src=landing"');
+    expect(parents).toContain('מתחילים — הרשמה להורים');
+    expect(parents).toContain('href="/home/"');
+    expect(parents).toContain('<script type="module" src="/src/site/keepSourceTag.ts"></script>');
+  });
+
+  it("gives the parents' page the benefits, trust cards, every price, the FAQ and the footer", () => {
+    const parents = fillSiteMarkers(readRepoText('parents/index.html'), blocks);
+    for (const card of [...PARENT_BENEFITS, ...TRUST_CARDS]) expect(parents).toContain(escapeHtml(card.titleHe));
+    expect(PARENT_BENEFITS.every((card) => card.bodyHe.length > 0)).toBe(true);
+    for (const row of PRICE_ROWS) {
+      expect(parents).toContain(row.monthly);
+      expect(parents).toContain(row.yearly);
+    }
+    for (const item of FAQ) expect(parents).toContain(escapeHtml(item.questionHe));
+    expect(parents).toContain(BUSINESS.registrationHe);
+    expect(parents).toContain('href="/privacy/"');
+  });
+
+  it('links the children\'s page to the parents\' page and keeps its own start button', () => {
+    const home = fillSiteMarkers(readRepoText('home/index.html'), blocks);
+    expect(home).toContain('<a href="/parents/">הרשמה להורים</a>');
+    expect(home).toContain('href="/?src=landing"');
+    for (const card of TRUST_CARDS) expect(home).toContain(escapeHtml(card.titleHe));
+  });
+
+  it('points the short links at the two landing pages, as temporary redirects', () => {
+    const { redirects } = JSON.parse(readRepoText('vercel.json')) as {
+      redirects: { source: string; destination: string; permanent: boolean }[];
+    };
+    const bySource = new Map(redirects.map((redirect) => [redirect.source, redirect]));
+    expect(bySource.get('/go')).toEqual({ source: '/go', destination: '/parents/?src=wa-parents&c=launch', permanent: false });
+    expect(bySource.get('/kids')).toEqual({ source: '/kids', destination: '/home/?src=wa-students', permanent: false });
+    expect(bySource.get('/parents')).toEqual({ source: '/parents', destination: '/parents/', permanent: false });
   });
 });

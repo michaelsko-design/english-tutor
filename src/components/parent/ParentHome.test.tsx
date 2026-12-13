@@ -16,6 +16,11 @@ const parentService = vi.hoisted(() => ({
   resetChildPin: vi.fn(),
 }));
 vi.mock('../../services/parentService', () => parentService);
+vi.mock('../../services/parentChildService', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../services/parentChildService')>()),
+  hasParentAgreement: vi.fn().mockResolvedValue(true),
+  createChildForParent: vi.fn(),
+}));
 vi.mock('../progressReport/WeeklyReportScreen', () => ({
   WeeklyReportScreen: ({ profile }: { profile: { name: string } }) => <div role="dialog">דוח של {profile.name}</div>,
 }));
@@ -44,6 +49,25 @@ describe('ParentHome', () => {
     renderHome();
 
     expect(await screen.findByText(/עוד לא חובר אף לומד/)).toBeInTheDocument();
+  });
+
+  it('opens the child account form by itself while there is no learner yet', async () => {
+    renderHome();
+
+    expect(await screen.findByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'ביטול' })).not.toBeInTheDocument();
+  });
+
+  it('offers another child account once there is a learner, and can close the form', async () => {
+    const user = userEvent.setup();
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(null);
+    renderHome();
+
+    await user.click(await screen.findByRole('button', { name: 'פתיחת חשבון לילד או ילדה נוספים' }));
+    expect(screen.getByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'ביטול' }));
+    expect(screen.queryByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).not.toBeInTheDocument();
   });
 
   it('shows whose code it is and connects only after the parent confirms', async () => {

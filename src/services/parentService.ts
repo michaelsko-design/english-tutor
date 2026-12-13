@@ -74,30 +74,43 @@ export async function createParentInvite(
   now: Date = new Date()
 ): Promise<ParentResult<{ code: string; invite: ParentInvite }>> {
   if (!db) return { ok: false, errorHe: GENERIC_ERROR_HE };
-  const invite: ParentInvite = {
-    childUid: uid,
+  const invite = buildParentInvite(uid, childName, childAvatar, now);
+  try {
+    const previous = readActiveCode(uid);
+    const code = await writeParentInvite(db, invite);
+    saveActiveCode(uid, code);
+    if (previous && previous !== code) await deleteInvite(db, previous);
+    return { ok: true, value: { code, invite } };
+  } catch (error) {
+    return { ok: false, errorHe: describeError(error) };
+  }
+}
+
+/** The invite as the signed-in learner `childUid` writes it: name trimmed, expiry from `now` */
+export function buildParentInvite(childUid: string, childName: string, childAvatar: string, now: Date): ParentInvite {
+  return {
+    childUid,
     childName: childName.trim().slice(0, MAX_NAME_LENGTH) || 'לומד/ת',
     childAvatar,
     expiresAtMs: getInviteExpiry(now),
   };
-  try {
-    const previous = readActiveCode(uid);
-    for (let attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt += 1) {
-      const code = generateParentCode();
-      try {
-        await setDoc(doc(db, 'parentInvites', code), invite);
-      } catch (error) {
-        // A code already taken by someone else is refused like any write: try another one
-        if ((error as { code?: string })?.code === 'permission-denied' && attempt < MAX_CODE_ATTEMPTS - 1) continue;
-        throw error;
-      }
-      saveActiveCode(uid, code);
-      if (previous && previous !== code) await deleteInvite(db, previous);
-      return { ok: true, value: { code, invite } };
+}
+
+/**
+ * Saves the invite under a new code and returns the code. A code already taken by someone else is
+ * refused like any write, so up to `MAX_CODE_ATTEMPTS` codes are tried. Throws on any other failure.
+ * `firestore` is signed in as the learner (the app's own, or a parent's second connection).
+ */
+export async function writeParentInvite(firestore: Firestore, invite: ParentInvite): Promise<string> {
+  for (let attempt = 0; ; attempt += 1) {
+    const code = generateParentCode();
+    try {
+      await setDoc(doc(firestore, 'parentInvites', code), invite);
+      return code;
+    } catch (error) {
+      if ((error as { code?: string })?.code === 'permission-denied' && attempt < MAX_CODE_ATTEMPTS - 1) continue;
+      throw error;
     }
-    return { ok: false, errorHe: GENERIC_ERROR_HE };
-  } catch (error) {
-    return { ok: false, errorHe: describeError(error) };
   }
 }
 

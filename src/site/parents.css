@@ -1,0 +1,104 @@
+/* The parents' landing page (/parents/) only: its hero phone and the benefit cards. Everything else
+   (hero type, trust cards, prices, FAQ, final call) comes from site.css, home.css and home-more.css. */
+
+/* ───────── Hero ───────── */
+.parents-hero-visual {
+  position: relative;
+  justify-self: center;
+  width: min(290px, 78%);
+  padding: 24px 0;
+}
+
+.parents-hero-visual .hero-blob {
+  inset: 4% -18%;
+}
+
+.parents-hero-visual .phone {
+  transform: rotate(-3deg);
+}
+
+.parents-hero-visual .sticker-report {
+  bottom: 14%;
+}
+
+@media (max-width: 900px) {
+  .parents-hero-visual {
+    width: min(230px, 62%);
+    padding: 8px 0 0;
+  }
+}
+
+/* ───────── Benefits ───────── */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.benefit {
+  padding: 24px 24px 22px;
+  border-radius: var(--ev-radius);
+  background: var(--ev-surface);
+  border: 1.5px solid var(--ev-line);
+  box-shadow: var(--ev-shadow);
+}
+
+.benefit:first-child {
+  border-inline-start: 6px solid var(--ev-brand);
+}
+
+.benefit-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--ev-brand-soft);
+  font-size: 1.6rem;
+}
+
+.benefit:nth-child(2) .benefit-icon {
+  background: var(--ev-pink-soft);
+}
+
+.benefit:nth-child(3) .benefit-icon {
+  background: var(--ev-blue-soft);
+}
+
+.benefit:nth-child(4) .benefit-icon {
+  background: color-mix(in srgb, var(--ev-sun) 35%, var(--ev-surface));
+}
+
+.benefit h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.benefit p {
+  margin: 0;
+  color: var(--ev-muted);
+}
+
+/* ───────── Trust: three across on wide screens ───────── */
+.site-parents .trust {
+  margin-top: 0;
+}
+
+@media (min-width: 861px) {
+  .site-parents .trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── Final call: the kids link on the gradient ───────── */
+.final .site-side-link,
+.final .site-side-link a {
+  color: #ffffff;
+}

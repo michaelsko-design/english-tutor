@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { trackFunnel } from '../../services/analytics/funnel';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
 import { PRIVACY_CONTACT_EMAIL } from '../../config/appInfo';
 import { LegalQuickLinks } from '../LegalQuickLinks';
@@ -47,6 +48,11 @@ export const ParentSignIn: React.FC<ParentSignInProps> = ({
   const [isShowingPassword, setIsShowingPassword] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [usernameErrorHe, setUsernameErrorHe] = useState<string | null>(null);
+
+  // The funnel: a parent saw the sign-up (once per visit of this screen in sign-up mode)
+  useEffect(() => {
+    if (isSignup) trackFunnel('parent_signup_view');
+  }, [isSignup]);
 
   const mode: ParentUsernameMode = isSignup ? 'signup' : 'signin';
   const isBlockedByAgreement = isSignup && !hasAgreed;
@@ -148,7 +154,8 @@ export const ParentSignIn: React.FC<ParentSignInProps> = ({
           {isSignup && (
             <p className={`text-xs font-bold ${theme.mutedTextClass}`}>
               אין איפוס סיסמה במייל, כי אין מייל בחשבון. כדאי לשמור את הסיסמה. שכחתם? כתבו ל-
-              <span dir="ltr" lang="en">{PRIVACY_CONTACT_EMAIL}</span>
+              <span dir="ltr" lang="en">{PRIVACY_CONTACT_EMAIL}</span> את שם המשתמש שלכם, ואת שם המשתמש והקוד הסודי של
+              ילד או ילדה שמחוברים לחשבון: כך נדע שהחשבון שלכם.
             </p>
           )}
           {usernameErrorHe && (

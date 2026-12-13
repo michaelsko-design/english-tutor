@@ -17,8 +17,8 @@ export const PARENT_PARAM = 'parent';
 export const PARENT_CODE_LENGTH = 8;
 /** Same letters as the friend codes: no 0/O, 1/I/L */
 export const PARENT_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-/** Short on purpose: an old code left in a chat shouldn't stay useful */
-export const PARENT_CODE_DAYS = 2;
+/** A week (2 days until 2026-12-13): long enough for a forwarded code, short enough that an old one dies */
+export const PARENT_CODE_DAYS = 7;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**

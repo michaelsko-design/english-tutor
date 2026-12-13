@@ -354,6 +354,18 @@ p {
   text-align: center;
 }
 
+/* The small link from one landing page to the other (children ↔ parents) */
+.site-side-link {
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--ev-muted);
+}
+
+.site-side-link a {
+  font-weight: 750;
+}
+
 /* A phone frame around a real app screenshot */
 .phone {
   position: relative;

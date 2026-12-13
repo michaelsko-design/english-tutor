@@ -187,8 +187,11 @@ await deleteDoc(doc(a.db, 'reportSnapshots', ua.uid)).catch(() => {});
 
 await expect('a parent code naming another learner is denied', false, () =>
   setDoc(doc(a.db, 'parentInvites', CODE), invite({ childUid: ub.uid })));
-await expect('a parent code that lives 4 days is denied', false, () =>
-  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 4 * 24 * 3600 * 1000 })));
+await expect('a parent code that lives 9 days is denied', false, () =>
+  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 9 * 24 * 3600 * 1000 })));
+await expect('a parent code that lives 7 days is allowed (PARENT_CODE_DAYS)', true, () =>
+  setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 7 * 24 * 3600 * 1000 })));
+await deleteDoc(doc(a.db, 'parentInvites', CODE)).catch(() => {});
 await expect('a parent code that expires in a month is denied', false, () =>
   setDoc(doc(a.db, 'parentInvites', CODE), invite({ expiresAtMs: Date.now() + 30 * 24 * 3600 * 1000 })));
 await expect('a malformed parent code is denied', false, () =>
@@ -387,6 +390,8 @@ await expect('a sign-up source outside the list is rejected', false, () => setDo
 await expect('a sign-up with a badly shaped campaign is rejected', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { campaign: 'Dec Soft!' })));
 await expect('a sign-up with an extra field is rejected', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { name: 'Dana' })));
 await expect('a learner cannot store a sign-up source for another account', false, () => setDoc(doc(a.db, 'signups', ub.uid), signup(ub.uid)));
+await expect('a parent-made account can store the parent source', true, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'parent', campaign: 'wa-parents' })));
+await serverDelete(`signups/${ua.uid}`);
 await expect('a learner can store their own sign-up source once', true, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'kid-share', campaign: 'dec-soft' })));
 await expect('a stored sign-up source cannot be changed', false, () => setDoc(doc(a.db, 'signups', ua.uid), signup(ua.uid, { src: 'landing' })));
 await expect('a learner cannot read a sign-up source', false, () => getDoc(doc(a.db, 'signups', ua.uid)));
@@ -708,6 +713,17 @@ await expect('a parent agreement without its time is refused', false, () =>
   setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), termsVersion: '2026-11-29', privacyVersion: '2026-12-09' }));
 await expect('a parent marker with another field is refused', false, () =>
   setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), ...consent, isAdmin: true }));
+await deleteDoc(doc(p.db, 'parents', up.uid)).catch(() => {});
+// A parent marked before the agreement was stored adds it later (step 3, 2026-12-12): only the three fields
+await setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso() });
+await expect('an older parent marker can add the parent agreement', true, () =>
+  updateDoc(doc(p.db, 'parents', up.uid), consent));
+await expect('a parent agreement update without its time is refused', false, () =>
+  setDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), termsVersion: '2026-11-29', privacyVersion: '2026-12-09' }));
+await expect('a parent marker update cannot change its creation time', false, () =>
+  updateDoc(doc(p.db, 'parents', up.uid), { createdAt: nowIso(), ...consent }));
+await expect('a parent marker update cannot add another field', false, () =>
+  updateDoc(doc(p.db, 'parents', up.uid), { ...consent, isAdmin: true }));
 await deleteDoc(doc(p.db, 'parents', up.uid)).catch(() => {});
 await serverDelete(`allowed/${up.uid}`);
 

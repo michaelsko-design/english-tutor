@@ -40,6 +40,11 @@ const PRE_AUTH_LABELS: Record<string, string> = {
   pro_trial_start: 'A parent started a free Pro week',
   google_whose_mine: 'New Google sign-in: "mine, I\'m the learner"',
   google_whose_parent: 'New Google sign-in: "a parent\'s" (sent to the parent area)',
+  parent_signup_view: 'A parent saw the parent sign-up',
+  parent_signup_done: 'A parent opened a parent account (sign-up)',
+  parent_child_created: "A parent opened their child's account",
+  parent_handover_here: 'A parent started the child on the same phone',
+  parent_handover_share: "A parent sent the sign-in to the child's phone",
 };
 
 const FEATURE_LABELS: Record<string, string> = {

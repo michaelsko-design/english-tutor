@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- The parents' landing page (/parents/). Static HTML like /home/: no React, no Firebase. Every start
+     button opens the parent area's sign-up (PARENT_SIGNUP_URL), never the child's game; children
+     have /home/. Site markers are filled at build time from src/site/siteContent.ts. -->
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d489c" />
+    <meta
+      name="description"
+      content="EnglishVibe להורים: אנגלית לכיתות א׳–י״ב בעברית, דוח שבועי על ההתקדמות, תזכורת יומית לתרגול, בטוח לילדים ובלי פרסומות. מתחילים חינם."
+    />
+    <meta property="og:title" content="EnglishVibe להורים: רואים את ההתקדמות באנגלית" />
+    <meta property="og:description" content="דוח שבועי להורים, תזכורת יומית לתרגול, בלי פרסומות. מתחילים חינם." />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta property="og:locale" content="he_IL" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/site/screens/parent-report.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/site/site.css" />
+    <link rel="stylesheet" href="/src/site/home.css" />
+    <link rel="stylesheet" href="/src/site/home-more.css" />
+    <link rel="stylesheet" href="/src/site/parents.css" />
+    <title>EnglishVibe להורים: דוח שבועי ואנגלית בלי פרסומות</title>
+  </head>
+  <body class="site-home site-parents">
+    <a class="site-skip" href="#main">דילוג לתוכן</a>
+
+    <header class="site-header">
+      <div class="site-wrap">
+        <a class="site-logo" href="/parents/" aria-label="EnglishVibe להורים, לראש העמוד">
+          <img src="/icon-192.png" alt="" width="40" height="40" />
+          <bdi>EnglishVibe</bdi>
+        </a>
+        <nav class="site-nav" aria-label="ניווט ראשי">
+          <a href="#benefits">מה מקבלים</a>
+          <a href="#pricing">מחירים</a>
+          <a href="#faq">שאלות</a>
+          <a href="/home/">לילדים</a>
+        </nav>
+        <a class="site-button site-button-small" href="<!--site:parent-signup-link-->">הרשמה להורים</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="site-wrap hero-grid">
+          <div class="hero-copy">
+            <p class="pill"><span aria-hidden="true">👨‍👩‍👧</span> להורים</p>
+            <h1 id="hero-title">
+              רואים את
+              <span class="hero-mark">ההתקדמות</span>
+              באנגלית, בלי לעמוד מעל הראש
+            </h1>
+            <p class="hero-lead">
+              <bdi>EnglishVibe</bdi> היא אנגלית לכיתות א׳–י״ב, בנויה כמו משחק, עם הסברים בעברית והקראה בקול. נרשמים
+              כהורים, מחברים את הילד/ה, ומקבלים כל שבוע דוח על ימי תרגול, משימות, כוכבים ומילים חדשות.
+            </p>
+            <div class="hero-cta">
+              <a class="site-button site-button-big" href="<!--site:parent-signup-link-->">
+                מתחילים — הרשמה להורים <span aria-hidden="true">←</span>
+              </a>
+              <p class="hero-free"><span aria-hidden="true">✓</span> <!--site:free-line--></p>
+            </div>
+            <ul class="hero-proof" aria-label="בקצרה">
+              <li><span aria-hidden="true">🚫</span> בלי פרסומות</li>
+              <li><span aria-hidden="true">🛡️</span> בטוח לילדים</li>
+              <li><span aria-hidden="true">🌐</span> בדפדפן, בלי הורדה</li>
+            </ul>
+            <p class="site-side-link">הילד/ה רוצים להתחיל לשחק? <a href="/home/">לעמוד לילדים</a></p>
+          </div>
+
+          <div class="parents-hero-visual">
+            <div class="hero-blob" aria-hidden="true"></div>
+            <figure class="phone">
+              <img
+                src="/site/screens/parent-report.webp"
+                alt="הדוח השבועי להורים: ימי תרגול, משימות, כוכבים ומילים חדשות"
+                width="600"
+                height="1298"
+                fetchpriority="high"
+              />
+            </figure>
+            <span class="sticker sticker-report" aria-hidden="true">דוח שבועי, קל לשתף בוואטסאפ 📲</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="section section-tint" id="benefits" aria-labelledby="benefits-title">
+        <div class="site-wrap">
+          <div class="section-head">
+            <p class="kicker">מה מקבלים</p>
+            <h2 id="benefits-title">אתם יודעים מה קורה, הם נהנים לתרגל</h2>
+            <p>משימות קצרות לפי הכיתה ולפי הרמה, ולכם תמונה ברורה של מה שהתקדם.</p>
+          </div>
+          <!--site:parent-benefits-->
+        </div>
+      </section>
+
+      <!-- Trust -->
+      <section class="section" id="trust" aria-labelledby="trust-title">
+        <div class="site-wrap">
+          <div class="section-head">
+            <p class="kicker">פרטיות ואמון</p>
+            <h2 id="trust-title">מה חשוב לדעת לפני שנרשמים</h2>
+          </div>
+          <!--site:trust-->
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
+        <div class="site-wrap">
+          <div class="section-head section-head-center">
+            <p class="kicker">מחירים</p>
+            <h2 id="pricing-title">מתחילים חינם. משדרגים רק אם מתאים</h2>
+          </div>
+          <!--site:pricing-->
+          <!--site:who-pays-->
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="site-wrap faq-grid">
+          <div class="section-head">
+            <p class="kicker">שאלות נפוצות</p>
+            <h2 id="faq-title">שאלות שהורים שואלים</h2>
+            <p>לא מצאתם תשובה? כתבו לנו ל-<!--site:email-link-->, ונענה בתוך 3 ימי עסקים.</p>
+          </div>
+          <div><!--site:faq--></div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section section-last" aria-labelledby="final-title">
+        <div class="site-wrap">
+          <div class="final">
+            <h2 id="final-title">נרשמים כהורים, והילד/ה מתחילים לשחק</h2>
+            <p><!--site:free-line-->. כמה דקות, ורואים אם זה מתאים.</p>
+            <a class="site-button site-button-big site-button-sun" href="<!--site:parent-signup-link-->">
+              מתחילים — הרשמה להורים <span aria-hidden="true">←</span>
+            </a>
+            <p class="site-side-link">הילד/ה רוצים להתחיל לבד? <a href="/home/">לעמוד לילדים</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--site:footer-->
+    <script type="module" src="/src/site/keepSourceTag.ts"></script>
+  </body>
+</html>
