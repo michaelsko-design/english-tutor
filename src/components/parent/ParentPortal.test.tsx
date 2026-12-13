@@ -117,7 +117,7 @@ describe('ParentPortal signed out', () => {
 
     expect(screen.getByRole('heading', { name: 'אזור הורים' })).toBeInTheDocument();
     expect(screen.getByText('ABCD2345')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'חזרה לאפליקציה' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'ילד או ילדה? לכניסה של הלומדים' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('button', { name: 'כניסה עם Google' })).toBeEnabled();
   });
 

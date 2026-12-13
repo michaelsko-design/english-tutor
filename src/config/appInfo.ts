@@ -9,8 +9,13 @@ export const VIBE_CHEER_HE = 'יש לך וייב טוב!';
  */
 export const SUPPORT_WHATSAPP_NUMBER = '972552903310';
 
-/** The public landing site (home/index.html, static, next to the app; docs/architecture.md §4.32) */
-export const LANDING_PAGE_PATH = '/home/';
+/**
+ * The public landing site (static, next to the app; docs/architecture.md §4.32). The main page is the
+ * parents' page (parents/index.html): /home/, the address already shared in parents' groups and ads,
+ * redirects there (vercel.json, owner decision 2026-12-13). Children have their own page, /kids/.
+ */
+export const LANDING_PAGE_PATH = '/parents/';
+export const KIDS_LANDING_PAGE_PATH = '/kids/';
 
 /** The public terms and privacy pages (built from docs/legal/pro-legal-drafts.md and config/privacyNotice.ts) */
 export const TERMS_PAGE_PATH = '/terms/';

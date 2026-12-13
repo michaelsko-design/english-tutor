@@ -126,7 +126,7 @@ function swPrecachePlugin(): Plugin {
 }
 
 /** The public landing site's pages (static HTML next to the app; docs/architecture.md §4.32) */
-const SITE_PAGES = ['home', 'parents', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
+const SITE_PAGES = ['kids', 'parents', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
 
 /**
  * Fills the landing site's `<!--site:name-->` markers (prices, contact, legal texts) from

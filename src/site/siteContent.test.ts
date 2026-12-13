@@ -35,7 +35,7 @@ import {
 
 const REPO_ROOT = resolve(__dirname, '../..');
 const readRepoText = (path: string): string => readFileSync(resolve(REPO_ROOT, path), 'utf8');
-const SITE_PAGES = ['home', 'parents', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
+const SITE_PAGES = ['kids', 'parents', 'terms', 'privacy', 'refunds', 'accessibility'] as const;
 const blocks = buildSiteBlocks(readRepoText);
 
 describe('siteContent', () => {
@@ -70,7 +70,7 @@ describe('siteContent', () => {
   });
 
   it('shows only real app screens that exist', () => {
-    const home = ['home', 'parents'].map((page) => readFileSync(resolve(REPO_ROOT, `${page}/index.html`), 'utf-8')).join('');
+    const home = ['kids', 'parents'].map((page) => readFileSync(resolve(REPO_ROOT, `${page}/index.html`), 'utf-8')).join('');
     const screens = [...home.matchAll(/\/site\/screens\/([a-z-]+\.webp)/g)].map((match) => match[1]);
     expect(screens.length).toBeGreaterThan(0);
     for (const file of new Set(screens)) expect(existsSync(resolve(REPO_ROOT, 'public/site/screens', file)), file).toBe(true);
@@ -97,8 +97,9 @@ describe('renderSite', () => {
     expect(() => extractMarkdownSection(markdown, '## C')).toThrow();
   });
 
-  it("covers Grow's site check on the home page: every price, address and the phone", () => {
-    const home = fillSiteMarkers(readRepoText('home/index.html'), blocks);
+  it("covers Grow's site check on both landing pages: every price, address and the phone", () => {
+    for (const page of ['kids', 'parents']) {
+    const home = fillSiteMarkers(readRepoText(`${page}/index.html`), blocks);
     for (const row of PRICE_ROWS) {
       expect(home).toContain(row.monthly);
       expect(home).toContain(row.yearly);
@@ -110,11 +111,11 @@ describe('renderSite', () => {
     expect(home).toContain(BUSINESS.addressHe);
     expect(home).toContain(BUSINESS.registrationHe);
     expect(home).toContain(FREE_START_LINE_HE);
-    expect(home).toContain('href="/?src=landing"');
+    }
   });
 
-  it('keeps the tag of an ad or shared link that opens the home page', () => {
-    expect(readRepoText('home/index.html')).toContain('<script type="module" src="/src/site/keepSourceTag.ts"></script>');
+  it('keeps the tag of an ad or shared link that opens a landing page', () => {
+    expect(readRepoText('kids/index.html')).toContain('<script type="module" src="/src/site/keepSourceTag.ts"></script>');
     expect(readRepoText('src/site/keepSourceTag.ts')).toContain('captureAttribution(window.location.search)');
   });
 
@@ -137,7 +138,7 @@ describe('renderSite', () => {
     const termsSource = extractMarkdownSection(readRepoText(TERMS_DOC_PATH), '## 1. תנאי שימוש');
     expect(termsSource).not.toMatch(/\[[^\]]*\](?!\()/);
     expect(readRepoText(REFUNDS_DOC_PATH)).not.toMatch(/\[[^\]]*\](?!\()/);
-    expect(readRepoText('home/index.html')).not.toContain('48 שעות');
+    expect(readRepoText('kids/index.html')).not.toContain('48 שעות');
     expect(blocks.terms()).toContain('href="/privacy/"');
     expect(blocks.refunds()).not.toContain('<h1>');
     for (const section of PRIVACY_NOTICE_SECTIONS) expect(blocks.privacy()).toContain(section.titleHe);
@@ -185,7 +186,8 @@ describe('renderSite', () => {
     for (const href of startLinks) expect(href).toBe('/?parent&amp;signup=1&amp;src=landing&amp;c=parents');
     expect(parents).not.toContain('href="/?src=landing"');
     expect(parents).toContain('מתחילים — הרשמה להורים');
-    expect(parents).toContain('href="/home/"');
+    expect(parents).toContain('href="/kids/"');
+    expect(parents).not.toContain('href="/home/"');
     expect(parents).toContain('<script type="module" src="/src/site/keepSourceTag.ts"></script>');
   });
 
@@ -203,8 +205,10 @@ describe('renderSite', () => {
   });
 
   it('links the children\'s page to the parents\' page and keeps its own start button', () => {
-    const home = fillSiteMarkers(readRepoText('home/index.html'), blocks);
+    const home = fillSiteMarkers(readRepoText('kids/index.html'), blocks);
     expect(home).toContain('<a href="/parents/">הרשמה להורים</a>');
+    expect(home).toContain('<a href="/parents/">להורים</a>');
+    expect(home).not.toContain('href="/home/"');
     expect(home).toContain('href="/?src=landing"');
     for (const card of TRUST_CARDS) expect(home).toContain(escapeHtml(card.titleHe));
   });
@@ -215,7 +219,10 @@ describe('renderSite', () => {
     };
     const bySource = new Map(redirects.map((redirect) => [redirect.source, redirect]));
     expect(bySource.get('/go')).toEqual({ source: '/go', destination: '/parents/?src=wa-parents&c=launch', permanent: false });
-    expect(bySource.get('/kids')).toEqual({ source: '/kids', destination: '/home/?src=wa-students', permanent: false });
+    expect(bySource.get('/kids')).toEqual({ source: '/kids', destination: '/kids/?src=wa-students', permanent: false });
+    // /home/ was shared to parents (WhatsApp, Facebook, ads): it now opens the parents' page, tag kept
+    expect(bySource.get('/home')).toEqual({ source: '/home', destination: '/parents/', permanent: false });
+    expect(bySource.get('/home/')).toEqual({ source: '/home/', destination: '/parents/', permanent: false });
     expect(bySource.get('/parents')).toEqual({ source: '/parents', destination: '/parents/', permanent: false });
   });
 });

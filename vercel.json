@@ -52,14 +52,15 @@
     }
   ],
   "redirects": [
-    { "source": "/home", "destination": "/home/", "permanent": true },
+    { "source": "/home", "destination": "/parents/", "permanent": false },
+    { "source": "/home/", "destination": "/parents/", "permanent": false },
     { "source": "/terms", "destination": "/terms/", "permanent": true },
     { "source": "/privacy", "destination": "/privacy/", "permanent": true },
     { "source": "/refunds", "destination": "/refunds/", "permanent": true },
     { "source": "/accessibility", "destination": "/accessibility/", "permanent": true },
     { "source": "/parents", "destination": "/parents/", "permanent": false },
     { "source": "/go", "destination": "/parents/?src=wa-parents&c=launch", "permanent": false },
-    { "source": "/kids", "destination": "/home/?src=wa-students", "permanent": false }
+    { "source": "/kids", "destination": "/kids/?src=wa-students", "permanent": false }
   ],
   "rewrites": [
     { "source": "/__/auth/:path*", "destination": "https://english-tutor-il-7.firebaseapp.com/__/auth/:path*" }

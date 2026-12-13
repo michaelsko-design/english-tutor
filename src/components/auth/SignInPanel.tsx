@@ -65,10 +65,14 @@ function GoogleOption({ theme, isBusy, onGoogle }: Pick<SignInPanelProps, 'theme
   );
 }
 
-/** The way to the parent area: small, since most people on this screen are children */
+/**
+ * The way to the parent area. Most people on this screen are children, but a parent who opened the
+ * children's link lands here too, so it is easy to find (owner, 2026-12-13); the parent area's sign-in
+ * screen offers "חדשים כאן? הרשמה להורים".
+ */
 function ParentLink() {
   return (
-    <a href={PARENT_AREA_URL} className="block min-h-[44px] py-3 text-center text-xs font-bold underline opacity-80 hover:opacity-100">
+    <a href={PARENT_AREA_URL} className="block min-h-[44px] py-3 text-center text-sm font-extrabold underline">
       הורים? לאזור ההורים
     </a>
   );

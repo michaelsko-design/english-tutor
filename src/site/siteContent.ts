@@ -1,9 +1,9 @@
 /**
- * The public landing site's facts (/home/, /parents/, /terms/, /privacy/, /refunds/): prices, business and
+ * The public landing site's facts (/parents/ (the main page; /home/ redirects there), /kids/, /terms/, /privacy/, /refunds/): prices, business and
  * contact details. Prices come from the checkout's own table, so the site can never show a price the
  * server would not charge. Grow's site check needs every plan, the phone and the address on the site.
  */
-import { APP_NAME, PRIVACY_CONTACT_EMAIL, SUPPORT_WHATSAPP_NUMBER } from '../config/appInfo';
+import { APP_NAME, KIDS_LANDING_PAGE_PATH, LANDING_PAGE_PATH, PRIVACY_CONTACT_EMAIL, SUPPORT_WHATSAPP_NUMBER } from '../config/appInfo';
 import {
   FREE_COMPANION_IDS,
   FREE_THEME_IDS,
@@ -30,8 +30,8 @@ export const APP_ENTRY_URL = '/?src=landing';
 export const PARENT_SIGNUP_URL = '/?parent&signup=1&src=landing&c=parents';
 
 /** The two landing pages link to each other: one for children, one for parents */
-export const KIDS_LANDING_PATH = '/home/';
-export const PARENTS_LANDING_PATH = '/parents/';
+export const KIDS_LANDING_PATH = KIDS_LANDING_PAGE_PATH;
+export const PARENTS_LANDING_PATH = LANDING_PAGE_PATH;
 
 export const BUSINESS = {
   nameHe: 'SHK טכנולוגיות',
