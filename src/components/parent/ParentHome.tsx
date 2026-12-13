@@ -24,14 +24,16 @@ import {
 } from '../../services/parentService';
 import { getTtsService } from '../../services/tts';
 import { deleteParentAccount, getAccountKind } from '../../services/accountService';
+import { trackFunnel } from '../../services/analytics/funnel';
 import { useGradeCurricula } from '../../hooks/useGradeCurricula';
 import { toLocalDateStr } from '../../utils/dates';
 import { lazyNamed } from '../../utils/lazyNamed';
 import { ScreenLoading } from '../ScreenLoading';
+import { APP_NAME } from '../../config/appInfo';
 import { isProPlanVisibleFor } from '../../config/proTier';
 import { AddChildPanel, type NewChildAccount } from './AddChildPanel';
 import { ChildCard } from './ChildCard';
-import { ChildHandover } from './ChildHandover';
+import { buildHandoverMessage, buildSignInLinkMessage, ChildHandover } from './ChildHandover';
 import { DeleteParentAccount } from './DeleteParentAccount';
 import { ResetPinForm } from './ResetPinForm';
 import { useParentPro } from './useParentPro';
@@ -50,11 +52,6 @@ interface ParentHomeProps {
 interface OpenReport {
   link: ParentLink;
   profile: LearnerProfile | null;
-}
-
-interface PinFormTarget {
-  childUid: string;
-  purpose: 'reset' | 'share';
 }
 
 const sectionClass = 'p-4 rounded-3xl space-y-3';
@@ -91,9 +88,9 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   const [codeInput, setCodeInput] = useState('');
   const [isCodeFormOpen, setIsCodeFormOpen] = useState(false);
   const [openReport, setOpenReport] = useState<OpenReport | null>(null);
-  // The PIN form under a child's card: a plain reset, or a new PIN to send the sign-in details (2026-12-13)
-  const [pinForm, setPinForm] = useState<PinFormTarget | null>(null);
+  const [resetChildUid, setResetChildUid] = useState<string | null>(null);
   const [resentChild, setResentChild] = useState<NewChildAccount | null>(null);
+  const [sessionCredentials, setSessionCredentials] = useState<Record<string, NewChildAccount>>({});
   const [snapshots, setSnapshots] = useState<Record<string, ReportSnapshot | null>>({});
   const [isAdultConfirmed, setIsAdultConfirmed] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
@@ -103,9 +100,9 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   const [isAddChildOpen, setIsAddChildOpen] = useState(false);
   const [newChild, setNewChild] = useState<NewChildAccount | null>(null);
 
-  const togglePinForm = (childUid: string, purpose: PinFormTarget['purpose']) => {
+  const toggleResetForm = (childUid: string) => {
     setResentChild(null);
-    setPinForm(pinForm?.childUid === childUid && pinForm.purpose === purpose ? null : { childUid, purpose });
+    setResetChildUid((prev) => (prev === childUid ? null : childUid));
   };
 
   // Load grade curricula for the snapshots so newWordsThisWeek counts 3-star mission words accurately
@@ -261,6 +258,28 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     void getTtsService().speak(text, { rate });
   };
 
+  const handleShareSignIn = async (link: ParentLink) => {
+    const creds = sessionCredentials[link.childUid];
+    const origin = window.location.origin;
+    const text = creds ? buildHandoverMessage(creds, origin, 'resend') : buildSignInLinkMessage(link.childName, origin);
+    trackFunnel('parent_handover_share');
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: APP_NAME, text });
+        return;
+      } catch (error) {
+        if ((error as DOMException)?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setErrorHe(null);
+      setNoticeHe('פרטי הכניסה הועתקו. אפשר להדביק ולשלוח לילד/ה.');
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   // Close the settings popover on Escape
   useEffect(() => {
     if (!isSettingsOpen) return undefined;
@@ -413,6 +432,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
           theme={theme}
           onCreated={(child) => {
             setNewChild(child);
+            setSessionCredentials((prev) => ({ ...prev, [child.childUid]: child }));
             setSelectedChildUid(child.childUid);
             void refresh();
           }}
@@ -441,7 +461,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
                   aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedChildUid(link.childUid);
-                    setPinForm(null);
+                    setResetChildUid(null);
                     setResentChild(null);
                   }}
                   className={`shrink-0 min-h-11 px-3.5 py-2 rounded-full border text-xs font-extrabold transition flex items-center gap-2 ${
@@ -463,7 +483,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
                 onClick={() => {
                   // One panel at a time: a resent PIN does not stay on screen under the new form
                   setResentChild(null);
-                  setPinForm(null);
+                  setResetChildUid(null);
                   setIsAddChildOpen(true);
                 }}
                 className="shrink-0 min-h-11 px-3.5 py-2 rounded-full border border-dashed border-[#A8A29E] text-[#57534E] hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-xs font-bold flex items-center gap-1 bg-transparent transition"
@@ -482,28 +502,31 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
             planLabelHe={planLabelFor(pro.statuses[selectedLink.childUid])}
             theme={theme}
             isBusy={isBusy}
-            isResetOpen={pinForm?.childUid === selectedLink.childUid && pinForm.purpose === 'reset'}
-            isShareOpen={pinForm?.childUid === selectedLink.childUid && pinForm.purpose === 'share'}
+            isResetOpen={resetChildUid === selectedLink.childUid}
             onOpenReport={() => void handleOpenReport(selectedLink)}
-            onToggleReset={() => togglePinForm(selectedLink.childUid, 'reset')}
-            onToggleShare={() => togglePinForm(selectedLink.childUid, 'share')}
+            onToggleReset={() => toggleResetForm(selectedLink.childUid)}
+            onShareSignIn={() => void handleShareSignIn(selectedLink)}
             onUnlink={() => void handleUnlink(selectedLink)}
             proSection={pro.renderChildSection(selectedLink)}
           >
-            {pinForm?.childUid === selectedLink.childUid && (
+            {resetChildUid === selectedLink.childUid && (
               <ResetPinForm
                 childUid={selectedLink.childUid}
                 childName={selectedLink.childName}
                 theme={theme}
-                purpose={pinForm.purpose}
+                purpose="reset"
                 onDone={(message, { pin, username }) => {
-                  setPinForm(null);
+                  setResetChildUid(null);
                   setErrorHe(null);
                   setNoticeHe(message);
                   // With the username back, the new details can go to the child at once
-                  if (username) setResentChild({ childUid: selectedLink.childUid, name: selectedLink.childName, username, pin });
+                  if (username) {
+                    const creds = { childUid: selectedLink.childUid, name: selectedLink.childName, username, pin };
+                    setSessionCredentials((prev) => ({ ...prev, [selectedLink.childUid]: creds }));
+                    setResentChild(creds);
+                  }
                 }}
-                onCancel={() => setPinForm(null)}
+                onCancel={() => setResetChildUid(null)}
               />
             )}
             {resentChild?.childUid === selectedLink.childUid && (
