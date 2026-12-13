@@ -9,8 +9,11 @@ interface ChildCardProps {
   theme: ThemeDefinition;
   isBusy: boolean;
   isResetOpen: boolean;
+  isShareOpen: boolean;
   onOpenReport: () => void;
   onToggleReset: () => void;
+  /** Sends the sign-in details to the child (a new PIN, since the PIN is never kept) */
+  onToggleShare: () => void;
   onUnlink: () => void;
   /** The child's Pro line (parent portal Pro), under the stats */
   proSection?: React.ReactNode;
@@ -45,8 +48,10 @@ export const ChildCard: React.FC<ChildCardProps> = ({
   theme,
   isBusy,
   isResetOpen,
+  isShareOpen,
   onOpenReport,
   onToggleReset,
+  onToggleShare,
   onUnlink,
   proSection,
   children,
@@ -81,6 +86,15 @@ export const ChildCard: React.FC<ChildCardProps> = ({
           className={`${actionClass} col-span-2 ${theme.primaryBtnClass}`}
         >
           הדוח השבועי
+        </button>
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={onToggleShare}
+          aria-expanded={isShareOpen}
+          className={`${actionClass} col-span-2 ${theme.secondaryBtnClass}`}
+        >
+          שליחת פרטי הכניסה
         </button>
         <button
           type="button"

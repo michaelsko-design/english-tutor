@@ -149,7 +149,7 @@ describe('ParentHome', () => {
   it('sets a new PIN for a learner after the parent types it twice', async () => {
     const user = userEvent.setup();
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
-    parentService.resetChildPin.mockResolvedValue({ ok: true, value: undefined });
+    parentService.resetChildPin.mockResolvedValue({ ok: true, value: { username: 'noa12' } });
     renderHome();
 
     await user.click(await screen.findByRole('button', { name: 'החלפת קוד סודי' }));
@@ -159,5 +159,39 @@ describe('ParentHome', () => {
 
     expect(parentService.resetChildPin).toHaveBeenCalledWith('child-1', '2468');
     expect(await screen.findByRole('status')).toHaveTextContent('הקוד הסודי של נועה הוחלף');
+    // The new details can go to the child straight away
+    expect(screen.getByRole('region', { name: 'פרטי הכניסה' })).toHaveTextContent('noa12');
+  });
+
+  it('sends the sign-in details from the child\'s card at any time, with a new PIN (2026-12-13)', async () => {
+    const user = userEvent.setup();
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(null);
+    parentService.resetChildPin.mockResolvedValue({ ok: true, value: { username: 'noa12' } });
+    renderHome();
+
+    await user.click(await screen.findByRole('button', { name: 'שליחת פרטי הכניסה' }));
+    expect(screen.getByText(/הקוד הסודי לא נשמר אצלנו/)).toBeInTheDocument();
+    await user.type(screen.getByLabelText('הקוד החדש:'), '2468');
+    await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
+    await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
+
+    const details = await screen.findByRole('region', { name: 'פרטי הכניסה' });
+    expect(details).toHaveTextContent('פרטי הכניסה של נועה');
+    expect(details).toHaveTextContent('noa12');
+    expect(details).toHaveTextContent('2468');
+    expect(screen.getByRole('button', { name: 'מתחילים כאן, בטלפון הזה' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'סיום, חזרה לאזור ההורים' }));
+    expect(screen.queryByRole('region', { name: 'פרטי הכניסה' })).not.toBeInTheDocument();
+  });
+
+  it('puts "another child" at the top of the children list', async () => {
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(null);
+    renderHome();
+
+    const add = await screen.findByRole('button', { name: 'פתיחת חשבון לילד או ילדה נוספים' });
+    const childName = screen.getByRole('heading', { name: /נועה/ });
+    expect(add.compareDocumentPosition(childName) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

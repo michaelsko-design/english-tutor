@@ -45,7 +45,6 @@ export const AddChildPanel: React.FC<AddChildPanelProps> = ({ parentUid, theme, 
   const [isShabbatObserver, setIsShabbatObserver] = useState(false);
   const [username, setUsername] = useState('');
   const [pin, setPin] = useState('');
-  const [isGuardian, setIsGuardian] = useState(false);
   const [needsAgreement, setNeedsAgreement] = useState(false);
   const [hasAgreed, setHasAgreed] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
@@ -98,7 +97,7 @@ export const AddChildPanel: React.FC<AddChildPanelProps> = ({ parentUid, theme, 
     }
   };
 
-  const canSubmit = !isBusy && isGuardian && (!needsAgreement || hasAgreed);
+  const canSubmit = !isBusy && (!needsAgreement || hasAgreed);
 
   return (
     <form onSubmit={(e) => void handleSubmit(e)} className={`p-4 rounded-3xl space-y-3 ${theme.cardBgClass}`} aria-label="פתיחת חשבון לילד או לילדה">
@@ -164,16 +163,16 @@ export const AddChildPanel: React.FC<AddChildPanelProps> = ({ parentUid, theme, 
           className={`${fieldClass} tracking-widest ${theme.inputBgClass}`}
         />
       </label>
-      <label className="flex items-start gap-2 text-xs sm:text-sm font-bold">
-        <input type="checkbox" checked={isGuardian} onChange={(e) => setIsGuardian(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0" />
-        אני ההורה או האפוטרופוס של הילד או הילדה, ואני מאשר/ת לפתוח לו או לה חשבון.
-      </label>
       {needsAgreement && <ParentAgreement theme={theme} hasAgreed={hasAgreed} onChange={setHasAgreed} />}
       {errorHe && (
         <p role="alert" className="text-sm font-extrabold text-rose-700 dark:text-rose-300">
           {errorHe}
         </p>
       )}
+      {/* The parent agreed to the terms at sign-up; a line by the button records the guardian's say (owner, 2026-12-13) */}
+      <p className={`text-xs font-bold ${theme.mutedTextClass}`}>
+        בלחיצה על ״פתיחת החשבון״ אתם מאשרים שאתם ההורים או האפוטרופוס של הילד או הילדה, ומסכימים לפתוח לו או לה חשבון.
+      </p>
       <div className="flex gap-2">
         <button type="submit" disabled={!canSubmit} className={`${buttonClass} flex-1 ${theme.primaryBtnClass} disabled:opacity-50`}>
           {isBusy ? 'פותחים…' : 'פתיחת החשבון'}

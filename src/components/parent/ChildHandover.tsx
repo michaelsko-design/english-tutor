@@ -12,6 +12,8 @@ import type { NewChildAccount } from './AddChildPanel';
 interface ChildHandoverProps {
   child: NewChildAccount;
   theme: ThemeDefinition;
+  /** `resend`: details sent again from the child's card, with a new PIN (2026-12-13) */
+  variant?: 'new' | 'resend';
   onDone: () => void;
   /** Leaves the parent area for the learner app (a page load); injectable for tests */
   openLearnerApp?: () => void;
@@ -20,9 +22,14 @@ interface ChildHandoverProps {
 const buttonClass = 'w-full min-h-11 px-4 rounded-2xl text-sm font-extrabold';
 
 /** The message the parent sends to the child's own phone: the link, the username and the PIN */
-export function buildHandoverMessage(child: Pick<NewChildAccount, 'name' | 'username' | 'pin'>, origin: string): string {
+export function buildHandoverMessage(
+  child: Pick<NewChildAccount, 'name' | 'username' | 'pin'>,
+  origin: string,
+  variant: 'new' | 'resend' = 'new'
+): string {
+  const opening = variant === 'new' ? `${child.name}, פתחתי לך חשבון ב-${APP_NAME} ללמוד אנגלית!` : `${child.name}, הנה הפרטים לכניסה ל-${APP_NAME}:`;
   return [
-    `${child.name}, פתחתי לך חשבון ב-${APP_NAME} ללמוד אנגלית!`,
+    opening,
     `נכנסים כאן: ${origin}/`,
     `שם משתמש: ${child.username}`,
     `קוד סודי: ${child.pin}`,
@@ -35,7 +42,13 @@ export function buildHandoverMessage(child: Pick<NewChildAccount, 'name' | 'user
  * reminder ask and the first mission come first), or send the sign-in to the child's own phone. The
  * PIN is shown only here; later the parent can set a new one from the child's card.
  */
-export const ChildHandover: React.FC<ChildHandoverProps> = ({ child, theme, onDone, openLearnerApp = () => window.location.assign('/') }) => {
+export const ChildHandover: React.FC<ChildHandoverProps> = ({
+  child,
+  theme,
+  variant = 'new',
+  onDone,
+  openLearnerApp = () => window.location.assign('/'),
+}) => {
   const [isBusy, setIsBusy] = useState(false);
   const [errorHe, setErrorHe] = useState<string | null>(null);
 
@@ -57,8 +70,10 @@ export const ChildHandover: React.FC<ChildHandoverProps> = ({ child, theme, onDo
   };
 
   return (
-    <section className={`p-4 rounded-3xl space-y-3 ${theme.cardBgClass}`} aria-label="החשבון מוכן">
-      <h2 className="text-base font-extrabold">החשבון של {child.name} מוכן ומחובר אליכם 🎉</h2>
+    <section className={`p-4 rounded-3xl space-y-3 ${theme.cardBgClass}`} aria-label={variant === 'new' ? 'החשבון מוכן' : 'פרטי הכניסה'}>
+      <h2 className="text-base font-extrabold">
+        {variant === 'new' ? `החשבון של ${child.name} מוכן ומחובר אליכם 🎉` : `פרטי הכניסה של ${child.name}`}
+      </h2>
       <p className="text-sm font-bold">כך נכנסים לאפליקציה. כדאי לשמור את הפרטים:</p>
       <dl className={`grid grid-cols-2 gap-2 p-3 rounded-2xl text-sm font-bold ${theme.inputBgClass}`}>
         <dt>שם משתמש</dt>
@@ -79,7 +94,7 @@ export const ChildHandover: React.FC<ChildHandoverProps> = ({ child, theme, onDo
       <div className="space-y-1.5">
         <p className="text-sm font-bold">או שולחים לטלפון של הילד או הילדה:</p>
         <ShareTextActions
-          text={buildHandoverMessage(child, window.location.origin)}
+          text={buildHandoverMessage(child, window.location.origin, variant)}
           shareTitle={APP_NAME}
           shareLabel="שליחה"
           copyLabel="העתקה"

@@ -65,14 +65,17 @@ describe('createAuthAdmin', () => {
     const { account } = await makeAccount();
     const fetchImpl = tokenFetch((url) =>
       url.endsWith('accounts:lookup')
-        ? new Response(JSON.stringify({ users: [{ localId: 'child1', providerUserInfo: [{ providerId: 'password' }] }] }), { status: 200 })
+        ? new Response(
+            JSON.stringify({ users: [{ localId: 'child1', email: 'noa12@peachnote.tutor.local', providerUserInfo: [{ providerId: 'password' }] }] }),
+            { status: 200 }
+          )
         : undefined
     );
 
     const admin = createAuthAdmin(account, 'proj', { fetchImpl: fetchImpl as typeof fetch, nowMs: () => NOW_MS });
     const user = await admin.lookupUser('child1');
 
-    expect(user).toEqual({ uid: 'child1', providerIds: ['password'] });
+    expect(user).toEqual({ uid: 'child1', providerIds: ['password'], email: 'noa12@peachnote.tutor.local' });
     const lookupCall = fetchImpl.mock.calls.find(([url]) => String(url).endsWith('accounts:lookup'))!;
     expect(String(lookupCall[0])).toBe('https://identitytoolkit.googleapis.com/v1/projects/proj/accounts:lookup');
     expect((lookupCall[1]!.headers as Record<string, string>).Authorization).toBe('Bearer access-1');

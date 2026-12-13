@@ -325,7 +325,21 @@ const RESET_ERRORS_HE: Record<number, string> = {
 };
 
 /** A parent sets a paired learner's PIN (the server checks the pairing and changes the sign-in). */
-export async function resetChildPin(childUid: string, newPin: string): Promise<ParentResult> {
+/** What a PIN reset hands back: the learner's username (null for an account without one), for the new sign-in details */
+export interface PinResetResult {
+  username: string | null;
+}
+
+async function readResetUsername(response: Response): Promise<string | null> {
+  try {
+    const body = (await response.json()) as { username?: unknown };
+    return typeof body.username === 'string' && body.username.length > 0 ? body.username : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function resetChildPin(childUid: string, newPin: string): Promise<ParentResult<PinResetResult>> {
   const user = auth?.currentUser;
   if (!user) return { ok: false, errorHe: 'צריך להתחבר כהורה.' };
   if (!isNewPin(newPin)) return { ok: false, errorHe: 'הקוד החדש צריך להיות 4 ספרות.' };
@@ -340,7 +354,7 @@ export async function resetChildPin(childUid: string, newPin: string): Promise<P
       },
       body: JSON.stringify({ childUid, newPin: newPin.trim() }),
     });
-    if (response.ok) return { ok: true, value: undefined };
+    if (response.ok) return { ok: true, value: { username: await readResetUsername(response) } };
     return { ok: false, errorHe: RESET_ERRORS_HE[response.status] ?? GENERIC_ERROR_HE };
   } catch {
     // fetch only throws when there is no connection

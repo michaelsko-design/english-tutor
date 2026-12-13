@@ -23,7 +23,9 @@ function setup(overrides: { linkStatus?: number; user?: { uid: string; providerI
     async () => new Response('{}', { status: overrides.linkStatus ?? 200 })
   );
   const admin = {
-    lookupUser: vi.fn(async () => (overrides.user === undefined ? { uid: 'child1', providerIds: ['password'] } : overrides.user)),
+    lookupUser: vi.fn(async () =>
+      overrides.user === undefined ? { uid: 'child1', providerIds: ['password'], email: 'noa12@peachnote.tutor.local' } : overrides.user
+    ),
     setPassword: vi.fn(async () => {}),
   };
   const deps = {
@@ -48,6 +50,22 @@ describe('handleResetPinRequest', () => {
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain('/documents/parentLinks/parent1_child1');
     expect(init.headers).toMatchObject({ Authorization: `Bearer ${idToken('parent1')}`, 'X-Firebase-AppCheck': 'ac' });
+  });
+
+  it('answers with the learner\'s username, so the parent can send the new sign-in details (2026-12-13)', async () => {
+    const { deps } = setup();
+
+    const response = await handleResetPinRequest(makeRequest(VALID), ENV, deps);
+
+    expect(await response.json()).toEqual({ ok: true, username: 'noa12' });
+  });
+
+  it('answers with no username when the account email is not a username one', async () => {
+    const { deps } = setup({ user: { uid: 'child1', providerIds: ['password'] } });
+
+    const response = await handleResetPinRequest(makeRequest(VALID), ENV, deps);
+
+    expect(await response.json()).toEqual({ ok: true, username: null });
   });
 
   it('accepts a parent username account only with its parent marker (2026-12-12)', async () => {

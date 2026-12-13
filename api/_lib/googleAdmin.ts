@@ -94,6 +94,8 @@ export interface AuthUserInfo {
   uid: string;
   /** Provider ids such as `password` or `google.com` */
   providerIds: string[];
+  /** The sign-in email (a username account's is `<name>@peachnote.tutor.local`) */
+  email?: string | null;
 }
 
 /** Returns a function that gives the service account's OAuth access token, renewed shortly before it expires. */
@@ -134,10 +136,12 @@ export function createAuthAdmin(account: ServiceAccount, projectId: string, { fe
     async lookupUser(uid: string): Promise<AuthUserInfo | null> {
       const response = await call('accounts:lookup', { localId: [uid] });
       if (!response.ok) throw new AdminError('Auth lookup failed', response.status);
-      const body = (await response.json()) as { users?: { localId: string; providerUserInfo?: { providerId: string }[] }[] };
+      const body = (await response.json()) as {
+        users?: { localId: string; email?: string; providerUserInfo?: { providerId: string }[] }[];
+      };
       const user = body.users?.[0];
       if (!user) return null;
-      return { uid: user.localId, providerIds: (user.providerUserInfo ?? []).map((p) => p.providerId) };
+      return { uid: user.localId, providerIds: (user.providerUserInfo ?? []).map((p) => p.providerId), email: user.email ?? null };
     },
 
     /** The uid of the account that signs in with this email (a username account's is `<name>@peachnote.tutor.local`), or null. */

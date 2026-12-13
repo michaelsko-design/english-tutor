@@ -32,7 +32,6 @@ test.describe('parent first: sign up, open the child account, start the child he
     await form.getByLabel('כיתה').selectOption('grade-2');
     await form.getByLabel(/שם משתמש לכניסה/).fill(childName);
     await form.getByLabel(/קוד סודי לכניסה/).fill(pin);
-    await form.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }).check();
     await page.screenshot({ path: test.info().outputPath('parent-add-child.png'), fullPage: true });
     await form.getByRole('button', { name: 'פתיחת החשבון' }).click();
 
@@ -92,7 +91,6 @@ test.describe('parent first: sign up, open the child account, start the child he
     await form.getByRole('radio', { name: 'בן' }).check();
     await form.getByLabel(/שם משתמש לכניסה/).fill(`h${learner.username}`);
     await form.getByLabel(/קוד סודי לכניסה/).fill(learner.pin);
-    await form.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }).check();
     await expect(form.getByRole('button', { name: 'פתיחת החשבון' })).toBeDisabled();
     await form.getByRole('checkbox', { name: /תנאי השימוש/ }).check();
     await form.getByRole('button', { name: 'פתיחת החשבון' }).click();
