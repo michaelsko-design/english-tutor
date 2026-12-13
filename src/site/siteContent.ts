@@ -1,5 +1,5 @@
 /**
- * The public landing site's facts (/home/, /terms/, /privacy/, /refunds/): prices, business and
+ * The public landing site's facts (/home/, /parents/, /terms/, /privacy/, /refunds/): prices, business and
  * contact details. Prices come from the checkout's own table, so the site can never show a price the
  * server would not charge. Grow's site check needs every plan, the phone and the address on the site.
  */
@@ -20,6 +20,17 @@ export const FREE_START_LINE_HE = 'מתחילים חינם, ללא צורך בכ
 
 /** Every link from the site into the app carries this, so the funnel can tell where sign-ups came from */
 export const APP_ENTRY_URL = '/?src=landing';
+
+/**
+ * The parents' landing page (/parents/) opens the parent area's sign-up, never the child's game.
+ * A tag the page itself was opened with (`/go` → `?src=wa-parents&c=launch`) is kept by
+ * keepSourceTag.ts, and the first tag wins in the app too.
+ */
+export const PARENT_SIGNUP_URL = '/?parent&signup=1';
+
+/** The two landing pages link to each other: one for children, one for parents */
+export const KIDS_LANDING_PATH = '/home/';
+export const PARENTS_LANDING_PATH = '/parents/';
 
 export const BUSINESS = {
   nameHe: 'SHK טכנולוגיות',
@@ -136,5 +147,62 @@ export const FAQ: readonly FaqItem[] = [
   {
     questionHe: 'איך משלמים?',
     answerHe: 'רק הורה משלם, דרך פורטל ההורים, בעמוד התשלום המאובטח של Grow. מנוי חודשי: כרטיס אשראי. מנוי שנתי: כרטיס אשראי, Bit, Apple Pay או Google Pay. פרטי הכרטיס לא מגיעים אלינו.',
+  },
+];
+
+/** A heading and a line of the parents' page (/parents/): its benefit cards and its trust cards */
+export interface SiteCard {
+  icon?: string;
+  titleHe: string;
+  bodyHe: string;
+  /** The card ends with the privacy page's link (when the legal pages are live) */
+  linksPrivacy?: boolean;
+}
+
+const SAFE_FOR_KIDS_HE = FAQ.find((item) => item.questionHe === 'זה בטוח לילדים?')?.answerHe ?? '';
+
+/**
+ * What a parent gets (/parents/). Only facts the app already does: the weekly report (§4.15 parent
+ * report), the learner's opt-in push reminders (§4.27, on the child's device, never messages to the
+ * parent), the FAQ's safety answer and exam prep.
+ */
+export const PARENT_BENEFITS: readonly SiteCard[] = [
+  {
+    icon: '📊',
+    titleHe: 'דוח שבועי להורים',
+    bodyHe: 'ימי תרגול, משימות, כוכבים ומילים חדשות, במקום אחד. רואים מה התקדם השבוע, וקל לשתף את הדוח בוואטסאפ.',
+  },
+  {
+    icon: '🔔',
+    titleHe: 'תזכורת יומית לתרגול',
+    bodyHe:
+      'אם מפעילים התראות במכשיר של הילד/ה, תזכורת קצרה מגיעה בשעה שבה בדרך כלל מתרגלים, עם מה שמחכה באפליקציה. אפשר לבחור מנוחה בשישי ובשבת.',
+  },
+  {
+    icon: '🛡️',
+    titleHe: 'בטוח לילדים, בלי פרסומות',
+    bodyHe: SAFE_FOR_KIDS_HE,
+  },
+  {
+    icon: '📝',
+    titleHe: 'הכנה למבחנים ולהכתבות',
+    bodyHe: 'מעתיקים את רשימת המילים שהמורה שלחה, או מזינים את תאריך המבחן, ומקבלים תרגול יומי עד היום הגדול.',
+  },
+];
+
+/** Who runs it, what is kept, who controls it: on /home/ and /parents/ alike */
+export const TRUST_CARDS: readonly SiteCard[] = [
+  {
+    titleHe: 'מי עומד מאחורי זה',
+    bodyHe: `${APP_NAME} נבנתה בישראל, קודם כול בשביל הילדים שלנו בבית. זה עסק קטן ועצמאי, וכל פנייה נקראת ונענית על ידינו.`,
+  },
+  {
+    titleHe: 'מה נשמר',
+    bodyHe: 'שם פרטי, כיתה וההתקדמות במשימות. בלי פרסומות, בלי מכירת מידע ובלי מעקב מחוץ לאפליקציה.',
+    linksPrivacy: true,
+  },
+  {
+    titleHe: 'השליטה בידיים שלכם',
+    bodyHe: 'בהגדרות אפשר להוריד את פרופיל הלמידה, ההתקדמות ומצב המנוי כקובץ, ולמחוק את החשבון ואת המידע שלו לצמיתות.',
   },
 ];
