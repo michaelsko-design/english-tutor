@@ -1,12 +1,12 @@
 import React from 'react';
 import { Users, Crown, Activity, Clock } from 'lucide-react';
 import type { OwnerStats } from '../../../services/ownerStatsService';
-import { percent } from '../ownerShared';
+import { CARD_CLASS, percent } from '../ownerShared';
 import { KpiCard } from './KpiCard';
 import { ActivityTrendChart } from './ActivityTrendChart';
 
 export const OverviewPanel: React.FC<{ stats: OwnerStats }> = ({ stats }) => {
-  const { totals, active, averages, daily } = stats;
+  const { totals, active, averages, daily, parents } = stats;
   const proShare = totals.registered ? Math.round((totals.pro / totals.registered) * 100) : 0;
   const stickiness = active.last30d > 0 ? Math.round((active.last1d / active.last30d) * 100) : 0;
   const minutes = averages.minutesPerActiveDay;
@@ -110,6 +110,63 @@ export const OverviewPanel: React.FC<{ stats: OwnerStats }> = ({ stats }) => {
           }
         />
       </div>
+
+      {/* Parent Accounts Summary Strip */}
+      <section className={CARD_CLASS} aria-label="Parent accounts overview">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">Parent Accounts</h2>
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            See Learners tab for 14-day daily breakdown
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Total Parents
+              </span>
+              <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 tabular-nums">
+                +{parents.createdLast7d ?? 0} (7d)
+              </span>
+            </div>
+            <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+              {(parents.total ?? parents.withChildren).toLocaleString()}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              With ≥1 Child
+            </span>
+            <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+              {parents.withChildren.toLocaleString()}
+            </p>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              {parents.withoutChildren ?? 0} without child
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Parent-Created Kids
+            </span>
+            <p className="mt-1 text-xl font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
+              {(parents.childrenCreatedByParents ?? 0).toLocaleString()}
+            </p>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">opened by parents</span>
+          </div>
+
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/40">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Linked via Code
+            </span>
+            <p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+              {(parents.childrenLinkedByCode ?? 0).toLocaleString()}
+            </p>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400">{parents.links} total links</span>
+          </div>
+        </div>
+      </section>
 
       <ActivityTrendChart daily={daily} />
     </div>

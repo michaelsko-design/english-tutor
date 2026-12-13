@@ -61,12 +61,43 @@ export interface OwnerStats {
   gatewayTasks?: GatewayTask[];
 }
 
+export interface ParentDailyStats {
+  dateStr: string;
+  parentsCreated: number;
+  childrenCreatedByParents: number;
+  linksCreated: number;
+}
+
 export interface ParentStats {
+  /** Total parent accounts (`parents/{uid}`) */
+  total?: number;
+  /** Parent accounts created in the last 7 days (including today) */
+  createdLast7d?: number;
   /** Parent accounts that linked at least one child */
   withChildren: number;
+  /** Parent accounts with 0 linked children yet */
+  withoutChildren?: number;
   links: number;
   /** Linked children per parent account (0 with no parents) */
   avgKidsPerParent: number;
+  /** Child accounts created directly by a parent (`signups.src === 'parent'`) */
+  childrenCreatedByParents?: number;
+  /** Linked children who were not created by a parent (linked via parent code) */
+  childrenLinkedByCode?: number;
+  /** 14-day daily breakdown (same window as `daily`) */
+  daily?: ParentDailyStats[];
+}
+
+export interface ParentAccountRow {
+  uid: string;
+  /** ISO timestamp from `parents/{uid}.createdAt`, when present */
+  createdAt?: string;
+}
+
+export interface ParentCreatedChildRow {
+  childUid: string;
+  /** Epoch ms from Auth `createdMsByUid` */
+  createdMs?: number;
 }
 
 export interface ReminderKindStats {
@@ -91,6 +122,8 @@ export interface ReminderStats {
 export interface ParentLinkRow {
   parentUid: string;
   childUid: string;
+  /** ISO timestamp from `parentLinks/{id}.linkedAt`, when present */
+  linkedAt?: string;
 }
 
 export interface ReminderSendRow {
@@ -113,6 +146,8 @@ export interface OwnerStatsInput {
   todayStr: string;
   now: Date;
   parentLinks?: readonly ParentLinkRow[];
+  parentAccounts?: readonly ParentAccountRow[];
+  parentCreatedChildren?: readonly ParentCreatedChildRow[];
   reminderSends?: readonly ReminderSendRow[];
   reminderSubscribers?: number;
   /** How many listed test accounts were left out of the rows above (shown on the dashboard) */
@@ -145,16 +180,75 @@ function readLog(value: unknown): LogDay[] {
 const round1 = (value: number): number => Math.round(value * 10) / 10;
 const isActiveDay = (day: LogDay): boolean => day.sessions > 0 || day.activeSeconds > 0;
 
-function computeParentStats(links: readonly ParentLinkRow[]): ParentStats {
+function isoToIsraelDateStr(iso: string | undefined): string | null {
+  if (!iso) return null;
+  const parsed = new Date(iso);
+  return Number.isNaN(parsed.getTime()) ? null : israelDateStr(parsed);
+}
+
+function computeParentStats(
+  links: readonly ParentLinkRow[],
+  parentAccounts: readonly ParentAccountRow[] | undefined,
+  parentCreatedChildren: readonly ParentCreatedChildRow[] | undefined,
+  dailyStart: string,
+  todayStr: string
+): ParentStats {
+  const dailyMap = new Map<string, Omit<ParentDailyStats, 'dateStr'>>();
+  for (let i = 0; i < OWNER_STATS_DAYS; i += 1) {
+    dailyMap.set(addDaysToDateStr(dailyStart, i), { parentsCreated: 0, childrenCreatedByParents: 0, linksCreated: 0 });
+  }
+  const cutoff7d = addDaysToDateStr(todayStr, -6);
+
   const kidsByParent = new Map<string, Set<string>>();
-  for (const { parentUid, childUid } of links) {
+  const linkedAtDayByChild = new Map<string, string>();
+  const linkedChildUids = new Set<string>();
+  for (const { parentUid, childUid, linkedAt } of links) {
     kidsByParent.set(parentUid, (kidsByParent.get(parentUid) ?? new Set<string>()).add(childUid));
+    linkedChildUids.add(childUid);
+    const linkDay = isoToIsraelDateStr(linkedAt);
+    if (linkDay) {
+      if (!linkedAtDayByChild.has(childUid)) linkedAtDayByChild.set(childUid, linkDay);
+      const bucket = dailyMap.get(linkDay);
+      if (bucket && linkDay <= todayStr) bucket.linksCreated += 1;
+    }
   }
   const linkCount = [...kidsByParent.values()].reduce((sum, kids) => sum + kids.size, 0);
+
+  let createdLast7d = 0;
+  for (const parent of parentAccounts ?? []) {
+    const day = isoToIsraelDateStr(parent.createdAt);
+    if (!day || day > todayStr) continue;
+    if (day >= cutoff7d) createdLast7d += 1;
+    const bucket = dailyMap.get(day);
+    if (bucket) bucket.parentsCreated += 1;
+  }
+
+  const parentCreatedSet = new Set<string>();
+  for (const child of parentCreatedChildren ?? []) {
+    if (parentCreatedSet.has(child.childUid)) continue;
+    parentCreatedSet.add(child.childUid);
+    const day =
+      typeof child.createdMs === 'number'
+        ? israelDateStr(new Date(child.createdMs))
+        : (linkedAtDayByChild.get(child.childUid) ?? null);
+    const bucket = day && day <= todayStr ? dailyMap.get(day) : undefined;
+    if (bucket) bucket.childrenCreatedByParents += 1;
+  }
+
+  const total = parentAccounts ? parentAccounts.length : kidsByParent.size;
+  const withChildren = kidsByParent.size;
+  const childrenLinkedByCode = [...linkedChildUids].filter((uid) => !parentCreatedSet.has(uid)).length;
+
   return {
-    withChildren: kidsByParent.size,
+    total,
+    createdLast7d,
+    withChildren,
+    withoutChildren: Math.max(0, total - withChildren),
     links: linkCount,
-    avgKidsPerParent: kidsByParent.size ? Math.round((linkCount / kidsByParent.size) * 100) / 100 : 0,
+    avgKidsPerParent: withChildren ? Math.round((linkCount / withChildren) * 100) / 100 : 0,
+    childrenCreatedByParents: parentCreatedSet.size,
+    childrenLinkedByCode,
+    daily: [...dailyMap.entries()].map(([dateStr, d]) => ({ dateStr, ...d })),
   };
 }
 
@@ -199,6 +293,8 @@ export function computeOwnerStats({
   todayStr,
   now,
   parentLinks = [],
+  parentAccounts,
+  parentCreatedChildren,
   reminderSends = [],
   reminderSubscribers = 0,
   excludedTestUsers = 0,
@@ -290,7 +386,7 @@ export function computeOwnerStats({
     },
     byGrade,
     daily,
-    parents: computeParentStats(parentLinks),
+    parents: computeParentStats(parentLinks, parentAccounts, parentCreatedChildren, dailyStart, todayStr),
     reminders: computeReminderStats(reminderSends, missionDays, reminderSubscribers, dailyStart, todayStr),
     excludedTestUsers,
   };

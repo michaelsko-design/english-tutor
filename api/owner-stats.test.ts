@@ -64,7 +64,16 @@ describe('handleOwnerStatsRequest', () => {
     expect(response.status).toBe(200);
     expect(body.totals).toMatchObject({ registered: 1, guests: 1, pro: 1 });
     expect(body.byGrade).toEqual([expect.objectContaining({ gradeId: 'grade-4', users: 1, proUsers: 1 })]);
-    expect(body.parents).toEqual({ withChildren: 1, links: 1, avgKidsPerParent: 1 });
+    expect(body.parents).toMatchObject({
+      total: 0,
+      createdLast7d: 0,
+      withChildren: 1,
+      withoutChildren: 0,
+      links: 1,
+      avgKidsPerParent: 1,
+      childrenCreatedByParents: 0,
+      childrenLinkedByCode: 1,
+    });
     expect(body.reminders).toMatchObject({ subscribers: 1, sent: 1, practised: 0 });
     expect(body.excludedTestUsers).toBe(2);
     expect(JSON.stringify(body)).not.toContain('kid1');
@@ -76,7 +85,7 @@ describe('handleOwnerStatsRequest', () => {
     const withList = await (await handleOwnerStatsRequest(call('owner1'), ENV, deps)).json();
     expect(withList.totals).toMatchObject({ registered: 1, pro: 1 });
     expect(withList.byGrade.map((g: { gradeId: string }) => g.gradeId)).toEqual(['grade-4']);
-    expect(withList.parents).toEqual({ withChildren: 1, links: 1, avgKidsPerParent: 1 });
+    expect(withList.parents).toMatchObject({ withChildren: 1, links: 1, avgKidsPerParent: 1 });
     expect(withList.reminders).toMatchObject({ subscribers: 1, sent: 1 });
 
     fake.docs.delete('testUsers/tester1');
@@ -87,6 +96,38 @@ describe('handleOwnerStatsRequest', () => {
     expect(withoutList.byGrade.map((g: { gradeId: string }) => g.gradeId)).toEqual(['grade-4', 'grade-7']);
     expect(withoutList.parents.links).toBe(3);
     expect(withoutList.reminders).toMatchObject({ subscribers: 2, sent: 2 });
+  });
+
+  it('counts parent accounts, parent-created children and excludes pre-launch parents in launch cohort', async () => {
+    const { deps, fake } = setup();
+    fake.seed('parents', 'mom1', { createdAt: '2026-12-08T10:00:00.000Z' }); // before launch
+    fake.seed('parents', 'dad1', { createdAt: '2026-12-10T08:00:00.000Z' });
+    fake.seed('parents', 'testmom', { createdAt: '2026-12-10T08:00:00.000Z' }); // test user
+    fake.seed('learners', 'newkid', { gradeId: 'grade-2', isOnboarded: true });
+    fake.seed('signups', 'newkid', { src: 'parent' });
+    fake.seed('parentLinks', 'dad1_newkid', { parentUid: 'dad1', childUid: 'newkid', linkedAt: '2026-12-10T08:05:00.000Z' });
+
+    const created = new Map([
+      ['kid1', Date.UTC(2026, 9, 20)],
+      ['newkid', Date.UTC(2026, 11, 10, 8, 5)],
+    ]);
+    const launchDeps = {
+      ...deps,
+      nowMs: () => Date.UTC(2026, 11, 10, 10),
+      lookupAccounts: vi.fn(async () => ({ anonymousUids: new Set(['guest1']), createdMsByUid: created })),
+    };
+    const res = await handleOwnerStatsRequest(new Request('https://app.test/api/owner-stats?cohort=launch', { headers: { 'X-Firebase-Token': idToken('owner1') } }), ENV, launchDeps);
+    const body = await res.json();
+    expect(res.status).toBe(200);
+    expect(body.parents).toMatchObject({
+      total: 1,
+      createdLast7d: 1,
+      withChildren: 1,
+      withoutChildren: 0,
+      links: 1,
+      childrenCreatedByParents: 1,
+      childrenLinkedByCode: 0,
+    });
   });
 
   it('in the launch view, leaves out accounts created before the launch day everywhere', async () => {
