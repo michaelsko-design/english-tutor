@@ -13,6 +13,8 @@ export const MARKETING_SOURCES = [
   'wa-students',
   // A learner shared the app with friends (data/appShare.ts)
   'kid-share',
+  // A parent opened the child's account in the parent area (services/parentChildService.ts); not a link tag
+  'parent',
   'qr',
   'ig',
   'fb',

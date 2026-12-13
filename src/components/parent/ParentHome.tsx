@@ -24,7 +24,9 @@ import { toLocalDateStr } from '../../utils/dates';
 import { lazyNamed } from '../../utils/lazyNamed';
 import { ScreenLoading } from '../ScreenLoading';
 import { isProPlanVisibleFor } from '../../config/proTier';
+import { AddChildPanel, type NewChildAccount } from './AddChildPanel';
 import { ChildCard } from './ChildCard';
+import { ChildHandover } from './ChildHandover';
 import { DeleteParentAccount } from './DeleteParentAccount';
 import { ResetPinForm } from './ResetPinForm';
 import { useParentPro } from './useParentPro';
@@ -51,7 +53,10 @@ function clearCodeFromAddress(): void {
   window.history.replaceState(null, '', `${window.location.pathname}?parent`);
 }
 
-/** The signed-in parent: join a learner with a code, see the paired learners, open a weekly report. */
+/**
+ * The signed-in parent: open a child's account (linked at once) or join a learner with a code, see
+ * the paired learners, open a weekly report.
+ */
 export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode, onSignOut }) => {
   const [children, setChildren] = useState<ParentLink[] | null>(null);
   const [pendingCode, setPendingCode] = useState<string | null>(initialCode);
@@ -64,6 +69,9 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
   const [isBusy, setIsBusy] = useState(false);
   const [errorHe, setErrorHe] = useState<string | null>(null);
   const [noticeHe, setNoticeHe] = useState<string | null>(null);
+  // Opening a child's account (step 3): open by itself while there is no child yet
+  const [isAddChildOpen, setIsAddChildOpen] = useState(false);
+  const [newChild, setNewChild] = useState<NewChildAccount | null>(null);
 
   const pro = useParentPro({
     user,
@@ -238,12 +246,35 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
         </section>
       )}
 
+      {newChild && (
+        <ChildHandover
+          child={newChild}
+          theme={theme}
+          onDone={() => {
+            setNewChild(null);
+            setIsAddChildOpen(false);
+          }}
+        />
+      )}
+      {!newChild && !pendingCode && children !== null && (isAddChildOpen || children.length === 0) && (
+        <AddChildPanel
+          parentUid={user.uid}
+          theme={theme}
+          onCreated={(child) => {
+            setNewChild(child);
+            void refresh();
+          }}
+          onCancel={children.length > 0 ? () => setIsAddChildOpen(false) : undefined}
+        />
+      )}
+
       <section className={`${sectionClass} ${theme.cardBgClass}`} aria-label="הילדים שלי">
         <h2 className="text-base font-extrabold">הלומדים המחוברים</h2>
         {children === null && <p role="status">טוענים…</p>}
         {children?.length === 0 && (
           <p className={`text-sm font-bold ${theme.mutedTextClass}`}>
-            עוד לא חובר אף לומד. הילד או הילדה יוצרים קוד בהגדרות של האפליקציה (״הורים״), ואז אפשר להכניס אותו כאן.
+            עוד לא חובר אף לומד. אפשר לפתוח כאן חשבון לילד או לילדה, או לחבר חשבון שכבר קיים עם קוד ההורים מההגדרות של
+            האפליקציה (״הורים״).
           </p>
         )}
         {children?.map((link) => (
@@ -274,6 +305,11 @@ export const ParentHome: React.FC<ParentHomeProps> = ({ user, theme, initialCode
             )}
           </ChildCard>
         ))}
+        {!!children?.length && !isAddChildOpen && !newChild && (
+          <button type="button" onClick={() => setIsAddChildOpen(true)} className={`${buttonClass} w-full ${theme.secondaryBtnClass}`}>
+            פתיחת חשבון לילד או ילדה נוספים
+          </button>
+        )}
       </section>
 
       {pro.plansArea}

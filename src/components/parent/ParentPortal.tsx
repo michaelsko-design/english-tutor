@@ -125,6 +125,8 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     void checkParentAccount(user, consent).then((result) => {
       if (result === 'ok') {
+        // The agreement waits only on the sign-up: an account that just signed up
+        if (consent) trackFunnel('parent_signup_done');
         savePendingConsent(null);
         clearParentSignupPending();
       }
@@ -212,6 +214,7 @@ export const ParentPortal: React.FC<ParentPortalProps> = ({ initialCode }) => {
         onFinish={async (consent: ParentConsent) => {
           await finishParentAccount(user.uid, consent);
           writeAccountRole(user.uid, 'parent');
+          trackFunnel('parent_signup_done');
           savePendingConsent(null);
           clearParentSignupPending();
           setCheck('ok');

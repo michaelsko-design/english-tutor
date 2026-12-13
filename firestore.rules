@@ -463,6 +463,15 @@ service cloud.firestore {
           && request.resource.data.privacyVersion is string && request.resource.data.privacyVersion.size() <= 20))
         && (('acceptedAt' in request.resource.data)
           || !request.resource.data.keys().hasAny(['termsVersion', 'privacyVersion']));
+      // A parent marked before the agreement was stored (or agreeing to newer texts) adds it: only
+      // the three agreement fields change, all of them, and createdAt stays
+      allow update: if isRealAccount()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['termsVersion', 'privacyVersion', 'acceptedAt'])
+        && request.resource.data.keys().hasAll(['termsVersion', 'privacyVersion', 'acceptedAt'])
+        && isIsoTime(request.resource.data.acceptedAt)
+        && request.resource.data.termsVersion is string && request.resource.data.termsVersion.size() <= 20
+        && request.resource.data.privacyVersion is string && request.resource.data.privacyVersion.size() <= 20;
     }
 
     // Only what the weekly report reads (src/data/parentLink.ts buildReportSnapshot): no age,
@@ -644,7 +653,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'day', 'src', 'campaign'])
         && request.resource.data.uid == uid
         && isNearToday(request.resource.data.day)
-        && request.resource.data.src in ['direct', 'landing', 'wa-family', 'wa-teachers', 'wa-parents', 'wa-students', 'kid-share', 'qr', 'ig', 'fb', 'tiktok', 'ad', 'other']
+        && request.resource.data.src in ['direct', 'landing', 'wa-family', 'wa-teachers', 'wa-parents', 'wa-students', 'kid-share', 'parent', 'qr', 'ig', 'fb', 'tiktok', 'ad', 'other']
         && (!('campaign' in request.resource.data)
           || (request.resource.data.campaign is string && request.resource.data.campaign.matches('^[a-z0-9-]{1,24}$')));
     }
