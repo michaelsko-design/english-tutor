@@ -1,4 +1,4 @@
-/* The public landing site (/home/, /terms/, /privacy/, /refunds/). Plain CSS with its own tokens:
+/* The public landing site (/kids/, /parents/, /terms/, /privacy/, /refunds/). Plain CSS with its own tokens:
    the app's Tailwind themes are set by the app, while these pages follow the device's light/dark
    setting. Look: a warm "sticker book": paper background, chunky type, real app screens in phone
    frames, the app's purple-to-pink gradient, sun yellow and mint. No JavaScript (strict CSP). */

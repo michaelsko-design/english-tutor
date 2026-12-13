@@ -176,8 +176,9 @@ export const ParentSignIn: React.FC<ParentSignInProps> = ({
       <button type="button" onClick={switchMode} className="block mx-auto min-h-11 px-2 text-sm font-bold underline">
         {isSignup ? 'כבר רשומים? כניסה' : 'חדשים כאן? הרשמה להורים'}
       </button>
-      <a href="/" className="block text-xs underline opacity-75 text-center">
-        חזרה לאפליקציה
+      {/* A child who opened the parents' link switches to the children's sign-in here (owner, 2026-12-13) */}
+      <a href="/" className="block min-h-11 py-2.5 text-sm font-extrabold underline text-center">
+        ילד או ילדה? לכניסה של הלומדים
       </a>
       <div className="flex flex-wrap justify-center gap-x-4 empty:hidden">
         <LegalQuickLinks />

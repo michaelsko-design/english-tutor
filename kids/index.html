@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The public landing page (/home/). Static HTML: no React, no Firebase. Its site markers are
+<!-- The kids' landing page (/kids/; /home/ now redirects to the parents' page). Static HTML: no React, no Firebase. Its site markers are
      filled at build time from src/site/siteContent.ts by the site-pages plugin in vite.config.ts.
      The phone screens are real app screenshots: `npm run site:screens` captures them again. -->
 <html lang="he" dir="rtl">
@@ -28,7 +28,7 @@
 
     <header class="site-header">
       <div class="site-wrap">
-        <a class="site-logo" href="/home/" aria-label="EnglishVibe, לעמוד הבית">
+        <a class="site-logo" href="/kids/" aria-label="EnglishVibe, לעמוד הבית">
           <img src="/icon-192.png" alt="" width="40" height="40" />
           <bdi>EnglishVibe</bdi>
         </a>
@@ -36,7 +36,7 @@
           <a href="#mission">איך זה עובד</a>
           <a href="#world">מה יש בפנים</a>
           <a href="#exams">מבחנים והכתבות</a>
-          <a href="#parents">להורים</a>
+          <a href="/parents/">להורים</a>
           <a href="#pricing">מחירים</a>
         </nav>
         <a class="site-button site-button-small" href="<!--site:app-link-->">להתחיל</a>
@@ -308,6 +308,7 @@
               הדוח השבועי מראה ימי תרגול, משימות, כוכבים ומילים חדשות. מזמינים הורה מתוך האפליקציה, או שולחים את
               הדוח בוואטסאפ.
             </p>
+            <p class="site-side-link">הורים? <a href="/parents/">לעמוד ההורים ולהרשמה להורים</a></p>
             <!--site:trust-->
           </div>
         </div>

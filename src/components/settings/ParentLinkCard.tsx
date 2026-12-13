@@ -101,7 +101,7 @@ export const ParentLinkCard: React.FC<ParentLinkCardProps> = ({ profile, theme }
   return (
     <div className="space-y-2" aria-label="הורים">
       <p className={`text-xs sm:text-sm font-bold ${theme.mutedTextClass}`}>
-        לא חובה. הורה שמצטרף עם חשבון Google משלו רואה דוח שבועי של ההתקדמות, בלי לראות את שאר החשבון. האפליקציה עובדת
+        לא חובה. הורה שמצטרף עם חשבון הורים משלו (Google או שם משתמש) רואה דוח שבועי של ההתקדמות, בלי לראות את שאר החשבון. האפליקציה עובדת
         אותו דבר גם בלי הורה מחובר.
       </p>
 
