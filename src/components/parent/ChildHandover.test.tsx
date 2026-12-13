@@ -64,5 +64,14 @@ describe('ChildHandover', () => {
     expect(message).toContain('https://app.example/');
     expect(message).toContain('noa42');
     expect(message).toContain('4826');
+    expect(message).toContain('פתחתי לך חשבון');
+  });
+
+  it('words a resent message as the sign-in details, not a new account', () => {
+    const message = buildHandoverMessage(CHILD, 'https://app.example', 'resend');
+    expect(message).not.toContain('פתחתי לך חשבון');
+    expect(message).toContain('הנה הפרטים לכניסה');
+    expect(message).toContain('noa42');
+    expect(message).toContain('4826');
   });
 });

@@ -203,12 +203,18 @@ describe('resetChildPin', () => {
 
     const result = await resetChildPin('child-1', ' 2468 ');
 
-    expect(result.ok).toBe(true);
+    expect(result).toEqual({ ok: true, value: { username: null } });
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('/api/parent-reset-pin');
     expect(init.method).toBe('POST');
     expect(init.headers).toMatchObject({ 'X-Firebase-Token': 'id-token', 'X-Firebase-AppCheck': 'ac-token' });
     expect(JSON.parse(init.body as string)).toEqual({ childUid: 'child-1', newPin: '2468' });
+  });
+
+  it('hands back the learner\'s username from the answer', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: true, username: 'noa12' }), { status: 200 })));
+
+    expect(await resetChildPin('child-1', '2468')).toEqual({ ok: true, value: { username: 'noa12' } });
   });
 
   it('does not call the server for a PIN that is not four digits or without a signed-in parent', async () => {

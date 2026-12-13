@@ -16,7 +16,7 @@ import {
   readJsonBody,
   type ParentRequestDeps,
 } from './_lib/parentRequest.js';
-import { isNewPin, pinToPassword } from '../src/utils/username.js';
+import { isNewPin, pinToPassword, usernameFromEmail } from '../src/utils/username.js';
 
 const MAX_BODY_BYTES = 1024;
 const UID_PATTERN = /^[A-Za-z0-9]{1,128}$/;
@@ -69,7 +69,9 @@ export async function handleResetPinRequest(
       return errorResponse(502, 'PIN reset failed');
     }
     await admin.setPassword(body.childUid, pinToPassword(body.newPin));
-    return jsonResponse(200, { ok: true });
+    // The username goes back with the answer, so the parent can send the new sign-in details to the
+    // child (2026-12-13); the parent is linked, and the parent area shows nothing else of the account.
+    return jsonResponse(200, { ok: true, username: usernameFromEmail(child.email) });
   } catch (error) {
     // Only the status is logged: never the PIN, the token or the key.
     console.error(`parent-reset-pin: failed (${error instanceof AdminError ? error.status : 'unexpected'})`);

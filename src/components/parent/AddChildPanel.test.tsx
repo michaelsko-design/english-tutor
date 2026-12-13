@@ -22,7 +22,6 @@ async function fillForm(user: ReturnType<typeof userEvent.setup>) {
   await user.clear(screen.getByLabelText(/שם משתמש לכניסה/));
   await user.type(screen.getByLabelText(/שם משתמש לכניסה/), 'noa42');
   await user.type(screen.getByLabelText(/קוד סודי לכניסה/), '4826');
-  await user.click(screen.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }));
 }
 
 beforeEach(() => {
@@ -40,17 +39,23 @@ describe('AddChildPanel', () => {
     expect((screen.getByLabelText(/שם משתמש לכניסה/) as HTMLInputElement).value).toMatch(/^noa\d{2}$/);
   });
 
-  it('opens the account only after the parent confirms, and hands back the sign-in', async () => {
+  it('asks for no guardian tick: the button itself says the parent confirms it (owner, 2026-12-13)', async () => {
+    render(<AddChildPanel parentUid="parent-1" theme={theme} onCreated={vi.fn()} />);
+
+    expect(screen.queryByRole('checkbox', { name: /האפוטרופוס/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/בלחיצה על ״פתיחת החשבון״ אתם מאשרים שאתם ההורים או האפוטרופוס/)).toBeInTheDocument();
+  });
+
+  it('opens the account once the details are filled in, and hands back the sign-in', async () => {
     const user = userEvent.setup();
     const onCreated = vi.fn();
     render(<AddChildPanel parentUid="parent-1" theme={theme} onCreated={onCreated} />);
     const submit = screen.getByRole('button', { name: 'פתיחת החשבון' });
     await user.type(screen.getByLabelText('השם של הילד או הילדה'), 'Noa');
-    expect(submit).toBeDisabled();
     await user.clear(screen.getByLabelText(/שם משתמש לכניסה/));
     await user.type(screen.getByLabelText(/שם משתמש לכניסה/), 'noa42');
+    expect(submit).toBeEnabled();
     await user.type(screen.getByLabelText(/קוד סודי לכניסה/), '4826');
-    await user.click(screen.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }));
     await user.click(submit);
 
     await waitFor(() => expect(onCreated).toHaveBeenCalledWith({ childUid: 'child-1', name: 'Noa', username: 'noa42', pin: '4826' }));

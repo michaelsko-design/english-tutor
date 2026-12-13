@@ -3,16 +3,24 @@ import { ThemeDefinition } from '../../themes/themeRegistry';
 import { resetChildPin } from '../../services/parentService';
 import { isNewPin, NEW_PIN_LENGTH } from '../../utils/username';
 
+/** The new PIN and the learner's username, so the parent can send both to the child */
+export interface PinResetDone {
+  pin: string;
+  username: string | null;
+}
+
 interface ResetPinFormProps {
   childUid: string;
   childName: string;
   theme: ThemeDefinition;
-  onDone: (message: string) => void;
+  /** `share`: the parent wants to send the sign-in details (the PIN is never kept, so a new one is set) */
+  purpose?: 'reset' | 'share';
+  onDone: (message: string, result: PinResetDone) => void;
   onCancel: () => void;
 }
 
-/** A parent types a new sign-in PIN for a paired learner who forgot theirs. */
-export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName, theme, onDone, onCancel }) => {
+/** A parent types a new sign-in PIN for a paired learner who forgot theirs, or to send the details again. */
+export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName, theme, purpose = 'reset', onDone, onCancel }) => {
   const [pin, setPin] = useState('');
   const [again, setAgain] = useState('');
   const [isBusy, setIsBusy] = useState(false);
@@ -28,7 +36,7 @@ export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName,
     setErrorHe(null);
     const result = await resetChildPin(childUid, pin);
     setIsBusy(false);
-    if (result.ok) onDone(`הקוד הסודי של ${childName} הוחלף. אפשר להיכנס איתו עכשיו.`);
+    if (result.ok) onDone(`הקוד הסודי של ${childName} הוחלף. אפשר להיכנס איתו עכשיו.`, { pin, username: result.value.username });
     else setErrorHe(result.errorHe);
   };
 
@@ -36,6 +44,12 @@ export const ResetPinForm: React.FC<ResetPinFormProps> = ({ childUid, childName,
 
   return (
     <form onSubmit={handleSubmit} className="p-3 rounded-2xl border border-current/15 space-y-2.5">
+      {purpose === 'share' && (
+        <p className="text-xs font-bold">
+          הקוד הסודי לא נשמר אצלנו, כדי שאף אחד לא יוכל לקרוא אותו. לכן בוחרים עכשיו קוד חדש, ושולחים אותו יחד עם שם
+          המשתמש.
+        </p>
+      )}
       <p className="text-xs font-bold">קוד סודי חדש ל{childName} (4 ספרות). אחרי ההחלפה הקוד הקודם לא יעבוד.</p>
       <label className="block text-xs font-bold">
         הקוד החדש:
