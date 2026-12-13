@@ -95,8 +95,8 @@ async function removeHalfMadeChild(firestore: Firestore, child: User): Promise<v
 
 /** Best effort: the funnel record must never stop a parent */
 async function recordParentMadeSignup(firestore: Firestore, uid: string, attribution: Attribution, now: Date): Promise<void> {
-  // The parent's own source tag (how the parent came) is kept as the campaign
-  const campaign = attribution.campaign ?? (attribution.src !== 'direct' ? attribution.src : undefined);
+  // How the parent came (`wa-parents`, `landing`…) is kept as the campaign; their campaign when direct
+  const campaign = attribution.src !== 'direct' ? attribution.src : (attribution.campaign ?? undefined);
   try {
     await setDoc(doc(firestore, 'signups', uid), {
       uid,

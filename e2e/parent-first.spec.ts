@@ -50,7 +50,7 @@ test.describe('parent first: sign up, open the child account, start the child he
     expect(childUid).not.toBeNull();
     expect(await readDocument(`parentLinks/${parentUid}_${childUid}`)).toMatchObject({ parentUid, childUid, childName: 'נועה' });
     expect(await readDocument(`learners/${childUid}`)).toMatchObject({ isOnboarded: true, name: 'נועה', schoolGradeId: 'grade-2' });
-    expect(await readDocument(`signups/${childUid}`)).toMatchObject({ src: 'parent', campaign: 'parents' });
+    expect(await readDocument(`signups/${childUid}`)).toMatchObject({ src: 'parent', campaign: 'landing' });
     // The parent is still a parent, never a learner
     expect(await readDocument(`learners/${parentUid}`)).toBeNull();
 

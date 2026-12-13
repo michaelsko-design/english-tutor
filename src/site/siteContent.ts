@@ -23,10 +23,11 @@ export const APP_ENTRY_URL = '/?src=landing';
 
 /**
  * The parents' landing page (/parents/) opens the parent area's sign-up, never the child's game.
- * A tag the page itself was opened with (`/go` → `?src=wa-parents&c=launch`) is kept by
- * keepSourceTag.ts, and the first tag wins in the app too.
+ * Its own tag (`landing`, campaign `parents`; owner decision 2026-12-12) counts a parent who came to
+ * the page directly; a tag the page itself was opened with (`/go` → `?src=wa-parents&c=launch`) is
+ * kept by keepSourceTag.ts, and the first tag wins in the app too.
  */
-export const PARENT_SIGNUP_URL = '/?parent&signup=1';
+export const PARENT_SIGNUP_URL = '/?parent&signup=1&src=landing&c=parents';
 
 /** The two landing pages link to each other: one for children, one for parents */
 export const KIDS_LANDING_PATH = '/home/';

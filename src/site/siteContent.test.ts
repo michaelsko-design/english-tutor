@@ -179,10 +179,10 @@ describe('renderSite', () => {
 
   it("sends every start button on the parents' page to the parent sign-up, never the child's game", () => {
     const parents = fillSiteMarkers(readRepoText('parents/index.html'), blocks);
-    expect(PARENT_SIGNUP_URL).toBe('/?parent&signup=1');
+    expect(PARENT_SIGNUP_URL).toBe('/?parent&signup=1&src=landing&c=parents');
     const startLinks = [...parents.matchAll(/class="site-button[^"]*" href="([^"]+)"/g)].map((match) => match[1]);
     expect(startLinks).toHaveLength(3);
-    for (const href of startLinks) expect(href).toBe('/?parent&amp;signup=1');
+    for (const href of startLinks) expect(href).toBe('/?parent&amp;signup=1&amp;src=landing&amp;c=parents');
     expect(parents).not.toContain('href="/?src=landing"');
     expect(parents).toContain('מתחילים — הרשמה להורים');
     expect(parents).toContain('href="/home/"');
