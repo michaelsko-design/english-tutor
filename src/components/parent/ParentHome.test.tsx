@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { User } from 'firebase/auth';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -222,5 +222,36 @@ describe('ParentHome', () => {
     const codeInput = screen.getByLabelText(/חיבור לומד חדש: קוד ההורים/);
     const childrenHeading = screen.getByRole('heading', { name: 'הלומדים המחוברים' });
     expect(codeInput.compareDocumentPosition(childrenHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('counts newly mastered 3-star mission words once grade curriculum loads', async () => {
+    const today = toLocalDateStr(new Date());
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue({
+      ...SNAPSHOT,
+      gradeId: 'grade-2',
+      missionProgress: { 'g2-u1-m1': 3 },
+      activityLog: [
+        {
+          dateStr: today,
+          sessions: 1,
+          voiceWords: 0,
+          threeStarSessions: 1,
+          xpEarned: 50,
+          starsGained: 3,
+          missionStars: { 'g2-u1-m1': 3 },
+          firstCompletedIds: ['g2-u1-m1'],
+          activeSeconds: 180,
+        },
+      ],
+    });
+    renderHome();
+
+    const line = await screen.findByRole('list', { name: 'תמצית' });
+    await waitFor(() => {
+      expect(line).toHaveTextContent('3מילים חדשות');
+    });
+    expect(line).toHaveTextContent('1ימי למידה');
+    expect(line).toHaveTextContent('3 דק׳זמן למידה');
   });
 });
