@@ -60,11 +60,11 @@ describe('parent code', () => {
     expect(buildParentUrl('https://app.example/', 'ABCD2345')).toBe('https://app.example/?parent=ABCD2345');
   });
 
-  it('expires after two days', () => {
+  it('expires after seven days (a forwarded code still works)', () => {
     const expiresAtMs = getInviteExpiry(NOW);
-    expect(new Date(expiresAtMs).toISOString()).toBe('2026-03-06T10:00:00.000Z');
-    expect(isInviteExpired({ expiresAtMs }, new Date('2026-03-06T09:59:59.000Z'))).toBe(false);
-    expect(isInviteExpired({ expiresAtMs }, new Date('2026-03-06T10:00:00.000Z'))).toBe(true);
+    expect(new Date(expiresAtMs).toISOString()).toBe('2026-03-11T10:00:00.000Z');
+    expect(isInviteExpired({ expiresAtMs }, new Date('2026-03-11T09:59:59.000Z'))).toBe(false);
+    expect(isInviteExpired({ expiresAtMs }, new Date('2026-03-11T10:00:00.000Z'))).toBe(true);
   });
 
   it('hides most of the parent email', () => {

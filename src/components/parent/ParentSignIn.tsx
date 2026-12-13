@@ -154,7 +154,8 @@ export const ParentSignIn: React.FC<ParentSignInProps> = ({
           {isSignup && (
             <p className={`text-xs font-bold ${theme.mutedTextClass}`}>
               אין איפוס סיסמה במייל, כי אין מייל בחשבון. כדאי לשמור את הסיסמה. שכחתם? כתבו ל-
-              <span dir="ltr" lang="en">{PRIVACY_CONTACT_EMAIL}</span>
+              <span dir="ltr" lang="en">{PRIVACY_CONTACT_EMAIL}</span> את שם המשתמש שלכם, ואת שם המשתמש והקוד הסודי של
+              ילד או ילדה שמחוברים לחשבון: כך נדע שהחשבון שלכם.
             </p>
           )}
           {usernameErrorHe && (
