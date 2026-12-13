@@ -170,10 +170,32 @@ describe('child glance', () => {
       updatedAt: '2026-03-04T10:00:00.000Z', ...overrides,
     }) as never;
 
-  it('counts the practice days of this week (the week starts on Sunday) and the last one', () => {
+  it('counts the practice days, active minutes and new words of this week (starting Sunday)', () => {
     // 2026-03-04 is a Wednesday: the week started on 03-01
     expect(buildChildGlance(snapshot(), '2026-03-04')).toEqual({
-      level: 3, streakDays: 5, activeDaysThisWeek: 2, daysSinceActive: 0, exam: null,
+      level: 3,
+      streakDays: 5,
+      activeDaysThisWeek: 2,
+      newWordsThisWeek: 0,
+      activeMinutesThisWeek: 0,
+      daysSinceActive: 0,
+      exam: null,
+    });
+    const withTimeAndWords = snapshot({
+      deckWordMastery: {
+        apple: { wordEn: 'apple', translationHe: 'תפוח', firstTryDays: ['2026-03-02'], masteredOn: '2026-03-02' },
+        book: { wordEn: 'book', translationHe: 'ספר', firstTryDays: ['2026-03-03'], masteredOn: '2026-03-03' },
+      },
+      activityLog: [
+        { dateStr: '2026-02-27', sessions: 1, activeSeconds: 600 },
+        { dateStr: '2026-03-02', sessions: 2, activeSeconds: 420 },
+        { dateStr: '2026-03-04', sessions: 0, voiceWords: 3, activeSeconds: 180 },
+      ],
+    });
+    expect(buildChildGlance(withTimeAndWords, '2026-03-04')).toMatchObject({
+      activeDaysThisWeek: 2,
+      newWordsThisWeek: 2,
+      activeMinutesThisWeek: 10,
     });
     expect(buildChildGlance(snapshot(), '2026-03-06').daysSinceActive).toBe(2);
   });

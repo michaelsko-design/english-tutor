@@ -51,7 +51,7 @@ test.describe('Pro', () => {
       await signInPageAsGoogleAccount(parent.page, await createGoogleAccount());
       await parent.page.getByRole('checkbox', { name: /ההורה או האפוטרופוס/ }).check();
       await parent.page.getByRole('button', { name: 'אישור החיבור' }).click();
-      await expect(parent.page.getByTestId('child-pro-status')).toContainText('חשבון חינמי', { timeout: CLOUD_TIMEOUT_MS });
+      await expect(parent.page.getByRole('region', { name: 'הילדים שלי' })).toContainText('חשבון חינמי', { timeout: CLOUD_TIMEOUT_MS });
       // A child who never had Pro is offered the parent-started free week
       await expect(parent.page.getByRole('button', { name: 'שבוע Pro חינם לנועה' })).toBeVisible();
 
@@ -90,7 +90,7 @@ test.describe('Pro', () => {
       // Then asks for the full refund: Pro closes now, and the owner gets the refund task
       await parent.page.getByRole('button', { name: 'ביטול המנוי' }).click();
       await parent.page.getByRole('button', { name: 'ביטול והחזר מלא' }).click();
-      await expect(parent.page.getByTestId('child-pro-status')).toContainText('חשבון חינמי', { timeout: CLOUD_TIMEOUT_MS });
+      await expect(parent.page.getByRole('region', { name: 'הילדים שלי' })).toContainText('חשבון חינמי', { timeout: CLOUD_TIMEOUT_MS });
       expect(await readDocument(`entitlements/${childUid}`)).toMatchObject({ status: 'expired' });
     } finally {
       await parent.context.close();

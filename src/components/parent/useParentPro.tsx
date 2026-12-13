@@ -233,5 +233,5 @@ export function useParentPro({ user, theme, links, isEnabled, examByChild, onNot
     </div>
   ) : null;
 
-  return { renderChildSection, topArea, plansArea, hasRenewingPlan };
+  return { renderChildSection, statuses, topArea, plansArea, hasRenewingPlan };
 }

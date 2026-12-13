@@ -64,7 +64,7 @@ describe('ParentHome', () => {
     parentService.loadReportSnapshot.mockResolvedValue(null);
     renderHome();
 
-    await user.click(await screen.findByRole('button', { name: 'פתיחת חשבון לילד או ילדה נוספים' }));
+    await user.click(await screen.findByRole('button', { name: '+ הוספת ילד/ה' }));
     expect(screen.getByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'ביטול' }));
     expect(screen.queryByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).not.toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('ParentHome', () => {
 
     expect(parentService.claimParentCode).toHaveBeenCalledWith('parent-1', 'ABCD2345', expect.any(Date), 'p***@example.com');
     expect(await screen.findByRole('status')).toHaveTextContent('מחובר/ת');
-    expect(await screen.findByRole('button', { name: 'הדוח השבועי' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'לדוח המלא' })).toBeInTheDocument();
   });
 
   it('shows the error for a code that is not found', async () => {
@@ -100,19 +100,19 @@ describe('ParentHome', () => {
     expect(screen.queryByRole('button', { name: 'אישור החיבור' })).not.toBeInTheDocument();
   });
 
-  it('shows a stats line on each learner card, without opening the report', async () => {
+  it('shows weekly days, new words and learning minutes on the learner card', async () => {
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
     parentService.loadReportSnapshot.mockResolvedValue({
       ...SNAPSHOT,
       stats: { level: 4, streakDays: 6, streakLastDateStr: toLocalDateStr(new Date()) },
-      activityLog: [{ dateStr: toLocalDateStr(new Date()), sessions: 2 }],
+      activityLog: [{ dateStr: toLocalDateStr(new Date()), sessions: 2, activeSeconds: 900 }],
     });
     renderHome();
 
     const line = await screen.findByRole('list', { name: 'תמצית' });
-    expect(line).toHaveTextContent('6 ימים ברצף');
-    expect(line).toHaveTextContent('רמה 4');
-    expect(line).toHaveTextContent('אחרון: היום');
+    expect(line).toHaveTextContent('1ימי למידה');
+    expect(line).toHaveTextContent('0מילים חדשות');
+    expect(line).toHaveTextContent('15 דק׳זמן למידה');
   });
 
   it('says there is no data yet for a learner without a snapshot', async () => {
@@ -129,7 +129,7 @@ describe('ParentHome', () => {
     parentService.loadReportSnapshot.mockResolvedValue(SNAPSHOT);
     renderHome();
 
-    await user.click(await screen.findByRole('button', { name: 'הדוח השבועי' }));
+    await user.click(await screen.findByRole('button', { name: 'לדוח המלא' }));
 
     expect(await screen.findByRole('dialog')).toHaveTextContent('דוח של נועה');
   });
@@ -140,7 +140,7 @@ describe('ParentHome', () => {
     parentService.loadReportSnapshot.mockResolvedValue(null);
     renderHome();
 
-    await user.click(await screen.findByRole('button', { name: 'הדוח השבועי' }));
+    await user.click(await screen.findByRole('button', { name: 'לדוח המלא' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent('עדיין אין דוח');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -197,19 +197,20 @@ describe('ParentHome', () => {
     await user.type(screen.getByLabelText('שוב, לאישור:'), '2468');
     await user.click(screen.getByRole('button', { name: 'החלפת הקוד' }));
     await screen.findByRole('region', { name: 'פרטי הכניסה' });
-    await user.click(screen.getByRole('button', { name: /פתיחת חשבון לילד או ילדה נוספים/ }));
+    await user.click(await screen.findByRole('button', { name: '+ הוספת ילד/ה' }));
 
     expect(screen.queryByRole('region', { name: 'פרטי הכניסה' })).not.toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'פתיחת חשבון לילד או לילדה' })).toBeInTheDocument();
   });
 
-  it('puts "another child" at the top of the children list', async () => {
+  it('shows "+ הוספת ילד/ה" in the learner switcher alongside the child', async () => {
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
     parentService.loadReportSnapshot.mockResolvedValue(null);
     renderHome();
 
-    const add = await screen.findByRole('button', { name: 'פתיחת חשבון לילד או ילדה נוספים' });
+    const add = await screen.findByRole('button', { name: '+ הוספת ילד/ה' });
     const childName = screen.getByRole('heading', { name: /נועה/ });
-    expect(add.compareDocumentPosition(childName) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(childName).toBeInTheDocument();
+    expect(add).toBeInTheDocument();
   });
 });

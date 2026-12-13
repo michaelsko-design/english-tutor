@@ -476,4 +476,17 @@ describe('ParentPortal sign-up (parents page, owner decision 2026-12-12)', () =>
     expect(await screen.findByRole('alert')).toHaveTextContent('מחוברים כרגע לחשבון של לומד');
     expect(markParentAccount).not.toHaveBeenCalled();
   });
+
+  it('shows EnglishVibe, gear button and logout button in the top bar when signed in', async () => {
+    const user = userEvent.setup();
+    renderPortal();
+    await signIn(PARENT);
+
+    expect(await screen.findByText('EnglishVibe')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'הגדרות' })).toBeInTheDocument();
+    const logoutBtn = screen.getByRole('button', { name: 'התנתקות' });
+    expect(logoutBtn).toBeInTheDocument();
+    await user.click(logoutBtn);
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
 });

@@ -2,6 +2,7 @@ import { DEFAULT_PROFILE } from './defaultProfile';
 import { USERNAME_EMAIL_DOMAIN } from '../utils/username';
 import { addDays, daysBetween, parseDateStr, toLocalDateStr } from '../utils/dates';
 import { currentExamPitch, getExamPitch, type ExamPitch } from './examPitch';
+import { buildWeeklyReport } from './progressReport';
 import { stripOwnerFields } from './activityLog';
 import { ActivityLogEntry, DeckWordMastery, GradeId, LearnerGender, LearnerProfile, LearnerStats, ProficiencyTier } from '../types/learner';
 
@@ -192,8 +193,12 @@ export function snapshotToProfile(snapshot: ReportSnapshot): LearnerProfile {
     preferredTier: snapshot.preferredTier,
     isShabbatObserver: snapshot.isShabbatObserver,
     stats: { ...DEFAULT_PROFILE.stats, ...snapshot.stats },
-    missionProgress: snapshot.missionProgress,
-    activityLog: snapshot.activityLog,
+    missionProgress: snapshot.missionProgress ?? {},
+    activityLog: (snapshot.activityLog ?? []).map((entry) => ({
+      ...entry,
+      missionStars: entry.missionStars ?? {},
+      firstCompletedIds: entry.firstCompletedIds ?? [],
+    })),
     ...(snapshot.deckWordMastery ? { deckWordMastery: snapshot.deckWordMastery } : {}),
   };
 }
@@ -213,6 +218,10 @@ export interface ChildGlance {
   streakDays: number;
   /** Days with practice since this week's Sunday */
   activeDaysThisWeek: number;
+  /** Newly mastered words this week (3-star missions + mastered deck words) */
+  newWordsThisWeek: number;
+  /** Rounded minutes spent actively learning this week */
+  activeMinutesThisWeek: number;
   /** Days since the last practice day; null when there is none yet */
   daysSinceActive: number | null;
   /** A coming exam or school lists, for the Pro checkout headline; null when there are neither */
@@ -221,7 +230,10 @@ export interface ChildGlance {
 
 export function buildChildGlance(snapshot: ReportSnapshot, todayStr: string): ChildGlance {
   const weekStart = addDays(todayStr, -parseDateStr(todayStr).getDay());
-  const practiced = snapshot.activityLog.filter((entry) => entry.sessions > 0).map((entry) => entry.dateStr);
+  const practiced = snapshot.activityLog.filter((entry) => entry.sessions > 0 || entry.voiceWords > 0).map((entry) => entry.dateStr);
+  const weekEntries = snapshot.activityLog.filter((entry) => entry.dateStr >= weekStart && entry.dateStr <= todayStr);
+  const activeSecondsThisWeek = weekEntries.reduce((sum, entry) => sum + (entry.activeSeconds || 0), 0);
+  const newWordsThisWeek = buildWeeklyReport(snapshotToProfile(snapshot), weekStart, todayStr).newMasteredWords.length;
   const lastDay = practiced.reduce<string | null>((latest, day) => (latest === null || day > latest ? day : latest), null);
   const { streakDays, streakLastDateStr, level } = snapshot.stats;
   const isStreakRunning = Boolean(streakLastDateStr) && daysBetween(streakLastDateStr as string, todayStr) <= STREAK_GRACE_DAYS;
@@ -229,6 +241,8 @@ export function buildChildGlance(snapshot: ReportSnapshot, todayStr: string): Ch
     level,
     streakDays: isStreakRunning ? streakDays : 0,
     activeDaysThisWeek: new Set(practiced.filter((day) => day >= weekStart && day <= todayStr)).size,
+    newWordsThisWeek,
+    activeMinutesThisWeek: Math.round(activeSecondsThisWeek / 60),
     daysSinceActive: lastDay === null ? null : Math.max(0, daysBetween(lastDay, todayStr)),
     exam: currentExamPitch(snapshot.exam, todayStr),
   };
