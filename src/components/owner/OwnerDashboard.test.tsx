@@ -351,4 +351,29 @@ describe('OwnerDashboard', () => {
     firebaseMock.listener?.(mockGoogleUser);
     expect(await screen.findByText(/11 accounts from before launch hidden/)).toBeInTheDocument();
   });
+
+  it.each([
+    {
+      health: { status: 'healthy' as const, lastRunAt: new Date().toISOString(), lastStatus: 'ok' as const, lastRunSent: 2, lastRunFailed: 0 },
+      label: 'Healthy',
+    },
+    {
+      health: { status: 'degraded' as const, lastRunAt: new Date().toISOString(), lastStatus: 'ok' as const, lastRunSent: 1, lastRunFailed: 2 },
+      label: 'Push errors',
+    },
+    {
+      health: { status: 'unhealthy' as const, lastRunAt: null, lastStatus: null, lastRunSent: 0, lastRunFailed: 0 },
+      label: 'Not running',
+    },
+  ])('shows notification service health flag ($label) on the Engagement tab', async ({ health, label }) => {
+    mockFetchOwnerStats.mockResolvedValue({
+      ok: true,
+      stats: { ...mockStats, reminders: { ...mockStats.reminders, health } },
+    });
+    render(<OwnerDashboard />);
+    firebaseMock.listener?.(mockGoogleUser);
+    expect(await screen.findByText('EnglishVibe · Owner Command')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Engagement' }));
+    expect(screen.getByText(label)).toBeInTheDocument();
+  });
 });

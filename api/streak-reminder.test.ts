@@ -190,4 +190,93 @@ describe('streak-reminder cron', () => {
     expect(await (await run()).json()).toEqual({ sent: 1, removed: 0, failed: 0 });
     expect(sendPush.mock.calls.map(([target]) => target.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/fresh']);
   });
+
+  it('allows an authorized ?hour= override and ignores invalid ?hour= values', async () => {
+    const { run, sendPush } = setup([subscription('h14', { reminderHour: 14 }), subscription('h15', { reminderHour: 15 })]);
+    const overrideRes = await handleStreakReminderRequest(
+      new Request('https://x/api/streak-reminder?hour=14', { headers: { authorization: 'Bearer cron-secret' } }),
+      ENV,
+      {
+        nowMs: () => NOW_MS,
+        createAdmin: () =>
+          ({
+            listDocuments: vi.fn().mockResolvedValue([subscription('h14', { reminderHour: 14 }), subscription('h15', { reminderHour: 15 })]),
+            deleteDocument: vi.fn().mockResolvedValue(undefined),
+            commit: vi.fn().mockResolvedValue(undefined),
+            getDocument: vi.fn().mockResolvedValue(null),
+            queryArrayContainsFields: vi.fn().mockResolvedValue([]),
+          }) as unknown as FirestoreAdmin,
+        sendPush,
+      }
+    );
+    expect(await overrideRes.json()).toEqual({ sent: 1, removed: 0, failed: 0 });
+    expect(sendPush.mock.calls.map(([target]) => target.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/h14']);
+
+    // Invalid ?hour=99 falls back to NOW_MS (15:20 Israel time)
+    sendPush.mockClear();
+    const fallbackRes = await handleStreakReminderRequest(
+      new Request('https://x/api/streak-reminder?hour=99', { headers: { authorization: 'Bearer cron-secret' } }),
+      ENV,
+      {
+        nowMs: () => NOW_MS,
+        createAdmin: () =>
+          ({
+            listDocuments: vi.fn().mockResolvedValue([subscription('h14', { reminderHour: 14 }), subscription('h15', { reminderHour: 15 })]),
+            deleteDocument: vi.fn().mockResolvedValue(undefined),
+            commit: vi.fn().mockResolvedValue(undefined),
+            getDocument: vi.fn().mockResolvedValue(null),
+            queryArrayContainsFields: vi.fn().mockResolvedValue([]),
+          }) as unknown as FirestoreAdmin,
+        sendPush,
+      }
+    );
+    expect(await fallbackRes.json()).toEqual({ sent: 1, removed: 0, failed: 0 });
+    expect(sendPush.mock.calls.map(([target]) => target.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/h15']);
+    void run;
+  });
+
+  it('records a healthy heartbeat even when 0 pushes were sent', async () => {
+    const { run, commit } = setup([subscription('practised', { streakLastDateStr: '2026-10-27' })]);
+    expect(await (await run()).json()).toEqual({ sent: 0, removed: 0, failed: 0 });
+    expect(commit).toHaveBeenCalledWith([
+      {
+        collection: 'config',
+        id: 'reminderHealth',
+        fields: {
+          lastRunAt: new Date(NOW_MS).toISOString(),
+          lastStatus: 'ok',
+          sent: 0,
+          removed: 0,
+          failed: 0,
+        },
+      },
+    ]);
+  });
+
+  it('records an error heartbeat when listing subscriptions fails', async () => {
+    const commit = vi.fn().mockResolvedValue(undefined);
+    const admin = {
+      listDocuments: vi.fn().mockRejectedValue(new Error('firestore down')),
+      commit,
+    } as unknown as FirestoreAdmin;
+    const response = await handleStreakReminderRequest(
+      new Request('https://x/api/streak-reminder', { headers: { authorization: 'Bearer cron-secret' } }),
+      ENV,
+      { nowMs: () => NOW_MS, createAdmin: () => admin, sendPush: vi.fn() }
+    );
+    expect(response.status).toBe(502);
+    expect(commit).toHaveBeenCalledWith([
+      {
+        collection: 'config',
+        id: 'reminderHealth',
+        fields: {
+          lastRunAt: new Date(NOW_MS).toISOString(),
+          lastStatus: 'error',
+          sent: 0,
+          removed: 0,
+          failed: 0,
+        },
+      },
+    ]);
+  });
 });
