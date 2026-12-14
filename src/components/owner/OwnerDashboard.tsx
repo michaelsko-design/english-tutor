@@ -29,9 +29,9 @@ type Load =
   | { status: 'ready'; stats: OwnerStats };
 
 const TAB_IDS = ['overview', 'users', 'funnel', 'learners', 'engagement', 'testers'] as const;
-type TabId = (typeof TAB_IDS)[number];
+export type OwnerTabId = (typeof TAB_IDS)[number];
 
-const TABS: ReadonlyArray<OwnerTabDef<TabId>> = [
+const BASE_TABS: ReadonlyArray<OwnerTabDef<OwnerTabId>> = [
   { id: 'overview', label: 'Overview' },
   { id: 'users', label: 'Users' },
   { id: 'funnel', label: 'Funnel' },
@@ -40,9 +40,9 @@ const TABS: ReadonlyArray<OwnerTabDef<TabId>> = [
   { id: 'testers', label: 'Testers' },
 ];
 
-function tabFromHash(hash: string): TabId {
+function tabFromHash(hash: string): OwnerTabId {
   const id = hash.replace(/^#/, '');
-  return (TAB_IDS as readonly string[]).includes(id) ? (id as TabId) : 'overview';
+  return (TAB_IDS as readonly string[]).includes(id) ? (id as OwnerTabId) : 'overview';
 }
 
 function formatTime(iso: string): string {
@@ -56,9 +56,15 @@ function formatTime(iso: string): string {
 // Tab panels
 // ---------------------------------------------------------------------------
 
-const StatsView: React.FC<{ stats: OwnerStats; tab: TabId; onTestUsersChanged: () => void }> = ({
+const StatsView: React.FC<{
+  stats: OwnerStats;
+  tab: OwnerTabId;
+  onNavigateTab: (id: OwnerTabId) => void;
+  onTestUsersChanged: () => void;
+}> = ({
   stats,
   tab,
+  onNavigateTab,
   onTestUsersChanged,
 }) => {
   const { totals, averages, byGrade, parents, reminders } = stats;
@@ -69,7 +75,7 @@ const StatsView: React.FC<{ stats: OwnerStats; tab: TabId; onTestUsersChanged: (
         {tab === 'overview' && (
           <>
             {stats.gatewayTasks && stats.gatewayTasks.length > 0 && <GatewayTasksCard tasks={stats.gatewayTasks} />}
-            <OverviewPanel stats={stats} />
+            <OverviewPanel stats={stats} onNavigateTab={onNavigateTab} />
           </>
         )}
 
@@ -132,7 +138,7 @@ export const OwnerDashboard: React.FC = () => {
   const [load, setLoad] = useState<Load>({ status: 'idle' });
   const [signInError, setSignInError] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [tab, setTab] = useState<TabId>(() => tabFromHash(window.location.hash));
+  const [tab, setTab] = useState<OwnerTabId>(() => tabFromHash(window.location.hash));
   const [cohort, setCohort] = useState<OwnerCohort>(readSavedCohort);
 
   useEffect(() => {
@@ -149,7 +155,7 @@ export const OwnerDashboard: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleTabChange = useCallback((id: TabId) => {
+  const handleTabChange = useCallback((id: OwnerTabId) => {
     setTab(id);
     window.history.replaceState(null, '', `#${id}`);
   }, []);
@@ -213,6 +219,16 @@ export const OwnerDashboard: React.FC = () => {
   };
 
   const updatedAt = load.status === 'ready' ? formatTime(load.stats.generatedAt) : '';
+  const tabsWithBadges: ReadonlyArray<OwnerTabDef<OwnerTabId>> = React.useMemo(() => {
+    if (load.status !== 'ready') return BASE_TABS;
+    const gateAlerts = load.stats.conversion?.gates.filter((g) => g.status === 'red' || g.status === 'amber').length ?? 0;
+    const recentErrors = load.stats.usage?.recentErrorCount ?? 0;
+    return BASE_TABS.map((t) => {
+      if (t.id === 'funnel' && gateAlerts > 0) return { ...t, badge: gateAlerts };
+      if (t.id === 'engagement' && recentErrors > 0) return { ...t, badge: recentErrors };
+      return t;
+    });
+  }, [load]);
 
   return (
     <div
@@ -226,17 +242,17 @@ export const OwnerDashboard: React.FC = () => {
         className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3 py-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20">
-                <TrendingUp className="h-5 w-5" />
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 py-2 sm:gap-x-3 sm:py-3">
+            <div className="order-1 flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20 sm:h-10 sm:w-10">
+                <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <h1 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-xl">
+                <div className="flex items-center gap-2">
+                  <h1 className="truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-xl">
                     EnglishVibe · Owner Command
                   </h1>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                  <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 sm:inline-flex">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Live Aggregates
                   </span>
@@ -247,25 +263,32 @@ export const OwnerDashboard: React.FC = () => {
               </div>
             </div>
 
+            {isGoogleUser && load.status === 'ready' && (
+              <div className="order-3 w-full md:order-2 md:ml-auto md:w-auto">
+                <CohortSwitch cohort={cohort} onChange={handleCohortChange} disabled={isRefreshing} />
+              </div>
+            )}
+
             {isGoogleUser && (
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 md:order-3">
                 {updatedAt && (
-                  <span className="hidden text-xs text-slate-500 dark:text-slate-400 md:inline">
+                  <span className="hidden text-xs text-slate-500 dark:text-slate-400 lg:inline">
                     Updated {updatedAt}
                   </span>
                 )}
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:px-3.5 sm:py-2"
                   onClick={() => void refresh()}
                   disabled={isRefreshing}
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-indigo-600' : ''}`} />
-                  <span>Refresh</span>
+                  <span className="hidden sm:inline">Refresh</span>
+                  <span className="sr-only sm:hidden">Refresh</span>
                 </button>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-red-950/30 dark:hover:text-red-400"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-red-950/30 dark:hover:text-red-400 sm:px-3.5 sm:py-2"
                   onClick={() => auth && void signOut(auth)}
                 >
                   <LogOut className="h-3.5 w-3.5" />
@@ -277,12 +300,7 @@ export const OwnerDashboard: React.FC = () => {
           </div>
 
           {isGoogleUser && load.status === 'ready' && (
-            <>
-              <div className="pb-2">
-                <CohortSwitch cohort={cohort} onChange={handleCohortChange} disabled={isRefreshing} />
-              </div>
-              <OwnerTabs tabs={TABS} active={tab} onChange={handleTabChange} />
-            </>
+            <OwnerTabs tabs={tabsWithBadges} active={tab} onChange={handleTabChange} />
           )}
         </div>
       </header>
@@ -332,7 +350,7 @@ export const OwnerDashboard: React.FC = () => {
         )}
 
         {isGoogleUser && load.status === 'ready' && (
-          <StatsView stats={load.stats} tab={tab} onTestUsersChanged={() => void reloadQuietly()} />
+          <StatsView stats={load.stats} tab={tab} onNavigateTab={handleTabChange} onTestUsersChanged={() => void reloadQuietly()} />
         )}
       </main>
     </div>
