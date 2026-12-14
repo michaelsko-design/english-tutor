@@ -98,6 +98,27 @@ describe('computeUsageStats', () => {
       { message: 'x', source: 'render', count: 5, days: 2, devices: [] },
       { message: 'y', source: 'window', count: 1, days: 1, devices: [] },
     ]);
+    expect(stats.recentErrorCount).toBe(6);
+  });
+
+  it('counts recentErrorCount (last 48h) and recentFeedbackCount (last 7d)', () => {
+    const stats = computeUsageStats(
+      [],
+      [
+        { day: '2026-11-06', message: 'today', source: 'render', count: 2 },
+        { day: '2026-11-05', message: 'yesterday', source: 'render', count: 1 },
+        { day: '2026-11-03', message: 'older', source: 'render', count: 5 },
+      ],
+      '2026-11-06',
+      [],
+      [
+        { day: '2026-11-06', kind: 'problem', text: 'a', tester: 't1', gradeId: 'grade-1', appVersion: '1' },
+        { day: '2026-10-31', kind: 'idea', text: 'b', tester: 't1', gradeId: 'grade-1', appVersion: '1' },
+        { day: '2026-10-30', kind: 'idea', text: 'c', tester: 't1', gradeId: 'grade-1', appVersion: '1' },
+      ]
+    );
+    expect(stats.recentErrorCount).toBe(3);
+    expect(stats.recentFeedbackCount).toBe(2);
   });
 
   it('ignores malformed rows', () => {

@@ -47,7 +47,7 @@ export const CohortSwitch: React.FC<CohortSwitchProps> = ({ cohort, onChange, di
           aria-pressed={isActive}
           disabled={disabled}
           onClick={() => !isActive && onChange(option.id)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors disabled:opacity-70 ${
+          className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors disabled:opacity-70 ${
             isActive
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'

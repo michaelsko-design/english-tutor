@@ -104,6 +104,64 @@ describe('computeOwnerStats', () => {
   it('exposes no learner ids', () => {
     expect(JSON.stringify(stats([learner('secret-uid', 'grade-1', [[TODAY, 1]])]))).not.toContain('secret-uid');
   });
+
+  it('computes signups (today, last7d, prev7d, and 14d daily) while ignoring anonymous users', () => {
+    const dayMs = (dateStr: string) => new Date(`${dateStr}T10:00:00Z`).getTime();
+    const result = computeOwnerStats({
+      learners: [
+        learner('a', 'grade-1', []),
+        learner('b', 'grade-1', []),
+        learner('c', 'grade-1', []),
+        learner('d', 'grade-1', []),
+        learner('guest', 'grade-1', []),
+      ],
+      anonymousUids: new Set(['guest']),
+      proChildUids: new Set(),
+      todayStr: TODAY,
+      now: NOW,
+      createdMsByUid: new Map([
+        ['a', dayMs(TODAY)],
+        ['b', dayMs('2026-10-25')], // within last 7d (2026-10-23..2026-10-29)
+        ['c', dayMs('2026-10-18')], // within prev 7d (2026-10-16..2026-10-22)
+        ['d', dayMs('2026-11-10')], // future -> ignored
+        ['guest', dayMs(TODAY)], // anonymous -> ignored
+      ]),
+    });
+
+    expect(result.signups).toEqual({ today: 1, last7d: 2, prev7d: 1 });
+    expect(result.daily[13].signups).toBe(1);
+    expect(result.daily.find((d) => d.dateStr === '2026-10-25')?.signups).toBe(1);
+    expect(result.daily.find((d) => d.dateStr === '2026-10-18')?.signups).toBe(1);
+  });
+
+  it('computes proBreakdown by source and status, ignoring expired and anonymous entitlements', () => {
+    const nowMs = NOW.getTime();
+    const result = computeOwnerStats({
+      learners: [
+        learner('paid-1', 'grade-1', []),
+        learner('trial-1', 'grade-1', []),
+        learner('comp-1', 'grade-1', []),
+        learner('past-due', 'grade-1', []),
+        learner('canceling', 'grade-1', []),
+        learner('expired', 'grade-1', []),
+      ],
+      anonymousUids: new Set(),
+      proChildUids: new Set(['paid-1', 'trial-1', 'comp-1', 'past-due', 'canceling']),
+      todayStr: TODAY,
+      now: NOW,
+      entitlements: [
+        { id: 'paid-1', fields: { status: 'active', source: 'subscription', periodEnd: nowMs + 10_000 } },
+        { id: 'trial-1', fields: { status: 'active', source: 'trial', periodEnd: nowMs + 10_000 } },
+        { id: 'comp-1', fields: { status: 'active', source: 'comp', periodEnd: nowMs + 10_000 } },
+        { id: 'past-due', fields: { status: 'past_due', source: 'subscription', periodEnd: nowMs - 1000 } },
+        { id: 'canceling', fields: { status: 'canceled', source: 'subscription', periodEnd: nowMs + 10_000 } },
+        { id: 'expired', fields: { status: 'canceled', source: 'subscription', periodEnd: nowMs - 10_000 } },
+        { id: 'unknown-uid', fields: { status: 'active', source: 'subscription', periodEnd: nowMs + 10_000 } },
+      ],
+    });
+
+    expect(result.proBreakdown).toEqual({ paid: 3, trial: 1, comp: 1, pastDue: 1, canceling: 1 });
+  });
 });
 
 describe('proChildUidsFrom', () => {

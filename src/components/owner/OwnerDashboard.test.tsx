@@ -351,4 +351,95 @@ describe('OwnerDashboard', () => {
     firebaseMock.listener?.(mockGoogleUser);
     expect(await screen.findByText(/11 accounts from before launch hidden/)).toBeInTheDocument();
   });
+
+  it('shows All clear in AttentionStrip when there are no alerts', async () => {
+    await renderReady();
+    expect(screen.getByText(/All clear — no open Grow tasks/)).toBeInTheDocument();
+    expect(screen.getByText('Daily Health')).toBeInTheDocument();
+  });
+
+  it('shows actionable alerts, tab badges, health snapshot, and rich KPIs when data is present', async () => {
+    const richStats: OwnerStats = {
+      ...mockStats,
+      signups: { today: 3, last7d: 14, prev7d: 10 },
+      proBreakdown: { paid: 18, trial: 4, comp: 2, pastDue: 1, canceling: 2 },
+      daily: [
+        ...Array.from({ length: 7 }, (_, i) => ({
+          dateStr: `2026-10-${String(13 + i).padStart(2, '0')}`,
+          activeUsers: 10,
+          missions: 20,
+          activeMinutes: 60,
+          signups: 1,
+        })),
+        ...Array.from({ length: 7 }, (_, i) => ({
+          dateStr: `2026-10-${String(20 + i).padStart(2, '0')}`,
+          activeUsers: 15,
+          missions: 30,
+          activeMinutes: 90,
+          signups: 2,
+        })),
+      ],
+      usage: {
+        windowDays: 14,
+        hasData: true,
+        funnel: {
+          sessions: 100, onboardingViewed: 90, onboarded: 80, greeted: 70, firstLesson: 60,
+          toured: 20, tourSkipped: 10, reminderOn: 40, welcomeBack: 30, comebackStarted: 10,
+          weekOne: 25, placed: 50, firstMission: 75, threeStars: 40,
+        },
+        preAuth: [],
+        missionsByTier: { explorer: 100, challenger: 50, master: 20 },
+        retention: { day1: 0.45, day7: 0.22 },
+        features: [],
+        growth: [],
+        onboarding: [],
+        errors: [],
+        struggle: { missionStarts: 100, missionAbandons: 15, hintsUsed: 10, ttsErrors: 2 },
+        stuckMissions: [],
+        devices: [],
+        testers: [],
+        feedback: [],
+        recentErrorCount: 4,
+        recentFeedbackCount: 2,
+      },
+      conversion: {
+        gates: [
+          { id: 'activation', label: 'Activated, of sign-ups', direction: 'min', target: 0.3, rethink: 0.2, value: 0.35, numerator: 35, sample: 100, status: 'green' },
+          { id: 'wall', label: 'Reached wall', direction: 'min', target: 0.4, rethink: null, value: 0.25, numerator: 10, sample: 40, status: 'red' },
+        ],
+        segments: [],
+        parentLinkOpens: { all: 0, pro: 0 },
+        parentProSteps: { signIn: 0, plansView: 0, submit: 0 },
+        visitsBySource: [],
+        wallByGrade: [],
+      },
+    };
+    mockFetchOwnerStats.mockResolvedValue({ ok: true, stats: richStats });
+    render(<OwnerDashboard />);
+    firebaseMock.listener?.(mockGoogleUser);
+    expect(await screen.findByText('1 past-due Pro')).toBeInTheDocument();
+
+    // Rich KPI details
+    expect(screen.getByText('+14 (7d)')).toBeInTheDocument();
+    expect(screen.getByText('+50% vs prev 7d missions')).toBeInTheDocument();
+    expect(screen.getByText('1 past-due · 2 canceling')).toBeInTheDocument();
+    expect(screen.getByText('D1 45%')).toBeInTheDocument();
+
+    // Health Snapshot
+    expect(screen.getByText('Success Gates')).toBeInTheDocument();
+    expect(screen.getByText('35%')).toBeInTheDocument();
+    expect(screen.getByText('15%')).toBeInTheDocument();
+
+    // Tab badges
+    expect(screen.getByRole('tab', { name: /Funnel\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Engagement\s*4/ })).toBeInTheDocument();
+
+    // Metric switcher & tap inspection on ActivityTrendChart
+    fireEvent.click(screen.getByRole('button', { name: 'Sign-ups' }));
+    expect(screen.getByText('14-Day Sign-ups:').parentElement).toHaveTextContent('21');
+
+    // Click attention pill to jump to Engagement
+    fireEvent.click(screen.getByRole('button', { name: '4 errors (48h)' }));
+    expect(screen.getByRole('tab', { name: /Engagement/ })).toHaveAttribute('aria-selected', 'true');
+  });
 });

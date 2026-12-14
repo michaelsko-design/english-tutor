@@ -195,6 +195,8 @@ export async function handleOwnerStatsRequest(
       learners,
       anonymousUids,
       proChildUids: proChildUidsFrom(entitlements, now.getTime()),
+      createdMsByUid,
+      entitlements,
       todayStr: israelDateStr(now),
       now,
     });
