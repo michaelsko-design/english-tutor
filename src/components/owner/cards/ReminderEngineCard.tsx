@@ -3,6 +3,46 @@ import { Bell } from 'lucide-react';
 import type { OwnerStats } from '../../../services/ownerStatsService';
 import { CARD_CLASS, getDayInfo } from '../ownerShared';
 
+type ReminderHealth = NonNullable<OwnerStats['reminders']['health']>;
+
+const HEALTH_BADGE: Record<ReminderHealth['status'], { pill: string; dot: string }> = {
+  healthy: {
+    pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400',
+    dot: 'bg-emerald-500',
+  },
+  degraded: {
+    pill: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400',
+    dot: 'bg-amber-500',
+  },
+  unhealthy: {
+    pill: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400',
+    dot: 'bg-rose-500',
+  },
+};
+
+function healthLabel(health: ReminderHealth): string {
+  if (health.status === 'healthy') return 'Healthy';
+  if (health.status === 'degraded') return 'Push errors';
+  return health.lastStatus === 'error' ? 'Failing' : 'Not running';
+}
+
+function formatLastRun(health: ReminderHealth): string {
+  if (!health.lastRunAt) return 'No recent service run';
+  const lastMs = Date.parse(health.lastRunAt);
+  if (!Number.isFinite(lastMs)) return 'No recent service run';
+  const diffMin = Math.max(0, Math.floor((Date.now() - lastMs) / 60_000));
+  const ago =
+    diffMin < 1
+      ? '<1m ago'
+      : diffMin < 60
+        ? `${diffMin}m ago`
+        : diffMin < 24 * 60
+          ? `${Math.floor(diffMin / 60)}h ago`
+          : `${Math.floor(diffMin / (24 * 60))}d ago`;
+  const failedSuffix = health.lastRunFailed > 0 ? ` · ${health.lastRunFailed} failed` : '';
+  return `Service last ran ${ago}${failedSuffix}`;
+}
+
 export const ReminderEngineCard: React.FC<{
   reminders: OwnerStats['reminders'];
   totals: OwnerStats['totals'];
@@ -10,6 +50,7 @@ export const ReminderEngineCard: React.FC<{
   const convPercent = reminders.conversionRate !== null ? Math.round(reminders.conversionRate * 100) : 0;
   const subscriberShare = totals.registered ? Math.round((reminders.subscribers / totals.registered) * 100) : 0;
   const maxSent = Math.max(1, ...reminders.daily.map((d) => d.sent));
+  const health = reminders.health;
 
   // Circular gauge SVG parameters
   const radius = 38;
@@ -20,7 +61,7 @@ export const ReminderEngineCard: React.FC<{
     <section className={CARD_CLASS}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Streak Reminder Engine</h2>
             <span className="flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-400">
               <Bell className="h-3 w-3" />
@@ -30,7 +71,19 @@ export const ReminderEngineCard: React.FC<{
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             {reminders.subscribers} learners subscribed ({subscriberShare}% of registered)
           </p>
+          {health && (
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{formatLastRun(health)}</p>
+          )}
         </div>
+        {health && (
+          <span
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${HEALTH_BADGE[health.status].pill}`}
+            title={health.lastRunAt ? `Last run: ${health.lastRunAt}` : 'No heartbeat recorded yet'}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${HEALTH_BADGE[health.status].dot}`} />
+            {healthLabel(health)}
+          </span>
+        )}
       </div>
 
       {/* Conversion Radial Gauge & Summary */}
