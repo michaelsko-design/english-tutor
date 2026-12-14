@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { grade1Curriculum } from './curriculum/elementary/grade1';
+import { grade4Curriculum } from './curriculum/elementary/grade4';
+import { grade8Curriculum } from './curriculum/middleSchool/grade8';
 import { GRADE_1_PHONICS_LESSONS } from './curriculum/lessons/grade1Phonics';
 import { getExercisesForMission } from './missionExercises';
 import { getSuggestedMission } from './milestones';
@@ -7,6 +9,8 @@ import { getLessonCards, shouldAutoShowLesson } from './miniLessons';
 import { FIRST_RUN_STEP_COUNT, getFirstRunSteps, hasVoiceStep, isShortFirstRun } from './firstMission';
 
 const firstGrade1Mission = getSuggestedMission(grade1Curriculum.units, {}).mission;
+const firstGrade4Mission = getSuggestedMission(grade4Curriculum.units, {}).mission;
+const firstGrade8Mission = getSuggestedMission(grade8Curriculum.units, {}).mission;
 
 describe('the first mission of a grade 1–3 learner', () => {
   it('is the A, B, C letters mission (grades 1–3 all practise grade 1 first)', () => {
@@ -45,14 +49,36 @@ describe('the first mission of a grade 1–3 learner', () => {
   });
 });
 
+describe('the first mission of a grade 4+ learner', () => {
+  it.each([
+    ['grade 4', firstGrade4Mission],
+    ['grade 8', firstGrade8Mission],
+  ])('%s first run is three non-voice steps with badges 1/3..3/3', (_label, mission) => {
+    for (const tier of ['explorer', 'challenger'] as const) {
+      const fullSteps = getExercisesForMission(mission, tier, 'girl');
+      expect(fullSteps).toHaveLength(5);
+      expect(hasVoiceStep(fullSteps)).toBe(true);
+
+      const shortSteps = getFirstRunSteps(fullSteps);
+      expect(shortSteps).toHaveLength(FIRST_RUN_STEP_COUNT);
+      expect(hasVoiceStep(shortSteps)).toBe(false);
+      expect(shortSteps.map((s) => s.type)).not.toContain('voice-speak');
+      expect(shortSteps.map((s) => s.badgeLabelHe.match(/\d+\/\d+/)?.[0])).toEqual(['1/3', '2/3', '3/3']);
+    }
+  });
+});
+
 describe('isShortFirstRun', () => {
-  it('shortens only a letters mission on the first run', () => {
+  it('shortens any non-Boss mission on the first run across grades 1–12', () => {
     expect(isShortFirstRun(firstGrade1Mission, true)).toBe(true);
+    expect(isShortFirstRun(firstGrade4Mission, true)).toBe(true);
+    expect(isShortFirstRun(firstGrade8Mission, true)).toBe(true);
     expect(isShortFirstRun(firstGrade1Mission, false)).toBe(false);
+    expect(isShortFirstRun(firstGrade4Mission, false)).toBe(false);
   });
 
-  it('keeps a grade 4+ first mission whole', () => {
-    const grade4Like = { ...firstGrade1Mission, phonics: undefined };
-    expect(isShortFirstRun(grade4Like, true)).toBe(false);
+  it('never shortens a Boss mission', () => {
+    const bossMission = { ...firstGrade4Mission, isBoss: true };
+    expect(isShortFirstRun(bossMission, true)).toBe(false);
   });
 });
