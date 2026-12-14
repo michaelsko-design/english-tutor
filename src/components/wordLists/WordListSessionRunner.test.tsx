@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildWordListSteps, createWordList } from '../../data/customWordLists';
 import { answerCorrectly, answerWrongly } from '../../test/drillAnswers';
 import { makeProfile, TEST_THEME } from '../../test/fixtures';
+import { muteVoiceForSession } from '../../utils/voiceStepsPref';
 import { WordListSessionRunner } from './WordListSessionRunner';
 
 const profile = makeProfile({ gradeId: 'grade-4', preferredTier: 'challenger' });
@@ -34,9 +35,13 @@ const SESSION_TEST_TIMEOUT_MS = 20_000;
 
 describe('WordListSessionRunner', () => {
   beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     vi.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     vi.restoreAllMocks();
   });
 
@@ -82,4 +87,22 @@ describe('WordListSessionRunner', () => {
 
     expect(onFinish.mock.calls[0][0][0]).toMatchObject({ type: first.type, isCorrect: false });
   });
+
+  it('omits voice-speak steps when voice is muted for the session', async () => {
+    muteVoiceForSession();
+    const user = userEvent.setup();
+    const { onFinish } = renderSession();
+    const nonVoiceSteps = steps.filter((s) => s.type !== 'voice-speak');
+
+    for (const step of nonVoiceSteps) {
+      await answerCorrectly(user, step);
+      await user.click(screen.getByRole('button', { name: /לשלב הבא|לתוצאות/ }));
+    }
+    await user.click(screen.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }));
+
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    const [answers] = onFinish.mock.calls[0];
+    expect(answers).toHaveLength(nonVoiceSteps.length);
+    expect(answers.some((a: { type: string }) => a.type === 'voice-speak')).toBe(false);
+  }, SESSION_TEST_TIMEOUT_MS);
 });

@@ -14,6 +14,7 @@ import { CustomWordList, LearnerGender, LearnerProfile } from '../../types/learn
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { SpeechEvaluationResult } from '../../utils/speechSimilarity';
 import { getSpeechErrorTextHe, useSpeechRecognition } from '../../hooks/useSpeechRecognition';
+import { muteVoiceForSession, omitVoiceSteps, shouldSkipVoiceSteps } from '../../utils/voiceStepsPref';
 import {
   FeedbackBanner,
   HintPopover,
@@ -82,7 +83,11 @@ export const WordListSessionRunner: React.FC<WordListSessionRunnerProps> = ({
   const isGirl = gender === 'girl';
   // A new salt per run picks other items and a new tile order, stable across re-renders.
   const [salt] = useState(() => fixedSalt ?? Math.floor(Math.random() * 1_000_000_000));
-  const steps = useMemo(() => buildSteps(list, gender, salt), [buildSteps, list, gender, salt]);
+  const [shouldOmitVoice] = useState(() => shouldSkipVoiceSteps());
+  const steps = useMemo(() => {
+    const built = buildSteps(list, gender, salt);
+    return shouldOmitVoice ? omitVoiceSteps(built) : built;
+  }, [buildSteps, list, gender, salt, shouldOmitVoice]);
 
   const session = useDrillSession<WordListAnswer>();
   const { stepIdx, answers, hasMissed, isResolved, feedback, selectedIdx, isFinished } = session;
@@ -180,7 +185,10 @@ export const WordListSessionRunner: React.FC<WordListSessionRunnerProps> = ({
           );
         }
       },
-      onError: (kind) => session.setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender) }),
+      onError: (kind) => {
+        if (kind === 'not-allowed' || kind === 'unsupported') muteVoiceForSession();
+        session.setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender) });
+      },
     });
   };
 

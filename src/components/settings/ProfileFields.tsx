@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
-import { Palette, ShieldCheck, Users } from 'lucide-react';
+import { Mic, Palette, ShieldCheck, Users } from 'lucide-react';
 import type { LearnerGender, ThemeId } from '../../types/learner';
+import type { VoiceStepsState } from '../../utils/voiceStepsPref';
 import {
   getPickableThemeIds,
   resolveTheme,
@@ -260,6 +261,70 @@ export const ShabbatToggle: React.FC<ShabbatToggleProps> = ({ isOn, theme, onTog
     </button>
   </div>
 );
+
+interface VoiceStepsToggleProps extends ThemedProps {
+  state: VoiceStepsState;
+  onToggle: () => void;
+}
+
+const VOICE_STEPS_COPY: Record<VoiceStepsState, { headline: string; subtitle: string }> = {
+  enabled: {
+    headline: 'תרגול דיבור פעיל',
+    subtitle: 'המשימות כוללות שלב קריאה בקול במיקרופון 🎤',
+  },
+  disabled: {
+    headline: 'תרגול דיבור כבוי',
+    subtitle: 'שלבי המיקרופון מדולגים אוטומטית — לחיצה כאן תחזיר אותם 🔇',
+  },
+  'muted-session': {
+    headline: 'תרגול דיבור מושהה כרגע',
+    subtitle: 'המיקרופון נחסם בדפדפן, אז דילגנו אוטומטית על שלבי הדיבור. לחיצה כאן תנסה להפעיל שוב 🎤',
+  },
+  'in-app-browser': {
+    headline: 'תרגול דיבור מושהה כרגע',
+    subtitle: 'בדפדפן פנימי (כמו וואטסאפ) המיקרופון לרוב חסום — שלבי הדיבור מדולגים אוטומטית. לחיצה כאן תפעיל בכל זאת 🎤',
+  },
+};
+
+export const VoiceStepsToggle: React.FC<VoiceStepsToggleProps> = ({ state, theme, onToggle }) => {
+  const isOn = state === 'enabled';
+  const copy = VOICE_STEPS_COPY[state];
+  return (
+    <div className="space-y-1.5">
+      <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+        <Mic className="w-4 h-4 text-purple-500" />
+        <span>תרגול דיבור (מיקרופון):</span>
+      </span>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={isOn}
+        className={`w-full p-3.5 rounded-2xl border text-right transition-all flex items-start gap-3 ${
+          isOn ? 'border-purple-500/50 bg-purple-500/10' : 'border-current/10 bg-black/5 dark:bg-white/5 opacity-80'
+        }`}
+      >
+        <div
+          className={`w-5 h-5 rounded-lg border-2 mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
+            isOn ? 'border-purple-500 bg-purple-500 text-white' : 'border-gray-400 bg-transparent'
+          }`}
+        >
+          {isOn && <span className="text-xs font-black">✓</span>}
+        </div>
+        <div className="space-y-0.5 flex-1">
+          <div className="font-extrabold text-xs sm:text-sm flex items-center gap-2">
+            <span>{copy.headline}</span>
+            {isOn && (
+              <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-600 dark:text-purple-300 font-bold">
+                פעיל
+              </span>
+            )}
+          </div>
+          <p className={`text-xs ${theme.mutedTextClass}`}>{copy.subtitle}</p>
+        </div>
+      </button>
+    </div>
+  );
+};
 
 interface FriendsHubFieldsProps extends ThemedProps {
   isOn: boolean;

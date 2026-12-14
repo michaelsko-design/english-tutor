@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MissionNode } from '../data/curriculum';
@@ -12,6 +12,7 @@ import { MissionRunner } from './MissionRunner';
 import type { VictoryNextStep } from '../data/victoryNextStep';
 import { getMissionMissedWords } from '../data/missedWords';
 import { toLocalDateStr } from '../utils/dates';
+import { setVoiceStepsEnabled } from '../utils/voiceStepsPref';
 
 const analytics = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock('../services/analytics', () => analytics);
@@ -95,10 +96,14 @@ async function playToVictory(user: ReturnType<typeof userEvent.setup>, mission: 
 
 describe('MissionRunner', () => {
   beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     // The per-attempt shuffle salt comes from Math.random: 0 makes it match getExercisesForMission(..., 0)
     vi.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
     vi.restoreAllMocks();
   });
 
@@ -207,6 +212,74 @@ describe('MissionRunner', () => {
       expect(await screen.findByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
       expect(analytics.trackEvent).toHaveBeenCalledWith('mic_denied');
       expect(screen.queryByRole('button', { name: /הבנתי, בואו נדבר/ })).not.toBeInTheDocument();
+    });
+
+    it('subsequent missions in the same session omit the voice step without re-prompting or firing mic_denied', async () => {
+      const user = userEvent.setup();
+      mockMic('denied');
+      const mission = firstMission('grade-1');
+      renderRunner(mission);
+      // Play up to the voice step so the kind card shows and mutes voice for this session
+      const allSteps = getExercisesForMission(mission, 'challenger', 'girl', 0);
+      const voiceIdx = allSteps.findIndex((step) => step.type === 'voice-speak');
+      for (const step of allSteps.slice(0, voiceIdx)) {
+        await answerCorrectly(user, step);
+        await user.click(screen.getByRole('button', { name: /לשלב הבא/ }));
+      }
+      expect(await screen.findByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
+      expect(analytics.trackEvent).toHaveBeenCalledWith('mic_denied');
+
+      // Second mission in the same session: voice step is omitted cleanly
+      analytics.trackEvent.mockClear();
+      cleanup();
+      const nonVoiceSteps = allSteps.filter((step) => step.type !== 'voice-speak');
+      const second = renderRunner(mission);
+      for (const [idx, step] of nonVoiceSteps.entries()) {
+        await answerCorrectly(user, step);
+        await user.click(screen.getByRole('button', { name: idx === nonVoiceSteps.length - 1 ? /סיום משימה/ : /לשלב הבא/ }));
+      }
+      await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
+
+      expect(analytics.trackEvent).not.toHaveBeenCalledWith('mic_denied');
+      expect(analytics.trackEvent).not.toHaveBeenCalledWith('voice_step_skipped');
+      expect(second.onCompleteMission).toHaveBeenCalledWith(
+        expect.objectContaining({ starsEarned: 3, isVoiceSkipped: true })
+      );
+    });
+
+    it('omits the voice step immediately inside an in-app browser like WhatsApp', async () => {
+      const user = userEvent.setup();
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/21F90 [WhatsApp/24.12.78]'
+      );
+      const mission = firstMission('grade-1');
+      const nonVoiceSteps = getExercisesForMission(mission, 'challenger', 'girl', 0).filter(
+        (step) => step.type !== 'voice-speak'
+      );
+      const { onCompleteMission } = renderRunner(mission);
+
+      for (const [idx, step] of nonVoiceSteps.entries()) {
+        await answerCorrectly(user, step);
+        await user.click(screen.getByRole('button', { name: idx === nonVoiceSteps.length - 1 ? /סיום משימה/ : /לשלב הבא/ }));
+      }
+      await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
+
+      expect(onCompleteMission).toHaveBeenCalledWith(
+        expect.objectContaining({ starsEarned: 3, isVoiceSkipped: true })
+      );
+    });
+
+    it('restores the voice step when re-enabled in settings after a session mute', async () => {
+      const user = userEvent.setup();
+      mockMic('prompt', RefusedRecognition);
+      await playToVoiceStep(user);
+      await user.click(await screen.findByRole('button', { name: /הבנתי, בואו נדבר/ }));
+      expect(await screen.findByText(/המיקרופון כבוי, וזה בסדר/)).toBeInTheDocument();
+
+      setVoiceStepsEnabled(true);
+      cleanup();
+      await playToVoiceStep(user);
+      expect(await screen.findByRole('button', { name: /הבנתי, בואו נדבר/ })).toBeInTheDocument();
     });
   });
 

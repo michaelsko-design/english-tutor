@@ -31,7 +31,8 @@ import { AppShareActions } from '../AppShareActions';
 import { APP_SHARE_MENU_LABEL_HE } from '../../data/appShare';
 import { GradeSelect } from './GradeSelect';
 import { PLACEMENT_BUTTON_HE } from '../../data/placementOffer';
-import { FriendsHubFields, GenderAgeFields, NameField, ShabbatToggle, ThemePicker } from './ProfileFields';
+import { FriendsHubFields, GenderAgeFields, NameField, ShabbatToggle, ThemePicker, VoiceStepsToggle } from './ProfileFields';
+import { getVoiceStepsState, setVoiceStepsEnabled } from '../../utils/voiceStepsPref';
 import { CompanionPicker } from './CompanionPicker';
 import { SettingsTabs, tabButtonId, tabPanelId, type SettingsTabItem } from './SettingsTabs';
 import { SCREEN_PICTURE_IDS } from '../art/mapPictureIds';
@@ -105,6 +106,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   // A Pro theme or mascot tried by a free learner: held here only, never saved (ends with settings)
   const [preview, setPreview] = useState<{ themeId?: ThemeId; companionId?: CompanionId }>({});
   const [isUpsellOpen, setIsUpsellOpen] = useState(false);
+  const [voiceStepsState, setVoiceStepsState] = useState(() => getVoiceStepsState());
 
   const draftRef = useRef(draft);
   const profileRef = useRef(profile);
@@ -208,6 +210,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     if (isApproving) save(draftRef.current, true);
   };
 
+  const handleToggleVoiceSteps = () => {
+    const nextEnabled = voiceStepsState !== 'enabled';
+    setVoiceStepsEnabled(nextEnabled);
+    setVoiceStepsState(getVoiceStepsState());
+  };
+
   const panelProps = (id: SettingsTabId) => ({
     id: tabPanelId(idPrefix, id),
     role: 'tabpanel' as const,
@@ -284,6 +292,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             isOn={draft.isShabbatObserver}
             theme={activeTheme}
             onToggle={() => commit({ isShabbatObserver: !draft.isShabbatObserver })}
+          />
+          <VoiceStepsToggle
+            state={voiceStepsState}
+            theme={activeTheme}
+            onToggle={handleToggleVoiceSteps}
           />
           <div className="space-y-1.5">
             <span className="block text-xs sm:text-sm font-bold">תזכורת יומית:</span>
