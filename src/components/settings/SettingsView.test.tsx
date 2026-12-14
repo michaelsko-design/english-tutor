@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeProfile } from '../../test/fixtures';
+import { VOICE_STEPS_DISABLED_KEY, muteVoiceForSession } from '../../utils/voiceStepsPref';
 import { SettingsView } from './SettingsView';
 import { ProAccessContext } from '../../hooks/useProAccess';
 import { getProAccess } from '../../data/proGate';
@@ -37,6 +38,14 @@ function renderSettings(overrides = {}, proAccess = getProAccess(false, false)) 
 }
 
 describe('SettingsView', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+  afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
   it('shows the profile tab first and no save button', () => {
     renderSettings();
 
@@ -183,5 +192,33 @@ describe('SettingsView', () => {
 
     expect(onProfileChange).toHaveBeenCalledTimes(1);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('toggles voice-speaking steps off and back on in profile settings', async () => {
+    const user = userEvent.setup();
+    renderSettings();
+
+    const toggle = screen.getByRole('button', { name: /תרגול דיבור פעיל/ });
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    await user.click(toggle);
+    expect(screen.getByRole('button', { name: /תרגול דיבור כבוי/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(localStorage.getItem(VOICE_STEPS_DISABLED_KEY)).toBe('1');
+
+    await user.click(screen.getByRole('button', { name: /תרגול דיבור כבוי/ }));
+    expect(screen.getByRole('button', { name: /תרגול דיבור פעיל/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(localStorage.getItem(VOICE_STEPS_DISABLED_KEY)).toBe('0');
+  });
+
+  it('shows paused state after session mic mute and lets the learner re-enable voice steps', async () => {
+    muteVoiceForSession();
+    const user = userEvent.setup();
+    renderSettings();
+
+    const pausedToggle = screen.getByRole('button', { name: /תרגול דיבור מושהה כרגע/ });
+    expect(pausedToggle).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(pausedToggle);
+    expect(screen.getByRole('button', { name: /תרגול דיבור פעיל/ })).toHaveAttribute('aria-pressed', 'true');
   });
 });
