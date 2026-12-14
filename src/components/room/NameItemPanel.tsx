@@ -11,6 +11,7 @@ import { seededShuffle, seededShuffleNotIdentity } from '../../utils/shuffle';
 import { getSpellingHintHe } from '../../utils/hints';
 import { spellSlots } from '../../utils/letterSlots';
 import { getSpeechErrorTextHe, useSpeechRecognition } from '../../hooks/useSpeechRecognition';
+import { muteVoiceForSession, shouldSkipVoiceSteps } from '../../utils/voiceStepsPref';
 import { FeedbackBanner, MultipleChoiceOptions, SpellingMagnetDrill, VoiceSpeakDrill } from '../drills';
 import { ItemIcon } from './ItemIcon';
 import { Button } from '../ui/Button';
@@ -75,7 +76,7 @@ export const NameItemPanel: React.FC<NameItemPanelProps> = ({
 }) => {
   const isGirl = gender === 'girl';
   const [mode, setMode] = useState<NamingMethod>(
-    () => modes.find((m) => m !== 'say' || hasSpeechRecognition()) ?? modes[0]
+    () => modes.find((m) => m !== 'say' || (hasSpeechRecognition() && !shouldSkipVoiceSteps())) ?? modes[0]
   );
   const [salt] = useState(() => Math.floor(Math.random() * 1_000_000_000));
   const letterTiles = useMemo(
@@ -165,7 +166,10 @@ export const NameItemPanel: React.FC<NameItemPanelProps> = ({
           });
         }
       },
-      onError: (kind) => setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender) }),
+      onError: (kind) => {
+        if (kind === 'not-allowed' || kind === 'unsupported') muteVoiceForSession();
+        setFeedback({ isCorrect: false, text: getSpeechErrorTextHe(kind, gender) });
+      },
     });
   };
 

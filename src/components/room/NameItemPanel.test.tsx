@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TEST_THEME } from '../../test/fixtures';
+import { muteVoiceForSession } from '../../utils/voiceStepsPref';
 import { NameItemPanel } from './NameItemPanel';
 
 vi.mock('./ItemIcon', () => ({ ItemIcon: () => null }));
@@ -31,9 +32,17 @@ function setup(props: Partial<React.ComponentProps<typeof NameItemPanel>> = {}) 
 }
 
 beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
   onNamed.mockClear();
   onCancel.mockClear();
   onSpeakEnglish.mockClear();
+});
+
+afterEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
 });
 
 describe('NameItemPanel', () => {
@@ -78,5 +87,15 @@ describe('NameItemPanel', () => {
   it('addresses a girl in the feminine', () => {
     setup({ gender: 'girl', modes: ['choose', 'spell'] });
     expect(screen.getByText(/בחרי או אייתי/)).toBeInTheDocument();
+  });
+
+  it('defaults to spell instead of say when voice steps are muted for the session', () => {
+    (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = vi.fn();
+    setup({ modes: ['say', 'spell'] });
+    expect(screen.getByRole('button', { name: /Say it/ })).toHaveAttribute('aria-pressed', 'true');
+
+    muteVoiceForSession();
+    setup({ modes: ['say', 'spell'] });
+    expect(screen.getAllByRole('button', { name: /Spell it/ })[1]).toHaveAttribute('aria-pressed', 'true');
   });
 });
