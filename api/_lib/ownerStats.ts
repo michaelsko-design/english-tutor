@@ -9,6 +9,8 @@ import type { UsageStats } from './usageStats.js';
 
 export const OWNER_STATS_DAYS = 14;
 const AVERAGE_WINDOW_DAYS = 28;
+/** 26 hours covers the 17h overnight gap (18:00–11:00 UTC crons) plus Hobby jitter and DST. */
+export const REMINDER_HEALTH_MAX_AGE_MS = 26 * 60 * 60 * 1000;
 
 export interface LearnerRow {
   id: string;
@@ -111,6 +113,23 @@ export interface ReminderKindStats {
   practised: number;
 }
 
+export type ReminderHealthStatus = 'healthy' | 'degraded' | 'unhealthy';
+
+export interface ReminderHealth {
+  status: ReminderHealthStatus;
+  lastRunAt: string | null;
+  lastStatus: 'ok' | 'error' | null;
+  lastRunSent: number;
+  lastRunFailed: number;
+}
+
+export interface ReminderHealthDoc {
+  lastRunAt?: unknown;
+  lastStatus?: unknown;
+  sent?: unknown;
+  failed?: unknown;
+}
+
 export interface ReminderStats {
   /** Learners with reminders switched on */
   subscribers: number;
@@ -122,6 +141,8 @@ export interface ReminderStats {
   conversionRate: number | null;
   byKind: { streak: ReminderKindStats; comeback: ReminderKindStats };
   daily: Array<{ dateStr: string } & ReminderKindStats>;
+  /** Heartbeat of `/api/streak-reminder`; absent from older answers */
+  health?: ReminderHealth;
 }
 
 /** One parent↔child link (`parentLinks`) and one logged push (`reminderSends`) */
@@ -156,6 +177,7 @@ export interface OwnerStatsInput {
   parentCreatedChildren?: readonly ParentCreatedChildRow[];
   reminderSends?: readonly ReminderSendRow[];
   reminderSubscribers?: number;
+  reminderHealth?: ReminderHealthDoc | null;
   /** How many listed test accounts were left out of the rows above (shown on the dashboard) */
   excludedTestUsers?: number;
   /** Account creation timestamps by uid (ms since epoch), used for daily sign-up metrics */
@@ -262,13 +284,35 @@ function computeParentStats(
   };
 }
 
+export function computeReminderHealth(doc: ReminderHealthDoc | null | undefined, nowMs: number): ReminderHealth {
+  const rawLastRunAt = typeof doc?.lastRunAt === 'string' ? doc.lastRunAt : null;
+  const lastRunMs = rawLastRunAt ? Date.parse(rawLastRunAt) : NaN;
+  const hasValidTime = Number.isFinite(lastRunMs);
+  const lastRunAt = hasValidTime ? rawLastRunAt : null;
+  const lastStatus: 'ok' | 'error' | null = doc?.lastStatus === 'ok' || doc?.lastStatus === 'error' ? doc.lastStatus : null;
+  const lastRunSent = asNumber(doc?.sent);
+  const lastRunFailed = asNumber(doc?.failed);
+
+  let status: ReminderHealthStatus;
+  if (!hasValidTime || nowMs - lastRunMs > REMINDER_HEALTH_MAX_AGE_MS || lastStatus !== 'ok') {
+    status = 'unhealthy';
+  } else if (lastRunFailed > 0) {
+    status = 'degraded';
+  } else {
+    status = 'healthy';
+  }
+
+  return { status, lastRunAt, lastStatus, lastRunSent, lastRunFailed };
+}
+
 /** A reminder worked when the learner finished a mission on the day it was sent (it only goes to those who had not practised yet). */
 function computeReminderStats(
   sends: readonly ReminderSendRow[],
   practisedDays: ReadonlyMap<string, ReadonlySet<string>>,
   subscribers: number,
   dailyStart: string,
-  todayStr: string
+  todayStr: string,
+  health: ReminderHealth
 ): ReminderStats {
   const byKind = { streak: { sent: 0, practised: 0 }, comeback: { sent: 0, practised: 0 } };
   const dayMap = new Map<string, ReminderKindStats>();
@@ -293,6 +337,7 @@ function computeReminderStats(
     conversionRate: sent ? Math.round((practised / sent) * 100) / 100 : null,
     byKind,
     daily: [...dayMap.entries()].map(([dateStr, d]) => ({ dateStr, ...d })),
+    health,
   };
 }
 
@@ -332,6 +377,7 @@ export function computeOwnerStats({
   parentCreatedChildren,
   reminderSends = [],
   reminderSubscribers = 0,
+  reminderHealth = null,
   excludedTestUsers = 0,
   createdMsByUid,
   entitlements,
@@ -447,7 +493,14 @@ export function computeOwnerStats({
     byGrade,
     daily,
     parents: computeParentStats(parentLinks, parentAccounts, parentCreatedChildren, dailyStart, todayStr),
-    reminders: computeReminderStats(reminderSends, missionDays, reminderSubscribers, dailyStart, todayStr),
+    reminders: computeReminderStats(
+      reminderSends,
+      missionDays,
+      reminderSubscribers,
+      dailyStart,
+      todayStr,
+      computeReminderHealth(reminderHealth, now.getTime())
+    ),
     excludedTestUsers,
     ...(signupsSummary ? { signups: signupsSummary } : {}),
     ...(entitlements ? { proBreakdown: computeProBreakdown(entitlements, realUids, now.getTime()) } : {}),
