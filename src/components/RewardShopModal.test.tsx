@@ -187,4 +187,32 @@ describe('RewardShopModal', () => {
 
     expect(onClose).toHaveBeenCalledTimes(2);
   });
+
+  it('shows a mobile-visible hint explaining how to earn diamonds', () => {
+    renderShop({ diamonds: 0 });
+
+    const mobileHint = screen.getByText('מרוויחים יהלומים ממשימות ואתגרים יומיים');
+    expect(mobileHint).toBeInTheDocument();
+    expect(mobileHint).not.toHaveClass('hidden');
+  });
+
+  it.each([
+    ['girl', /השלימי משימה או אתגר יומי כדי להרוויח עוד/],
+    ['boy', /השלם משימה או אתגר יומי כדי להרוויח עוד/],
+  ] as const)('shows a gendered earn-diamonds nudge on the goal card for a %s', (gender, nudge) => {
+    renderShop({ diamonds: 0, gender });
+
+    expect(screen.getByText(nudge)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['girl', /השלימי משימות, סיימי אתגרים יומיים ושחקי במשחקי מילים כדי להרוויח עוד/],
+    ['boy', /השלם משימות, סיים אתגרים יומיים ושחק במשחקי מילים כדי להרוויח עוד/],
+  ] as const)('explains how to earn diamonds when tapping the balance pill for a %s', async (gender, expected) => {
+    renderShop({ diamonds: 22, gender });
+
+    await userEvent.click(screen.getByRole('button', { name: /יש לך 22 יהלומים/ }));
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
 });
