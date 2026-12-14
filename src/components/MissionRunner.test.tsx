@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MissionNode } from '../data/curriculum';
 import { CURRICULUM_BY_GRADE } from '../test/curriculum';
 import { getExercisesForMission } from '../data/missionExercises';
+import { getFirstRunSteps } from '../data/firstMission';
 import { GradeId, ProficiencyTier } from '../types/learner';
 import { TIER_FIXTURE_MISSION } from '../data/testing/tierFixture';
 import { answerCorrectly, answerWrongly } from '../test/drillAnswers';
@@ -181,6 +182,46 @@ describe('MissionRunner', () => {
 
     expect(onCompleteMission).toHaveBeenCalledWith(
       // Nothing was said aloud, so no voice-word credit
+      expect.objectContaining({ missionId: mission.id, starsEarned: 3, isVoiceSkipped: true })
+    );
+  });
+
+  it("a grade 4 learner's very first run: examples card, then three steps with no voice step, to a real win", async () => {
+    const user = userEvent.setup();
+    const mission = firstMission('grade-4');
+    const onCompleteMission = vi.fn();
+    render(
+      <MissionRunner
+        mission={mission}
+        tier="challenger"
+        gender="girl"
+        learnerName="נועה"
+        theme={TEST_THEME}
+        onSpeakEnglish={() => {}}
+        isTierChosen
+        isFirstRun
+        previousStars={0}
+        startXp={0}
+        startLevel={1}
+        onCompleteMission={onCompleteMission}
+        onLeaveVictory={vi.fn()}
+        onClose={vi.fn()}
+        onChangeTier={vi.fn()}
+      />
+    );
+    // Mini-lesson opens directly on the examples card (no idea card, no quick try)
+    await user.click(await screen.findByRole('button', { name: /יאללה לתרגול/ }));
+
+    const steps = getFirstRunSteps(getExercisesForMission(mission, 'challenger', 'girl', 0));
+    expect(steps).toHaveLength(3);
+    for (const [idx, step] of steps.entries()) {
+      await answerCorrectly(user, step);
+      const isLast = idx === steps.length - 1;
+      await user.click(screen.getByRole('button', { name: isLast ? /סיום משימה/ : /לשלב הבא/ }));
+    }
+    await user.click(await screen.findByRole('button', { name: /איסוף פרסים/ }));
+
+    expect(onCompleteMission).toHaveBeenCalledWith(
       expect.objectContaining({ missionId: mission.id, starsEarned: 3, isVoiceSkipped: true })
     );
   });
