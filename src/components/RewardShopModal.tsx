@@ -93,6 +93,15 @@ export const RewardShopModal: React.FC<RewardShopModalProps> = ({
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialog(dialogRef, { onClose: onClose });
 
+  const handleBalanceClick = () => {
+    setRevealedItem(null);
+    setStatusMessage(
+      isGirl
+        ? 'השלימי משימות, סיימי אתגרים יומיים ושחקי במשחקי מילים כדי להרוויח עוד 💎!'
+        : 'השלם משימות, סיים אתגרים יומיים ושחק במשחקי מילים כדי להרוויח עוד 💎!'
+    );
+  };
+
   const handleBuyOrEquip = (item: RewardShopItem) => {
     if (isOwned(item)) {
       if (item.category === 'avatar') {
@@ -147,14 +156,14 @@ export const RewardShopModal: React.FC<RewardShopModalProps> = ({
           aria-label="חנות הפרסים"
           className={`outline-none w-full max-w-4xl wide:max-w-6xl max-h-[94dvh] sm:max-h-[90dvh] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-current/15 ${theme.pageBgClass}`}
         >
-          <ShopHeader theme={theme} diamonds={diamonds} isGirl={isGirl} onClose={onClose} />
+          <ShopHeader theme={theme} diamonds={diamonds} isGirl={isGirl} onBalanceClick={handleBalanceClick} onClose={onClose} />
 
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
             <div className="px-3 sm:px-6 pt-3 pb-2 space-y-3">
               <ShopCategoryTabs theme={theme} selected={selectedCategory} onSelect={setSelectedCategory} />
 
               {nextGoal && !revealedItem && (
-                <ShopGoalCard item={nextGoal} diamonds={diamonds} mutedTextClass={theme.mutedTextClass} />
+                <ShopGoalCard item={nextGoal} diamonds={diamonds} isGirl={isGirl} mutedTextClass={theme.mutedTextClass} />
               )}
             </div>
 

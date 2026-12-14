@@ -6,11 +6,12 @@ import { ShopProgressBar } from './ShopProgressBar';
 interface ShopGoalCardProps {
   item: RewardShopItem;
   diamonds: number;
+  isGirl: boolean;
   mutedTextClass: string;
 }
 
 /** The cheapest thing the learner can't buy yet, and how close they are: the shop's savings jar. */
-export function ShopGoalCard({ item, diamonds, mutedTextClass }: ShopGoalCardProps) {
+export function ShopGoalCard({ item, diamonds, isGirl, mutedTextClass }: ShopGoalCardProps) {
   const missing = Math.max(0, item.costDiamonds - diamonds);
   return (
     <div className="max-w-2xl flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-fuchsia-400/50 bg-fuchsia-500/5">
@@ -23,6 +24,9 @@ export function ShopGoalCard({ item, diamonds, mutedTextClass }: ShopGoalCardPro
           <span>{item.titleHe}</span>
         </p>
         <ShopProgressBar diamonds={diamonds} costDiamonds={item.costDiamonds} label={`התקדמות אל ${item.titleHe}`} />
+        <p className={`text-xs font-bold ${mutedTextClass}`}>
+          {isGirl ? 'השלימי משימה או אתגר יומי כדי להרוויח עוד 💎' : 'השלם משימה או אתגר יומי כדי להרוויח עוד 💎'}
+        </p>
       </div>
       <p className="shrink-0 text-xs font-extrabold text-center leading-tight">
         <span className={`block ${mutedTextClass}`}>חסרים עוד</span>
