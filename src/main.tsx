@@ -10,6 +10,9 @@ import './index.css';
 import { watchVoices } from './utils/ttsVoice';
 import { getTtsService } from './services/tts';
 import { captureAttribution } from './data/attribution';
+import { installChunkErrorRecovery } from './utils/chunkRecovery';
+
+installChunkErrorRecovery();
 
 watchVoices();
 // Created early so the clip list loads on the first tap

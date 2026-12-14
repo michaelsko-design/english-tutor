@@ -65,7 +65,9 @@ export function setAnalyticsContext(context: AnalyticsContext | null): void {
 
 if (typeof window !== 'undefined' && !import.meta.env.VITEST) {
   window.addEventListener('error', (event) => void reportError(event.error ?? event.message, 'window'));
-  window.addEventListener('unhandledrejection', (event) => void reportError(event.reason, 'promise'));
+  window.addEventListener('unhandledrejection', (event) => {
+    if (!event.defaultPrevented) void reportError(event.reason, 'promise');
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void analytics.flush();
   });
