@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import {
   WordListAnswer,
   addWordList,
@@ -28,12 +28,14 @@ interface WordListsHubProps {
   theme: ThemeDefinition;
   onUpdateProfile: (updated: LearnerProfile) => void;
   onSpeakEnglish: (text: string, rate?: number) => void;
+  /** External request to open the lists card or directly open the importer */
+  openTrigger?: { kind: 'card' | 'import'; requestId: number } | null;
 }
 
 type HubView = { kind: 'none' } | { kind: 'card' } | { kind: 'import' } | { kind: 'session'; listId: string; runId: number };
 
 /** Feature 10: the home dock tile (Feature 27), the lists card in a sheet, plus the import and practice overlays. */
-export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUpdateProfile, onSpeakEnglish }) => {
+export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUpdateProfile, onSpeakEnglish, openTrigger }) => {
   const [view, setView] = useState<HubView>({ kind: 'none' });
   useTrackFeature('feature_word_lists', view.kind !== 'none');
   const proAccess = useProAccess();
@@ -42,6 +44,17 @@ export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUp
   const lists = getActiveLists(profile);
   const close = () => setView({ kind: 'none' });
   const startSession = (listId: string) => setView({ kind: 'session', listId, runId: Date.now() });
+
+  useEffect(() => {
+    if (!openTrigger) return;
+    if (openTrigger.kind === 'import' && canAddList(profile, listLimit)) {
+      setView({ kind: 'import' });
+    } else {
+      setView({ kind: 'card' });
+    }
+    // Only react to a new external trigger id
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openTrigger?.requestId]);
 
   const handleSave = (list: CustomWordList) => {
     // No room left (the add button is off then): back to the lists, not into a list that wasn't saved

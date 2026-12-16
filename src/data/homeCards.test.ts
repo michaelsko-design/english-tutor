@@ -26,4 +26,14 @@ describe('pickHomeCard', () => {
     expect(HOME_CARD_PRIORITY.slice(-3)).toEqual(['reminder-nudge', 'parent-nudge', 'app-share']);
     expect(new Set(HOME_CARD_PRIORITY).size).toBe(HOME_CARD_PRIORITY.length);
   });
+
+  it('places word-lists-discovery after quick-review and before week-one and home-tip', () => {
+    const idxQuick = HOME_CARD_PRIORITY.indexOf('quick-review');
+    const idxWordLists = HOME_CARD_PRIORITY.indexOf('word-lists-discovery');
+    const idxWeekOne = HOME_CARD_PRIORITY.indexOf('week-one');
+    const idxHomeTip = HOME_CARD_PRIORITY.indexOf('home-tip');
+    expect(idxWordLists).toBeGreaterThan(idxQuick);
+    expect(idxWordLists).toBeLessThan(idxWeekOne);
+    expect(idxWordLists).toBeLessThan(idxHomeTip);
+  });
 });

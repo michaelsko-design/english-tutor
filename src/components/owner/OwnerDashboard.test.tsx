@@ -367,7 +367,7 @@ describe('OwnerDashboard', () => {
     expect(firstCheckbox).toHaveAttribute('aria-checked', 'true');
 
     fireEvent.click(screen.getByRole('button', { name: 'מוצר ופיתוח' }));
-    expect(screen.getByText(/הבלטת יבואן רשימות המילים/)).toBeInTheDocument();
+    expect(screen.getByText(/תזכורת שבועית להורה/)).toBeInTheDocument();
   });
 
   it('switches to Marketing, Research, and Reviews and copies templates', async () => {

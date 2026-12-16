@@ -35,6 +35,7 @@ import { AddChildPanel, type NewChildAccount } from './AddChildPanel';
 import { ChildCard } from './ChildCard';
 import { buildHandoverMessage, buildSignInLinkMessage, ChildHandover } from './ChildHandover';
 import { DeleteParentAccount } from './DeleteParentAccount';
+import { buildWordListsShareMessage, ParentWordListsCard } from './ParentWordListsCard';
 import { ResetPinForm } from './ResetPinForm';
 import { useParentPro } from './useParentPro';
 
@@ -258,11 +259,7 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     void getTtsService().speak(text, { rate });
   };
 
-  const handleShareSignIn = async (link: ParentLink) => {
-    const creds = sessionCredentials[link.childUid];
-    const origin = window.location.origin;
-    const text = creds ? buildHandoverMessage(creds, origin, 'resend') : buildSignInLinkMessage(link.childName, origin);
-    trackFunnel('parent_handover_share');
+  const shareTextWithFallback = async (text: string, copyNoticeHe: string) => {
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: APP_NAME, text });
@@ -274,10 +271,23 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     try {
       await navigator.clipboard.writeText(text);
       setErrorHe(null);
-      setNoticeHe('פרטי הכניסה הועתקו. אפשר להדביק ולשלוח לילד/ה.');
+      setNoticeHe(copyNoticeHe);
     } catch {
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
+  };
+
+  const handleShareSignIn = async (link: ParentLink) => {
+    const creds = sessionCredentials[link.childUid];
+    const origin = window.location.origin;
+    const text = creds ? buildHandoverMessage(creds, origin, 'resend') : buildSignInLinkMessage(link.childName, origin);
+    trackFunnel('parent_handover_share');
+    await shareTextWithFallback(text, 'פרטי הכניסה הועתקו. אפשר להדביק ולשלוח לילד/ה.');
+  };
+
+  const handleShareWordLists = async (link: ParentLink) => {
+    const text = buildWordListsShareMessage(link.childName, window.location.origin);
+    await shareTextWithFallback(text, 'הקישור הועתק. אפשר להדביק ולשלוח לילד/ה.');
   };
 
   // Close the settings popover on Escape
@@ -549,6 +559,13 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
               <ChildHandover child={resentChild} theme={theme} variant="resend" onDone={() => setResentChild(null)} />
             )}
           </ChildCard>
+        )}
+        {selectedLink && (
+          <ParentWordListsCard
+            childName={selectedLink.childName}
+            activeListsCount={snapshots[selectedLink.childUid]?.exam?.listCount}
+            onShareLink={() => void handleShareWordLists(selectedLink)}
+          />
         )}
       </section>
 

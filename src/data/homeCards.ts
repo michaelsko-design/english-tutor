@@ -18,9 +18,10 @@ export const HOME_CARD_PRIORITY = [
   'comeback',
   // The offer of the placement test: rare (data/placementOffer.ts), so it may come before the daily cards
   'placement',
-  // Something to play: a newly released pack, missed words to review
+  // Something to play: a newly released pack, missed words to review, school dictation lists
   'new-pack',
   'quick-review',
+  'word-lists-discovery',
   // One-time looks back and first-use tips
   'week-one',
   'home-tip',
