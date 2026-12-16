@@ -158,7 +158,7 @@ function renderChildHtml(child: ParentChildWeeklySummary, parentUrl: string, wor
       <div style="background:#FAF8F4;border:1px solid #E7E2D8;border-radius:16px;padding:16px;margin-bottom:14px;">
         <div style="font-size:16px;font-weight:800;color:#1C1917;margin-bottom:8px;">${name} 🌟</div>
         <p style="margin:0 0 10px 0;font-size:14px;line-height:1.6;color:#44403C;">
-          השבוע ${name} ${verb} <strong>${daysPhrase}</strong> (${details}). כל הכבוד על ההתמדה!
+          ב-7 הימים האחרונים ${name} ${verb} <strong>${daysPhrase}</strong> (${details}). כל הכבוד על ההתמדה!
         </p>
         <p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;color:#57534E;">
           💡 <strong>טיפ להכתבה הקרובה:</strong> אפשר להדביק באפליקציה את רשימת המילים שהמורה שלחה בווטסאפ ולתרגל אותה ב-3 שלבים.
@@ -195,7 +195,7 @@ function renderChildText(child: ParentChildWeeklySummary, parentUrl: string, wor
   if (child.kind === 'active') {
     const { verb, daysPhrase, details } = formatActiveStats(child);
     return [
-      `• ${child.childName}: ${verb} ${daysPhrase} (${details}).`,
+      `• ${child.childName}: ב-7 הימים האחרונים ${verb} ${daysPhrase} (${details}).`,
       `  לדוח המלא: ${parentUrl}`,
       `  לתרגול מילים להכתבה: ${wordListsUrl}`,
     ].join('\n');

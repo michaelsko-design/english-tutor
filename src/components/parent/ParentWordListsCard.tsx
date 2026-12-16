@@ -5,6 +5,8 @@ import { APP_NAME } from '../../config/appInfo';
 interface ParentWordListsCardProps {
   childName: string;
   activeListsCount?: number;
+  isHighlighted?: boolean;
+  cardRef?: React.Ref<HTMLElement>;
   onShareLink: () => void;
 }
 
@@ -20,11 +22,16 @@ export function buildWordListsShareMessage(childName: string, origin: string): s
 export const ParentWordListsCard: React.FC<ParentWordListsCardProps> = ({
   childName,
   activeListsCount,
+  isHighlighted = false,
+  cardRef,
   onShareLink,
 }) => (
   <section
+    ref={cardRef}
     aria-label="תרגול מילים להכתבה"
-    className="bg-white rounded-[24px] border border-[#E7E2D8] p-4 space-y-3 shadow-[0_2px_10px_rgba(28,25,23,0.04)]"
+    className={`bg-white rounded-[24px] border border-[#E7E2D8] p-4 space-y-3 shadow-[0_2px_10px_rgba(28,25,23,0.04)] ${
+      isHighlighted ? 'ring-2 ring-[#1E3A5F] ring-offset-2' : ''
+    }`}
   >
     <div className="flex items-start gap-3">
       <div className="w-10 h-10 rounded-full bg-[#F6F3EE] border border-[#E7E2D8] flex items-center justify-center shrink-0 text-[#1E3A5F]">

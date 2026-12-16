@@ -291,4 +291,15 @@ describe('ParentHome', () => {
     expect(parentService.setParentWeeklyEmailPref).toHaveBeenCalledWith(false);
     expect(toggle).not.toBeChecked();
   });
+
+  it('highlights ParentWordListsCard and strips ?open=word-lists when opened by a parent', async () => {
+    window.history.replaceState(null, '', '/?open=word-lists');
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(SNAPSHOT);
+    renderHome();
+
+    const card = await screen.findByRole('region', { name: 'תרגול מילים להכתבה' });
+    await waitFor(() => expect(card.className).toContain('ring-2'));
+    expect(window.location.search).toBe('');
+  });
 });
