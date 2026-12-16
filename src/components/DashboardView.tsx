@@ -63,6 +63,7 @@ import { ParentNudgeCard } from './home/ParentNudgeCard';
 import { WelcomeBackCard } from './home/WelcomeBackCard';
 import type { MissionResult } from './MissionRunner';
 import { QuickReviewCard } from './home/QuickReviewCard';
+import { WordListsDiscoveryCard } from './home/WordListsDiscoveryCard';
 import { getQuickReviewWords, recordMissedWords } from '../data/missedWords';
 import type { MissedWord } from '../types/learner';
 import { HomeTipCard } from './home/HomeTipCard';
@@ -320,6 +321,16 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
 
   // A mission started from the map's sheet already has its tier, so its intro is skipped
   const [isMissionFromMap, setIsMissionFromMap] = useState(false);
+  const [wordListsOpenTrigger, setWordListsOpenTrigger] = useState<{ kind: 'card' | 'import'; requestId: number } | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') !== 'word-lists') return;
+    setWordListsOpenTrigger({ kind: 'import', requestId: Date.now() });
+    params.delete('open');
+    const search = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`);
+  }, []);
   // A new run id remounts the runner, so a next mission (even the same one) starts fresh
   const [missionRunId, setMissionRunId] = useState(0);
   const isFirstMissionRunRef = useRef(false);
@@ -687,7 +698,13 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             hint={pointerFor('room', 'above', 'start')}
           />
           <ExamPrepHub profile={profile} theme={theme} onUpdateProfile={onUpdateProfile} onSpeakEnglish={speakEnglish} />
-          <WordListsHub profile={profile} theme={theme} onUpdateProfile={onUpdateProfile} onSpeakEnglish={speakEnglish} />
+          <WordListsHub
+            profile={profile}
+            theme={theme}
+            onUpdateProfile={onUpdateProfile}
+            onSpeakEnglish={speakEnglish}
+            openTrigger={wordListsOpenTrigger}
+          />
           <FriendsHub
             profile={profile}
             authUser={authUser}
@@ -759,6 +776,15 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
           theme={theme}
           readsHebrewAloud={playsHebrewAloud(profile)}
           onStart={() => setQuickReviewRun({ words: quickReviewWords, runId: Date.now() })}
+        />
+
+        {/* POST-MISSION-1 WORD LISTS DISCOVERY (dictation list importer) */}
+        <WordListsDiscoveryCard
+          profile={profile}
+          uid={authUser?.uid ?? null}
+          missionsCompletedCount={missionsCompletedCount}
+          theme={theme}
+          onOpenImport={() => setWordListsOpenTrigger({ kind: 'import', requestId: Date.now() })}
         />
 
         {/* A ONE-TIME LOOK BACK AT THE FIRST WEEK */}

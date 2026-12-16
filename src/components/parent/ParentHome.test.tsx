@@ -257,4 +257,22 @@ describe('ParentHome', () => {
     expect(line).toHaveTextContent('1ימי למידה');
     expect(line).toHaveTextContent('3 דק׳זמן למידה');
   });
+
+  it('surfaces the Word Lists card for a linked child and shares the ?open=word-lists link', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockResolvedValue(SNAPSHOT);
+    const user = userEvent.setup();
+    renderHome();
+
+    expect(await screen.findByText(/יש הכתבה או מבחן השבוע/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'שליחת קישור מהיר לתרגול מילים להכתבה' }));
+
+    expect(share).toHaveBeenCalledWith(
+      expect.objectContaining({
+        text: expect.stringContaining('/?open=word-lists'),
+      })
+    );
+  });
 });

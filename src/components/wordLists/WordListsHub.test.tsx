@@ -104,4 +104,31 @@ describe('WordListsHub', () => {
     await user.click(screen.getByRole('button', { name: /Pro|פרו/ }));
     expect(openProUpsell).toHaveBeenCalledWith('lists');
   });
+
+  it('opens the importer directly via openTrigger when lists can still be added', async () => {
+    render(
+      <WordListsHub
+        profile={makeProfile({ customWordLists: [] })}
+        theme={TEST_THEME}
+        onUpdateProfile={onUpdateProfile}
+        onSpeakEnglish={vi.fn()}
+        openTrigger={{ kind: 'import', requestId: 1 }}
+      />
+    );
+    expect(await screen.findByRole('button', { name: 'importer-stub' })).toBeInTheDocument();
+  });
+
+  it('falls back to the lists card via openTrigger when at the free list limit', async () => {
+    render(
+      <WordListsHub
+        profile={makeProfile({ customWordLists: [LIST] })}
+        theme={TEST_THEME}
+        onUpdateProfile={onUpdateProfile}
+        onSpeakEnglish={vi.fn()}
+        openTrigger={{ kind: 'import', requestId: 2 }}
+      />
+    );
+    expect(await screen.findByText('פירות')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'importer-stub' })).not.toBeInTheDocument();
+  });
 });

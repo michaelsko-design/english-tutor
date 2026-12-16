@@ -92,16 +92,6 @@ export const OWNER_ACTION_ITEMS: ReadonlyArray<OwnerActionItem> = [
 
   // --- PRODUCT: Dev & UX fixes identified from Week 1 data ---
   {
-    id: 'prod-surface-wordlists',
-    title: 'הבלטת יבואן רשימות המילים מיד אחרי משימה 1 ובדשבורד הורה',
-    detail:
-      'רק 5% מהנרשמים (3/57) פתחו את feature_word_lists, למרות שזה ההוק החזק ביותר להרגל שבועי סביב ההכתבה.',
-    bucket: 'product',
-    category: 'product',
-    priority: 'high',
-    timing: 'שישי–שני הקרובים',
-  },
-  {
     id: 'prod-parent-reminders',
     title: 'תזכורת שבועית להורה (ICS ליומן / מייל שבועי)',
     detail:
@@ -525,8 +515,8 @@ export const LAUNCH_REVIEWS: ReadonlyArray<LaunchReview> = [
       '54% מהנרשמים (31/57) הגיעו מכיתה א׳ (כולל 8 שנעצרו על ברירת המחדל באונבורדינג), ורק 7 תלמידים מכיתות ג׳, ה׳, ו׳ יחד — הפוך מ-Beachhead #1 במחקר השוק (ג׳–ו׳). לעומת זאת, בחטיבה (ז׳–ט׳) 63% סיימו משימה והמשתמש הפעיל ביותר (87 משימות) הוא מכיתה ט׳.',
     productLeaks: [
       {
-        title: '1. יבואן רשימות המילים כמעט שקוף (5% שימוש)',
-        detail: 'רק 3/57 משתמשים פתחו את feature_word_lists — למרות שזה הכלי המרכזי להרגל שבועי סביב ההכתבה.',
+        title: '1. יבואן רשימות המילים כמעט שקוף (טופל ב-16.12)',
+        detail: 'נוספו כרטיס גילוי אחרי משימה 1 במסך הבית של הילד, כרטיס שיתוף בדשבורד ההורה וקישור ישיר (/?open=word-lists) שפותח מיד את תרגול המילים להכתבה.',
       },
       {
         title: '2. נטישה במשימה 1 (26%) וחיכוך מיקרופון (טופל ב-14.12)',
