@@ -65,4 +65,11 @@ describe('SignInPanel: Google is only for a learner’s own account', () => {
 
     expect(screen.queryByRole('button', { name: /יש לך חשבון Google משלך/ })).not.toBeInTheDocument();
   });
+
+  it('pre-fills the username from ?u= in the URL when opening the sign-in screen', () => {
+    window.history.replaceState(null, '', '/?u=noa42');
+    setup();
+    expect(screen.getByLabelText(/שם משתמש/)).toHaveValue('noa42');
+    window.history.replaceState(null, '', '/');
+  });
 });

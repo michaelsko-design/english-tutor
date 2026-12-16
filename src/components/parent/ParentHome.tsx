@@ -507,6 +507,16 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
             onToggleReset={() => toggleResetForm(selectedLink.childUid)}
             onShareSignIn={() => void handleShareSignIn(selectedLink)}
             onUnlink={() => void handleUnlink(selectedLink)}
+            hasSessionCredentials={Boolean(sessionCredentials[selectedLink.childUid])}
+            onStartHandover={() => {
+              const creds = sessionCredentials[selectedLink.childUid];
+              if (creds) {
+                setResetChildUid(null);
+                setResentChild(creds);
+              } else {
+                toggleResetForm(selectedLink.childUid);
+              }
+            }}
             proSection={pro.renderChildSection(selectedLink)}
           >
             {resetChildUid === selectedLink.childUid && (
@@ -521,7 +531,13 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
                   setNoticeHe(message);
                   // With the username back, the new details can go to the child at once
                   if (username) {
-                    const creds = { childUid: selectedLink.childUid, name: selectedLink.childName, username, pin };
+                    const creds: NewChildAccount = {
+                      childUid: selectedLink.childUid,
+                      name: selectedLink.childName,
+                      username,
+                      pin,
+                      gradeId: snapshots[selectedLink.childUid]?.gradeId,
+                    };
                     setSessionCredentials((prev) => ({ ...prev, [selectedLink.childUid]: creds }));
                     setResentChild(creds);
                   }

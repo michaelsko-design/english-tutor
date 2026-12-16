@@ -54,7 +54,7 @@ test.describe('parent first: sign up, open the child account, start the child he
     expect(await readDocument(`learners/${parentUid}`)).toBeNull();
 
     // Start here: this phone becomes the child's, with the reminder ask and the greeting first
-    await handover.getByRole('button', { name: 'מתחילים כאן, בטלפון הזה' }).click();
+    await handover.getByRole('button', { name: 'מתחילים עכשיו בטלפון הזה (5 דקות ניסיון ביחד)' }).click();
     const ask = page.getByRole('dialog', { name: /רוצה שאזכיר לך מחר/ });
     await expect(ask).toBeVisible({ timeout: 30_000 });
     await page.screenshot({ path: test.info().outputPath('child-reminder-ask.png') });
