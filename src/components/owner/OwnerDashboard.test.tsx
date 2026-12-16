@@ -140,6 +140,7 @@ beforeEach(() => {
   vi.unstubAllGlobals();
   mockFetchOwnerStats.mockReset();
   window.localStorage.removeItem('english_tutor_owner_cohort');
+  window.localStorage.removeItem('english_tutor_owner_done_actions_v1');
   window.history.replaceState(null, '', window.location.pathname);
 });
 
@@ -350,5 +351,41 @@ describe('OwnerDashboard', () => {
     render(<OwnerDashboard />);
     firebaseMock.listener?.(mockGoogleUser);
     expect(await screen.findByText(/11 accounts from before launch hidden/)).toBeInTheDocument();
+  });
+
+  it('switches to Actions, filters by category, and persists completion', async () => {
+    await renderReady();
+    const actionsBtn = screen.getByRole('button', { name: /Actions/ });
+    fireEvent.click(actionsBtn);
+
+    expect(await screen.findByText('מרכז פעולות לביצוע')).toBeInTheDocument();
+    expect(window.location.hash).toBe('#actions');
+
+    const firstCheckbox = screen.getAllByRole('checkbox')[0];
+    expect(firstCheckbox).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(firstCheckbox);
+    expect(firstCheckbox).toHaveAttribute('aria-checked', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'מוצר ופיתוח' }));
+    expect(screen.getByText(/תיקון חיכוך ה-Handover/)).toBeInTheDocument();
+  });
+
+  it('switches to Marketing, Research, and Reviews and copies templates', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+
+    await renderReady();
+    fireEvent.click(screen.getByRole('button', { name: 'Marketing' }));
+    expect(await screen.findByText('תבניות פרסום מוכנות להעתקה')).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'העתק' })[0]);
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText(/הועתק/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Research' }));
+    expect(await screen.findByText('קהלי יעד ופרסונות (Beachhead)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reviews' }));
+    expect(await screen.findByText(/סקירת שבוע 1 להשקה השקטה/)).toBeInTheDocument();
   });
 });

@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { User, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { Crown, RefreshCw, LogOut, TrendingUp } from 'lucide-react';
 import { auth, googleProvider } from '../../services/firebase';
 import { fetchOwnerStats, type OwnerCohort, type OwnerStats } from '../../services/ownerStatsService';
+import { OWNER_ACTION_ITEMS } from '../../data/ownerCommandCenter';
 import { CohortSwitch, readSavedCohort, saveCohort } from './CohortSwitch';
 import { TestAccountsCard } from './TestAccountsCard';
 import { EarlyTestersCard } from './EarlyTestersCard';
@@ -28,6 +29,30 @@ type Load =
   | { status: 'error'; message: string }
   | { status: 'ready'; stats: OwnerStats };
 
+const ActionCenterPanel = React.lazy(() =>
+  import('./command/ActionCenterPanel').then((m) => ({ default: m.ActionCenterPanel })),
+);
+const MarketingHubPanel = React.lazy(() =>
+  import('./command/MarketingHubPanel').then((m) => ({ default: m.MarketingHubPanel })),
+);
+const MarketResearchPanel = React.lazy(() =>
+  import('./command/MarketResearchPanel').then((m) => ({ default: m.MarketResearchPanel })),
+);
+const LaunchReviewsPanel = React.lazy(() =>
+  import('./command/LaunchReviewsPanel').then((m) => ({ default: m.LaunchReviewsPanel })),
+);
+
+const SECTION_IDS = ['analytics', 'actions', 'marketing', 'research', 'reviews'] as const;
+type SectionId = (typeof SECTION_IDS)[number];
+
+const SECTIONS: ReadonlyArray<{ id: SectionId; label: string }> = [
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'actions', label: 'Actions' },
+  { id: 'marketing', label: 'Marketing' },
+  { id: 'research', label: 'Research' },
+  { id: 'reviews', label: 'Reviews' },
+];
+
 const TAB_IDS = ['overview', 'users', 'funnel', 'learners', 'engagement', 'testers'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
@@ -40,9 +65,29 @@ const TABS: ReadonlyArray<OwnerTabDef<TabId>> = [
   { id: 'testers', label: 'Testers' },
 ];
 
+function sectionFromHash(hash: string): SectionId {
+  const id = hash.replace(/^#/, '');
+  if ((SECTION_IDS as readonly string[]).includes(id)) return id as SectionId;
+  return 'analytics';
+}
+
 function tabFromHash(hash: string): TabId {
   const id = hash.replace(/^#/, '');
   return (TAB_IDS as readonly string[]).includes(id) ? (id as TabId) : 'overview';
+}
+
+function countOpenActions(): number {
+  let done = new Set<string>();
+  try {
+    const raw = window.localStorage.getItem('english_tutor_owner_done_actions_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) done = new Set(parsed.filter((x) => typeof x === 'string'));
+    }
+  } catch {
+    // ignore
+  }
+  return OWNER_ACTION_ITEMS.filter((item) => item.bucket !== 'gated' && !done.has(item.id)).length;
 }
 
 function formatTime(iso: string): string {
@@ -132,8 +177,10 @@ export const OwnerDashboard: React.FC = () => {
   const [load, setLoad] = useState<Load>({ status: 'idle' });
   const [signInError, setSignInError] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [section, setSection] = useState<SectionId>(() => sectionFromHash(window.location.hash));
   const [tab, setTab] = useState<TabId>(() => tabFromHash(window.location.hash));
   const [cohort, setCohort] = useState<OwnerCohort>(readSavedCohort);
+  const [openActionCount, setOpenActionCount] = useState<number>(countOpenActions);
 
   useEffect(() => {
     if (!auth) {
@@ -144,12 +191,24 @@ export const OwnerDashboard: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => setTab(tabFromHash(window.location.hash));
+    const onHashChange = () => {
+      setSection(sectionFromHash(window.location.hash));
+      setTab(tabFromHash(window.location.hash));
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const handleSectionChange = useCallback(
+    (next: SectionId) => {
+      setSection(next);
+      window.history.replaceState(null, '', `#${next === 'analytics' ? tab : next}`);
+    },
+    [tab],
+  );
+
   const handleTabChange = useCallback((id: TabId) => {
+    setSection('analytics');
     setTab(id);
     window.history.replaceState(null, '', `#${id}`);
   }, []);
@@ -276,13 +335,33 @@ export const OwnerDashboard: React.FC = () => {
             )}
           </div>
 
-          {isGoogleUser && load.status === 'ready' && (
-            <>
-              <div className="pb-2">
-                <CohortSwitch cohort={cohort} onChange={handleCohortChange} disabled={isRefreshing} />
-              </div>
-              <OwnerTabs tabs={TABS} active={tab} onChange={handleTabChange} />
-            </>
+          {isGoogleUser && (
+            <nav aria-label="Command Center sections" className="-mb-px flex gap-1 overflow-x-auto">
+              {SECTIONS.map((item) => {
+                const isActive = section === item.id;
+                const badge = item.id === 'actions' && openActionCount > 0 ? openActionCount : 0;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => handleSectionChange(item.id)}
+                    className={`inline-flex min-h-[42px] shrink-0 items-center gap-1.5 border-b-2 px-3.5 py-2 text-sm font-bold transition-colors ${
+                      isActive
+                        ? 'border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300'
+                        : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {badge > 0 && (
+                      <span className="rounded-full bg-rose-100 px-1.5 py-0.5 text-xs font-bold leading-none text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                        {badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
           )}
         </div>
       </header>
@@ -318,21 +397,45 @@ export const OwnerDashboard: React.FC = () => {
           </section>
         )}
 
-        {isGoogleUser && load.status === 'loading' && (
+        {isGoogleUser && section === 'analytics' && load.status === 'loading' && (
           <div className="flex items-center justify-center p-12 text-sm font-semibold text-slate-500">
             <RefreshCw className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
             Loading real-time telemetry…
           </div>
         )}
 
-        {isGoogleUser && load.status === 'error' && (
+        {isGoogleUser && section === 'analytics' && load.status === 'error' && (
           <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400">
             {load.message}
           </div>
         )}
 
-        {isGoogleUser && load.status === 'ready' && (
-          <StatsView stats={load.stats} tab={tab} onTestUsersChanged={() => void reloadQuietly()} />
+        {isGoogleUser && section === 'analytics' && load.status === 'ready' && (
+          <div className="space-y-4">
+            <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 pt-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
+              <CohortSwitch cohort={cohort} onChange={handleCohortChange} disabled={isRefreshing} />
+              <OwnerTabs tabs={TABS} active={tab} onChange={handleTabChange} />
+            </div>
+            <StatsView stats={load.stats} tab={tab} onTestUsersChanged={() => void reloadQuietly()} />
+          </div>
+        )}
+
+        {isGoogleUser && section !== 'analytics' && (
+          <Suspense
+            fallback={
+              <div className="flex items-center justify-center p-12 text-sm font-semibold text-slate-500">
+                <RefreshCw className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+                Loading section…
+              </div>
+            }
+          >
+            {section === 'actions' && (
+              <ActionCenterPanel onDoneCountChange={() => setOpenActionCount(countOpenActions())} />
+            )}
+            {section === 'marketing' && <MarketingHubPanel />}
+            {section === 'research' && <MarketResearchPanel />}
+            {section === 'reviews' && <LaunchReviewsPanel />}
+          </Suspense>
         )}
       </main>
     </div>
