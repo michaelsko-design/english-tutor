@@ -14,7 +14,7 @@ const DEDUPE_DAYS = 5;
 const WEEK_DAYS = 7;
 
 export type ParentChildWeeklySummary =
-  | { childName: string; kind: 'active'; activeDays: number; missionsCount: number; activeMinutes: number }
+  | { childName: string; kind: 'active'; gender?: 'girl' | 'boy'; activeDays: number; missionsCount: number; activeMinutes: number }
   | { childName: string; kind: 'quiet' }
   | { childName: string; kind: 'never_logged_in' };
 
@@ -112,12 +112,15 @@ export function summarizeChildWeek(
     return { childName, kind: 'quiet' };
   }
 
+  const gender = snapshotFields.gender === 'girl' || snapshotFields.gender === 'boy' ? snapshotFields.gender : undefined;
+
   return {
     childName,
     kind: 'active',
+    ...(gender ? { gender } : {}),
     activeDays: activeDaySet.size,
     missionsCount: totalMissions,
-    activeMinutes: Math.max(1, Math.round(totalSeconds / 60)),
+    activeMinutes: Math.round(totalSeconds / 60),
   };
 }
 
@@ -135,15 +138,27 @@ function pickSubject(children: readonly ParentChildWeeklySummary[]): string {
     : 'עדכון שבועי מ-EnglishVibe';
 }
 
+function formatActiveStats(child: Extract<ParentChildWeeklySummary, { kind: 'active' }>): {
+  verb: string;
+  daysPhrase: string;
+  details: string;
+} {
+  const verb = child.gender === 'girl' ? 'תרגלה' : child.gender === 'boy' ? 'תרגל' : 'תרגל/ה';
+  const daysPhrase = child.activeDays === 1 ? 'ביום אחד' : `ב-${child.activeDays} ימים`;
+  const missionsLabel = child.missionsCount === 1 ? 'משימה אחת' : `${child.missionsCount} משימות`;
+  const minutesPart = child.activeMinutes >= 2 ? `, כ-${child.activeMinutes} דקות` : '';
+  return { verb, daysPhrase, details: `${missionsLabel}${minutesPart}` };
+}
+
 function renderChildHtml(child: ParentChildWeeklySummary, parentUrl: string, wordListsUrl: string): string {
   const name = escapeHtml(child.childName);
   if (child.kind === 'active') {
-    const daysLabel = child.activeDays === 1 ? 'יום אחד' : `${child.activeDays} ימים`;
+    const { verb, daysPhrase, details } = formatActiveStats(child);
     return `
       <div style="background:#FAF8F4;border:1px solid #E7E2D8;border-radius:16px;padding:16px;margin-bottom:14px;">
         <div style="font-size:16px;font-weight:800;color:#1C1917;margin-bottom:8px;">${name} 🌟</div>
         <p style="margin:0 0 10px 0;font-size:14px;line-height:1.6;color:#44403C;">
-          השבוע ${name} תרגל/ה ב-<strong>${daysLabel}</strong> (${child.missionsCount} משימות, כ-${child.activeMinutes} דקות). כל הכבוד על ההתמדה!
+          השבוע ${name} ${verb} <strong>${daysPhrase}</strong> (${details}). כל הכבוד על ההתמדה!
         </p>
         <p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;color:#57534E;">
           💡 <strong>טיפ להכתבה הקרובה:</strong> אפשר להדביק באפליקציה את רשימת המילים שהמורה שלחה בווטסאפ ולתרגל אותה ב-3 שלבים.
@@ -178,9 +193,9 @@ function renderChildHtml(child: ParentChildWeeklySummary, parentUrl: string, wor
 
 function renderChildText(child: ParentChildWeeklySummary, parentUrl: string, wordListsUrl: string): string {
   if (child.kind === 'active') {
-    const daysLabel = child.activeDays === 1 ? 'יום אחד' : `${child.activeDays} ימים`;
+    const { verb, daysPhrase, details } = formatActiveStats(child);
     return [
-      `• ${child.childName}: תרגול ב-${daysLabel} (${child.missionsCount} משימות, כ-${child.activeMinutes} דקות).`,
+      `• ${child.childName}: ${verb} ${daysPhrase} (${details}).`,
       `  לדוח המלא: ${parentUrl}`,
       `  לתרגול מילים להכתבה: ${wordListsUrl}`,
     ].join('\n');
@@ -263,15 +278,17 @@ export async function runParentWeeklyEmails(params: {
   unsubscribeSecret: string;
   nowMs: number;
   sendEmail: (message: ResendEmailMessage) => Promise<ResendSendResult>;
+  /** Optional single parent UID for CRON_SECRET-authenticated test runs (bypasses testUsers & 5-day dedupe). */
+  onlyUid?: string;
 }): Promise<ParentWeeklyRunResult> {
-  const { admin, lookupAuthEmails, appOrigin, unsubscribeSecret, nowMs, sendEmail } = params;
+  const { admin, lookupAuthEmails, appOrigin, unsubscribeSecret, nowMs, sendEmail, onlyUid } = params;
   const todayStr = getIsraelToday(nowMs);
   const origin = appOrigin.replace(/\/+$/, '');
 
   const [parents, links, snapshotDocs, testUsers, emailStates] = await Promise.all([
     admin.listDocuments('parents'),
     admin.listDocuments('parentLinks'),
-    admin.listFieldsOf('reportSnapshots', ['activityLog']),
+    admin.listFieldsOf('reportSnapshots', ['activityLog', 'gender']),
     admin.listDocuments('testUsers'),
     admin.listDocuments(PARENT_EMAIL_STATE_COLLECTION),
   ]);
@@ -286,15 +303,18 @@ export async function runParentWeeklyEmails(params: {
     const parentUid = typeof link.fields.parentUid === 'string' ? link.fields.parentUid : '';
     const childUid = typeof link.fields.childUid === 'string' ? link.fields.childUid : '';
     const childName = typeof link.fields.childName === 'string' && link.fields.childName.trim() ? link.fields.childName.trim() : 'הילד/ה';
-    if (!parentUid || !childUid || testUidSet.has(parentUid) || testUidSet.has(childUid)) continue;
+    if (!parentUid || !childUid) continue;
+    if (!onlyUid && (testUidSet.has(parentUid) || testUidSet.has(childUid))) continue;
     const list = childrenByParent.get(parentUid) ?? [];
     list.push({ childUid, childName });
     childrenByParent.set(parentUid, list);
   }
 
-  const candidateParentUids = parents
-    .map((p) => p.id)
-    .filter((uid) => !testUidSet.has(uid) && (childrenByParent.get(uid)?.length ?? 0) > 0);
+  const candidateParentUids = onlyUid
+    ? (childrenByParent.get(onlyUid)?.length ?? 0) > 0
+      ? [onlyUid]
+      : []
+    : parents.map((p) => p.id).filter((uid) => !testUidSet.has(uid) && (childrenByParent.get(uid)?.length ?? 0) > 0);
 
   const authEmails = candidateParentUids.length > 0 ? await lookupAuthEmails(candidateParentUids) : new Map<string, string | null>();
 
@@ -314,7 +334,7 @@ export async function runParentWeeklyEmails(params: {
     }
 
     const lastSent = typeof state?.fields.lastSentDateStr === 'string' ? state.fields.lastSentDateStr : '';
-    if (lastSent && daysBetweenDateStr(lastSent, todayStr) < DEDUPE_DAYS) {
+    if (!onlyUid && lastSent && daysBetweenDateStr(lastSent, todayStr) < DEDUPE_DAYS) {
       result.skippedAlreadySent += 1;
       continue;
     }

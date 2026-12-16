@@ -296,6 +296,7 @@ export async function handleStreakReminderRequest(
     const authAdmin = createAuthAdmin(account, projectId);
     const appOrigin = (env.APP_ORIGIN ?? 'https://englishvibe.co.il').replace(/\/+$/, '');
     const unsubscribeSecret = env.EMAIL_UNSUBSCRIBE_SECRET?.trim() || secret;
+    const onlyUid = url.searchParams.get('onlyUid')?.trim() || undefined;
 
     const result = await runParentWeeklyEmails({
       admin,
@@ -307,6 +308,7 @@ export async function handleStreakReminderRequest(
       unsubscribeSecret,
       nowMs: nowMs(),
       sendEmail: (message) => sendResendEmail(resendConfig, message),
+      onlyUid,
     });
     return jsonResponse(200, { ...result });
   }
