@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link2, Mail } from 'lucide-react';
 import { User } from 'firebase/auth';
 import {
@@ -104,6 +104,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   const [newChild, setNewChild] = useState<NewChildAccount | null>(null);
   const [weeklyEmailEnabled, setWeeklyEmailEnabled] = useState(true);
   const [isEmailPrefBusy, setIsEmailPrefBusy] = useState(false);
+  const wordListsCardRef = useRef<HTMLElement | null>(null);
+  const [isWordListsHighlighted, setIsWordListsHighlighted] = useState(false);
 
   const toggleResetForm = (childUid: string) => {
     setResentChild(null);
@@ -326,6 +328,17 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   };
 
   const selectedLink = children?.find((link) => link.childUid === selectedChildUid) ?? children?.[0] ?? null;
+
+  useEffect(() => {
+    if (!selectedLink) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') !== 'word-lists') return;
+    setIsWordListsHighlighted(true);
+    wordListsCardRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    params.delete('open');
+    const search = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`);
+  }, [selectedLink]);
 
   const codeLookupForm = (
     <form onSubmit={handleLookup} className={`${sectionClass} ${theme.cardBgClass}`}>
@@ -605,6 +618,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
         )}
         {selectedLink && (
           <ParentWordListsCard
+            cardRef={wordListsCardRef}
+            isHighlighted={isWordListsHighlighted}
             childName={selectedLink.childName}
             activeListsCount={snapshots[selectedLink.childUid]?.exam?.listCount}
             onShareLink={() => void handleShareWordLists(selectedLink)}
