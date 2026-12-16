@@ -19,6 +19,7 @@ export interface NewChildAccount {
   name: string;
   username: string;
   pin: string;
+  gradeId?: GradeId;
 }
 
 interface AddChildPanelProps {
@@ -88,7 +89,7 @@ export const AddChildPanel: React.FC<AddChildPanelProps> = ({ parentUid, theme, 
       const result = await createChildForParent(parentUid, details);
       if (!result.ok) return setErrorHe(result.errorHe);
       trackFunnel('parent_child_created');
-      onCreated({ childUid: result.value.link.childUid, name: name.trim(), username: result.value.username, pin });
+      onCreated({ childUid: result.value.link.childUid, name: name.trim(), username: result.value.username, pin, gradeId });
     } catch (error) {
       console.warn('[parent] adding a child failed:', (error as { code?: string })?.code ?? 'unknown');
       setErrorHe('לא הצלחנו לשמור. בדקו את החיבור ונסו שוב.');

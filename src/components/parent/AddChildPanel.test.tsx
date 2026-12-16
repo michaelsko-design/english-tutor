@@ -58,7 +58,9 @@ describe('AddChildPanel', () => {
     await user.type(screen.getByLabelText(/קוד סודי לכניסה/), '4826');
     await user.click(submit);
 
-    await waitFor(() => expect(onCreated).toHaveBeenCalledWith({ childUid: 'child-1', name: 'Noa', username: 'noa42', pin: '4826' }));
+    await waitFor(() =>
+      expect(onCreated).toHaveBeenCalledWith({ childUid: 'child-1', name: 'Noa', username: 'noa42', pin: '4826', gradeId: 'grade-3' })
+    );
     expect(createChildForParent).toHaveBeenCalledWith('parent-1', expect.objectContaining({ name: 'Noa', username: 'noa42', pin: '4826', gradeId: 'grade-3' }));
     expect(funnel.trackFunnel).toHaveBeenCalledWith('parent_child_created');
     expect(addParentAgreement).not.toHaveBeenCalled();

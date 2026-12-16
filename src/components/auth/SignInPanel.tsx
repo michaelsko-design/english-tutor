@@ -29,6 +29,15 @@ interface SignInPanelProps {
 }
 
 const GOOGLE_NOTE_ID = 'sign-in-google-note';
+const MAX_PREFILLED_USERNAME_LENGTH = 30;
+
+/** Reads an optional `?u=<username>` handover link parameter (never a PIN/password). */
+function readPrefilledUsername(): string {
+  if (typeof window === 'undefined') return '';
+  const raw = new URLSearchParams(window.location.search).get('u');
+  if (!raw) return '';
+  return raw.replace(/[\s\u0000-\u001F\u007F]/g, '').slice(0, MAX_PREFILLED_USERNAME_LENGTH);
+}
 
 /**
  * Google is for a learner's own Google account only, so it sits behind a small link with a note: a
@@ -96,7 +105,7 @@ export function SignInPanel({
 }: SignInPanelProps) {
   // The screen opens on the sign-in form; "חדש/ה כאן?" under it starts a new account
   const [form, setForm] = useState<CredentialMode>('existing');
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(readPrefilledUsername);
   const [password, setPassword] = useState('');
   // A new learner first says who they are (before the account exists); the answer waits in memory
   const [basics, setBasics] = useState<SignupDraft | null>(null);

@@ -4,6 +4,7 @@ import { auth } from '../../services/firebase';
 import { writeAccountRole } from '../../services/accountRole';
 import { trackFunnel } from '../../services/analytics/funnel';
 import { APP_NAME } from '../../config/appInfo';
+import type { GradeId } from '../../types/learner';
 import type { ThemeDefinition } from '../../themes/themeRegistry';
 import { normalizeIdentifierToEmail, pinToPassword } from '../../utils/username';
 import { ShareTextActions } from '../ShareTextActions';
@@ -20,8 +21,14 @@ interface ChildHandoverProps {
 }
 
 const buttonClass = 'w-full min-h-11 px-4 rounded-2xl text-sm font-extrabold';
+const YOUNG_HANDOVER_GRADES: ReadonlySet<GradeId> = new Set(['grade-1', 'grade-2', 'grade-3']);
 
-/** The message the parent sends to the child's own phone: the link, the username and the PIN */
+/** Grades 1–3 usually play on a parent's or shared device; Grade 4+ usually have their own phone. */
+export function prefersStartOnThisPhone(gradeId?: GradeId): boolean {
+  return !gradeId || YOUNG_HANDOVER_GRADES.has(gradeId);
+}
+
+/** The message the parent sends to the child's own phone: the pre-filled link, the username and the PIN */
 export function buildHandoverMessage(
   child: Pick<NewChildAccount, 'name' | 'username' | 'pin'>,
   origin: string,
@@ -30,7 +37,7 @@ export function buildHandoverMessage(
   const opening = variant === 'new' ? `${child.name}, פתחתי לך חשבון ב-${APP_NAME} ללמוד אנגלית!` : `${child.name}, הנה הפרטים לכניסה ל-${APP_NAME}:`;
   return [
     opening,
-    `נכנסים כאן: ${origin}/`,
+    `נכנסים כאן: ${origin}/?u=${encodeURIComponent(child.username)}`,
     `שם משתמש: ${child.username}`,
     `קוד סודי: ${child.pin}`,
   ].join('\n');
@@ -60,6 +67,8 @@ export const ChildHandover: React.FC<ChildHandoverProps> = ({
 }) => {
   const [isBusy, setIsBusy] = useState(false);
   const [errorHe, setErrorHe] = useState<string | null>(null);
+  const startHereFirst =
+    variant === 'new' ? prefersStartOnThisPhone(child.gradeId) : Boolean(child.gradeId && prefersStartOnThisPhone(child.gradeId));
 
   const handleStartHere = async () => {
     if (!auth) return;
@@ -78,11 +87,8 @@ export const ChildHandover: React.FC<ChildHandoverProps> = ({
     }
   };
 
-  return (
-    <section className={`p-4 rounded-3xl space-y-3 ${theme.cardBgClass}`} aria-label={variant === 'new' ? 'החשבון מוכן' : 'פרטי הכניסה'}>
-      <h2 className="text-base font-extrabold">
-        {variant === 'new' ? `החשבון של ${child.name} מוכן ומחובר אליכם 🎉` : `פרטי הכניסה של ${child.name}`}
-      </h2>
+  const credentialsBox = (
+    <div className="space-y-2">
       <p className="text-sm font-bold">כך נכנסים לאפליקציה. כדאי לשמור את הפרטים:</p>
       <dl className={`grid grid-cols-2 gap-2 p-3 rounded-2xl text-sm font-bold ${theme.inputBgClass}`}>
         <dt>שם משתמש</dt>
@@ -94,25 +100,66 @@ export const ChildHandover: React.FC<ChildHandoverProps> = ({
           {child.pin}
         </dd>
       </dl>
-      <button type="button" disabled={isBusy} onClick={() => void handleStartHere()} className={`${buttonClass} ${theme.primaryBtnClass} disabled:opacity-50`}>
-        {isBusy ? 'נכנסים…' : 'מתחילים כאן, בטלפון הזה'}
+    </div>
+  );
+
+  const shareBlock = (isPrimary: boolean) => (
+    <div className="space-y-1.5">
+      <p className="text-sm font-bold">
+        {isPrimary
+          ? `שולחים ל${child.name} קישור מהיר לטלפון (שם המשתמש כבר ממולא, רק להקליד קוד סודי):`
+          : 'או שולחים לטלפון אחר:'}
+      </p>
+      <ShareTextActions
+        text={buildHandoverMessage(child, window.location.origin, variant)}
+        shareTitle={APP_NAME}
+        shareLabel="שליחה"
+        copyLabel="העתקה"
+        copiedLabel="הועתק!"
+        copyFailedLabel="ההעתקה לא הצליחה"
+        theme={theme}
+        variant={isPrimary ? 'primary' : 'secondary'}
+        onShare={() => trackFunnel('parent_handover_share')}
+      />
+    </div>
+  );
+
+  const startHereBlock = (isPrimary: boolean) => (
+    <div className="space-y-1.5">
+      <button
+        type="button"
+        disabled={isBusy}
+        onClick={() => void handleStartHere()}
+        className={`${buttonClass} ${isPrimary ? theme.primaryBtnClass : theme.secondaryBtnClass} disabled:opacity-50`}
+      >
+        {isBusy ? 'נכנסים…' : isPrimary ? 'מתחילים עכשיו בטלפון הזה (5 דקות ניסיון ביחד)' : 'או מתחילים כאן, בטלפון הזה'}
       </button>
       <p className={`text-xs font-bold ${theme.mutedTextClass}`}>
-        הטלפון יעבור לחשבון של {child.name}. כדי לחזור לאזור ההורים: בהגדרות של האפליקציה מתנתקים, ואז ״הורים? לאזור ההורים״.
+        {isPrimary
+          ? 'מנסים יחד משימה קצרה של 3 שלבים — ותמיד אפשר לחזור לאזור ההורים דרך ההגדרות.'
+          : `הטלפון יעבור לחשבון של ${child.name} (אפשר לחזור לאזור ההורים דרך ההגדרות).`}
       </p>
-      <div className="space-y-1.5">
-        <p className="text-sm font-bold">או שולחים לטלפון של הילד או הילדה:</p>
-        <ShareTextActions
-          text={buildHandoverMessage(child, window.location.origin, variant)}
-          shareTitle={APP_NAME}
-          shareLabel="שליחה"
-          copyLabel="העתקה"
-          copiedLabel="הועתק!"
-          copyFailedLabel="ההעתקה לא הצליחה"
-          theme={theme}
-          onShare={() => trackFunnel('parent_handover_share')}
-        />
-      </div>
+    </div>
+  );
+
+  return (
+    <section className={`p-4 rounded-3xl space-y-3 ${theme.cardBgClass}`} aria-label={variant === 'new' ? 'החשבון מוכן' : 'פרטי הכניסה'}>
+      <h2 className="text-base font-extrabold">
+        {variant === 'new' ? `החשבון של ${child.name} מוכן ומחובר אליכם 🎉` : `פרטי הכניסה של ${child.name}`}
+      </h2>
+      {startHereFirst ? (
+        <>
+          {startHereBlock(true)}
+          {credentialsBox}
+          {shareBlock(false)}
+        </>
+      ) : (
+        <>
+          {shareBlock(true)}
+          {credentialsBox}
+          {startHereBlock(false)}
+        </>
+      )}
       {errorHe && (
         <p role="alert" className="text-sm font-extrabold text-rose-700 dark:text-rose-300">
           {errorHe}

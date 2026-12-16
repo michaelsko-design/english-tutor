@@ -17,6 +17,9 @@ interface ChildCardProps {
   /** Opens the native share sheet (or fallback) to send sign-in details to the child */
   onShareSignIn: () => void;
   onUnlink: () => void;
+  /** Direct CTA when the child has never logged in (`glance === null`) */
+  onStartHandover?: () => void;
+  hasSessionCredentials?: boolean;
   /** The child's Pro line (parent portal Pro), under the stats */
   proSection?: React.ReactNode;
   /** The PIN form, shown under the card while it is open */
@@ -38,6 +41,8 @@ export const ChildCard: React.FC<ChildCardProps> = ({
   onToggleReset,
   onShareSignIn,
   onUnlink,
+  onStartHandover,
+  hasSessionCredentials = false,
   proSection,
   children,
 }) => (
@@ -97,9 +102,21 @@ export const ChildCard: React.FC<ChildCardProps> = ({
       </div>
 
       {glance === null && (
-        <p className="text-xs text-[#78716C] bg-[#FAF8F4] px-3 py-2.5 rounded-xl border border-[#EAE4D9] leading-relaxed">
-          עוד אין נתונים. הם יופיעו אחרי שייכנסו לאפליקציה כשההורה מחובר.
-        </p>
+        <div className="bg-[#FAF8F4] px-3 py-3 rounded-xl border border-[#EAE4D9] space-y-2.5">
+          <p className="text-xs font-bold text-[#57534E] leading-relaxed">
+            {link.childName} עוד לא התחבר/ה לאפליקציה. אפשר להתחיל יחד עכשיו או לשלוח פרטי כניסה.
+          </p>
+          {onStartHandover && (
+            <button
+              type="button"
+              disabled={isBusy}
+              onClick={onStartHandover}
+              className="w-full min-h-11 px-3.5 rounded-xl bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-extrabold transition disabled:opacity-50"
+            >
+              {hasSessionCredentials ? 'פתיחת פרטי כניסה והתחלה' : 'יצירת קוד סודי ושליחה לילד/ה'}
+            </button>
+          )}
+        </div>
       )}
 
       {proSection}

@@ -115,12 +115,15 @@ describe('ParentHome', () => {
     expect(line).toHaveTextContent('15 דק׳זמן למידה');
   });
 
-  it('says there is no data yet for a learner without a snapshot', async () => {
+  it('shows an actionable handover prompt for a learner without a snapshot and opens PIN reset on click', async () => {
+    const user = userEvent.setup();
     parentService.listChildrenOfParent.mockResolvedValue([LINK]);
     parentService.loadReportSnapshot.mockResolvedValue(null);
     renderHome();
 
-    expect(await screen.findByText(/עוד אין נתונים/)).toBeInTheDocument();
+    expect(await screen.findByText(/עוד לא התחבר\/ה לאפליקציה/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'יצירת קוד סודי ושליחה לילד/ה' }));
+    expect(await screen.findByText(/קוד סודי חדש ל.*נועה/)).toBeInTheDocument();
   });
 
   it('opens the weekly report from the learner snapshot', async () => {

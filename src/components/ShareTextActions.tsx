@@ -13,6 +13,8 @@ interface ShareTextActionsProps {
   copiedLabel: string;
   copyFailedLabel: string;
   theme: ThemeDefinition;
+  /** Visual prominence of the share action button (defaults to 'primary') */
+  variant?: 'primary' | 'secondary';
   /** Called when the share sheet or the WhatsApp link is tapped (not the copy button) */
   onShare?: () => void;
 }
@@ -32,6 +34,7 @@ export const ShareTextActions: React.FC<ShareTextActionsProps> = ({
   copiedLabel,
   copyFailedLabel,
   theme,
+  variant = 'primary',
   onShare,
 }) => {
   const [status, setStatus] = useState<ShareStatus>('idle');
@@ -57,12 +60,13 @@ export const ShareTextActions: React.FC<ShareTextActionsProps> = ({
   };
 
   const buttonClass = 'px-4 py-2.5 rounded-xl font-extrabold text-sm flex items-center gap-1.5';
+  const shareBtnClass = variant === 'secondary' ? theme.secondaryBtnClass : theme.primaryBtnClass;
 
   return (
     <>
       <div className="flex flex-wrap gap-2">
         {canNativeShare ? (
-          <button type="button" onClick={share} className={`${buttonClass} ${theme.primaryBtnClass}`}>
+          <button type="button" onClick={share} className={`${buttonClass} ${shareBtnClass}`}>
             <Share2 className="w-4 h-4" />
             {shareLabel}
           </button>
@@ -72,7 +76,7 @@ export const ShareTextActions: React.FC<ShareTextActionsProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onShare}
-            className={`${buttonClass} ${theme.primaryBtnClass}`}
+            className={`${buttonClass} ${shareBtnClass}`}
           >
             <Share2 className="w-4 h-4" />
             שליחה בוואטסאפ
