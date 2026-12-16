@@ -8,10 +8,11 @@ interface ShopHeaderProps {
   theme: ThemeDefinition;
   diamonds: number;
   isGirl: boolean;
+  onBalanceClick?: () => void;
   onClose: () => void;
 }
 
-export function ShopHeader({ theme, diamonds, isGirl, onClose }: ShopHeaderProps) {
+export function ShopHeader({ theme, diamonds, isGirl, onBalanceClick, onClose }: ShopHeaderProps) {
   // The wallet counts down after a purchase, so the price is seen leaving it
   const diamondsShown = useCountUp(diamonds);
   const subtitle = isGirl
@@ -25,20 +26,24 @@ export function ShopHeader({ theme, diamonds, isGirl, onClose }: ShopHeaderProps
         </div>
         <div className="min-w-0">
           <h2 className="text-base sm:text-xl md:text-2xl font-black leading-tight text-balance">{theme.shopTitleHe}</h2>
+          <p className={`text-xs leading-tight sm:hidden ${theme.mutedTextClass}`}>מרוויחים יהלומים ממשימות ואתגרים יומיים</p>
           <p className={`text-xs hidden sm:block ${theme.mutedTextClass}`}>{subtitle}</p>
         </div>
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <p
-          className="ps-2.5 pe-3 sm:ps-3 sm:pe-4 min-h-11 rounded-2xl bg-fuchsia-500/15 border-2 border-fuchsia-400/50 flex items-center gap-1.5"
-          aria-label={`יש לך ${diamonds} יהלומים`}
+        <button
+          type="button"
+          onClick={onBalanceClick}
+          className={`ps-2.5 pe-3 sm:ps-3 sm:pe-4 min-h-11 rounded-2xl bg-fuchsia-500/15 border-2 border-fuchsia-400/50 flex items-center gap-1.5 cursor-pointer ${FOCUS_RING_CLASS} ${PRESS_CLASS}`}
+          aria-label={`יש לך ${diamonds} יהלומים — איך מרוויחים עוד?`}
+          title="איך מרוויחים יהלומים?"
         >
           <Gem className="w-5 h-5 text-fuchsia-500" aria-hidden="true" />
           <span className="text-lg sm:text-xl font-black tabular-nums" aria-hidden="true">
             {diamondsShown}
           </span>
-        </p>
+        </button>
         <button
           type="button"
           onClick={onClose}

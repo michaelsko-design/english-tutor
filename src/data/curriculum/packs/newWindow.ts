@@ -1,4 +1,5 @@
-import { daysBetween } from '../../../utils/dates';
+// Explicit .js: api/streak-reminder.ts runs this file under Node ESM.
+import { daysBetween } from '../../../utils/dates.js';
 import type { ReleasedPack } from './types';
 
 /** How long a released pack's units show "חדש!" on the map and the home card is offered */

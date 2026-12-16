@@ -91,6 +91,10 @@ export interface UsageStats {
   testers: TesterRow[];
   /** Newest tester notes first (text is capped at 500 characters by the rules) */
   feedback: FeedbackRow[];
+  /** Client errors logged today and yesterday */
+  recentErrorCount?: number;
+  /** Tester feedback notes submitted in the last 7 days */
+  recentFeedbackCount?: number;
 }
 
 export interface FeedbackRow {
@@ -347,9 +351,12 @@ export function computeUsageStats(
     }
   }
 
+  const errorCutoff = addDaysToDateStr(todayStr, -1);
+  let recentErrorCount = 0;
   const errorMap = new Map<string, { message: string; source: string; count: number; days: Set<string>; devices: Map<string, number> }>();
   for (const row of errorRows) {
     if (row.day < windowStart || row.day > todayStr) continue;
+    if (row.day >= errorCutoff) recentErrorCount += row.count;
     const key = `${row.source}|${row.message}`;
     const entry = errorMap.get(key) ?? { message: row.message, source: row.source, count: 0, days: new Set<string>(), devices: new Map<string, number>() };
     entry.count += row.count;
@@ -357,6 +364,8 @@ export function computeUsageStats(
     if (row.device) entry.devices.set(row.device, (entry.devices.get(row.device) ?? 0) + row.count);
     errorMap.set(key, entry);
   }
+  const feedbackCutoff = addDaysToDateStr(todayStr, -6);
+  const recentFeedbackCount = feedback.filter((item) => item.day >= feedbackCutoff && item.day <= todayStr).length;
 
   return {
     windowDays: OWNER_STATS_DAYS,
@@ -391,6 +400,8 @@ export function computeUsageStats(
       .map(([device, learners]) => ({ device, learners: learners.size }))
       .sort((a, b) => b.learners - a.learners || a.device.localeCompare(b.device)),
     feedback: [...feedback],
+    recentErrorCount,
+    recentFeedbackCount,
     // Testers who never opened the app still get a row, so "invited but silent" is visible
     testers: allowed
       .map(({ uid, label, cohort }): TesterRow => {

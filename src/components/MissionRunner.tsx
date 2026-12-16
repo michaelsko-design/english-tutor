@@ -16,6 +16,7 @@ import { SpeechEvaluationResult } from '../utils/speechSimilarity';
 import { getSpeechErrorTextHe, useSpeechRecognition } from '../hooks/useSpeechRecognition';
 import { useMicIntro } from '../hooks/useMicIntro';
 import { getVoiceMicState, MIC_BLOCKED_SKIPPED_HE, MIC_INTRO_HE } from '../data/micPrompt';
+import { muteVoiceForSession, omitVoiceSteps, shouldSkipVoiceSteps } from '../utils/voiceStepsPref';
 import { X, BookOpen } from 'lucide-react';
 import {
   FEEDBACK_COMPANION_SIZE,
@@ -191,10 +192,12 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   const [shuffleSalt] = useState(() => Math.floor(Math.random() * 1_000_000_000));
   // A grade 1–3 learner's very first run is the letters mission cut short (data/firstMission.ts)
   const isShortRun = isShortFirstRun(mission, isFirstRun);
+  const [shouldOmitVoice] = useState(() => shouldSkipVoiceSteps());
   const steps = useMemo(() => {
     const allSteps = getExercisesForMission(mission, tier, gender, shuffleSalt);
-    return isShortRun ? getFirstRunSteps(allSteps) : allSteps;
-  }, [mission, tier, gender, shuffleSalt, isShortRun]);
+    const runSteps = isShortRun ? getFirstRunSteps(allSteps) : allSteps;
+    return shouldOmitVoice ? omitVoiceSteps(runSteps) : runSteps;
+  }, [mission, tier, gender, shuffleSalt, isShortRun, shouldOmitVoice]);
   // The tier is chosen on the intro screen (Feature 25); a first play then opens the mini-lesson (Feature 42).
   const isLessonFirst = shouldAutoShowLesson(previousStars);
   const startPhase: MissionPhase = isLessonFirst ? 'lesson' : 'steps';
@@ -442,8 +445,9 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
         }
       },
       onError: (kind) => {
-        if (kind === 'not-allowed') {
-          // A kind card in the drill instead of a technical error (onboarding audit step 5)
+        if (kind === 'not-allowed' || kind === 'unsupported') {
+          // Remember for this session so later missions skip re-prompting; show the kind card now
+          muteVoiceForSession();
           setIsMicRefused(true);
           return;
         }
@@ -762,7 +766,10 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                         }}
                         hideText={currentStep.hideText}
                         micState={getVoiceMicState({ showsIntro: micIntro.showsIntro, isRefused: isMicRefused || micIntro.isDenied })}
-                        onMicBlockedShown={() => trackEvent('mic_denied')}
+                        onMicBlockedShown={() => {
+                          muteVoiceForSession();
+                          trackEvent('mic_denied');
+                        }}
                         onSkipBlocked={() => {
                           trackEvent('voice_step_skipped');
                           registerSkippedStep(MIC_BLOCKED_SKIPPED_HE);

@@ -43,6 +43,8 @@ const DEFAULT_FIREBASE_PROJECT_ID = 'english-tutor-il-7';
 const COLLECTION = 'pushSubscriptions';
 const SENDS_COLLECTION = 'reminderSends';
 const CONTESTS_COLLECTION = 'contests';
+const HEALTH_COLLECTION = 'config';
+const HEALTH_DOC_ID = 'reminderHealth';
 const GONE_STATUSES = [404, 410];
 const PUSH_TTL_S = 3600;
 // Sends run one after another inside the function's time limit: a push service that never answers must not stall the rest
@@ -156,6 +158,37 @@ async function logSend(admin: FirestoreAdmin, uid: string, dateStr: string, kind
   }
 }
 
+/** Records a heartbeat for the owner dashboard's service-health flag; a failure here never fails the cron. */
+async function recordHealth(
+  admin: FirestoreAdmin,
+  runAtMs: number,
+  lastStatus: 'ok' | 'error',
+  counts: { sent: number; removed: number; failed: number }
+): Promise<void> {
+  try {
+    await admin.commit([
+      {
+        collection: HEALTH_COLLECTION,
+        id: HEALTH_DOC_ID,
+        fields: { lastRunAt: new Date(runAtMs).toISOString(), lastStatus, ...counts },
+      },
+    ]);
+  } catch (error) {
+    console.error(`streak-reminder: could not record health (${error instanceof AdminError ? error.status : 'unexpected'})`);
+  }
+}
+
+function requestedHourOf(request: Request): number | undefined {
+  try {
+    const raw = new URL(request.url).searchParams.get('hour');
+    if (raw === null) return undefined;
+    const parsed = Number(raw);
+    return isReminderHour(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function handleStreakReminderRequest(
   request: Request,
   env: Record<string, string | undefined>,
@@ -175,7 +208,7 @@ export async function handleStreakReminderRequest(
 
   const admin = createAdmin(account, env.FIREBASE_PROJECT_ID || DEFAULT_FIREBASE_PROJECT_ID);
   const today = getIsraelToday(nowMs());
-  const israelHour = getIsraelHour(nowMs());
+  const israelHour = requestedHourOf(request) ?? getIsraelHour(nowMs());
   let sent = 0;
   let removed = 0;
   let failed = 0;
@@ -210,9 +243,11 @@ export async function handleStreakReminderRequest(
   } catch (error) {
     // Only the failing step and status are logged: never the key or the token.
     console.error(`streak-reminder: could not read subscriptions (${error instanceof AdminError ? `${error.message}, status ${error.status}` : 'unexpected'})`);
+    await recordHealth(admin, nowMs(), 'error', { sent, removed, failed });
     return jsonResponse(502, { error: 'Reminder run failed' });
   }
 
+  await recordHealth(admin, nowMs(), 'ok', { sent, removed, failed });
   return jsonResponse(200, { sent, removed, failed });
 }
 
