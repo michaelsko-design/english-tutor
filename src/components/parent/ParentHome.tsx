@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Link2 } from 'lucide-react';
+import { Link2, Mail } from 'lucide-react';
 import { User } from 'firebase/auth';
 import {
   ChildGlance,
@@ -17,9 +17,11 @@ import { LearnerProfile } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import {
   claimParentCode,
+  getParentWeeklyEmailPref,
   listChildrenOfParent,
   loadReportSnapshot,
   previewParentCode,
+  setParentWeeklyEmailPref,
   unlinkParent,
 } from '../../services/parentService';
 import { getTtsService } from '../../services/tts';
@@ -100,6 +102,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   // Opening a child's account (step 3): open by itself while there is no child yet
   const [isAddChildOpen, setIsAddChildOpen] = useState(false);
   const [newChild, setNewChild] = useState<NewChildAccount | null>(null);
+  const [weeklyEmailEnabled, setWeeklyEmailEnabled] = useState(true);
+  const [isEmailPrefBusy, setIsEmailPrefBusy] = useState(false);
 
   const toggleResetForm = (childUid: string) => {
     setResentChild(null);
@@ -290,15 +294,36 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     await shareTextWithFallback(text, 'הקישור הועתק. אפשר להדביק ולשלוח לילד/ה.');
   };
 
-  // Close the settings popover on Escape
+  // Close the settings popover on Escape, and load Google parent's weekly email preference
   useEffect(() => {
     if (!isSettingsOpen) return undefined;
+    let isCancelled = false;
+    if (getAccountKind(user) === 'google') {
+      void getParentWeeklyEmailPref().then((enabled) => {
+        if (!isCancelled) setWeeklyEmailEnabled(enabled);
+      });
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onCloseSettings?.();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isSettingsOpen, onCloseSettings]);
+    return () => {
+      isCancelled = true;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isSettingsOpen, onCloseSettings, user]);
+
+  const handleToggleWeeklyEmail = async () => {
+    const next = !weeklyEmailEnabled;
+    setIsEmailPrefBusy(true);
+    setWeeklyEmailEnabled(next);
+    const result = await setParentWeeklyEmailPref(next);
+    setIsEmailPrefBusy(false);
+    if (!result.ok) {
+      setWeeklyEmailEnabled(!next);
+      setErrorHe(result.errorHe);
+    }
+  };
 
   const selectedLink = children?.find((link) => link.childUid === selectedChildUid) ?? children?.[0] ?? null;
 
@@ -362,6 +387,24 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
                   <Link2 className="w-4 h-4 text-[#78716C] shrink-0" aria-hidden="true" />
                   <span>חיבור לומד קיים עם קוד הורים</span>
                 </button>
+                {getAccountKind(user) === 'google' && (
+                  <>
+                    <div className="border-t border-[#F0ECE4]" />
+                    <label className="w-full min-h-11 flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-[#FAF8F4] font-bold text-[#44403C] cursor-pointer">
+                      <span className="flex items-center gap-2.5">
+                        <Mail className="w-4 h-4 text-[#78716C] shrink-0" aria-hidden="true" />
+                        <span>סיכום שבועי במייל (ימי רביעי)</span>
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={weeklyEmailEnabled}
+                        disabled={isEmailPrefBusy}
+                        onChange={() => void handleToggleWeeklyEmail()}
+                        className="w-4 h-4 shrink-0 accent-[#1E3A5F]"
+                      />
+                    </label>
+                  </>
+                )}
                 <div className="border-t border-[#F0ECE4]" />
                 <DeleteParentAccount
                   theme={theme}

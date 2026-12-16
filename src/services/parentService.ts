@@ -339,25 +339,63 @@ async function readResetUsername(response: Response): Promise<string | null> {
   }
 }
 
-export async function resetChildPin(childUid: string, newPin: string): Promise<ParentResult<PinResetResult>> {
+async function parentAuthHeaders(): Promise<Record<string, string> | null> {
   const user = auth?.currentUser;
-  if (!user) return { ok: false, errorHe: 'צריך להתחבר כהורה.' };
+  if (!user) return null;
+  const [idToken, appCheckToken] = await Promise.all([user.getIdToken(), getAppCheckToken()]);
+  return {
+    'Content-Type': 'application/json',
+    [TTS_TOKEN_HEADER]: idToken,
+    ...(appCheckToken ? { [APP_CHECK_HEADER]: appCheckToken } : {}),
+  };
+}
+
+export async function resetChildPin(childUid: string, newPin: string): Promise<ParentResult<PinResetResult>> {
   if (!isNewPin(newPin)) return { ok: false, errorHe: 'הקוד החדש צריך להיות 4 ספרות.' };
   try {
-    const [idToken, appCheckToken] = await Promise.all([user.getIdToken(), getAppCheckToken()]);
+    const headers = await parentAuthHeaders();
+    if (!headers) return { ok: false, errorHe: 'צריך להתחבר כהורה.' };
     const response = await fetch(RESET_PIN_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        [TTS_TOKEN_HEADER]: idToken,
-        ...(appCheckToken ? { [APP_CHECK_HEADER]: appCheckToken } : {}),
-      },
+      headers,
       body: JSON.stringify({ childUid, newPin: newPin.trim() }),
     });
     if (response.ok) return { ok: true, value: { username: await readResetUsername(response) } };
     return { ok: false, errorHe: RESET_ERRORS_HE[response.status] ?? GENERIC_ERROR_HE };
   } catch {
     // fetch only throws when there is no connection
+    return { ok: false, errorHe: OFFLINE_ERROR_HE };
+  }
+}
+
+const PARENT_EMAIL_PREFS_URL = '/api/streak-reminder?prefs=parent';
+
+export async function getParentWeeklyEmailPref(): Promise<boolean> {
+  try {
+    const headers = await parentAuthHeaders();
+    if (!headers) return true;
+    const response = await fetch(PARENT_EMAIL_PREFS_URL, { method: 'GET', headers });
+    if (!response.ok) return true;
+    const body = (await response.json()) as { weeklyEmailEnabled?: unknown };
+    return body.weeklyEmailEnabled !== false;
+  } catch {
+    return true;
+  }
+}
+
+export async function setParentWeeklyEmailPref(weeklyEmailEnabled: boolean): Promise<ParentResult<boolean>> {
+  try {
+    const headers = await parentAuthHeaders();
+    if (!headers) return { ok: false, errorHe: 'צריך להתחבר כהורה.' };
+    const response = await fetch(PARENT_EMAIL_PREFS_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ weeklyEmailEnabled }),
+    });
+    if (!response.ok) return { ok: false, errorHe: GENERIC_ERROR_HE };
+    const body = (await response.json()) as { weeklyEmailEnabled?: unknown };
+    return { ok: true, value: body.weeklyEmailEnabled !== false };
+  } catch {
     return { ok: false, errorHe: OFFLINE_ERROR_HE };
   }
 }

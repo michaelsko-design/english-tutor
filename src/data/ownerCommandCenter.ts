@@ -91,16 +91,6 @@ export const OWNER_ACTION_ITEMS: ReadonlyArray<OwnerActionItem> = [
   },
 
   // --- PRODUCT: Dev & UX fixes identified from Week 1 data ---
-  {
-    id: 'prod-parent-reminders',
-    title: 'תזכורת שבועית להורה (ICS ליומן / מייל שבועי)',
-    detail:
-      'מעל 35% מהמשתמשים ב-iOS Safari שם Web Push כמעט לא עובד (רק 9% הפעילו תזכורות). להוסיף כפתור "הוסף תזכורת ליומן" / סיכום שבועי להורה.',
-    bucket: 'product',
-    category: 'product',
-    priority: 'medium',
-    timing: 'לפני אמצע ינואר',
-  },
 
   // --- GATED: Wait until product/funnel gates pass ---
   {
@@ -523,8 +513,8 @@ export const LAUNCH_REVIEWS: ReadonlyArray<LaunchReview> = [
         detail: 'הנתונים משקפים בעיקר נרשמי 9–12.12 (לפני התיקונים); ב-14.12 שוחררו קיצור משימה 1 ל-3 שלבים לכל הכיתות (7d04e10e) וזיכרון דילוג/חסימת מיקרופון (4e35837d). הערה: 15 הרשומות ב-g1-u11-m1 היו מספר ימי התחלה (starts), לא תקלות.',
       },
       {
-        title: '3. תזכורות Push כמעט לא מגיעות (9% הפעלה)',
-        detail: 'מעל שליש מהמשתמשים ב-iOS Safari שם Web Push דורש התקנת PWA — אין מנגנון שמחזיר הורים למחרת.',
+        title: '3. תזכורות Push כמעט לא מגיעות (טופל ב-16.12 — מייל שבועי)',
+        detail: 'נבנה מייל שבועי אוטומטי להורים בכל יום רביעי ב-16:00 דרך Resend (מכתובת michael@englishvibe.co.il) עם הסרה בלחיצה אחת ומתג בהגדרות; פעיל בפרודקשן ובסטייג׳ינג.',
       },
       {
         title: '4. צוואר בקבוק ב-Parent-First Handover (טופל ב-16.12)',

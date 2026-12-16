@@ -14,6 +14,8 @@ const parentService = vi.hoisted(() => ({
   loadReportSnapshot: vi.fn(),
   unlinkParent: vi.fn(),
   resetChildPin: vi.fn(),
+  getParentWeeklyEmailPref: vi.fn(),
+  setParentWeeklyEmailPref: vi.fn(),
 }));
 vi.mock('../../services/parentService', () => parentService);
 vi.mock('../../services/parentChildService', async (importOriginal) => ({
@@ -42,6 +44,8 @@ function renderHome(initialCode: string | null = null) {
 beforeEach(() => {
   Object.values(parentService).forEach((fn) => fn.mockReset());
   parentService.listChildrenOfParent.mockResolvedValue([]);
+  parentService.getParentWeeklyEmailPref.mockResolvedValue(true);
+  parentService.setParentWeeklyEmailPref.mockResolvedValue({ ok: true, value: false });
 });
 
 describe('ParentHome', () => {
@@ -274,5 +278,17 @@ describe('ParentHome', () => {
         text: expect.stringContaining('/?open=word-lists'),
       })
     );
+  });
+
+  it('toggles weekly parent email preference inside settings for Google parents', async () => {
+    const user = userEvent.setup();
+    render(<ParentHome user={USER} theme={TEST_THEME} initialCode={null} isSettingsOpen onSignOut={vi.fn()} />);
+
+    const toggle = await screen.findByRole('checkbox', { name: /סיכום שבועי במייל/ });
+    expect(toggle).toBeChecked();
+
+    await user.click(toggle);
+    expect(parentService.setParentWeeklyEmailPref).toHaveBeenCalledWith(false);
+    expect(toggle).not.toBeChecked();
   });
 });
