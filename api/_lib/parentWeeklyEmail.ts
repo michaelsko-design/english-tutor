@@ -124,8 +124,18 @@ export function summarizeChildWeek(
   };
 }
 
+function formatNamesHe(names: readonly string[]): string {
+  if (names.length === 0) return '';
+  if (names.length === 1) return names[0];
+  const last = names[names.length - 1];
+  const lastWithVav = /^[A-Za-z]/.test(last) ? `ו-${last}` : `ו${last}`;
+  return `${names.slice(0, -1).join(', ')} ${lastWithVav}`;
+}
+
 function pickSubject(children: readonly ParentChildWeeklySummary[]): string {
-  if (children.length > 1) return 'סיכום השבוע באנגלית ב-EnglishVibe 🌟';
+  if (children.length > 1) {
+    return `השבוע של ${formatNamesHe(children.map((c) => c.childName))} באנגלית 🌟`;
+  }
   const child = children[0];
   if (!child) return 'עדכון שבועי מ-EnglishVibe';
   if (child.kind === 'active') return `השבוע של ${child.childName} באנגלית 🌟`;

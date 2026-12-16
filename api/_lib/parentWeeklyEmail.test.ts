@@ -75,7 +75,7 @@ describe('buildParentWeeklyEmail', () => {
       unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
     });
 
-    expect(built.subject).toBe('סיכום השבוע באנגלית ב-EnglishVibe 🌟');
+    expect(built.subject).toBe('השבוע של נועה, דניאל ואיתי באנגלית 🌟');
     expect(built.html).toContain('dir="rtl"');
     expect(built.html).toContain('תרגלה');
     expect(built.html).toContain('ב-3 ימים');
@@ -101,6 +101,30 @@ describe('buildParentWeeklyEmail', () => {
     expect(built.subject).toBe('השבוע של Maya באנגלית 🌟');
     expect(built.html).toContain('ב-7 הימים האחרונים Maya תרגלה <strong>ביום אחד</strong> (6 משימות)');
     expect(built.html).not.toContain('דקות');
+  });
+
+  it('formats 2 English names and 4 Hebrew names in the subject', () => {
+    const twoEn = buildParentWeeklyEmail({
+      children: [
+        { childName: 'Maya', kind: 'active', gender: 'girl', activeDays: 1, missionsCount: 6, activeMinutes: 0 },
+        { childName: 'Eden', kind: 'never_logged_in' },
+      ],
+      appOrigin: 'https://englishvibe.co.il',
+      unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
+    });
+    expect(twoEn.subject).toBe('השבוע של Maya ו-Eden באנגלית 🌟');
+
+    const fourHe = buildParentWeeklyEmail({
+      children: [
+        { childName: 'נועה', kind: 'quiet' },
+        { childName: 'דניאל', kind: 'quiet' },
+        { childName: 'איתי', kind: 'quiet' },
+        { childName: 'תמר', kind: 'quiet' },
+      ],
+      appOrigin: 'https://englishvibe.co.il',
+      unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
+    });
+    expect(fourHe.subject).toBe('השבוע של נועה, דניאל, איתי ותמר באנגלית 🌟');
   });
 });
 
