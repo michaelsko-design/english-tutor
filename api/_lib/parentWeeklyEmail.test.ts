@@ -75,7 +75,7 @@ describe('buildParentWeeklyEmail', () => {
       unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
     });
 
-    expect(built.subject).toBe('השבוע של נועה באנגלית 🌟');
+    expect(built.subject).toBe('סיכום השבוע באנגלית ב-EnglishVibe 🌟');
     expect(built.html).toContain('dir="rtl"');
     expect(built.html).toContain('תרגלה');
     expect(built.html).toContain('ב-3 ימים');
@@ -98,6 +98,7 @@ describe('buildParentWeeklyEmail', () => {
       appOrigin: 'https://englishvibe.co.il',
       unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
     });
+    expect(built.subject).toBe('השבוע של Maya באנגלית 🌟');
     expect(built.html).toContain('ב-7 הימים האחרונים Maya תרגלה <strong>ביום אחד</strong> (6 משימות)');
     expect(built.html).not.toContain('דקות');
   });

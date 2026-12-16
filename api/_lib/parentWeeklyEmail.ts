@@ -125,17 +125,12 @@ export function summarizeChildWeek(
 }
 
 function pickSubject(children: readonly ParentChildWeeklySummary[]): string {
-  const active = children.filter((c): c is Extract<ParentChildWeeklySummary, { kind: 'active' }> => c.kind === 'active');
-  if (active.length === 1) return `השבוע של ${active[0].childName} באנגלית 🌟`;
-  if (active.length > 1) return 'סיכום השבוע באנגלית ב-EnglishVibe 🌟';
-
-  const quiet = children.find((c) => c.kind === 'quiet');
-  if (quiet) return `יש ל${quiet.childName} הכתבה באנגלית השבוע? 📋`;
-
-  const first = children[0];
-  return first
-    ? `החשבון של ${first.childName} מוכן ב-EnglishVibe — 5 דקות ניסיון השבוע`
-    : 'עדכון שבועי מ-EnglishVibe';
+  if (children.length > 1) return 'סיכום השבוע באנגלית ב-EnglishVibe 🌟';
+  const child = children[0];
+  if (!child) return 'עדכון שבועי מ-EnglishVibe';
+  if (child.kind === 'active') return `השבוע של ${child.childName} באנגלית 🌟`;
+  if (child.kind === 'quiet') return `יש ל${child.childName} הכתבה באנגלית השבוע? 📋`;
+  return `החשבון של ${child.childName} מוכן ב-EnglishVibe — 5 דקות ניסיון השבוע`;
 }
 
 function formatActiveStats(child: Extract<ParentChildWeeklySummary, { kind: 'active' }>): {
