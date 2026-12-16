@@ -22,3 +22,9 @@ ImprovMX and Gmail carry parents' emails (including cancellation and refund requ
 
 ## If something changes
 Moving the mail elsewhere (e.g. Google Workspace) changes the `MX` and `SPF` records and the processor list: update the privacy notice (bump `PRIVACY_VERSION`), `database-definition.md` and this file.
+
+## Weekly parent emails (Resend)
+- **Resend account (`resend.com`):** signed up with `michael@englishvibe.co.il` (forwarded to the owner's personal Gmail via ImprovMX).
+- **DNS (`englishvibe.co.il` at JetServer):** verified for **Sending only** (Enable Receiving OFF) via `TXT resend._domainkey`, `CNAME rsend`, and `CNAME send`; root `MX` (`mx1/mx2.improvmx.com`) remains untouched so replies to `michael@englishvibe.co.il` still forward through ImprovMX.
+- **Sending config:** `api/_lib/resendEmail.ts` sends from `מיכאל מ-EnglishVibe <michael@englishvibe.co.il>` (`Reply-To: michael@englishvibe.co.il`) using `RESEND_API_KEY` and `EMAIL_UNSUBSCRIBE_SECRET` in Vercel environment variables (no secrets in git).
+- **Privacy:** Resend is listed in `src/config/privacyNotice.ts` (`PRIVACY_VERSION` `2026-12-16`) and `docs/legal/database-definition.md` Section 4.

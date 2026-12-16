@@ -46,6 +46,7 @@
     { "path": "/api/streak-reminder", "schedule": "0 16 * * *" },
     { "path": "/api/streak-reminder", "schedule": "0 17 * * *" },
     { "path": "/api/streak-reminder", "schedule": "0 18 * * *" },
+    { "path": "/api/streak-reminder?job=parent-weekly", "schedule": "0 14 * * 3" },
     {
       "path": "/api/pro-reconcile",
       "schedule": "0 3 * * *"

@@ -44,10 +44,10 @@ export const TERMS_VERSION = '2026-12-13';
  * The privacy notice's version (config/privacyNotice.ts), saved next to `TERMS_VERSION` wherever
  * consent is recorded. Change it, and `PRIVACY_UPDATED_HE`, with every change to the notice's text.
  */
-export const PRIVACY_VERSION = '2026-12-13';
+export const PRIVACY_VERSION = '2026-12-16';
 
 /** `PRIVACY_VERSION` as the notice's "עודכן לאחרונה" line shows it */
-export const PRIVACY_UPDATED_HE = '13 בדצמבר 2026';
+export const PRIVACY_UPDATED_HE = '16 בדצמבר 2026';
 
 /** Where parents send privacy questions and requests (shown in the privacy notice). */
 export const PRIVACY_CONTACT_EMAIL = 'support@englishvibe.co.il';
