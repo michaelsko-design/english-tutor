@@ -43,8 +43,9 @@ describe('summarizeChildWeek', () => {
     });
   });
 
-  it('aggregates active days, sessions, and minutes within the 7-day window', () => {
+  it('aggregates active days, sessions, gender, and minutes within the 7-day window', () => {
     const fields = {
+      gender: 'girl',
       activityLog: [
         { dateStr: '2026-12-09', sessions: 5, activeSeconds: 600 }, // outside 7-day window (10..16)
         { dateStr: '2026-12-10', sessions: 2, activeSeconds: 180 },
@@ -54,6 +55,7 @@ describe('summarizeChildWeek', () => {
     expect(summarizeChildWeek('נועה', fields, '2026-12-16')).toEqual({
       childName: 'נועה',
       kind: 'active',
+      gender: 'girl',
       activeDays: 2,
       missionsCount: 5,
       activeMinutes: 7,
@@ -62,10 +64,10 @@ describe('summarizeChildWeek', () => {
 });
 
 describe('buildParentWeeklyEmail', () => {
-  it('renders all 3 variants cleanly with unsubscribe link and zero Pro/pricing pitches', () => {
+  it('renders all 3 variants cleanly with gender inflection, unsubscribe link, and zero Pro/pricing pitches', () => {
     const built = buildParentWeeklyEmail({
       children: [
-        { childName: 'נועה', kind: 'active', activeDays: 3, missionsCount: 6, activeMinutes: 14 },
+        { childName: 'נועה', kind: 'active', gender: 'girl', activeDays: 3, missionsCount: 6, activeMinutes: 14 },
         { childName: 'דניאל', kind: 'quiet' },
         { childName: 'איתי', kind: 'never_logged_in' },
       ],
@@ -75,7 +77,8 @@ describe('buildParentWeeklyEmail', () => {
 
     expect(built.subject).toBe('השבוע של נועה באנגלית 🌟');
     expect(built.html).toContain('dir="rtl"');
-    expect(built.html).toContain('3 ימים');
+    expect(built.html).toContain('תרגלה');
+    expect(built.html).toContain('ב-3 ימים');
     expect(built.html).toContain('היה שבוע רגוע ב-EnglishVibe');
     expect(built.html).toContain('ניסיון ראשון קצר');
     expect(built.html).toContain('https://englishvibe.co.il/?open=word-lists');
@@ -87,6 +90,16 @@ describe('buildParentWeeklyEmail', () => {
       expect(built.html).not.toContain(forbidden);
       expect(built.text).not.toContain(forbidden);
     }
+  });
+
+  it('omits minutes when activeMinutes < 2 and uses ביום אחד for 1 day', () => {
+    const built = buildParentWeeklyEmail({
+      children: [{ childName: 'Maya', kind: 'active', gender: 'girl', activeDays: 1, missionsCount: 6, activeMinutes: 0 }],
+      appOrigin: 'https://englishvibe.co.il',
+      unsubscribeUrl: 'https://englishvibe.co.il/api/streak-reminder?unsubscribe=tok',
+    });
+    expect(built.html).toContain('תרגלה <strong>ביום אחד</strong> (6 משימות)');
+    expect(built.html).not.toContain('דקות');
   });
 });
 
@@ -160,5 +173,40 @@ describe('runParentWeeklyEmails', () => {
         mergeFields: ['optedOut', 'lastSentDateStr', 'lastSentAt'],
       },
     ]);
+  });
+
+  it('sends only to onlyUid (bypassing testUsers and 5-day dedupe) when specified', async () => {
+    const commit = vi.fn().mockResolvedValue(undefined);
+    const admin = {
+      listDocuments: vi.fn(async (collection: string): Promise<PlainDocument[]> => {
+        if (collection === 'parents') return [{ id: 'p_tester', fields: {} }, { id: 'p_other', fields: {} }];
+        if (collection === 'parentLinks') {
+          return [
+            { id: 'l1', fields: { parentUid: 'p_tester', childUid: 'c1', childName: 'Maya' } },
+            { id: 'l2', fields: { parentUid: 'p_other', childUid: 'c2', childName: 'Other' } },
+          ];
+        }
+        if (collection === 'testUsers') return [{ id: 'p_tester', fields: {} }];
+        if (collection === 'parentEmailState') return [{ id: 'p_tester', fields: { optedOut: false, lastSentDateStr: '2026-12-16' } }];
+        return [];
+      }),
+      listFieldsOf: vi.fn(async () => [{ id: 'c1', fields: { gender: 'girl', activityLog: [{ dateStr: '2026-12-15', sessions: 6, activeSeconds: 0 }] } }]),
+      commit,
+    } as unknown as FirestoreAdmin;
+
+    const sendEmail = vi.fn().mockResolvedValue({ ok: true, id: 'em_test' });
+    const res = await runParentWeeklyEmails({
+      admin,
+      lookupAuthEmails: vi.fn(async () => new Map([['p_tester', 'michaelsko@gmail.com']])),
+      appOrigin: 'https://englishvibe.co.il',
+      unsubscribeSecret: 'secret-123',
+      nowMs: Date.parse('2026-12-16T14:00:00Z'),
+      sendEmail,
+      onlyUid: 'p_tester',
+    });
+
+    expect(res).toEqual({ sent: 1, skippedOptOut: 0, skippedNoEmail: 0, skippedAlreadySent: 0, failed: 0 });
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(sendEmail.mock.calls[0][0].to).toBe('michaelsko@gmail.com');
   });
 });
