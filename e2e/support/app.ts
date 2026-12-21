@@ -169,6 +169,37 @@ export async function expectDashboard(page: Page): Promise<void> {
   await expect(profileButton(page)).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
 }
 
+/** Where a child goes from the first-win screen (src/components/home/FirstWinScreen.tsx `FirstWinExit`) */
+export type FirstWinExit = 'home' | 'nextMission';
+
+/** The first-win screen's "go on" button: only that screen has it (the victory screen also says "כל הכבוד") */
+const firstWinGoOn = (page: Page): Locator => page.getByRole('button', { name: 'ממשיכים' });
+
+/**
+ * The first mission a learner ever finishes is followed by the first-win celebration, not the home
+ * screen (DashboardView `onFirstEverWin`). Leaves it the way a child does: "ממשיכים", then on the
+ * "show your parents" step (a signed-in learner's) "למסך הבית" or "למשימה הבאה", without sending
+ * anything (sending pays one-time diamonds). Call it after the victory button was pressed.
+ */
+export async function leaveFirstWin(page: Page, exit: FirstWinExit = 'home'): Promise<void> {
+  await firstWinGoOn(page).click({ timeout: CLOUD_TIMEOUT_MS });
+  const showOff = page.getByRole('region', { name: 'לשתף את ההורים' });
+  const way = exit === 'home' ? /^למסך הבית$/ : /^למשימה הבאה/;
+  await showOff.getByRole('button', { name: way }).click();
+}
+
+/**
+ * Like `leaveFirstWin`, for a victory that may or may not be the learner's first ever: leaves the
+ * first-win screen when it shows, and otherwise just waits for the home screen.
+ */
+export async function leaveFirstWinIfShown(page: Page): Promise<void> {
+  // The victory screen must be gone first: the home screen behind it already counts as visible
+  await expect(page.getByRole('button', { name: /איסוף פרסים/ })).toBeHidden({ timeout: CLOUD_TIMEOUT_MS });
+  const goOn = firstWinGoOn(page);
+  await expect(goOn.or(profileButton(page))).toBeVisible({ timeout: CLOUD_TIMEOUT_MS });
+  if (await goOn.isVisible()) await leaveFirstWin(page, 'home');
+}
+
 /** The diamonds shown on the home HUD ("50 יהלומי פסטל. פתיחת החנות") */
 export async function readHudDiamonds(page: Page): Promise<number> {
   const label = await page.getByRole('button', { name: /פתיחת החנות/ }).getAttribute('aria-label');
