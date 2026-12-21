@@ -7,9 +7,15 @@ import { getReminderFacts, useReminderSync } from './useReminderSync';
 
 const { syncReminder } = vi.hoisted(() => ({ syncReminder: vi.fn() }));
 vi.mock('../services/push/pushSubscription', () => ({ syncReminder }));
-const { gradeLoad } = vi.hoisted(() => ({ gradeLoad: { status: 'ready' as 'loading' | 'ready' | 'error' } }));
+const { gradeLoad } = vi.hoisted(() => ({
+  gradeLoad: { status: 'ready' as 'loading' | 'ready' | 'error', requested: [] as string[][] },
+}));
 vi.mock('./useGradeCurricula', () => ({
-  useGradeCurriculum: () => ({ status: gradeLoad.status, pack: undefined, retry: () => undefined }),
+  useGradeCurricula: (gradeIds: readonly string[]) => {
+    gradeLoad.requested.push([...gradeIds]);
+    // Nothing asked for is ready at once, as in the real hook
+    return { status: gradeIds.length === 0 ? 'ready' : gradeLoad.status, packs: {}, retry: () => undefined };
+  },
 }));
 
 const SYNC_DELAY_MS = 15_000;
@@ -33,6 +39,7 @@ const render = (props: Partial<Props> = {}) =>
 beforeEach(() => {
   vi.useFakeTimers();
   gradeLoad.status = 'ready';
+  gradeLoad.requested = [];
 });
 
 afterEach(() => {
@@ -77,6 +84,22 @@ describe('useReminderSync', () => {
     vi.advanceTimersByTime(SYNC_DELAY_MS * 2);
 
     expect(syncReminder).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['signed out', { authUser: null }],
+    ['a guest', { authUser: { ...USER, isAnonymous: true } }],
+    ['still onboarding (the default profile is grade 7)', { profile: { ...ONBOARDED, isOnboarded: false } }],
+  ])('loads no grade when %s', (_label, props) => {
+    render(props);
+
+    expect(gradeLoad.requested.flat()).toEqual([]);
+  });
+
+  it("loads the onboarded learner's own grade", () => {
+    render({ profile: { ...ONBOARDED, gradeId: 'grade-3' } });
+
+    expect(gradeLoad.requested[gradeLoad.requested.length - 1]).toEqual(['grade-3']);
   });
 
   it("waits for the learner's grade, so the first sync has the next mission and a new pack", () => {

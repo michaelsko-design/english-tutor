@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeProfile, TEST_THEME } from '../../../test/fixtures';
@@ -22,6 +22,30 @@ vi.mock('./WordHuntGame', () => ({
   ),
 }));
 
+/** The word load: the real one unless a test holds or fails it */
+const wordLoad = vi.hoisted(() => ({ override: null as null | (() => Promise<unknown>) }));
+vi.mock('../../../data/wordGames', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../data/wordGames')>();
+  return {
+    ...actual,
+    loadGameWords: (...args: Parameters<typeof actual.loadGameWords>) =>
+      wordLoad.override ? wordLoad.override() : actual.loadGameWords(...args),
+  };
+});
+
+/** A word load the test finishes itself */
+function holdWordLoad() {
+  let finish: (outcome: 'words' | 'error') => void = () => undefined;
+  wordLoad.override = () =>
+    new Promise((resolve, reject) => {
+      finish = (outcome) =>
+        outcome === 'words'
+          ? resolve(['CAT', 'DOG', 'SUN', 'PEN', 'HAT', 'CUP'].map((word) => ({ word, he: word })))
+          : reject(new Error('offline'));
+    });
+  return (outcome: 'words' | 'error') => act(() => finish(outcome));
+}
+
 const onUpdateProfile = vi.fn();
 const onClose = vi.fn();
 
@@ -40,17 +64,15 @@ function setup(stars: number) {
 
 const gameButton = (title: RegExp) => screen.getByRole('button', { name: title });
 
-/** The grade's words load asynchronously, so a tap before they arrive does nothing: tap until the game shows. */
+/** The grade's words load asynchronously; a tap before they arrive opens the game once they do. */
 async function startGame(user: ReturnType<typeof userEvent.setup>, title: RegExp, finishName: string) {
-  await waitFor(async () => {
-    const button = screen.queryByRole('button', { name: title });
-    if (button) await user.click(button);
-    expect(screen.getByRole('button', { name: finishName })).toBeInTheDocument();
-  });
+  await user.click(gameButton(title));
+  expect(await screen.findByRole('button', { name: finishName })).toBeInTheDocument();
 }
 
 beforeEach(() => {
   score.value = 80;
+  wordLoad.override = null;
   onUpdateProfile.mockClear();
   onClose.mockClear();
 });
@@ -101,6 +123,33 @@ describe('GamesBookPanel', () => {
     await startGame(user, /מילים מבולבלות/, 'finish-ScrambleGame');
     await user.click(screen.getByRole('button', { name: 'finish-ScrambleGame' }));
     expect(screen.getByText(/הפרס היומי ניתן מ־50% ומעלה/)).toBeInTheDocument();
+  });
+
+  it('opens a game tapped before the words arrived as soon as they do', async () => {
+    const finishLoad = holdWordLoad();
+    const user = setup(0);
+    await user.click(gameButton(/מילים מבולבלות/));
+    expect(gameButton(/מילים מבולבלות/)).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByText('טוענים את המילים…')).toBeInTheDocument();
+
+    await finishLoad('words');
+
+    expect(await screen.findByRole('button', { name: 'finish-ScrambleGame' })).toBeInTheDocument();
+  });
+
+  it('says when the words failed to load, and a retry opens the tapped game', async () => {
+    const finishLoad = holdWordLoad();
+    const user = setup(0);
+    await user.click(gameButton(/מילים מבולבלות/));
+    await finishLoad('error');
+    expect(await screen.findByRole('alert')).toHaveTextContent('לא הצלחנו לטעון את המילים');
+
+    const finishRetry = holdWordLoad();
+    await user.click(screen.getByRole('button', { name: 'לנסות שוב' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await finishRetry('words');
+
+    expect(await screen.findByRole('button', { name: 'finish-ScrambleGame' })).toBeInTheDocument();
   });
 
   it('shows the best score on a played game after the book reopens', async () => {

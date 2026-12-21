@@ -1,13 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { AuthUserSummary, LearnerProfile } from '../types/learner';
+import { AuthUserSummary, GradeId, LearnerProfile } from '../types/learner';
 import { ReminderFacts, syncReminder } from '../services/push/pushSubscription';
 import { getLoadedGrade } from '../data/curriculum/loader';
 import { getSuggestedMission } from '../data/milestones';
 import { canPlayMission, getPlayableUnits, getProAccess, type ProAccess } from '../data/proGate';
 import { getWaitingNewPackId } from '../data/contentPacks';
 import { getReminderWaiting, getUsualReminderHour } from '../data/reminderWaiting';
-import { useGradeCurriculum } from './useGradeCurricula';
+import { useGradeCurricula } from './useGradeCurricula';
 import { toLocalDateStr } from '../utils/dates';
+
+/** No grade to load (signed out, a guest, or still onboarding) */
+const NO_GRADES: readonly GradeId[] = [];
 
 interface ReminderSyncOptions {
   authUser: AuthUserSummary | null;
@@ -57,7 +60,10 @@ export function getReminderFacts(profile: LearnerProfile, proAccess: ProAccess =
 export function useReminderSync({ authUser, profile, isSynced, proAccess }: ReminderSyncOptions): void {
   const uid = authUser && !authUser.isAnonymous ? authUser.uid : null;
   const sentKeyRef = useRef<string | null>(null);
-  const { status: gradeStatus } = useGradeCurriculum(profile.gradeId);
+  // Only a signed-in learner past onboarding: before it the profile is the default (grade 7),
+  // and loading that grade would download a file the learner never uses.
+  const isSyncWanted = uid !== null && profile.isOnboarded;
+  const { status: gradeStatus } = useGradeCurricula(isSyncWanted ? [profile.gradeId] : NO_GRADES);
   const isGradeSettled = gradeStatus !== 'loading';
   const facts = getReminderFacts(profile, proAccess);
   const key = JSON.stringify(facts);

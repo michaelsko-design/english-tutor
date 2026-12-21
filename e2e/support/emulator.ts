@@ -73,6 +73,15 @@ export async function setMissionProgress(uid: string, stars: Record<string, numb
   });
 }
 
+/** Moves a learner to another grade's map (`gradeId`), leaving the rest of the profile as it is. */
+export async function setLearnerGrade(uid: string, gradeId: string): Promise<void> {
+  await request(`${DOCUMENTS}/learners/${uid}?updateMask.fieldPaths=gradeId`, {
+    method: 'PATCH',
+    headers: OWNER_HEADERS,
+    body: JSON.stringify({ fields: { gradeId: toFirestore(gradeId) } }),
+  });
+}
+
 /** Sets one number in a learner's `stats` (e.g. totalActiveDays), leaving the rest of the profile as it is. */
 export async function setLearnerStat(uid: string, stat: string, value: number): Promise<void> {
   await request(`${DOCUMENTS}/learners/${uid}?updateMask.fieldPaths=stats.${stat}`, {
