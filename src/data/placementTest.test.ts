@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CURRICULUM_BY_GRADE } from '../test/curriculum';
 import {
+  MAX_GRADES_UP_PER_TEST,
   PLACEMENT_QUESTION_COUNT,
   PLACEMENT_REWARD_DIAMONDS,
   PLACEMENT_REWARD_XP,
@@ -175,14 +176,30 @@ describe('pickNextQuestion', () => {
 describe('computePlacementResult', () => {
   const completedAt = '2026-10-17T10:00:00.000Z';
 
-  it('recommends a higher grade at its middle tier when every answer is correct (not also the hardest tier)', () => {
+  it('recommends at most two grades up, at the middle tier, when every answer is correct', () => {
     const result = computePlacementResult(simulateTest(4, () => true), 4, completedAt);
     expect(result.correctCount).toBe(PLACEMENT_QUESTION_COUNT);
     expect(result.totalQuestions).toBe(PLACEMENT_QUESTION_COUNT);
     expect(result.recommendedTier).toBe('challenger');
     expect(gradeIdToNumber(result.estimatedGradeId)).toBeGreaterThanOrEqual(6);
-    expect(result.recommendedGradeId).toBe(result.estimatedGradeId);
+    expect(result.recommendedGradeId).toBe('grade-6');
     expect(result.completedAt).toBe(completedAt);
+  });
+
+  it('caps the move at two grades above the school grade (launch data: grade 1 to 4 and 4 to 8 were too far)', () => {
+    const firstGrader = computePlacementResult(answersShowing([4, 4, 4, 4, 4, 4]), 1, completedAt);
+    expect(firstGrader.estimatedGradeId).toBe('grade-4');
+    expect(firstGrader.recommendedGradeId).toBe(`grade-${1 + MAX_GRADES_UP_PER_TEST}`);
+    expect(firstGrader.recommendedTier).toBe('challenger');
+
+    const fourthGrader = computePlacementResult(answersShowing([8, 8, 8, 8, 8, 8]), 4, completedAt);
+    expect(fourthGrader.recommendedGradeId).toBe('grade-6');
+    expect(fourthGrader.recommendedTier).toBe('challenger');
+  });
+
+  it('still moves a tenth grader two grades up, to grade 12', () => {
+    const result = computePlacementResult(answersShowing([12, 12, 12, 12, 12, 12]), 10, completedAt);
+    expect(result.recommendedGradeId).toBe('grade-12');
   });
 
   it('recommends explorer and a lower grade when every answer is wrong', () => {

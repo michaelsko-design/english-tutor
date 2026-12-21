@@ -1,5 +1,5 @@
 import { expect, test } from './support/test';
-import { expectDashboard, startAsNewLearner } from './support/app';
+import { expectDashboard, leaveFirstWinIfShown, startAsNewLearner } from './support/app';
 import { findUid, readDocument } from './support/emulator';
 import {
   answerStep,
@@ -71,6 +71,8 @@ test('grade 4 on Master: spell, decoy sentence, hidden voice text, story without
 
   // Collecting saves the stars on the Master tier
   await collect.click();
+  // A learner's first finished mission is celebrated before home
+  await leaveFirstWinIfShown(page);
   await expectDashboard(page);
   const uid = await findUid(learner.username);
   await expect

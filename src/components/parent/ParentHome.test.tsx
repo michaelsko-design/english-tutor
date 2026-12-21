@@ -128,6 +128,18 @@ describe('ParentHome', () => {
     expect(await screen.findByText(/עוד לא התחבר\/ה לאפליקציה/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'יצירת קוד סודי ושליחה לילד/ה' }));
     expect(await screen.findByText(/קוד סודי חדש ל.*נועה/)).toBeInTheDocument();
+    // The PIN form is on screen: the prompt steps aside so the two don't repeat each other
+    expect(screen.queryByText(/עוד לא התחבר\/ה לאפליקציה/)).not.toBeInTheDocument();
+  });
+
+  it('never says a learner has not signed in when the snapshot failed to load', async () => {
+    parentService.listChildrenOfParent.mockResolvedValue([LINK]);
+    parentService.loadReportSnapshot.mockRejectedValue(new Error('offline'));
+    renderHome();
+
+    expect(await screen.findByText(/לא הצלחנו לטעון את הנתונים של נועה/)).toBeInTheDocument();
+    expect(screen.queryByText(/עוד לא התחבר\/ה לאפליקציה/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'יצירת קוד סודי ושליחה לילד/ה' })).not.toBeInTheDocument();
   });
 
   it('opens the weekly report from the learner snapshot', async () => {

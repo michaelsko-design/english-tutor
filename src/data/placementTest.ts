@@ -163,6 +163,12 @@ export function pickNextQuestion(
 /** The tier within the recommended grade, so a learner moved to an easier grade isn't also given the easiest tier. */
 /** How many grades above the school grade the estimate must be before the test moves a learner up. */
 const MIN_GRADES_UP_TO_MOVE = 2;
+/**
+ * The furthest a test moves a learner above the school grade (2026-12-21). Launch data: learners a
+ * test moved 3 or 4 grades up (grade 1 to 4, grade 4 to 8) left the first mission of the new grade
+ * unfinished. A stronger learner can still pick a higher grade in the settings.
+ */
+export const MAX_GRADES_UP_PER_TEST = 2;
 
 /**
  * Aims down: an estimate below the school grade always moves the learner down (a mission that is
@@ -209,13 +215,16 @@ export function computePlacementResult(
   // Aim down: a learner between two grades is placed in the lower one
   const rawEstimate = Math.floor(mean);
   const estimate = clampGrade(rawEstimate);
-  const recommendedGrade = isMoveRecommended(estimate, schoolGrade) ? estimate : schoolGrade;
+  const movedGrade = isMoveRecommended(estimate, schoolGrade) ? estimate : schoolGrade;
+  const recommendedGrade = Math.min(movedGrade, clampGrade(schoolGrade + MAX_GRADES_UP_PER_TEST));
+  // A capped move is already a stretch: the middle tier, not the hardest
+  const isCapped = recommendedGrade < movedGrade;
 
   return {
     completedAt,
     estimatedGradeId: gradeNumberToId(estimate),
     recommendedGradeId: gradeNumberToId(recommendedGrade),
-    recommendedTier: recommendTier(rawEstimate, recommendedGrade),
+    recommendedTier: isCapped ? 'challenger' : recommendTier(rawEstimate, recommendedGrade),
     correctCount: answers.filter((a) => a.isCorrect).length,
     totalQuestions: answers.length,
   };
