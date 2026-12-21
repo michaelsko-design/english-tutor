@@ -6,7 +6,7 @@
  * a launch review is run, or marketing/market-research decisions change.
  */
 
-export const COMMAND_CENTER_UPDATED_AT = '2026-12-16';
+export const COMMAND_CENTER_UPDATED_AT = '2026-12-21';
 
 export type ActionBucket = 'now' | 'product' | 'gated';
 export type ActionCategory = 'marketing' | 'product' | 'ops' | 'gated';
@@ -519,6 +519,10 @@ export const LAUNCH_REVIEWS: ReadonlyArray<LaunchReview> = [
       {
         title: '4. צוואר בקבוק ב-Parent-First Handover (טופל ב-16.12)',
         detail: 'הפרדת ה-CTA לפי גיל: כיתות א׳–ג׳ מובילות ב״מתחילים עכשיו בטלפון הזה״, כיתות ד׳+ בשליחת קישור מהיר עם שם משתמש ממולא מראש (?u=), וכרטיס ילד שלא התחבר מציג כפתור פעולה ישיר.',
+      },
+      {
+        title: '5. מבחן המיקום הקפיץ ילדים 3–4 כיתות למעלה (טופל ב-21.12)',
+        detail: 'בנתוני ההשקה כיתה א׳ הומלצה לכיתה ד׳ וכיתה ד׳ לכיתה ח׳. מעכשיו מבחן אחד מעלה לכל היותר 2 כיתות מעל כיתת בית הספר, ברמת Challenger. בנוסף, כרטיס הילד אצל ההורה לא יגיד ״עוד לא התחבר/ה״ כשהנתונים פשוט לא נטענו.',
       },
     ],
   },

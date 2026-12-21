@@ -95,6 +95,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
   const [resentChild, setResentChild] = useState<NewChildAccount | null>(null);
   const [sessionCredentials, setSessionCredentials] = useState<Record<string, NewChildAccount>>({});
   const [snapshots, setSnapshots] = useState<Record<string, ReportSnapshot | null>>({});
+  // Children whose snapshot could not be read: unknown, so never shown as "not signed in yet"
+  const [failedSnapshotUids, setFailedSnapshotUids] = useState<ReadonlySet<string>>(() => new Set());
   const [isAdultConfirmed, setIsAdultConfirmed] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [errorHe, setErrorHe] = useState<string | null>(null);
@@ -132,6 +134,15 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     }
     return Object.fromEntries(entries);
   }, [snapshots, today, loadedCurricula]);
+
+  // No snapshot, and it did load: the child hasn't opened the app since the link. Not shown while a
+  // hand-over or the PIN form for that child is already on screen.
+  const isWaitingForChild = (childUid: string): boolean =>
+    glances[childUid] === null &&
+    !failedSnapshotUids.has(childUid) &&
+    newChild?.childUid !== childUid &&
+    resentChild?.childUid !== childUid &&
+    resetChildUid !== childUid;
 
   const pro = useParentPro({
     user,
@@ -175,15 +186,17 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
     if (!children?.length) return undefined;
     let isCancelled = false;
     void Promise.all(
-      children.map(async (link): Promise<[string, ReportSnapshot | null]> => {
+      children.map(async (link): Promise<[string, ReportSnapshot | null, boolean]> => {
         try {
-          return [link.childUid, await loadReportSnapshot(link.childUid)];
+          return [link.childUid, await loadReportSnapshot(link.childUid), false];
         } catch {
-          return [link.childUid, null];
+          return [link.childUid, null, true];
         }
       })
     ).then((entries) => {
-      if (!isCancelled) setSnapshots(Object.fromEntries(entries));
+      if (isCancelled) return;
+      setSnapshots(Object.fromEntries(entries.map(([uid, snap]) => [uid, snap])));
+      setFailedSnapshotUids(new Set(entries.filter(([, , isFailed]) => isFailed).map(([uid]) => uid)));
     });
     return () => {
       isCancelled = true;
@@ -565,6 +578,8 @@ export const ParentHome: React.FC<ParentHomeProps> = ({
             key={selectedLink.childUid}
             link={selectedLink}
             glance={glances[selectedLink.childUid]}
+            isWaitingForChild={isWaitingForChild(selectedLink.childUid)}
+            isSnapshotFailed={failedSnapshotUids.has(selectedLink.childUid)}
             planLabelHe={planLabelFor(pro.statuses[selectedLink.childUid])}
             theme={theme}
             isBusy={isBusy}

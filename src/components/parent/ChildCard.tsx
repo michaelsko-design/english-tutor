@@ -7,6 +7,10 @@ interface ChildCardProps {
   link: ParentLink;
   /** undefined while loading, null when the learner has no report yet */
   glance: ChildGlance | null | undefined;
+  /** The child hasn't opened the app since the link (no snapshot, loaded fine); defaults to `glance === null` */
+  isWaitingForChild?: boolean;
+  /** The snapshot could not be read: the card says so instead of "not signed in yet" */
+  isSnapshotFailed?: boolean;
   /** Short plan label shown under the child's name in the card header */
   planLabelHe?: string;
   theme: ThemeDefinition;
@@ -33,6 +37,8 @@ const utilityBtnClass =
 export const ChildCard: React.FC<ChildCardProps> = ({
   link,
   glance,
+  isWaitingForChild = glance === null,
+  isSnapshotFailed = false,
   planLabelHe,
   theme,
   isBusy,
@@ -101,7 +107,13 @@ export const ChildCard: React.FC<ChildCardProps> = ({
         )}
       </div>
 
-      {glance === null && (
+      {glance === null && isSnapshotFailed && (
+        <p role="status" className="text-xs font-bold text-[#57534E] bg-[#FAF8F4] px-3 py-2.5 rounded-xl border border-[#EAE4D9]">
+          לא הצלחנו לטעון את הנתונים של {link.childName}. בדקו את החיבור ונסו לרענן.
+        </p>
+      )}
+
+      {isWaitingForChild && (
         <div className="bg-[#FAF8F4] px-3 py-3 rounded-xl border border-[#EAE4D9] space-y-2.5">
           <p className="text-xs font-bold text-[#57534E] leading-relaxed">
             {link.childName} עוד לא התחבר/ה לאפליקציה. אפשר להתחיל יחד עכשיו או לשלוח פרטי כניסה.
