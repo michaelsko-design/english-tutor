@@ -452,7 +452,7 @@ describe('MissionRunner', () => {
     it('after the daily goal it closes the day kindly, with no next-mission button', async () => {
       const user = userEvent.setup();
       const mission = firstMission('grade-1');
-      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow: null }));
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow: null, hasTomorrowChest: false }));
 
       await playToVictory(user, mission);
 
@@ -464,12 +464,35 @@ describe('MissionRunner', () => {
       const user = userEvent.setup();
       const mission = firstMission('grade-1');
       const tomorrow = { ...mission, id: 'tomorrow', unitNumber: 2, missionNumber: 3, titleHe: 'מסיבת האותיות', storyHookHe: 'כל האותיות הגיעו למסיבה!' };
-      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow }));
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow, hasTomorrowChest: false }));
 
       await playToVictory(user, mission);
 
       expect(await screen.findByText(/מחר: משימה 2\.3 · מסיבת האותיות/)).toBeInTheDocument();
       expect(screen.getByText('כל האותיות הגיעו למסיבה!')).toBeInTheDocument();
+    });
+
+    it("on a new learner's first day it promises tomorrow's chest and counts it", async () => {
+      const user = userEvent.setup();
+      const mission = firstMission('grade-1');
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow: null, hasTomorrowChest: true }));
+
+      await playToVictory(user, mission);
+
+      expect(await screen.findByText(/חוזרים מחר\? התיבה תיפתח ובתוכה 20/)).toBeInTheDocument();
+      expect(analytics.trackEvent).toHaveBeenCalledWith('day0_chest_shown');
+    });
+
+    it('promises no chest after the first day', async () => {
+      const user = userEvent.setup();
+      const mission = firstMission('grade-1');
+      renderRunner(mission, 'challenger', () => ({ kind: 'rest', tomorrow: null, hasTomorrowChest: false }));
+
+      await playToVictory(user, mission);
+
+      expect(await screen.findByText(/סיימת את היעד של היום/)).toBeInTheDocument();
+      expect(screen.queryByText(/התיבה תיפתח/)).not.toBeInTheDocument();
+      expect(analytics.trackEvent).not.toHaveBeenCalledWith('day0_chest_shown');
     });
   });
 
