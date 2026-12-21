@@ -173,7 +173,7 @@ export const ConversionFunnelCard: React.FC<{ conversion: Conversion }> = ({ con
                 <li key={row.src} className="flex justify-between gap-3">
                   <span>{sourceLabel(row.src)}</span>
                   <span className="tabular-nums">
-                    {row.gate_view} saw sign-in · {row.signup_done} created an account
+                    {row.landing_parents_view} parents' page · {row.landing_kids_view} kids' page · {row.gate_view} saw sign-in · {row.signup_done} created an account
                   </span>
                 </li>
               ))}

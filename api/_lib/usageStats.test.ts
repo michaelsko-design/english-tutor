@@ -231,6 +231,7 @@ describe('sign-up steps before an account exists', () => {
     ]);
     const { preAuth } = computeUsageStats([], [], '2026-11-06', [], [], [], rows);
     expect(preAuth.map(({ event }) => event)).toEqual([
+      'landing_parents_view', 'landing_kids_view',
       'gate_view', 'signup_started', 'signup_basics_done', 'consent_ticked', 'signup_done', 'signup_name_taken', 'signup_error',
       'parent_link_open', 'parent_pro_link_open', 'parent_pro_signin_done', 'pro_plans_view', 'pro_checkout_submit', 'pro_trial_start',
       'google_whose_mine', 'google_whose_parent',
