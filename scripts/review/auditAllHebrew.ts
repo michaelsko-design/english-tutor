@@ -40,7 +40,7 @@ function loadProgress(): Map<string, AuditEvaluation> {
     try {
       const items = JSON.parse(readFileSync(PROGRESS_PATH, 'utf8')) as AuditEvaluation[];
       for (const it of items) map.set(it.h, it);
-    } catch (e) {
+    } catch {
       console.warn('Could not read existing progress file, starting fresh.');
     }
   }
@@ -70,10 +70,14 @@ Return a JSON array of objects for EVERY item provided:
   {
     "h": "string (the matching h from input)",
     "status": "OK" | "FLAGGED",
-    "reason": "Clear explanation of the error/issue if FLAGGED, else \"\"",
-    "suggestedFix": "Corrected Hebrew text if FLAGGED, else \"\""
+    "reason": "Clear explanation of the error/issue if FLAGGED, else """,
+    "suggestedFix": "Corrected Hebrew text if FLAGGED, else """
   }
 ]`;
+
+function errorMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
+}
 
 async function auditChunkWithRetry(
   apiKey: string,
@@ -127,10 +131,10 @@ async function auditChunkWithRetry(
     if (!text) throw new Error('No candidate text received from Gemini');
 
     return JSON.parse(text);
-  } catch (err: any) {
+  } catch (err: unknown) {
     if (attempt <= 4) {
       const delay = attempt * 2000;
-      console.warn(`[Network Retry] ${err.message}, retrying after ${delay}ms...`);
+      console.warn(`[Network Retry] ${errorMessage(err)}, retrying after ${delay}ms...`);
       await new Promise((r) => setTimeout(r, delay));
       return auditChunkWithRetry(apiKey, items, attempt + 1);
     }
@@ -233,8 +237,8 @@ async function main(): Promise<void> {
 
         // Small delay to be polite to rate limits
         await new Promise((r) => setTimeout(r, 600));
-      } catch (err: any) {
-        console.error(`Chunk ${idx + 1} failed permanently: ${err.message}`);
+      } catch (err: unknown) {
+        console.error(`Chunk ${idx + 1} failed permanently: ${errorMessage(err)}`);
       }
     }
   }

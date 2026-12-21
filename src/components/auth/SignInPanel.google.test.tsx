@@ -72,4 +72,11 @@ describe('SignInPanel: Google is only for a learner’s own account', () => {
     expect(screen.getByLabelText(/שם משתמש/)).toHaveValue('noa42');
     window.history.replaceState(null, '', '/');
   });
+
+  it('drops spaces and control characters from a pre-filled username', () => {
+    window.history.replaceState(null, '', '/?u=%20noa%0A4%002%7F%C2%85');
+    setup();
+    expect(screen.getByLabelText(/שם משתמש/)).toHaveValue('noa42');
+    window.history.replaceState(null, '', '/');
+  });
 });

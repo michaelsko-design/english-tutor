@@ -101,6 +101,7 @@ export const MissionMap: React.FC<MissionMapProps> = ({
   useLayoutEffect(() => {
     scrollToCurrent('auto');
     // Only these changes should move the map, not every progress update
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentMissionId, units]);
 
   // The new-pack card asked for a unit: bring its first mission into view
@@ -109,6 +110,7 @@ export const MissionMap: React.FC<MissionMapProps> = ({
     const stop = allStops.find((s) => s.state.mission.id === focusRequest.missionId) ?? null;
     scrollToStop(stop, isReducedMotion ? 'auto' : 'smooth');
     // Only a new request should move the map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest?.requestId]);
 
   const todayStr = toLocalDateStr(new Date());

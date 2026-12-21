@@ -36,7 +36,7 @@ function readPrefilledUsername(): string {
   if (typeof window === 'undefined') return '';
   const raw = new URLSearchParams(window.location.search).get('u');
   if (!raw) return '';
-  return raw.replace(/[\s\u0000-\u001F\u007F]/g, '').slice(0, MAX_PREFILLED_USERNAME_LENGTH);
+  return raw.replace(/[\s\p{Cc}]/gu, '').slice(0, MAX_PREFILLED_USERNAME_LENGTH);
 }
 
 /**

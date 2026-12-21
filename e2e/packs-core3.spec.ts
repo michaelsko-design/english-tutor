@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { expectDashboard, startAsNewLearner } from './support/app';
-import { findUid, readDocument, setMissionProgress } from './support/emulator';
+import { expectDashboard, leaveFirstWin, startAsNewLearner } from './support/app';
+import { findUid, readDocument, setLearnerGrade, setMissionProgress } from './support/emulator';
 import { answerStep, buildSentence, MAX_ROUNDS, missionDialog, NEXT_STEP } from './support/mission';
 import { CURRICULUM_WITH_ALL_PACKS } from '../src/data/curriculum/packs/all';
 import type { GradeId } from '../src/types/learner';
@@ -54,6 +54,8 @@ for (const grade of [2, 8, 12]) {
     // Leave the app first, so its own save can't overwrite the progress; the next load merges it in
     await expect.poll(async () => (await readDocument(`learners/${uid}`))?.isOnboarded).toBe(true);
     await page.goto('about:blank');
+    // Grades 1–3 start on the grade-1 map (English starts in 3rd grade): put the learner on this grade's map
+    await setLearnerGrade(uid, `grade-${grade}`);
     await setMissionProgress(uid, Object.fromEntries(plan.earlierIds.map((id) => [id, FULL_STARS])));
     await page.goto('/');
     await expectDashboard(page);
@@ -71,6 +73,8 @@ for (const grade of [2, 8, 12]) {
     await playSteps(page);
     await page.screenshot({ path: testInfo.outputPath(`g${grade}-victory.png`) });
     await page.getByRole('button', { name: /איסוף פרסים/ }).click();
+    // The filled-in progress has no missionsCompleted, so this is the learner's first win
+    await leaveFirstWin(page);
     await expectDashboard(page);
   });
 }

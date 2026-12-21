@@ -55,21 +55,39 @@ export const GamesBookPanel: React.FC<GamesBookPanelProps> = ({ profile, theme, 
   const [view, setView] = useState<BookView>({ kind: 'menu' });
   // The grade's vocabulary loads when the book opens (a few KB; nearby grades only if it is thin)
   const [words, setWords] = useState<GameWord[] | null>(null);
+  const [isLoadFailed, setIsLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  // A game tapped before the words arrived: it opens as soon as they do
+  const [pendingGameId, setPendingGameId] = useState<WordGameId | null>(null);
   const proAccess = useProAccess();
   useEffect(() => {
     let isActive = true;
-    loadGameWords(profile, proAccess).then((loaded) => isActive && setWords(loaded));
+    setIsLoadFailed(false);
+    loadGameWords(profile, proAccess)
+      .then((loaded) => isActive && setWords(loaded))
+      .catch(() => isActive && setIsLoadFailed(true));
     return () => {
       isActive = false;
     };
     // The words are read when the book opens; later profile updates don't reshuffle the games.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile.gradeId]);
+  }, [profile.gradeId, loadAttempt]);
   const stars = profile.stats.stars || 0;
 
   const play = (gameId: WordGameId) => {
-    if (words) setView({ kind: 'play', gameId, seed: newSeed() });
+    if (words) {
+      setView({ kind: 'play', gameId, seed: newSeed() });
+      return;
+    }
+    setPendingGameId(gameId);
+    if (isLoadFailed) setLoadAttempt((count) => count + 1);
   };
+
+  useEffect(() => {
+    if (!words || pendingGameId === null) return;
+    setView({ kind: 'play', gameId: pendingGameId, seed: newSeed() });
+    setPendingGameId(null);
+  }, [words, pendingGameId]);
 
   const handleFinish = (gameId: WordGameId, score: number) => {
     const now = new Date();
@@ -161,16 +179,30 @@ export const GamesBookPanel: React.FC<GamesBookPanelProps> = ({ profile, theme, 
       <p className={`text-xs ${theme.mutedTextClass}`}>
         משחקי מילים מאוצר המילים של הכיתה שלך ומרשימות המילים שלך. משחקים חדשים נפתחים עם כוכבים — יש לך {stars} ⭐
       </p>
+      {isLoadFailed && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm font-bold">
+          <span>לא הצלחנו לטעון את המילים. בדקו את החיבור ונסו שוב.</span>
+          <button
+            type="button"
+            onClick={() => setLoadAttempt((count) => count + 1)}
+            className={`px-3 py-1.5 rounded-xl ${theme.secondaryBtnClass}`}
+          >
+            לנסות שוב
+          </button>
+        </div>
+      )}
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {WORD_GAMES.map((game) => {
           const isUnlocked = isGameUnlocked(profile, game.id);
           const best = getBestGameScore(profile, game.id);
+          const isWaiting = pendingGameId === game.id && !isLoadFailed;
           return (
             <li key={game.id}>
               <button
                 type="button"
                 onClick={() => isUnlocked && play(game.id)}
                 disabled={!isUnlocked}
+                aria-busy={isWaiting || undefined}
                 className={`w-full p-3 rounded-2xl text-right flex items-center gap-3 ${theme.secondaryBtnClass} disabled:opacity-60`}
               >
                 <span className="text-3xl leading-none" aria-hidden="true">
@@ -181,7 +213,9 @@ export const GamesBookPanel: React.FC<GamesBookPanelProps> = ({ profile, theme, 
                     {game.titleHe} · <span dir="ltr" lang="en">{game.titleEn}</span>
                   </span>
                   <span className={`block text-xs ${theme.mutedTextClass}`}>
-                    {isUnlocked
+                    {isWaiting
+                      ? 'טוענים את המילים…'
+                      : isUnlocked
                       ? best !== undefined
                         ? `שיא: ${best}%`
                         : game.descriptionHe

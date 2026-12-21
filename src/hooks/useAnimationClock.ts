@@ -22,6 +22,7 @@ export function useAnimationClock(totalMs: number): { elapsedMs: number; skip: (
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
     // elapsedMs is read only to resume; restarting on every tick would reset the frame loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isFinished, totalMs]);
 
   const skip = useCallback(() => setElapsedMs(Number.POSITIVE_INFINITY), []);
