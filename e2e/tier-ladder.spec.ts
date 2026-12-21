@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { expectDashboard, startAsNewLearner } from './support/app';
+import { expectDashboard, leaveFirstWin, startAsNewLearner } from './support/app';
 import { findUid, readDocument } from './support/emulator';
 import { answerStep, buildSentence, MAX_ROUNDS, missionDialog, NEXT_STEP } from './support/mission';
 
@@ -39,6 +39,8 @@ test('grade 4 Explorer play, then the ladder after collecting', async ({ page, l
   const ladder = page.getByRole('list', { name: 'התקדמות ברמות המשימה' });
   await expect(ladder.getByRole('listitem', { name: /^בסיס וביטחון: [1-3] מתוך 3 כוכבים$/ })).toBeVisible();
   await page.getByRole('button', { name: /איסוף פרסים/ }).click();
+  // The learner's first finished mission is celebrated before home
+  await leaveFirstWin(page, 'home');
   await expectDashboard(page);
 
   // The stars are saved on the tier played only

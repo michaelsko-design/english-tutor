@@ -1,6 +1,6 @@
 import { findUid, readDocument } from './support/emulator';
 import { expect, test } from './support/test';
-import { expectDashboard, readHudDiamonds, startAsNewLearner } from './support/app';
+import { expectDashboard, leaveFirstWin, readHudDiamonds, startAsNewLearner } from './support/app';
 import { answerStep, MAX_ROUNDS, missionDialog, NEXT_STEP } from './support/mission';
 
 test.describe('a mission', () => {
@@ -21,6 +21,8 @@ test.describe('a mission', () => {
       await page.getByRole('button', { name: NEXT_STEP }).click();
     }
     await collect.click();
+    // A learner's first finished mission is celebrated before home
+    await leaveFirstWin(page, 'home');
 
     await expectDashboard(page);
     await expect.poll(() => readHudDiamonds(page)).toBeGreaterThan(startDiamonds);
@@ -49,6 +51,8 @@ test.describe('a mission', () => {
     // The victory offers the next mission beside going home (the world map has its own "next" button)
     const victory = page.getByRole('dialog').filter({ has: collect });
     await victory.getByRole('button', { name: /למשימה הבאה/ }).click();
+    // The first win is celebrated first, and its own "next mission" button goes on the same way
+    await leaveFirstWin(page, 'nextMission');
 
     // The next mission opens on its intro, a fresh run
     await expect(missionDialog(page).getByText(/משימה 2/)).toBeVisible();

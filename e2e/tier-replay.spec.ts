@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { expectDashboard, startAsNewLearner } from './support/app';
+import { expectDashboard, leaveFirstWin, startAsNewLearner } from './support/app';
 import { findUid, readDocument } from './support/emulator';
 import {
   answerStep,
@@ -72,7 +72,7 @@ test('the same mission played on all three tiers asks different questions and sa
   await startAsNewLearner(page, learner, { name: 'נועה', age: 9 });
   const firstSteps: string[] = [];
 
-  for (const { id, label } of TIERS) {
+  for (const [index, { id, label }] of TIERS.entries()) {
     await startFromMap(page, label);
     const mission = missionDialog(page);
     await skipIntroAndLesson(mission);
@@ -83,6 +83,8 @@ test('the same mission played on all three tiers asks different questions and sa
     await expect(ladder.getByRole('listitem', { name: new RegExp(`^${label}: [1-3] מתוך 3 כוכבים$`) })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`victory-${id}.png`) });
     await page.getByRole('button', { name: /איסוף פרסים/ }).click();
+    // Only the first play is the learner's first finished mission, celebrated before home
+    if (index === 0) await leaveFirstWin(page, 'home');
     await expectDashboard(page);
   }
 
