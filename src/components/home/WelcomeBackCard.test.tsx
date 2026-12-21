@@ -9,14 +9,22 @@ vi.mock('../../services/analytics', () => analytics);
 
 const TODAY = '2026-11-10';
 
-function setup(overrides: Record<string, unknown> = {}) {
+function setup({ readsHebrewAloud = false, ...overrides }: Record<string, unknown> = {}) {
   const onUpdateProfile = vi.fn();
   const base = makeProfile({});
   const profile = makeProfile({
     stats: { ...base.stats, totalActiveDays: 1, streakDays: 1, streakLastDateStr: '2026-11-09' },
     ...overrides,
   });
-  render(<WelcomeBackCard profile={profile} theme={TEST_THEME} todayStr={TODAY} onUpdateProfile={onUpdateProfile} />);
+  render(
+    <WelcomeBackCard
+      profile={profile}
+      theme={TEST_THEME}
+      todayStr={TODAY}
+      readsHebrewAloud={readsHebrewAloud as boolean}
+      onUpdateProfile={onUpdateProfile}
+    />,
+  );
   return { onUpdateProfile, user: userEvent.setup(), profile };
 }
 
@@ -36,6 +44,16 @@ describe('WelcomeBackCard', () => {
       stats: { diamonds: profile.stats.diamonds + 20 },
     });
     expect(analytics.trackEvent).toHaveBeenCalledWith('welcome_back_claimed');
+  });
+
+  it('reads aloud for grades 1–2', () => {
+    setup({ readsHebrewAloud: true });
+    expect(screen.getByRole('button', { name: 'הקשבה' })).toBeInTheDocument();
+  });
+
+  it('has no read-aloud button for older learners', () => {
+    setup();
+    expect(screen.queryByRole('button', { name: 'הקשבה' })).not.toBeInTheDocument();
   });
 
   it('shows nothing once claimed', () => {

@@ -61,6 +61,8 @@ import { NewPackCard } from './home/NewPackCard';
 import { ParentNoticeCard } from './home/ParentNoticeCard';
 import { ParentNudgeCard } from './home/ParentNudgeCard';
 import { WelcomeBackCard } from './home/WelcomeBackCard';
+import { TomorrowChestCard } from './home/TomorrowChestCard';
+import { isTomorrowChestWaiting } from '../data/welcomeBack';
 import type { MissionResult } from './MissionRunner';
 import { QuickReviewCard } from './home/QuickReviewCard';
 import { WordListsDiscoveryCard } from './home/WordListsDiscoveryCard';
@@ -292,13 +294,14 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
   const mapPeek = getMapPeek(gradeCurriculum.units, profile.missionProgress || {});
   const newPackOffer = getNewPackOffer(gradeCurriculum.units, todayStr, seenPackIds);
   const isNewPackProLocked = newPackOffer !== null && getPackAccess(newPackOffer.pack.id) === 'pro' && !hasFullAccess(proAccess);
+  const isDailyGoalDone = dailyCounters.missionsCompletedToday >= DAILY_STOP_MISSIONS;
   const greetingHe = getHomeGreetingHe({
     gender: profile.gender,
     name: profile.name,
     bossGate: todaysBossGate,
     missionsToday: dailyCounters.missionsCompletedToday,
     isFirstMission: missionsCompletedCount === 0,
-    isDailyGoalDone: dailyCounters.missionsCompletedToday >= DAILY_STOP_MISSIONS,
+    isDailyGoalDone,
   });
 
   // Read-aloud: a rendered clip, the online voice or the device voice (services/tts)
@@ -403,6 +406,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
       progressAfter: { ...progress, [missionId]: Math.max(progress[missionId] || 0, starsEarned) },
       missionsTodayAfter: dailyCounters.missionsCompletedToday + 1,
       isFirstMission: isFirstMissionPendingRef.current,
+      isTomorrowChestWaiting: isTomorrowChestWaiting(profile, todayStr),
     });
   };
 
@@ -742,7 +746,22 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
         )}
 
         {/* A ONE-TIME GIFT FOR A NEW LEARNER COMING BACK AFTER THEIR FIRST DAY */}
-        <WelcomeBackCard profile={profile} theme={theme} todayStr={todayStr} onUpdateProfile={onUpdateProfile} />
+        <WelcomeBackCard
+          profile={profile}
+          theme={theme}
+          todayStr={todayStr}
+          readsHebrewAloud={playsHebrewAloud(profile)}
+          onUpdateProfile={onUpdateProfile}
+        />
+
+        {/* DAY 0, ONCE THE DAILY GOAL IS MET: THE CHEST THAT OPENS TOMORROW (the same gift, data/welcomeBack.ts) */}
+        <TomorrowChestCard
+          profile={profile}
+          theme={theme}
+          todayStr={todayStr}
+          isDailyGoalDone={isDailyGoalDone}
+          readsHebrewAloud={playsHebrewAloud(profile)}
+        />
 
         {/* BACK AFTER A FEW DAYS: THE BEST STREAK AND A NEW START (data/comeback.ts) */}
         <ComebackCard

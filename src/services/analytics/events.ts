@@ -70,6 +70,8 @@ export const ANALYTICS_EVENTS = [
   'mini_lesson_skipped',
   'voice_step_skipped',
   'mic_denied',
+  // Day 0's daily goal met: the victory screen showed the chest that opens tomorrow (data/welcomeBack.ts)
+  'day0_chest_shown',
 ] as const;
 
 /** The onboarding drop-off counters, in the order the owner dashboard lists them */
@@ -81,6 +83,7 @@ export const ONBOARDING_EVENTS = [
   'mini_lesson_skipped',
   'voice_step_skipped',
   'mic_denied',
+  'day0_chest_shown',
 ] as const satisfies readonly (typeof ANALYTICS_EVENTS)[number][];
 
 export type OnboardingEvent = (typeof ONBOARDING_EVENTS)[number];

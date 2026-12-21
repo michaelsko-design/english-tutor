@@ -638,7 +638,7 @@ service cloud.firestore {
           'show_off_shared', 'placement_shared', 'pro_ask_resent',
           'app_share_menu', 'app_share_settings', 'app_share_card', 'app_share_card_declined', 'app_share_hud',
           'first_mission_start', 'first_mission_abandon', 'first_win_shown', 'show_off_skipped',
-          'mini_lesson_skipped', 'voice_step_skipped', 'mic_denied'])
+          'mini_lesson_skipped', 'voice_step_skipped', 'mic_denied', 'day0_chest_shown'])
         && request.resource.data.counts.get('session_start', 0) <= 1000000
         && request.resource.data.counts.get('mission_finish', 0) <= 1000000;
     }

@@ -382,7 +382,7 @@ await expect('a learner can count the growth asks (reminder by place, declines, 
 await expect('a learner can count the onboarding drop-off steps', true, () =>
   setDoc(dayDoc(ua.uid), dayData(ua.uid, {
     first_mission_start: increment(1), first_mission_abandon: increment(1), first_win_shown: increment(1),
-    show_off_skipped: increment(1), mini_lesson_skipped: increment(1), voice_step_skipped: increment(1), mic_denied: increment(1),
+    show_off_skipped: increment(1), mini_lesson_skipped: increment(1), voice_step_skipped: increment(1), mic_denied: increment(1), day0_chest_shown: increment(1),
   }), { merge: true }));
 // Where a new account came from (the `?src=` tag): written once, never read or changed
 const signup = (uid, extra = {}) => ({ uid, day: today, src: 'wa-family', ...extra });

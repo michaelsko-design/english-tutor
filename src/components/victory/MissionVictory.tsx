@@ -23,6 +23,8 @@ import type { VictoryNextStep } from '../../data/victoryNextStep';
 import { inflectHebrew } from '../../utils/hebrewGender';
 import { isolateEnglishRuns } from '../../utils/bidi';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { trackEvent } from '../../services/analytics';
+import { TomorrowChestNote } from '../home/TomorrowChestCard';
 
 interface MissionVictoryProps {
   mission: MissionNode;
@@ -111,6 +113,11 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
   onPlayNext,
 }) => {
   const hasRoomItem = roomReward !== null;
+  const hasTomorrowChest = nextStep.kind === 'rest' && nextStep.hasTomorrowChest;
+  // Day 0's "come back tomorrow" ending, counted so its day-1 return can be read (welcome_back_claimed)
+  useEffect(() => {
+    if (hasTomorrowChest) trackEvent('day0_chest_shown');
+  }, [hasTomorrowChest]);
   const { elapsedMs, skip } = useAnimationClock(getVictoryDurationMs(hasRoomItem));
   const frame = getVictoryFrame(
     { starsEarned, startXp, startLevel, xpEarned, diamondsEarned, wordsLearned, hasRoomItem },
@@ -371,6 +378,7 @@ export const MissionVictory: React.FC<MissionVictoryProps> = ({
         {nextStep.kind === 'rest' && (
           <div className="text-center space-y-1">
             <p className="text-sm font-bold">סיימת את היעד של היום! 🌙 מחר מחכה הרפתקה חדשה</p>
+            {hasTomorrowChest && <TomorrowChestNote theme={theme} currencyNameHe={currencyNameHe} />}
             {nextStep.tomorrow && (
               <div className={`rounded-2xl px-3 py-2 text-right ${theme.badgeClass}`}>
                 <p className="text-xs font-extrabold">

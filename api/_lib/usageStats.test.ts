@@ -54,7 +54,7 @@ describe('computeUsageStats', () => {
       [
         row('a', '2026-11-05', { first_mission_start: 2, first_mission_abandon: 1 }),
         row('a', '2026-11-06', { first_mission_start: 1, first_win_shown: 1 }),
-        row('b', '2026-11-06', { first_mission_start: 1, mic_denied: 1 }),
+        row('b', '2026-11-06', { first_mission_start: 1, mic_denied: 1, day0_chest_shown: 2 }),
       ],
       [],
       '2026-11-06'
@@ -69,6 +69,7 @@ describe('computeUsageStats', () => {
       mini_lesson_skipped: 0,
       voice_step_skipped: 0,
       mic_denied: 1,
+      day0_chest_shown: 1,
     });
   });
 

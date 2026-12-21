@@ -13,6 +13,8 @@
 export const HOME_CARD_PRIORITY = [
   // One-time gifts and rewards the learner already earned
   'welcome-back',
+  // Day 0 once the daily goal is met: the chest that opens tomorrow (the welcome-back gift's promise)
+  'tomorrow-chest',
   'streak-reward',
   // A learner back after a few days: their best streak and a new start (data/comeback.ts)
   'comeback',

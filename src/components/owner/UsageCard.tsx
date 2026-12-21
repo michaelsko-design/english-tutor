@@ -88,6 +88,7 @@ const ONBOARDING_LABELS: Record<string, string> = {
   mini_lesson_skipped: 'Skipped a mini-lesson',
   voice_step_skipped: 'Skipped a voice step',
   mic_denied: 'Refused the microphone',
+  day0_chest_shown: "Saw tomorrow's chest (day-0 goal met)",
 };
 
 const percent =(share: number | null): string => (share === null ? '–' : `${Math.round(share * 100)}%`);

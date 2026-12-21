@@ -17,7 +17,7 @@ const makeUnit = (unitNumber: number): CurriculumUnit =>
   }) as CurriculumUnit;
 
 const UNITS = [makeUnit(1), makeUnit(2)];
-const BASE = { units: UNITS, missionsTodayAfter: 1, isFirstMission: false };
+const BASE = { units: UNITS, missionsTodayAfter: 1, isFirstMission: false, isTomorrowChestWaiting: false };
 
 describe('getVictoryNextStep', () => {
   it('offers the next mission without stars after a finished one', () => {
@@ -39,14 +39,31 @@ describe('getVictoryNextStep', () => {
       missionsTodayAfter: DAILY_STOP_MISSIONS,
     });
 
-    expect(step).toEqual({ kind: 'rest', tomorrow: UNITS[0].missions[1] });
+    expect(step).toEqual({ kind: 'rest', tomorrow: UNITS[0].missions[1], hasTomorrowChest: false });
+  });
+
+  it("shows tomorrow's chest when the daily goal is met on a new learner's first day", () => {
+    const step = getVictoryNextStep({
+      ...BASE,
+      progressAfter: { 'u1-m1': 2 },
+      missionsTodayAfter: DAILY_STOP_MISSIONS,
+      isTomorrowChestWaiting: true,
+    });
+
+    expect(step).toEqual({ kind: 'rest', tomorrow: UNITS[0].missions[1], hasTomorrowChest: true });
+  });
+
+  it('keeps offering the next mission before the daily goal, even on the first day', () => {
+    const step = getVictoryNextStep({ ...BASE, progressAfter: { 'u1-m1': 2 }, isTomorrowChestWaiting: true });
+
+    expect(step.kind).toBe('next');
   });
 
   it('names no mission for tomorrow when every playable mission already has stars', () => {
     const allStarred = Object.fromEntries(UNITS.flatMap((u) => u.missions).map((m) => [m.id, 3]));
     const step = getVictoryNextStep({ ...BASE, progressAfter: allStarred, missionsTodayAfter: DAILY_STOP_MISSIONS });
 
-    expect(step).toEqual({ kind: 'rest', tomorrow: null });
+    expect(step).toEqual({ kind: 'rest', tomorrow: null, hasTomorrowChest: false });
   });
 
   it('offers nothing after the very first mission (the first-win screen comes next)', () => {
