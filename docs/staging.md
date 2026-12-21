@@ -8,21 +8,25 @@ nothing tried there touches real learners. Staging builds show an amber **STAGIN
 
 ## Everyday flow
 
-1. Work on a branch; when it's ready to try, bring it onto `staging` and push:
+1. Commit the work on `main` (don't push `main` yet: that deploys production). Bring it onto `staging` without leaving `main`, in a scratch worktree:
    ```bash
-   git checkout staging && git merge <your-branch> && git push origin staging
+   git fetch origin
+   git worktree add --detach ../stg origin/staging
+   git -C ../stg merge --no-ff refs/heads/main -m "Merge main (<what>) into staging"
+   git -C ../stg push origin HEAD:staging
+   git worktree remove ../stg
    ```
-2. Vercel builds the staging site (Preview). Test it there: sign in with a staging account, play the change on a phone.
-3. Firestore rules changed? Deploy them to staging first: `npx firebase deploy --only firestore --project staging`, test, and deploy to production (`--project default`) only together with the release.
-4. Happy with it: release to production:
-   ```bash
-   git checkout main && git merge staging && git push origin main
-   ```
+   (Work on another branch the same way: merge that branch instead of `main`.)
+2. Vercel builds the staging site (Preview); `gh api repos/{owner}/{repo}/commits/<sha>/status --jq .state` says when it's `success`. Test it there: sign in with a staging account, play the change on a phone.
+3. Firestore rules changed? Deploy them to staging first: `npx firebase deploy --only firestore --project staging`, test, and deploy to production (`--project default`) only together with the release, before the push.
+4. Happy with it: release to production by pushing `main` (`git push origin main`). `staging` is never merged into `main`: it only carries the merge commits of what `main` already has.
 5. Production broke anyway: Vercel dashboard → Deployments → previous production deployment → **Instant Rollback**.
 
 Admin scripts (`setAccess`, `createInvite`, `grantPro`, `resetLearnerPin`, `allowExisting`) act on
 production unless `FIREBASE_TARGET=staging` is set (with the staging service-account key in
 `GOOGLE_APPLICATION_CREDENTIALS`); each prints the project it is about to use.
+
+`scripts/staging/seedFunnelTest.ts` (staging only; refuses any other project) writes marked test learners (`seed-funnel-*`) for the owner dashboard's Funnel tab, runs the real owner-stats handler before and after, and checks the change; `clean` removes them. It uses the Firebase CLI login: `NPM_GLOBAL_ROOT="$(npm root -g)" npx vite-node scripts/staging/seedFunnelTest.ts run` (or `clean`). It was on `staging` only until 2026-12-21; now it is on `main` too.
 
 Pro is on in every build since the Pro launch (2026-12-09, `IS_PRO_GATING_ON = true` on `main`), so the old staging-only commit `2d7446ec` no longer matters: when merging `main` into `staging`, take `main`'s `proTier.ts`.
 
