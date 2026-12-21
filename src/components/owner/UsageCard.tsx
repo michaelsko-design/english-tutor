@@ -25,6 +25,8 @@ const FUNNEL_STEPS: Array<{ key: keyof Usage['funnel']; label: string }> = [
 ];
 
 const PRE_AUTH_LABELS: Record<string, string> = {
+  landing_parents_view: "Opened the parents' page (/parents/, from 2026-12-21)",
+  landing_kids_view: "Opened the kids' page (/kids/, from 2026-12-21)",
   gate_view: 'Saw the sign-in screen',
   signup_started: 'Chose "new here"',
   signup_basics_done: 'Answered name, gender and grade',

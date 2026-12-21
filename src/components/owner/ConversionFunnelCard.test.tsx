@@ -42,7 +42,7 @@ const conversion: Conversion = {
     { src: 'landing', totals: counts({ signedUp: 40, activated: 20 }), cohorts: [{ weekStart: '2026-12-13', ...counts({ signedUp: 40 }) }] },
   ],
   wallByGrade: [{ gradeId: 'grade-4', learners: 3, medianDays: 12 }],
-  visitsBySource: [{ src: 'landing', gate_view: 80, signup_done: 40 }],
+  visitsBySource: [{ src: 'landing', landing_parents_view: 120, landing_kids_view: 9, gate_view: 80, signup_done: 40 }],
   parentLinkOpens: { all: 7, pro: 3 },
   parentProSteps: { signIn: 2, plansView: 5, submit: 1 },
   gates: evaluateGates(GATE_COUNTS),
@@ -84,7 +84,7 @@ describe('ConversionFunnelCard', () => {
     expect(screen.getByRole('rowheader', { name: '12-13' })).toBeInTheDocument();
     expect(screen.getByText('Grade 4')).toBeInTheDocument();
     expect(screen.getByText(/median 12 days/)).toBeInTheDocument();
-    expect(screen.getByText(/80 saw sign-in · 40 created an account/)).toBeInTheDocument();
+    expect(screen.getByText(/120 parents' page · 9 kids' page · 80 saw sign-in · 40 created an account/)).toBeInTheDocument();
     expect(screen.getByText(/Parent links opened \(page loads, all sources\): 7, of them from a Pro ask: 3/)).toBeInTheDocument();
     expect(screen.getByText(/signed in from a Pro ask 2, saw the plans 5, pressed pay\s+1/)).toBeInTheDocument();
   });

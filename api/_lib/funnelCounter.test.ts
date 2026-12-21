@@ -32,6 +32,18 @@ describe('handleFunnelRequest', () => {
     expect(fake.get('funnelDaily', '2026-10-29')).toEqual({ signup_done: 1, signup_done__wa_family: 1, gate_view: 1, consent_ticked: 1 });
   });
 
+  it('counts a landing page opening per source tag', async () => {
+    const { fake, deps } = setup();
+    expect((await handleFunnelRequest(post({ event: 'landing_parents_view', src: 'wa-parents' }), ENV, deps)).status).toBe(204);
+    await handleFunnelRequest(post({ event: 'landing_kids_view', src: 'direct' }), ENV, deps);
+    expect(fake.get('funnelDaily', '2026-10-29')).toEqual({
+      landing_parents_view: 1,
+      landing_parents_view__wa_parents: 1,
+      landing_kids_view: 1,
+      landing_kids_view__direct: 1,
+    });
+  });
+
   it('refuses an event outside the allow-list and stores nothing', async () => {
     const { fake, deps } = setup();
     const response = await handleFunnelRequest(post({ event: 'mission_finish' }), ENV, deps);

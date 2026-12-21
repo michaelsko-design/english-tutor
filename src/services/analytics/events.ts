@@ -158,6 +158,10 @@ export const MAX_DAILY_COUNT = 1_000_000;
  * are counted by the anonymous funnel counter (a method of the owner-stats function) into one document per day, not per learner.
  */
 export const FUNNEL_EVENTS = [
+  // A landing page was opened (2026-12-21): the parents' page (/parents/, where the shared /home/ link
+  // and /go lead) and the kids' page (/kids/); counted by the page's only script, src/site/keepSourceTag.ts
+  'landing_parents_view',
+  'landing_kids_view',
   'gate_view',
   'signup_started',
   'signup_basics_done',
@@ -192,7 +196,7 @@ const FUNNEL_EVENT_SET: ReadonlySet<string> = new Set(FUNNEL_EVENTS);
 export const isFunnelEvent = (name: unknown): name is FunnelEvent => typeof name === 'string' && FUNNEL_EVENT_SET.has(name);
 
 /** The pre-account steps that are also counted per source tag (`?src=`) */
-export const FUNNEL_SOURCE_EVENTS = ['gate_view', 'signup_done'] as const satisfies readonly FunnelEvent[];
+export const FUNNEL_SOURCE_EVENTS = ['landing_parents_view', 'landing_kids_view', 'gate_view', 'signup_done'] as const satisfies readonly FunnelEvent[];
 export type FunnelSourceEvent = (typeof FUNNEL_SOURCE_EVENTS)[number];
 
 export const isFunnelSourceEvent = (name: unknown): name is FunnelSourceEvent =>

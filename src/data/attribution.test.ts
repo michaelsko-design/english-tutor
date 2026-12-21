@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ATTRIBUTION_STORAGE_KEY, DIRECT_ATTRIBUTION, captureAttribution, getStoredAttribution, readAttribution } from './attribution';
-import { normalizeCampaign, normalizeSource } from '../config/marketingSources';
+import { normalizeCampaign, normalizeSource, unknownTagAsCampaign } from '../config/marketingSources';
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -28,6 +28,34 @@ describe('marketing sources', () => {
     expect(normalizeCampaign('x'.repeat(25))).toBeNull();
     expect(normalizeCampaign(undefined)).toBeNull();
   });
+
+  it('keeps a listed tag that a pasted link carries with an invisible mark or punctuation', () => {
+    // Copied out of Hebrew text, a link can end in a direction mark (trim() keeps it) or a full stop
+    expect(normalizeSource('wa-parents\u200f')).toBe('wa-parents');
+    expect(normalizeSource('\u200ekid-share\u2069')).toBe('kid-share');
+    expect(normalizeSource('wa-students.')).toBe('wa-students');
+    expect(normalizeSource('fb!')).toBe('fb');
+    expect(normalizeCampaign('launch\u200f')).toBe('launch');
+    expect(normalizeCampaign('launch.')).toBe('launch');
+  });
+
+  it('still counts a tag made only of marks or symbols as other, not direct', () => {
+    expect(normalizeSource('\u200f!')).toBe('other');
+  });
+});
+
+describe('unknownTagAsCampaign', () => {
+  it('keeps the word of a tag that is not on the list, in the campaign shape', () => {
+    expect(unknownTagAsCampaign('WhatsApp')).toBe('whatsapp');
+    expect(unknownTagAsCampaign('fb_ads\u200f')).toBe('fb-ads');
+    expect(unknownTagAsCampaign('<script>')).toBe('script');
+  });
+
+  it('is null when nothing of the tag fits the campaign shape', () => {
+    expect(unknownTagAsCampaign('וואטסאפ')).toBeNull();
+    expect(unknownTagAsCampaign('x'.repeat(30))).toBeNull();
+    expect(unknownTagAsCampaign(null)).toBeNull();
+  });
 });
 
 describe('readAttribution', () => {
@@ -42,6 +70,18 @@ describe('readAttribution', () => {
 
   it('ignores a campaign with no source', () => {
     expect(readAttribution('?c=dec-soft')).toBeNull();
+  });
+
+  it('keeps an unknown tag as the campaign, so the owner can see which link it was', () => {
+    expect(readAttribution('?src=whatsapp')).toEqual({ src: 'other', campaign: 'whatsapp' });
+  });
+
+  it("keeps the link's own campaign over an unknown tag", () => {
+    expect(readAttribution('?src=whatsapp&c=launch')).toEqual({ src: 'other', campaign: 'launch' });
+  });
+
+  it('reads a listed tag with an encoded direction mark as that tag', () => {
+    expect(readAttribution('?src=wa-parents%E2%80%8F')).toEqual({ src: 'wa-parents', campaign: null });
   });
 });
 

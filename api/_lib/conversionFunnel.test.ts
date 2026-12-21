@@ -144,14 +144,14 @@ describe('computeConversionFunnel', () => {
     const stats = computeConversionFunnel(
       input({
         funnelDocs: [
-          { id: '2026-12-18', fields: { gate_view__landing: 5, signup_done__landing: 2, gate_view__wa_family: 3, parent_link_open: 4, parent_pro_link_open: 1 } },
+          { id: '2026-12-18', fields: { landing_parents_view__landing: 7, landing_kids_view__wa_family: 4, gate_view__landing: 5, signup_done__landing: 2, gate_view__wa_family: 3, parent_link_open: 4, parent_pro_link_open: 1 } },
           { id: '2026-12-19', fields: { gate_view__landing: 1, parent_link_open: 2, parent_pro_signin_done: 1, pro_plans_view: 3, pro_checkout_submit: 1 } },
         ],
       })
     );
     expect(stats.visitsBySource).toEqual([
-      { src: 'landing', gate_view: 6, signup_done: 2 },
-      { src: 'wa-family', gate_view: 3, signup_done: 0 },
+      { src: 'landing', landing_parents_view: 7, landing_kids_view: 0, gate_view: 6, signup_done: 2 },
+      { src: 'wa-family', landing_parents_view: 0, landing_kids_view: 4, gate_view: 3, signup_done: 0 },
     ]);
     expect(stats.parentLinkOpens).toEqual({ all: 6, pro: 1 });
     expect(stats.parentProSteps).toEqual({ signIn: 1, plansView: 3, submit: 1 });

@@ -6,10 +6,12 @@
 import {
   CAMPAIGN_PARAM,
   DIRECT_SOURCE,
+  OTHER_SOURCE,
   SOURCE_PARAM,
   isMarketingSource,
   normalizeCampaign,
   normalizeSource,
+  unknownTagAsCampaign,
   type MarketingSource,
 } from '../config/marketingSources';
 
@@ -28,7 +30,11 @@ type AttributionStorage = Pick<Storage, 'getItem' | 'setItem'>;
 export function readAttribution(search: string): Attribution | null {
   const params = new URLSearchParams(search);
   if (!params.has(SOURCE_PARAM)) return null;
-  return { src: normalizeSource(params.get(SOURCE_PARAM)), campaign: normalizeCampaign(params.get(CAMPAIGN_PARAM)) };
+  const rawSrc = params.get(SOURCE_PARAM);
+  const src = normalizeSource(rawSrc);
+  // An unknown tag still names its link: kept as the campaign when the link has none of its own
+  const campaign = normalizeCampaign(params.get(CAMPAIGN_PARAM)) ?? (src === OTHER_SOURCE ? unknownTagAsCampaign(rawSrc) : null);
+  return { src, campaign };
 }
 
 function defaultStorage(): AttributionStorage | null {
