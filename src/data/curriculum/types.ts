@@ -109,7 +109,10 @@ export interface DrillSeed {
     /** Hint shown before answering: how to decide, without naming the answer (Feature 20). */
     hintHe: string;
   };
-  /** Step 5: short story with one comprehension question. */
+  /**
+   * Step 5: short story with one comprehension question. The mission's story picture is drawn from
+   * this passage (data/storyPicture.ts): a rewritten story needs a new picture, or none.
+   */
   story: {
     passageEn: string;
     passageHe: string;
