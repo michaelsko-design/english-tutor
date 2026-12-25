@@ -1,17 +1,16 @@
 import React from 'react';
-import { getStoryArt } from '../../themes/themeArt';
 import { useArtStatus } from '../../hooks/useArtStatus';
 
 interface StoryArtProps {
-  missionId: string;
+  /** The picture of the story on screen (`getStepStoryArt`) */
+  src: string;
 }
 
 /**
- * The story step's spot illustration (Feature 25), /art/stories/<missionId>.webp. Shows nothing
- * until the file exists. The mission runner preloads it at the start, so it is known by now.
+ * The story step's spot illustration (Feature 25). Shows nothing until the file exists. The
+ * mission runner preloads it at the start, so it is known by now.
  */
-export const StoryArt: React.FC<StoryArtProps> = ({ missionId }) => {
-  const src = getStoryArt(missionId);
+export const StoryArt: React.FC<StoryArtProps> = ({ src }) => {
   const status = useArtStatus(src);
   if (status !== 'loaded') return null;
 

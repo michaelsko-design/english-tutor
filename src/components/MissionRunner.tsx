@@ -45,7 +45,7 @@ import { shouldAutoShowLesson } from '../data/miniLessons';
 import { getFirstRunSteps, hasVoiceStep, isShortFirstRun } from '../data/firstMission';
 import { TrailProgress } from './mission/TrailProgress';
 import { StoryPassage } from './mission/StoryPassage';
-import { getStoryArt } from '../themes/themeArt';
+import { getStepStoryArt } from '../data/storyPicture';
 import { preloadArt } from '../utils/artStatus';
 import { celebrate } from '../utils/celebrate';
 import { getMissionReward, isFullMissionReward } from '../data/missionRewards';
@@ -261,6 +261,7 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
   const tierMeta = TIER_CONFIG[tier];
   const baseXpTotal = Math.round(mission.baseXp * tierMeta.xpMultiplier);
 
+  const storyArtSrc = steps.map((step) => getStepStoryArt(mission, step)).find((src) => src !== null);
   // Load the companion poses and the story picture before they are needed, so nothing flashes.
   useEffect(() => {
     preloadCompanion(theme, ['wave'], INTRO_COMPANION_SIZE);
@@ -268,8 +269,8 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
     preloadCompanion(theme, ['cheer', 'oops'], FEEDBACK_COMPANION_SIZE);
     preloadCompanion(theme, ['cheer'], VICTORY_COMPANION_SIZE);
     preloadCompanion(theme, ['think', 'idle', 'wave', 'cheer', 'oops'], LESSON_COMPANION_SIZE);
-    preloadArt(getStoryArt(mission.id));
-  }, [theme, mission.id]);
+    if (storyArtSrc) preloadArt(storyArtSrc);
+  }, [theme, storyArtSrc]);
 
   // The previous question's reading stops first (declared before the effect that reads the new one)
   useStopSpeechOnChange(currentStepIdx);
@@ -696,8 +697,7 @@ export const MissionRunner: React.FC<MissionRunnerProps> = ({
                 {/* A story / unseen passage (phones: on its own screen before the question) */}
                 {currentStep.contextPassageEn && (
                   <StoryPassage
-                    missionId={mission.id}
-                    hasArt={currentStep.type === 'story-unseen'}
+                    artSrc={getStepStoryArt(mission, currentStep)}
                     passageEn={currentStep.contextPassageEn}
                     passageHe={currentStep.contextPassageHe}
                     canRevealHebrew={tier === 'explorer'}

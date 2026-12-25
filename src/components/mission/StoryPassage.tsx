@@ -5,9 +5,8 @@ import { PassageBox, StickyActionBar, StoryArt } from '../drills';
 import { Button } from '../ui/Button';
 
 interface StoryPassageProps {
-  missionId: string;
-  /** The story step shows the mission's spot illustration (when its file exists) */
-  hasArt: boolean;
+  /** The spot illustration drawn for this story, null for a story without one */
+  artSrc: string | null;
   passageEn: string;
   passageHe?: string;
   canRevealHebrew: boolean;
@@ -24,8 +23,7 @@ interface StoryPassageProps {
  * the answers have to squeeze into one screen; the question screen has a button back to it.
  */
 export const StoryPassage: React.FC<StoryPassageProps> = ({
-  missionId,
-  hasArt,
+  artSrc,
   passageEn,
   passageHe,
   canRevealHebrew,
@@ -35,7 +33,7 @@ export const StoryPassage: React.FC<StoryPassageProps> = ({
   onSpeakEnglish,
 }) => (
   <div className={`space-y-3 sm:space-y-5 ${isReading ? '' : 'hidden sm:block'}`}>
-    {hasArt && <StoryArt missionId={missionId} />}
+    {artSrc && <StoryArt src={artSrc} />}
     <PassageBox
       passageEn={passageEn}
       passageHe={passageHe}

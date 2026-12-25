@@ -91,6 +91,16 @@ export const OWNER_ACTION_ITEMS: ReadonlyArray<OwnerActionItem> = [
   },
 
   // --- PRODUCT: Dev & UX fixes identified from Week 1 data ---
+  {
+    id: 'prod-story-pictures',
+    title: 'תמונות הסיפור במשימות: מעבר על 144 התמונות, והחלטה על תמונות לרמות האחרות',
+    detail:
+      'התיקון מוכן (עדיין לא שוחרר): תמונה מוצגת רק ליד הסיפור שלפיו צוירה (רמת כיתה מלאה), כי ב"בסיס וביטחון" וב"מצוינות והעשרה" היא הופיעה ליד סיפור אחר. נשאר: (1) לעבור על התמונות ולסמן כאלה עם טקסט שגוי או חתוך; (2) להחליט אם לייצר 288 תמונות לשתי הרמות האחרות (בתשלום, כ-32 גיליונות).',
+    bucket: 'product',
+    category: 'product',
+    priority: 'low',
+    sourceRef: 'backlog.md',
+  },
 
   // --- GATED: Wait until product/funnel gates pass ---
   {
