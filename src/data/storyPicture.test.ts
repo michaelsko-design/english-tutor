@@ -21,8 +21,6 @@ const DRAWN: { id: string; passage: string }[] = JSON.parse(
   readFileSync(join(process.cwd(), 'scripts/art/storyPictureList.json'), 'utf8')
 );
 
-const hasFile = (src: string) => existsSync(join(process.cwd(), 'public', src));
-
 const getStoryPictures = (mission: MissionNode, tier: ProficiencyTier) =>
   getExercisesForMission(mission, tier, 'girl', 0)
     .map((step) => getStepStoryArt(mission, step))
@@ -33,18 +31,18 @@ describe('getStepStoryArt', () => {
     expect(ILLUSTRATED_MISSIONS).toHaveLength(144);
     for (const mission of ILLUSTRATED_MISSIONS) {
       const pictures = TIERS.map((tier) => getStoryPictures(mission, tier));
-      const expected = ['-explorer', '', '-master']
-        .map((suffix) => `/art/stories/${mission.id}${suffix}.webp`)
-        .map((src) => (hasFile(src) ? [src] : []));
-      expect(pictures, mission.id).toEqual(expected);
+      expect(pictures, mission.id).toEqual([
+        [`/art/stories/${mission.id}-explorer.webp`],
+        [`/art/stories/${mission.id}.webp`],
+        [`/art/stories/${mission.id}-master.webp`],
+      ]);
     }
   });
 
-  it('has a picture for every Challenger story and all but the 36 stories waiting for a redraw', () => {
-    const countPictures = (tiers: ProficiencyTier[]) =>
-      ILLUSTRATED_MISSIONS.flatMap((mission) => tiers.flatMap((tier) => getStoryPictures(mission, tier))).length;
-    expect(countPictures(['challenger'])).toBe(144);
-    expect(countPictures(['explorer', 'master'])).toBe(288 - 36);
+  it('only asks for picture files that exist', () => {
+    const pictures = ILLUSTRATED_MISSIONS.flatMap((mission) => TIERS.flatMap((tier) => getStoryPictures(mission, tier)));
+    expect(pictures).toHaveLength(432);
+    expect(pictures.filter((src) => !existsSync(join(process.cwd(), 'public', src)))).toEqual([]);
   });
 
   it('asks for no picture in the holiday missions, which have none', () => {
