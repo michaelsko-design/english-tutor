@@ -43,6 +43,7 @@ coverage/
 .art-gemini-icon-batches.json
 .art-gemini-vocab-batches.json
 .art-gemini-map-batches.json
+.art-gemini-story-batches.json
 scripts/tts/hebrewReview.json.bak
 review-out/
 .tts-archive/

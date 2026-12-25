@@ -239,9 +239,9 @@ export function getUnitLandmarkArt(theme: MissionArtTheme, gradeNumber: number, 
   return getLandmarkArt(theme, gradeNumber, idUnitNumber);
 }
 
-/** The spot illustration of a mission's story step, e.g. /art/stories/g7-u3-m2.webp */
-export function getStoryArt(missionId: string): string {
-  return `${ART_ROOT}/stories/${missionId}.webp`;
+/** The spot illustration of a mission's story step: /art/stories/g7-u3-m2.webp for the Challenger story, g7-u3-m2-master.webp for another level's. */
+export function getStoryArt(missionId: string, level?: 'explorer' | 'master'): string {
+  return `${ART_ROOT}/stories/${missionId}${level ? `-${level}` : ''}.webp`;
 }
 
 /** The 256px file when it is sharp enough for the size shown, otherwise the 512px one. */

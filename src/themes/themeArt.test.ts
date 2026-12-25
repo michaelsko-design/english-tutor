@@ -39,6 +39,7 @@ describe('mission art paths', () => {
     });
     expect(getLandmarkArt(SHARED, 7, 3).full).toBe('/art/landmarks/g7-u3.webp');
     expect(getStoryArt('g7-u3-m2')).toBe('/art/stories/g7-u3-m2.webp');
+    expect(getStoryArt('g7-u3-m2', 'master')).toBe('/art/stories/g7-u3-m2-master.webp');
   });
 
   it("puts a theme's own set in its folder", () => {
