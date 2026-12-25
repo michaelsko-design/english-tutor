@@ -11,9 +11,13 @@ import { MissionRunner } from './MissionRunner';
 
 vi.mock('../services/analytics', () => ({ trackEvent: vi.fn() }));
 
-/** Challenger reads about Dana's parrot (the one drawn), Explorer about Ben's hamster */
+/** Explorer reads about Ben's hamster, Challenger about Dana's parrot, Master about Lior's parrot */
 const MISSION = CURRICULUM_BY_GRADE['grade-5'].units.flatMap((unit) => unit.missions).find((m) => m.id === 'g5-u1-m2')!;
-const PICTURE = '/art/stories/g5-u1-m2.webp';
+const PICTURES: Record<ProficiencyTier, string> = {
+  explorer: '/art/stories/g5-u1-m2-explorer.webp',
+  challenger: '/art/stories/g5-u1-m2.webp',
+  master: '/art/stories/g5-u1-m2-master.webp',
+};
 
 /** Every picture file "exists"; returns the ones asked for */
 function recordLoadedArt(): string[] {
@@ -55,7 +59,8 @@ async function openStoryStep(tier: ProficiencyTier): Promise<void> {
   expect(screen.getByRole('button', { name: /קראתי, לשאלה/ })).toBeInTheDocument();
 }
 
-const findPicture = () => document.querySelector(`img[src="${PICTURE}"]`);
+const findStoryPictures = () =>
+  [...document.querySelectorAll('img[src^="/art/stories/"]')].map((img) => img.getAttribute('src'));
 
 describe('the story step picture', () => {
   beforeEach(() => {
@@ -69,17 +74,13 @@ describe('the story step picture', () => {
     vi.restoreAllMocks();
   });
 
-  it('is loaded ahead and shown on Challenger, whose story it was drawn for', async () => {
-    const requested = recordLoadedArt();
-    await openStoryStep('challenger');
-    expect(requested).toContain(PICTURE);
-    expect(findPicture()).toBeInTheDocument();
-  });
-
-  it.each(['explorer', 'master'] as const)('is neither loaded nor shown on %s, which has its own story', async (tier) => {
-    const requested = recordLoadedArt();
-    await openStoryStep(tier);
-    expect(requested).not.toContain(PICTURE);
-    expect(findPicture()).toBeNull();
-  });
+  it.each(['explorer', 'challenger', 'master'] as const)(
+    'is the one drawn for the %s story, and no other level’s picture is loaded',
+    async (tier) => {
+      const requested = recordLoadedArt();
+      await openStoryStep(tier);
+      expect(requested.filter((src) => src.startsWith('/art/stories/'))).toEqual([PICTURES[tier]]);
+      expect(findStoryPictures()).toEqual([PICTURES[tier]]);
+    }
+  );
 });

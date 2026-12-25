@@ -110,8 +110,8 @@ export interface DrillSeed {
     hintHe: string;
   };
   /**
-   * Step 5: short story with one comprehension question. The mission's story picture is drawn from
-   * this passage (data/storyPicture.ts): a rewritten story needs a new picture, or none.
+   * Step 5: short story with one comprehension question. This is the Challenger story; every
+   * level's story has its own picture (data/storyPicture.ts): a rewritten story needs a new one, or none.
    */
   story: {
     passageEn: string;

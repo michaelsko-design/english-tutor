@@ -8,7 +8,9 @@ import { join } from 'node:path';
 
 export const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
 
+/** The key from the environment (`node --env-file=<path>`, e.g. in a worktree without its own file) or from .env.local. */
 export function readApiKey() {
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
   const envFile = join(process.cwd(), '.env.local');
   if (!existsSync(envFile)) throw new Error('Missing .env.local file');
   const match = readFileSync(envFile, 'utf8').match(/GEMINI_API_KEY=(.+)/);

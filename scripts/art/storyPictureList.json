@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "g1-u1-m1-explorer",
+    "sheet": 1,
+    "cell": 0,
+    "scene": "a very big fluffy dog and a small cat standing side by side on green grass",
+    "passage": "I see a dog and a cat. The dog is big."
+  },
+  {
+    "id": "g1-u1-m1-master",
+    "sheet": 1,
+    "cell": 1,
+    "scene": "a small boy with a school backpack stands in the open front door, arms wide and smiling, while his cat leaps up towards him",
+    "passage": "Dan comes home from school. His cat sits by the door. Dan says Hello. The cat jumps up and runs to Dan. Now Dan is very happy."
+  },
+  {
+    "id": "g1-u1-m2-explorer",
+    "sheet": 1,
+    "cell": 2,
+    "scene": "a small child wearing a bright blue hat and holding a plain yellow bag",
+    "passage": "I have a hat and a bag. The hat is blue."
+  },
+  {
+    "id": "g1-u1-m2-master",
+    "sheet": 1,
+    "cell": 3,
+    "scene": "in a park, a brown dog runs back across the grass with a red ball in its mouth towards a small boy waiting for it",
+    "passage": "Ben has a brown dog and a red ball. Ben throws the ball. The dog runs fast. The dog comes back with the ball. Ben claps his hands."
+  },
+  {
+    "id": "g1-u1-m3-explorer",
+    "sheet": 1,
+    "cell": 4,
+    "scene": "a yellow duck standing beside one white egg on the grass",
+    "passage": "I see a duck and an egg. The duck is yellow."
+  },
+  {
+    "id": "g1-u1-m3-master",
+    "sheet": 33,
+    "cell": 0,
+    "scene": "a brown duck stands on the grass right beside a lake, and one single white egg lies in front of its feet, no nest and no other eggs; the one egg has a thin crack line; one little fish peeks out of the water",
+    "passage": "A duck sits by the lake. It has one egg. The egg is under the duck. A little fish swims near the duck. Soon the egg goes crack, crack, crack."
+  },
+  {
+    "id": "g1-u2-m1-explorer",
+    "sheet": 33,
+    "cell": 1,
+    "scene": "a big round fish bowl with five fish in it: a red fish in the middle, a blue fish at the top left, a blue fish at the top right, a blue fish at the bottom left and a blue fish at the bottom right",
+    "passage": "I have five fish. One fish is red."
+  },
+  {
+    "id": "g1-u2-m1-master",
+    "sheet": 33,
+    "cell": 2,
+    "scene": "a small tree with exactly two bare branches: two little birds sit on the left branch, three little birds sit on the right branch, and one more bird flies in from the right; a small boy below points up at them",
+    "passage": "Dan counts the birds in the tree. He sees two birds on the left branch and three birds on the right branch. Then one more bird flies in. Dan smiles."
+  },
+  {
+    "id": "g1-u2-m2-explorer",
+    "sheet": 1,
+    "cell": 8,
+    "scene": "exactly six toys in one tidy row on a rug: one ball, one teddy bear, one toy car, one doll, one drum and one kite",
+    "passage": "I have six toys. I have one ball."
+  },
+  {
+    "id": "g1-u2-m2-master",
+    "sheet": 33,
+    "cell": 3,
+    "scene": "a small girl seen from behind, standing in her dark bedroom in front of one very large closed window; through the glass a night sky with a few bright stars and two grey clouds",
+    "passage": "Mia counts stars at night. She sees four stars. Then the clouds go away. Now she sees eight stars. Mia says, Wow, more stars!"
+  },
+  {
+    "id": "g1-u2-m3-explorer",
+    "sheet": 2,
+    "cell": 1,
+    "scene": "a dark night sky with one big bright moon and a few stars over quiet little houses",
+    "passage": "It is night. I see the moon. The sun is gone."
+  },
+  {
+    "id": "g1-u2-m3-master",
+    "sheet": 2,
+    "cell": 2,
+    "scene": "a small boy and a small girl stand on a beach seen from behind; the sun is half below the sea, the sky is turning dark purple, the boy waves goodbye and the girl points up at a pale moon",
+    "passage": "Dan and Mia are at the beach. The sun goes down. The sky gets dark. Dan waves and says, Goodbye, sun! Mia says, Look, a moon!"
+  },
+  {
+    "id": "g1-u3-m1-explorer",
+    "sheet": 2,
+    "cell": 3,
+    "scene": "a happy small child clapping both hands together",
+    "passage": "I clap my hands. I have two hands."
+  },
+  {
+    "id": "g1-u3-m1-master",
+    "sheet": 2,
+    "cell": 4,
+    "scene": "a small boy in a garden wears a hat that is far too big, slipped down over his whole face, his hands reaching up to it; a ball lies on the grass near him",
+    "passage": "Tom has a big hat. It falls down on his face. Tom cannot see the ball. He lifts the hat with his hands. Now he can see."
+  },
+  {
+    "id": "g1-u3-m2-explorer",
+    "sheet": 2,
+    "cell": 5,
+    "scene": "a red pen lying next to a closed plain blue book on a desk",
+    "passage": "I have a red pen. I have a blue book."
+  },
+  {
+    "id": "g1-u3-m2-master",
+    "sheet": 33,
+    "cell": 4,
+    "scene": "in a classroom, a small boy sits on a chair with a big open red school backpack on his knees, a blue book and a yellow lunch box sticking out of it; he turns with a puzzled face to a friend on the next chair",
+    "passage": "Dan looks in his bag. He sees a book and a lunch box. He does not see his pen. Dan sits on his chair and asks his friend, Please, can I have a pen?"
+  },
+  {
+    "id": "g1-u3-m3-explorer",
+    "sheet": 2,
+    "cell": 7,
+    "scene": "a small girl at her school desk opens a book with blank pages while a kind teacher stands beside her",
+    "passage": "The teacher says, Open your book. Mia opens the book."
+  },
+  {
+    "id": "g1-u3-m3-master",
+    "sheet": 2,
+    "cell": 8,
+    "scene": "a quiet classroom: a few small children sit still with a hand behind one ear, and a little bird perches on the window sill",
+    "passage": "The teacher says, Listen! The room is very quiet. Dan hears a soft sound. It is a little bird at the window. The children smile."
+  },
+  {
+    "id": "g1-u4-m1-explorer",
+    "sheet": 3,
+    "cell": 0,
+    "scene": "a small child happily eating a peeled yellow banana",
+    "passage": "I have a banana. It is yellow. I eat it."
+  },
+  {
+    "id": "g1-u4-m1-master",
+    "sheet": 3,
+    "cell": 1,
+    "scene": "a small girl holds out a basket of red apples and yellow bananas to a hungry small boy, who is looking into the basket",
+    "passage": "Mia has a basket. It has red apples and yellow bananas. Dan is hungry, but he does not like yellow fruit. Mia gives him one fruit and he says, Thank you!"
+  },
+  {
+    "id": "g1-u4-m2-explorer",
+    "sheet": 3,
+    "cell": 2,
+    "scene": "a colourful kite high in a blue sky, its string held by a small child on a hill",
+    "passage": "I have a kite. The kite is up in the sky."
+  },
+  {
+    "id": "g1-u4-m2-master",
+    "sheet": 3,
+    "cell": 3,
+    "scene": "a small boy in a park picks up his red kite, which lies flat on the grass; the trees stand perfectly still",
+    "passage": "It is a windy day. Ben runs in the park with his red kite. The wind stops. The kite falls down on the grass. Ben picks it up and waits."
+  },
+  {
+    "id": "g1-u4-m3-explorer",
+    "sheet": 3,
+    "cell": 4,
+    "scene": "a small girl sitting at a table, happily eating a slice of cake",
+    "passage": "Mia has a cake. She is hungry. She eats the cake."
+  },
+  {
+    "id": "g1-u4-m3-master",
+    "sheet": 33,
+    "cell": 5,
+    "scene": "a hot sunny day at a picnic: a small girl opens a clear glass bottle of colourless water and a small boy holds out an empty cup; a cake stands on the picnic blanket",
+    "passage": "It is a hot day. Mia and Dan are at a picnic. They eat a cake, but now they are thirsty. Mia opens a cold bottle. Dan says, Thank you, Mia!"
+  },
+  {
+    "id": "g2-u1-m1-explorer",
+    "sheet": 33,
+    "cell": 6,
+    "scene": "side view of a small boy's bed on tall legs; a yellow toy car stands on the floor in the dark space exactly underneath the bed, between the legs of the bed",
+    "passage": "Dan has a toy car. The car is yellow. It is under his bed."
+  },
+  {
+    "id": "g2-u1-m1-master",
+    "sheet": 3,
+    "cell": 7,
+    "scene": "in a toy shop, a small boy stands in front of a shelf with one big red ball and one little blue ball, looking from one to the other with a few coins in his open hand",
+    "passage": "Ben goes to the toy shop. He has five coins in his bag. The big red ball is ten coins. The little blue ball is four coins. Ben says, I like both. Then he pays."
+  },
+  {
+    "id": "g2-u1-m2-explorer",
+    "sheet": 3,
+    "cell": 8,
+    "scene": "a small girl smiles at a small open gift box with a teddy bear peeking out of it",
+    "passage": "Mia has a gift box. It is small. A teddy is in the box."
+  },
+  {
+    "id": "g2-u1-m2-master",
+    "sheet": 4,
+    "cell": 0,
+    "scene": "a small girl leans over a big closed cardboard box with small round holes, her ear close to it, looking curious and surprised; a carrot lies on the floor next to the box",
+    "passage": "Lily opens a big box. She hears a small noise. Something moves in the box. It has long ears and a little tail. It eats a carrot. Lily laughs."
+  },
+  {
+    "id": "g2-u1-m3-explorer",
+    "sheet": 4,
+    "cell": 1,
+    "scene": "a cat wearing a funny hat, sitting on a red mat",
+    "passage": "A cat sits on a red mat. The cat has a hat."
+  },
+  {
+    "id": "g2-u1-m3-master",
+    "sheet": 4,
+    "cell": 2,
+    "scene": "under a very hot bright sun in a park, a small boy looks into his open bag, one hand shading his eyes; a baseball bat and a ball stick out of the bag",
+    "passage": "Sam goes to the park with his bag. The sun is very hot. Sam has a bat, a hat and a ball in the bag. He takes one thing out and puts it on his head. Then he plays with his friend."
+  },
+  {
+    "id": "g2-u2-m1-explorer",
+    "sheet": 33,
+    "cell": 7,
+    "scene": "a mother in a park holds a small flat basket towards her child; in the basket lie two red apples side by side, only these two apples",
+    "passage": "My mother has a basket. In the basket are two apples. We eat them in the park."
+  },
+  {
+    "id": "g2-u2-m1-master",
+    "sheet": 4,
+    "cell": 4,
+    "scene": "at a kitchen table a father cuts an apple into pieces on a board, with his family sitting around the table",
+    "passage": "It is Sunday. Dad cuts an apple into pieces. My sister takes one piece. My brother takes one piece. Mom takes one piece. I take the last piece. We are a happy family."
+  },
+  {
+    "id": "g2-u2-m2-explorer",
+    "sheet": 4,
+    "cell": 5,
+    "scene": "a cute baby girl with a pink hat on her head, sitting on a blanket",
+    "passage": "This is my baby sister. She is little. She has a pink hat."
+  },
+  {
+    "id": "g2-u2-m2-master",
+    "sheet": 4,
+    "cell": 6,
+    "scene": "a bedroom at night: a mother sings softly beside a cot with a baby in it, the father sits next to her and a small boy watches from the door",
+    "passage": "Dan has a baby sister. At night the baby cries. Dad sits with her. Mom sings a song. The baby closes her eyes. Now the house is quiet."
+  },
+  {
+    "id": "g2-u2-m3-explorer",
+    "sheet": 4,
+    "cell": 7,
+    "scene": "a family in the kitchen: the father holds a glass of milk, a small girl holds two carrots and a small child holds a banana",
+    "passage": "Dad has a glass of milk. My sister has two carrots. I have a banana."
+  },
+  {
+    "id": "g2-u2-m3-master",
+    "sheet": 4,
+    "cell": 8,
+    "scene": "a small girl who has just come home from school with her backpack looks into an open kitchen fridge full of vegetables, a hand on her tummy, with a cake left untouched on the counter",
+    "passage": "Dana is hungry after school. She does not want cake. She goes to the kitchen and takes a long orange snack. It is crunchy. Rabbits like it too."
+  },
+  {
+    "id": "g2-u3-m1-explorer",
+    "sheet": 5,
+    "cell": 0,
+    "scene": "a hen in farm straw beside one white egg",
+    "passage": "The hen is on the farm. The hen has one egg. The egg is white."
+  },
+  {
+    "id": "g2-u3-m1-master",
+    "sheet": 5,
+    "cell": 1,
+    "scene": "early morning on a farm: a small boy in rubber boots holds a milk bucket and walks towards a red barn, the sun just rising over the hills, no animals in sight",
+    "passage": "It is early morning on the farm. Ben hears a loud sound. Then he sees a big animal near the barn. It is black and white. It gives Ben milk. Ben says thank you."
+  },
+  {
+    "id": "g2-u3-m2-explorer",
+    "sheet": 5,
+    "cell": 2,
+    "scene": "a small girl looking at one orange fish in a round glass bowl",
+    "passage": "Lea has a pet fish. The fish is orange. It is in a bowl."
+  },
+  {
+    "id": "g2-u3-m2-master",
+    "sheet": 5,
+    "cell": 3,
+    "scene": "a small girl sits on the floor between a pet hutch with straw and a round glass fish bowl on a low table, holding a bunch of carrots; the inside of the hutch is dark",
+    "passage": "Noa has two pets. One pet has long ears and likes carrots. The other pet lives in water. Noa gives food to the pet with long ears first. Then she cleans the bowl."
+  },
+  {
+    "id": "g2-u3-m3-explorer",
+    "sheet": 5,
+    "cell": 4,
+    "scene": "a farm scene: a sheep on the grass, a brown horse behind a fence, and a green frog sitting on a log by a little pond",
+    "passage": "The sheep is on the grass. The horse is on the farm. The frog is on a log."
+  },
+  {
+    "id": "g2-u3-m3-master",
+    "sheet": 5,
+    "cell": 5,
+    "scene": "a small boy laughs beside a farm pond; there is an empty log at the water's edge and big round splash rings where something has just jumped into the water",
+    "passage": "Tom looks at the water near the farm. A green animal jumps on a log. It is small and it can jump very high. Tom laughs. Then the animal jumps into the water and swims away."
+  },
+  {
+    "id": "g2-u4-m1-explorer",
+    "sheet": 5,
+    "cell": 6,
+    "scene": "a small cosy house with a bright blue front door",
+    "passage": "My house has a blue door. My bed is in my room. The room is small."
+  },
+  {
+    "id": "g2-u4-m1-master",
+    "sheet": 5,
+    "cell": 7,
+    "scene": "a small boy with a school backpack stops at an open front door and smiles at one pair of big black shoes standing by the door",
+    "passage": "Gil comes home from school. The door is open. He sees a pair of big black shoes by the door. Gil has small shoes. Mom has little red shoes. Gil smiles and runs in."
+  },
+  {
+    "id": "g2-u4-m2-explorer",
+    "sheet": 33,
+    "cell": 8,
+    "scene": "a small child standing, whole body visible, wearing a blue shirt, short trousers, long bright red knee socks and shiny black shoes",
+    "passage": "I have a blue shirt. I have red socks. My shoes are black."
+  },
+  {
+    "id": "g2-u4-m2-master",
+    "sheet": 6,
+    "cell": 0,
+    "scene": "a small girl with dripping wet hair and soaked shoes stands in her bedroom, a little puddle at her feet, reaching for a pair of dry socks on the bed",
+    "passage": "Dana puts on her shoes and walks outside. After ten minutes she comes back. Her shoes and socks are very wet, and her hair is wet too. She takes dry socks from the bed."
+  },
+  {
+    "id": "g2-u4-m3-explorer",
+    "sheet": 6,
+    "cell": 1,
+    "scene": "a small child in a red jacket sitting on a chair beside a window in a small room",
+    "passage": "My room has a window. I sit on a chair. I have a red jacket."
+  },
+  {
+    "id": "g2-u4-m3-master",
+    "sheet": 34,
+    "cell": 0,
+    "scene": "inside a cosy room with pink walls, a small girl stands beside a chair with a yellow jacket on its back and pulls a window shut; only through the window glass we see dark clouds and a bending tree",
+    "passage": "Mina sits on a chair near the window. She looks outside. Dark clouds come and the wind blows. Mina stands up, closes the window and takes her jacket from the chair. Then she goes to the door."
+  },
+  {
+    "id": "g3-u1-m1-explorer",
+    "sheet": 6,
+    "cell": 3,
+    "scene": "one red pencil lying on a tidy wooden school desk",
+    "passage": "I have a desk. I have a pencil on it. The pencil is red."
+  },
+  {
+    "id": "g3-u1-m1-master",
+    "sheet": 6,
+    "cell": 4,
+    "scene": "in a classroom a girl bends down to look under her chair, with a notebook and a ruler on her desk and one yellow pencil stuck in her hair; two classmates giggle",
+    "passage": "Noa opens her bag at school. She has a notebook and a ruler, but she cannot find her pencil. She looks on the desk and under the chair. Then she sees it in her hair! Everyone laughs."
+  },
+  {
+    "id": "g3-u1-m2-explorer",
+    "sheet": 6,
+    "cell": 5,
+    "scene": "a girl draws one big pink heart on paper with a pink crayon",
+    "passage": "Gal has a pink crayon. She draws a pink heart. The heart is big."
+  },
+  {
+    "id": "g3-u1-m2-master",
+    "sheet": 6,
+    "cell": 6,
+    "scene": "two children at a table: a boy with a half-finished crayon drawing of a blue sky and white clouds looks into his crayon box, while a girl next to him holds out a yellow crayon",
+    "passage": "Dan has a box of crayons. He draws a sunny sky, but he cannot find the yellow crayon. He asks his friend Maya. She gives him a crayon from her box. Now the sun is bright, and Dan says thank you."
+  },
+  {
+    "id": "g3-u1-m3-explorer",
+    "sheet": 6,
+    "cell": 7,
+    "scene": "a girl cuts a sheet of red paper with scissors to make a card",
+    "passage": "Maya has scissors. She cuts a red paper. She makes a card."
+  },
+  {
+    "id": "g3-u1-m3-master",
+    "sheet": 6,
+    "cell": 8,
+    "scene": "in an art class a boy with a paintbrush stands at his desk with a tiny sheet of paper, and a smiling teacher holds out a very big blank white sheet",
+    "passage": "It is art day. Dan has a paintbrush, but his paper is small. Dan asks his teacher for a bigger one. The teacher smiles and gives him a big white paper. Now Dan can paint a huge picture."
+  },
+  {
+    "id": "g3-u2-m1-explorer",
+    "sheet": 7,
+    "cell": 0,
+    "scene": "a sad child looks out of a window at the rain",
+    "passage": "It is Monday. It is rainy. I am sad."
+  },
+  {
+    "id": "g3-u2-m1-master",
+    "sheet": 7,
+    "cell": 1,
+    "scene": "a boy at home by the window, dark clouds outside; he has just put a ball down on the floor and is picking up an umbrella",
+    "passage": "Dan wakes up on Sunday. He looks out of the window and sees dark clouds. He takes his ball, but then he puts it down and picks up an umbrella. His friends call him. They stay at home and play games."
+  },
+  {
+    "id": "g3-u2-m2-explorer",
+    "sheet": 7,
+    "cell": 2,
+    "scene": "a child puts on a warm coat by the front door, with a school backpack ready and a cloudy sky outside",
+    "passage": "It is cloudy. I take my coat. Then I go to school."
+  },
+  {
+    "id": "g3-u2-m2-master",
+    "sheet": 7,
+    "cell": 3,
+    "scene": "in a park a girl holds a kite that hangs straight down, looking a little sad, with her father beside her; the trees and the grass are perfectly still",
+    "passage": "Lia wants to fly her kite at the park. When she goes outside, the trees do not move at all. She waits for a long time. Then her dad says they can go home. Lia is sad, but she hopes for a better day tomorrow."
+  },
+  {
+    "id": "g3-u2-m3-explorer",
+    "sheet": 7,
+    "cell": 4,
+    "scene": "two happy boys playing together with a ball outside",
+    "passage": "It is Friday. Dan is happy. He plays with Gil."
+  },
+  {
+    "id": "g3-u2-m3-master",
+    "sheet": 7,
+    "cell": 5,
+    "scene": "a smiling girl with a big bag holds out a colourful card with a drawn heart to a boy standing in the open door of his house",
+    "passage": "It is Friday afternoon. Mia has a big bag and a new card. She walks to her friend Tal with a smile. Tal opens the door and sees the card. Tal jumps up and down. Mia is happy, too."
+  },
+  {
+    "id": "g3-u3-m1-explorer",
+    "sheet": 7,
+    "cell": 6,
+    "scene": "a tall giraffe at the zoo eating green leaves from a tree, with a child looking up at it",
+    "passage": "I go to the zoo. I see a big giraffe. The giraffe eats leaves."
+  },
+  {
+    "id": "g3-u3-m1-master",
+    "sheet": 7,
+    "cell": 7,
+    "scene": "at the zoo a boy hugs a lunch bag tightly to his chest while a monkey sitting by the fence gazes at the bag; his sister laughs beside him",
+    "passage": "Dan and his sister go to the zoo. At noon the monkey sits near the gate and looks at their lunch bag. Dan holds the bag close to him. His sister laughs and says the monkey is hungry. Dan gives the monkey a small banana."
+  },
+  {
+    "id": "g3-u3-m2-explorer",
+    "sheet": 7,
+    "cell": 8,
+    "scene": "a happy dog running on the grass beside a pond, and an orange fish swimming in the water",
+    "passage": "Dan has a dog and a fish. The dog can run. The fish can swim."
+  },
+  {
+    "id": "g3-u3-m2-master",
+    "sheet": 34,
+    "cell": 1,
+    "scene": "a boy and his father stand at the edge of a big pond; in the water only the back half of a duck is visible, its tail and feet pointing straight up to the sky, its head and neck hidden under the water",
+    "passage": "Ben goes to a big pond with his dad. He sees a duck on the water. The duck puts its head under the water and goes down. Soon it comes up with a small fish. Ben looks at the duck and says wow."
+  },
+  {
+    "id": "g3-u3-m3-explorer",
+    "sheet": 8,
+    "cell": 1,
+    "scene": "a green parrot sitting on a branch of a leafy tree",
+    "passage": "A parrot is in a tree. It is green. It can fly."
+  },
+  {
+    "id": "g3-u3-m3-master",
+    "sheet": 8,
+    "cell": 2,
+    "scene": "at the zoo a laughing girl waves at a colourful parrot on a perch, and a friendly zoo keeper stands next to her",
+    "passage": "At the zoo, a girl stands near the parrot house. A parrot says hello to her again and again. The girl laughs and says hello back. Then she asks the man at the zoo how the parrot knows the word. He says that many children say hello to it every day."
+  },
+  {
+    "id": "g3-u4-m1-explorer",
+    "sheet": 8,
+    "cell": 3,
+    "scene": "a very big birthday cake beside a small glass of orange juice on a table",
+    "passage": "I have juice. I have a cake. The cake is big."
+  },
+  {
+    "id": "g3-u4-m1-master",
+    "sheet": 8,
+    "cell": 4,
+    "scene": "a hot sunny garden party: a boy looks sadly at a bowl of completely melted white ice cream on the table; balloons hang behind him",
+    "passage": "It is a hot day and Tal has a birthday party in the garden. He puts the ice cream on the table. After ten minutes, it is a cold white soup. Tal is sad, but his mom brings a new box from the fridge."
+  },
+  {
+    "id": "g3-u4-m2-explorer",
+    "sheet": 8,
+    "cell": 5,
+    "scene": "a mother gives her child a red present box with a ribbon",
+    "passage": "Mom gives me a box. It is a present. It is red."
+  },
+  {
+    "id": "g3-u4-m2-master",
+    "sheet": 8,
+    "cell": 6,
+    "scene": "a girl with a birthday hat holds a big closed box with a red ribbon up to her ear and shakes it, looking curious",
+    "passage": "Maya gets a big box with a red ribbon on her birthday. She shakes it and hears a small sound. Then she opens it. Inside is a little puppy! Maya cannot believe her eyes."
+  },
+  {
+    "id": "g3-u4-m3-explorer",
+    "sheet": 8,
+    "cell": 7,
+    "scene": "at a party one boy sings into a microphone while another boy dances, both happy",
+    "passage": "Dan sings at the party. Ron dances. They are happy."
+  },
+  {
+    "id": "g3-u4-m3-master",
+    "sheet": 8,
+    "cell": 8,
+    "scene": "a dark living room with a party: a few children sit quietly around a table with party hats, looking excitedly towards a warm glow coming from the open door",
+    "passage": "Dan has his birthday party today. His friends come at four. At five, the lights go off and everyone is quiet. Then his mom comes with a cake and many candles, and everyone sings. Dan closes his eyes."
+  },
+  {
+    "id": "g4-u1-m1-explorer",
+    "sheet": 9,
+    "cell": 0,
+    "scene": "a girl superhero with a red cape running very fast",
+    "passage": "Mia is a hero. She can run fast. She has a red cape."
+  },
+  {
+    "id": "g4-u1-m1-master",
+    "sheet": 9,
+    "cell": 1,
+    "scene": "a boy jumps into a swimming pool, reaching out towards a little girl in the water, while a teacher in a cape runs up at the pool's edge",
+    "passage": "Leo wants to join the Super Academy. The teacher says every student must show one power. Leo cannot fly and he cannot lift a truck. But when a little girl falls into the pool, he jumps in and swims to her fast. The teacher smiles. \"You protect people,\" she says. \"That is the best power.\""
+  },
+  {
+    "id": "g4-u1-m2-explorer",
+    "sheet": 9,
+    "cell": 2,
+    "scene": "a friendly robot running on green grass, with a boy cheering and a swimming pool behind them",
+    "passage": "Dan has a robot. The robot can run on the grass. It cannot swim in the pool."
+  },
+  {
+    "id": "g4-u1-m2-master",
+    "sheet": 9,
+    "cell": 3,
+    "scene": "on a school running track a girl kneels to tie the shoe of a boy who sits on the ground, both smiling, while other runners are far ahead",
+    "passage": "Today is the school race. Ron says, \"I can run fast.\" But his shoe is open and he falls down. Dina stops, helps him up and ties his shoe. They finish the race last, but they are laughing. \"Winning is fun,\" says Ron, \"but a good friend is better.\""
+  },
+  {
+    "id": "g4-u1-m3-explorer",
+    "sheet": 9,
+    "cell": 4,
+    "scene": "a brave boy swims in a pond holding a little yellow duck safely above the water",
+    "passage": "Gil is a brave boy. He can swim fast. He saves a little duck."
+  },
+  {
+    "id": "g4-u1-m3-master",
+    "sheet": 9,
+    "cell": 5,
+    "scene": "at night a girl climbs carefully up a high stone wall towards a small frightened kitten at the top; two neighbours look up from below",
+    "passage": "Ella wants to be a hero. She is not very strong, and she is not very fast. But she is brave. One night a small kitten is stuck on a high wall. Ella climbs up slowly and takes the kitten in her arms. The neighbors clap. Ella smiles and says, \"Now I know what a hero is.\""
+  },
+  {
+    "id": "g4-u2-m1-explorer",
+    "sheet": 9,
+    "cell": 6,
+    "scene": "a small cosy bedroom with one bed and a red rug on the floor",
+    "passage": "My bedroom is small. There is a bed in it. There is a red rug."
+  },
+  {
+    "id": "g4-u2-m1-master",
+    "sheet": 9,
+    "cell": 7,
+    "scene": "in a sunny kitchen a grandmother sits happily on a soft chair at a round table with four chairs, and a girl holds a new soft pillow",
+    "passage": "Sara's new house has a big kitchen. In the kitchen there is a round table with four chairs. Her grandmother sits on the soft chair every morning. \"This chair is perfect,\" she says. \"Please do not move it.\" Sara smiles and buys a soft pillow for it."
+  },
+  {
+    "id": "g4-u2-m2-explorer",
+    "sheet": 9,
+    "cell": 8,
+    "scene": "a red lamp on a high shelf and a cat sitting on the floor directly under the shelf",
+    "passage": "Ben has a red lamp. The lamp is on a high shelf. His cat is under the shelf."
+  },
+  {
+    "id": "g4-u2-m2-master",
+    "sheet": 34,
+    "cell": 2,
+    "scene": "a boy kneels on the floor of his room beside his bed and lifts the hanging blanket with a surprised face; under the bed there is only deep dark shadow; his toy shelf stands behind him",
+    "passage": "Tom cannot find his red ball. He looks on the shelf and next to the sofa. It is not there. Then he hears a small noise under the bed. His puppy is there, and the ball is in its mouth! Tom laughs. \"Now I know who has my ball.\""
+  },
+  {
+    "id": "g4-u2-m3-explorer",
+    "sheet": 10,
+    "cell": 1,
+    "scene": "a small garden with one green tree and exactly two birds sitting on it",
+    "passage": "We have a small garden. There is a tree in it. There are two birds on the tree."
+  },
+  {
+    "id": "g4-u2-m3-master",
+    "sheet": 10,
+    "cell": 2,
+    "scene": "a doll's-house view of a two-floor family house: upstairs two bedrooms with a small bathroom with a round mirror between them, downstairs a big kitchen; a girl sits up in bed smiling",
+    "passage": "Dina's family has a new house. Upstairs, there are two bedrooms and a small bathroom with a round mirror. Downstairs, there is a big kitchen. Dina's room is next to the bathroom, so she hears the water every morning. She does not mind. \"I love my room,\" she says."
+  },
+  {
+    "id": "g4-u3-m1-explorer",
+    "sheet": 10,
+    "cell": 3,
+    "scene": "a boy playing tennis on a court in a green park",
+    "passage": "Lior likes sports. On Sunday he plays tennis. He plays in the park."
+  },
+  {
+    "id": "g4-u3-m1-master",
+    "sheet": 10,
+    "cell": 4,
+    "scene": "after a tennis match a smaller girl smiles and shakes hands over the net with a taller, older girl, and a coach watches from the side",
+    "passage": "Maya is nervous. Today her school team plays tennis against a team from another town. Maya practices every morning, but her opponent is three years older. The game is long. In the end Maya loses, but she shakes hands and smiles. \"I can play better next time,\" she tells her coach."
+  },
+  {
+    "id": "g4-u3-m2-explorer",
+    "sheet": 10,
+    "cell": 5,
+    "scene": "a girl at a table draws a cat and a dog with crayons, a big open box of crayons beside her",
+    "passage": "Tali has a big box of crayons. She can draw a cat and a dog. She draws on the table."
+  },
+  {
+    "id": "g4-u3-m2-master",
+    "sheet": 10,
+    "cell": 6,
+    "scene": "a boy sings on a school stage under a warm spotlight with a microphone, and his sister watches proudly from the front row",
+    "passage": "The school talent show is tonight. Yoni wants to sing, but his voice is shaky. His sister Hila says, \"Do not worry. Sing it for me now.\" Yoni sings the song three times in the living room. Later he stands on the stage and sings without a mistake. Everyone claps for a long time."
+  },
+  {
+    "id": "g4-u3-m3-explorer",
+    "sheet": 10,
+    "cell": 7,
+    "scene": "a children's football team in red shirts standing around a new ball",
+    "passage": "Our team is red. We have a new ball. We play on Monday."
+  },
+  {
+    "id": "g4-u3-m3-master",
+    "sheet": 10,
+    "cell": 8,
+    "scene": "on a football field a boy in a yellow shirt kicks the ball across to a girl teammate in a yellow shirt near the goal",
+    "passage": "Dan's team loses the first game of the day. Everyone is sad and quiet. Their coach says, \"Drink some water. We can still win the next game if we pass the ball.\" In the second game, Dan passes the ball to Tali again and again. She scores two goals. This time the team jumps up and shouts."
+  },
+  {
+    "id": "g4-u4-m1-explorer",
+    "sheet": 11,
+    "cell": 0,
+    "scene": "a girl at a market stall picks up a green pear, with a pile of yellow lemons at the side",
+    "passage": "Gal is at the market. She likes pears. She does not like lemons."
+  },
+  {
+    "id": "g4-u4-m1-master",
+    "sheet": 11,
+    "cell": 1,
+    "scene": "at a vegetable market a boy bites into a red tomato with wide happy eyes while his grandfather holds an open shopping bag",
+    "passage": "Ofir goes shopping with Grandpa. Grandpa wants vegetables for soup, but Ofir only wants sweets. At the market Grandpa gives him a sweet red tomato from the stand. Ofir takes a bite. \"Wow!\" he says. \"Can we buy ten more?\" Grandpa laughs and fills the bag."
+  },
+  {
+    "id": "g4-u4-m2-explorer",
+    "sheet": 11,
+    "cell": 2,
+    "scene": "a girl eats a small piece of bread at a table with an empty glass beside her",
+    "passage": "Noga is thirsty. She drinks a glass of water. Then she eats a small piece of bread."
+  },
+  {
+    "id": "g4-u4-m2-master",
+    "sheet": 11,
+    "cell": 3,
+    "scene": "on a school trip a boy sits alone on a rock looking at the ground, and a girl walks up to him with an open lunch bag, a loaf of bread and some cheese",
+    "passage": "Roni has a bag of food for the school trip: bread, cheese and a bottle of water. Her friend Amit forgot his lunch at home. At noon Amit sits alone and looks at the ground. Roni sees him, opens her bag and cuts the bread in two. \"Here,\" she says. \"We can share.\""
+  },
+  {
+    "id": "g4-u4-m3-explorer",
+    "sheet": 34,
+    "cell": 3,
+    "scene": "three green pears standing next to each other in one row in a low open basket: one on the left, one in the middle, one on the right, and nothing else",
+    "passage": "I have a basket. There are three pears in it. They are green."
+  },
+  {
+    "id": "g4-u4-m3-master",
+    "sheet": 11,
+    "cell": 5,
+    "scene": "in a kitchen a father and a child pack a lunch box with a cheese sandwich, small tomatoes and an apple; a wrapped candy bar lies apart on the counter",
+    "passage": "On Friday, Dad and I make a healthy lunch box. First we put in a sandwich with cheese. Then we add tomatoes and an apple. Dad does not put in a candy bar. \"Candy is for Saturday,\" says Dad. At school my friend looks at my box and says, \"Your lunch looks great!\""
+  },
+  {
+    "id": "g5-u1-m1-explorer",
+    "sheet": 11,
+    "cell": 6,
+    "scene": "a boy hugs a very big brown dog that is almost as tall as he is",
+    "passage": "Tom has a dog. The dog is brown. It is very big."
+  },
+  {
+    "id": "g5-u1-m1-master",
+    "sheet": 11,
+    "cell": 7,
+    "scene": "in a cosy pet café a boy sits on a sofa with a fluffy white cat asleep on his knees, his mother beside him",
+    "passage": "Dan wants a pet, but his mother says a dog is too noisy for a small apartment. On Saturday they visit the pet café. A fluffy white cat sits on his knees and falls asleep. Dan smiles and does not want to leave."
+  },
+  {
+    "id": "g5-u1-m2-explorer",
+    "sheet": 11,
+    "cell": 8,
+    "scene": "a small gray hamster running in a little wheel in its cage, with a boy watching",
+    "passage": "Ben has a hamster. The hamster is small and gray. It has a little wheel."
+  },
+  {
+    "id": "g5-u1-m2-master",
+    "sheet": 12,
+    "cell": 0,
+    "scene": "a girl lifts a blanket towards a cage with a colourful parrot squawking with its beak wide open; a second child covers their ears",
+    "passage": "Mia visits her friend Lior after school. Lior has a very loud parrot. The parrot says hello all day, even at night. Mia cannot hear Lior when he talks. Mia puts a blanket over the cage, and the room is quiet at last."
+  },
+  {
+    "id": "g5-u1-m3-explorer",
+    "sheet": 12,
+    "cell": 1,
+    "scene": "an orange goldfish swimming in a round glass bowl, with a girl looking at it",
+    "passage": "Gili has a goldfish. The goldfish is orange. It swims in a bowl."
+  },
+  {
+    "id": "g5-u1-m3-master",
+    "sheet": 12,
+    "cell": 2,
+    "scene": "in a pet café a boy kneels and holds out a small soft kitten to a shy little girl standing by the door; a lively puppy barks in the background",
+    "passage": "On Sunday Ron helps at the pet café. The goldfish is quiet, but the puppy barks at every customer. A little girl is afraid of dogs, so she stands by the door. She does not move. Ron gives her the soft kitten, and she smiles."
+  },
+  {
+    "id": "g5-u2-m1-explorer",
+    "sheet": 34,
+    "cell": 4,
+    "scene": "a narrow street with two neighbouring buildings: on the left a small shop with loaves of bread and cakes in its window and a plain striped awning without any sign, on the right a grand stone building with columns and a big golden coin shape without markings",
+    "passage": "The bakery is on a small street. It is next to the bank. It opens at eight."
+  },
+  {
+    "id": "g5-u2-m1-master",
+    "sheet": 12,
+    "cell": 4,
+    "scene": "at a library door a girl holds out a bottle of water to a boy who has just arrived, red-faced, sweating and out of breath",
+    "passage": "Noa waits at the library at four o'clock, but Dan does not arrive. At half past four she sees him run to the door. His bus is late and he is very red and hot. Noa gives him a cold bottle of water."
+  },
+  {
+    "id": "g5-u2-m2-explorer",
+    "sheet": 12,
+    "cell": 5,
+    "scene": "a girl eats breakfast at the kitchen table in the morning light, her school bag beside her chair",
+    "passage": "Mia gets up at seven. She eats breakfast at half past seven. School starts at eight."
+  },
+  {
+    "id": "g5-u2-m2-master",
+    "sheet": 12,
+    "cell": 6,
+    "scene": "a boy in a football kit rushes out of his front door with a sports bag on his shoulder and one shoelace flying",
+    "passage": "Eli has a football game at four o'clock. He looks at the clock in the kitchen and sees it is half past three. He quickly puts on his shoes, takes his bag and runs out. The field is ten minutes away."
+  },
+  {
+    "id": "g5-u2-m3-explorer",
+    "sheet": 12,
+    "cell": 7,
+    "scene": "a girl in a supermarket puts a bottle of milk into her basket",
+    "passage": "Lea walks to the supermarket. She goes straight and then turns left. She buys milk."
+  },
+  {
+    "id": "g5-u2-m3-master",
+    "sheet": 12,
+    "cell": 8,
+    "scene": "a tourist with a sun hat, a camera and a big unfolded map listens to a boy who points down the street",
+    "passage": "A tourist stands near the library with a big map. He wants the supermarket, but he cannot read Hebrew. A boy says, go straight, turn left, and look for the red sign. Ten minutes later the tourist is smiling and holds two bags of fruit."
+  },
+  {
+    "id": "g5-u3-m1-explorer",
+    "sheet": 13,
+    "cell": 0,
+    "scene": "a boy eats bread and cheese at the breakfast table, his school bag ready",
+    "passage": "Ron wakes up at six. He eats bread and cheese. Then he goes to school."
+  },
+  {
+    "id": "g5-u3-m1-master",
+    "sheet": 13,
+    "cell": 1,
+    "scene": "a girl jumps out of bed in her pyjamas with a big smile, wavy scent lines drifting in through the open bedroom door",
+    "passage": "The alarm clock rings at six, but today is Saturday. Lily stays in bed and smiles. She is not sleepy any more. At nine her dad makes pancakes, and the smell comes into her room. Lily jumps out of bed and runs to the kitchen."
+  },
+  {
+    "id": "g5-u3-m2-explorer",
+    "sheet": 13,
+    "cell": 2,
+    "scene": "a girl with a big school bag steps onto a yellow bus",
+    "passage": "Yael has a big school bag. It has a book and a pen. She goes to school by bus."
+  },
+  {
+    "id": "g5-u3-m2-master",
+    "sheet": 13,
+    "cell": 3,
+    "scene": "at a school gate a mother hands a notebook to a relieved, smiling boy",
+    "passage": "Yoni forgets his homework at home, so he feels bad at school. At lunch he calls his mom from the office. His mom brings the notebook to the gate at one o'clock. Yoni says thank you, and the teacher smiles. He is a lucky boy."
+  },
+  {
+    "id": "g5-u3-m3-explorer",
+    "sheet": 13,
+    "cell": 4,
+    "scene": "a boy in pyjamas reads a book in bed beside a warm bedside lamp",
+    "passage": "Omer has dinner at six. Then he reads a book. He sleeps at nine."
+  },
+  {
+    "id": "g5-u3-m3-master",
+    "sheet": 13,
+    "cell": 5,
+    "scene": "a mother stands at the bedroom door with her hand on the light switch while a tired boy lies in bed hugging a soft toy, eyes still open",
+    "passage": "It is nine o'clock and Gal is still awake. His mom turns off the light and closes the door. A few minutes later she looks into the room again. Gal is asleep with his arm around his toy. He is tired after a long day."
+  },
+  {
+    "id": "g5-u4-m1-explorer",
+    "sheet": 13,
+    "cell": 6,
+    "scene": "a boy happily playing a guitar in his room",
+    "passage": "Tal likes music. He has a guitar. He plays it on Sunday."
+  },
+  {
+    "id": "g5-u4-m1-master",
+    "sheet": 13,
+    "cell": 7,
+    "scene": "in a classroom a shy girl sits with a new guitar on her knees, taking a deep breath, while a friend sits close beside her and smiles",
+    "passage": "Eden has a new guitar, but she is shy. On Friday her teacher asks the class to show a hobby. Her hands shake and she looks at the floor. Then her friend Roni sits next to her and smiles. Eden takes a deep breath and starts to play."
+  },
+  {
+    "id": "g5-u4-m2-explorer",
+    "sheet": 13,
+    "cell": 8,
+    "scene": "two brothers playing football outside on the grass",
+    "passage": "Sam always plays football on the weekend. He plays with his brother. They never play inside."
+  },
+  {
+    "id": "g5-u4-m2-master",
+    "sheet": 14,
+    "cell": 0,
+    "scene": "a girl cooks eggs in a pan in a sunny kitchen while her brother waits at the table with a fork",
+    "passage": "Mika says she never eats breakfast on school days because she is always late. On the weekend she usually wakes up at nine and cooks eggs for the whole family. Her brother says weekend breakfast is the best meal of the week. Mika just smiles."
+  },
+  {
+    "id": "g5-u4-m3-explorer",
+    "sheet": 14,
+    "cell": 1,
+    "scene": "a boy buys a ticket at the big red door of a cinema",
+    "passage": "The cinema is big. It has a red door. Tom buys a ticket at the door."
+  },
+  {
+    "id": "g5-u4-m3-master",
+    "sheet": 34,
+    "cell": 5,
+    "scene": "a girl in a cinema lobby looks worried at her wristwatch, its face turned away from us; behind her a very long line of people waits at a counter with a big glass box full of white puffed corn, plain without any sign",
+    "passage": "Gal never forgets her popcorn at the cinema, but today the line is very long. The film starts in five minutes. Gal looks at her watch, then at the line, and then she walks to her seat with empty hands. Ben shares his drink with her."
+  },
+  {
+    "id": "g6-u1-m1-explorer",
+    "sheet": 14,
+    "cell": 3,
+    "scene": "a boy playing a violin in his room, his school bag on the floor",
+    "passage": "Ben has a violin. He plays it after school. He likes the music."
+  },
+  {
+    "id": "g6-u1-m1-master",
+    "sheet": 14,
+    "cell": 4,
+    "scene": "in a music club room a teacher looks towards the open door while two children tune their guitars; one chair is empty",
+    "passage": "Dana is late for the club today. Usually she arrives at four, but this time the bus is stuck in traffic. Her friends are already tuning their guitars and the teacher keeps looking at the door. Suddenly Dana runs in with her guitar and a big smile."
+  },
+  {
+    "id": "g6-u1-m2-explorer",
+    "sheet": 14,
+    "cell": 5,
+    "scene": "a boy and his father playing chess at a table",
+    "passage": "Ron likes chess. He plays with his dad. They play on Friday."
+  },
+  {
+    "id": "g6-u1-m2-master",
+    "sheet": 14,
+    "cell": 6,
+    "scene": "two boys talk in a school corridor; behind an open door a small group of children play chess at tables",
+    "passage": "Omer wants to join a new club, but he is shy. His friend Lior goes to a chess club on Mondays. Omer asks if the club has many children. Lior says there are only six, so everyone knows everyone. Omer decides to visit next Monday."
+  },
+  {
+    "id": "g6-u1-m3-explorer",
+    "sheet": 14,
+    "cell": 7,
+    "scene": "a girl paints at an easel, with a calendar page of blank squares hanging on the wall behind her",
+    "passage": "Mia has a calendar. It is on her wall. On Sunday she paints."
+  },
+  {
+    "id": "g6-u1-m3-master",
+    "sheet": 34,
+    "cell": 6,
+    "scene": "a girl sits thinking at her desk, chin on her hand; on the desk one sheet of paper with a grid of seven empty coloured squares, a chess piece and a pair of swimming goggles; the wall behind her is plain",
+    "passage": "Every Sunday Noa writes her week in the calendar. This week there is a problem: the chess game and the swimming lesson are both on Wednesday at four. Noa cannot go to both. She thinks for a minute, then she moves the chess game to Thursday. Now her week is ready."
+  },
+  {
+    "id": "g6-u2-m1-explorer",
+    "sheet": 15,
+    "cell": 0,
+    "scene": "a boy typing a message on his phone and smiling, with a small heart shape floating above the phone",
+    "passage": "Dan has a phone. He is sending a message. The message is for his mom."
+  },
+  {
+    "id": "g6-u2-m1-master",
+    "sheet": 15,
+    "cell": 1,
+    "scene": "a boy in his room holds a phone close to his mouth and frowns at a little dog barking beside him; the door is open",
+    "passage": "Dan wants to send a voice message to his grandmother, who lives far away. He tries three times, but his little dog keeps barking in the background. Finally Dan closes the door of his room and tries again. This time the message is clear, and he presses send with a smile."
+  },
+  {
+    "id": "g6-u2-m2-explorer",
+    "sheet": 15,
+    "cell": 2,
+    "scene": "a boy at a laptop whose screen shows pictures of cats",
+    "passage": "Tom has a laptop. He is on a website. The website is about cats."
+  },
+  {
+    "id": "g6-u2-m2-master",
+    "sheet": 15,
+    "cell": 3,
+    "scene": "a boy at a laptop scratches his head; the screen shows a robot picture and a red closed padlock",
+    "passage": "Tom finds a great website about robots. He wants to make an account, so he needs a password. He types the name of his dog, but the website says the password is too easy. Tom smiles and adds three numbers and a capital letter. Now the website says okay."
+  },
+  {
+    "id": "g6-u2-m3-explorer",
+    "sheet": 15,
+    "cell": 4,
+    "scene": "a boy sits at a desk at home in front of a screen that shows small video windows with the faces of his classmates",
+    "passage": "It is Monday. Noam is at home. He is on a screen with his class."
+  },
+  {
+    "id": "g6-u2-m3-master",
+    "sheet": 15,
+    "cell": 5,
+    "scene": "a girl in an online lesson at her laptop puts on big headphones while her little brother plays loudly with a toy drum in the next room",
+    "passage": "Yael is online with her class. Her little brother is playing loudly in the next room, so she cannot hear the teacher. Yael puts on her headphones and turns up the sound. A minute later she writes in the chat that now it is much better."
+  },
+  {
+    "id": "g6-u3-m1-explorer",
+    "sheet": 15,
+    "cell": 6,
+    "scene": "a happy boy stands on a sunny beach beside a bright blue sea",
+    "passage": "Last weekend Rami was at the beach. The sea was blue. He was happy."
+  },
+  {
+    "id": "g6-u3-m1-master",
+    "sheet": 15,
+    "cell": 7,
+    "scene": "three friends sit under a big beach umbrella eating sandwiches while the sky is gray, the sea is empty and rough and the umbrella flaps",
+    "passage": "Last weekend Eli and his friends were at the beach. The morning was sunny, but at noon the sky became gray and the wind was strong. Nobody swam. They sat under a big umbrella and ate sandwiches. In the evening Eli said it was still a great day."
+  },
+  {
+    "id": "g6-u3-m2-explorer",
+    "sheet": 15,
+    "cell": 8,
+    "scene": "a girl plays cards at a table with her grandmother and grandfather, empty soup bowls at the side",
+    "passage": "Noa visited her grandparents. They ate soup. Then they played cards."
+  },
+  {
+    "id": "g6-u3-m2-master",
+    "sheet": 16,
+    "cell": 0,
+    "scene": "under a night sky with fireworks a girl sits down beside her little cousin, who covers his ears and leans on his grandfather",
+    "passage": "Rina watched the fireworks with her grandparents. Her little cousin covered his ears and hid behind his grandfather. Rina laughed, but then she remembered her first fireworks night, when she was also afraid. She sat next to her cousin and held his hand until the show ended."
+  },
+  {
+    "id": "g6-u3-m3-explorer",
+    "sheet": 16,
+    "cell": 1,
+    "scene": "a girl in a red clown costume with a red nose, and two friends laughing happily",
+    "passage": "Dina wore a red costume. It was a clown costume. Her friends laughed."
+  },
+  {
+    "id": "g6-u3-m3-master",
+    "sheet": 34,
+    "cell": 7,
+    "scene": "a boy in his bedroom ties an old black scarf around his head with both hands and smiles; a sword cut out of grey paper lies on the bed beside him",
+    "passage": "Noam wanted to be a pirate for Purim, but his costume was not ready. His mom could not find the hat. Ten minutes before the party, Noam found an old black scarf and a paper sword. He tied the scarf on his head. At the party everybody said his pirate costume was the best."
+  },
+  {
+    "id": "g6-u4-m1-explorer",
+    "sheet": 34,
+    "cell": 8,
+    "scene": "side view of a path: on the far right a brown rabbit runs quickly to the right, on the far left a green turtle walks slowly to the right, far behind the rabbit",
+    "passage": "A turtle is slow. A rabbit is fast. The rabbit is faster than the turtle."
+  },
+  {
+    "id": "g6-u4-m1-master",
+    "sheet": 35,
+    "cell": 0,
+    "scene": "side view of a race in a park: two rabbits run to the right, side by side, towards a big tree that stands on the right edge; one rabbit is big and brown, the other is small, light grey and smiling; three children watch from behind",
+    "passage": "Two rabbits race in the park. They start together. Tom is bigger, so everyone thinks he is faster. But Tim is smaller and lighter, and he runs with a big smile. At the end Tim reaches the tree first. The children clap and learn that bigger is not always faster."
+  },
+  {
+    "id": "g6-u4-m2-explorer",
+    "sheet": 16,
+    "cell": 5,
+    "scene": "a girl with science goggles reads a big open book with pictures of planets and rockets, a small experiment on the table",
+    "passage": "Lia likes science. She likes experiments. Her book about space is very interesting."
+  },
+  {
+    "id": "g6-u4-m2-master",
+    "sheet": 35,
+    "cell": 1,
+    "scene": "a boy stands thinking between two plain tables without any signs: on the left table green plants and a rabbit in a basket, at the right table two children with a small robot dog",
+    "passage": "Tomer must choose a school club. He loves animals, so he looks at the nature club. But his best friend joins the robot club, and Tomer sees them building a small robot dog. It walks, barks and wags its tail. Tomer thinks for a minute and then writes his name on the robot list."
+  },
+  {
+    "id": "g6-u4-m3-explorer",
+    "sheet": 35,
+    "cell": 2,
+    "scene": "a boy bends forward under a heavy backpack; three thick books stick out of its open top next to each other: one red, one blue and one yellow",
+    "passage": "Ben has a backpack. It has three books. It is very heavy."
+  },
+  {
+    "id": "g6-u4-m3-master",
+    "sheet": 35,
+    "cell": 3,
+    "scene": "a girl packs a backpack for a trip: exactly two water bottles stand in the open backpack, her hand puts in a sun hat, and one thick heavy book stays behind on a shelf; no other bottles",
+    "passage": "Tal packs her backpack for the school trip. She puts in two bottles of water because the day will be hot. She also takes a hat but leaves her heavy dictionary at home. Her teacher smiles when Tal opens the bag. Everything fits and the bag is light."
+  },
+  {
+    "id": "g7-u1-m1-explorer",
+    "sheet": 17,
+    "cell": 0,
+    "scene": "a girl plays the piano while her sister sits beside her and listens",
+    "passage": "Dana likes music. She plays the piano every day. Her sister listens."
+  },
+  {
+    "id": "g7-u1-m1-master",
+    "sheet": 17,
+    "cell": 1,
+    "scene": "a boy in the morning kitchen looks at a weekly schedule of blank squares on the fridge door, a sports bag on the floor by his feet",
+    "passage": "Every morning, Ido wakes up before his brothers and checks his weekly schedule on the fridge. He rarely forgets anything, but last Tuesday he left his sports bag at home. His coach was not angry. She only asked him to bring two bags the next day, one for training and one for emergencies. Since then, Ido writes a small list every night and puts it on his bag."
+  },
+  {
+    "id": "g7-u1-m2-explorer",
+    "sheet": 17,
+    "cell": 2,
+    "scene": "a young man in a café apron serves a glass of orange juice to a smiling customer",
+    "passage": "Gil works at a café. He makes juice and coffee. Customers like his orange juice."
+  },
+  {
+    "id": "g7-u1-m2-master",
+    "sheet": 17,
+    "cell": 3,
+    "scene": "a girl in a café tastes a small slice of green pistachio cake with wide delighted eyes, and a waiter smiles beside the table",
+    "passage": "Last weekend, Lea visited a new café near her school. The menu was long, but she asked the waiter what he recommends. He smiled and said that every customer who tries the pistachio cake comes back the next day. Lea ordered a small piece. After the first bite, she did not say a word. She just asked for a second piece, and then she booked a table for her friends."
+  },
+  {
+    "id": "g7-u1-m3-explorer",
+    "sheet": 17,
+    "cell": 4,
+    "scene": "a girl films herself with a phone on a small stand, showing her tidy desk and a pile of books",
+    "passage": "Hana makes a video each week. She shows her desk and her books. Many students watch it."
+  },
+  {
+    "id": "g7-u1-m3-master",
+    "sheet": 17,
+    "cell": 5,
+    "scene": "in the evening a boy sits at his desk in front of a laptop and a small camera, reading something on the screen",
+    "passage": "Sam started his study channel only three months ago. At first, almost nobody watched, and he nearly stopped after the second week. Then a girl from Canada wrote a comment saying that his calm videos helped her finish her exams. Sam read the message twice and smiled. That evening, he made a new schedule for the channel and promised himself to post every Friday."
+  },
+  {
+    "id": "g7-u2-m1-explorer",
+    "sheet": 17,
+    "cell": 6,
+    "scene": "a boy playing the drums in a music studio",
+    "passage": "It is Monday. Ron is at the studio. He is playing the drums now."
+  },
+  {
+    "id": "g7-u2-m1-master",
+    "sheet": 17,
+    "cell": 7,
+    "scene": "a boy with a trumpet stands on a school stage with his band behind him, knees shaking, looking at a music stand; an important-looking woman sits in the front row",
+    "passage": "Tomer plays the trumpet in the school band. Normally, he practices alone in his room. Today, however, the whole band is standing on the stage and the principal is sitting in the first row. Tomer’s hands are shaking a little, and he keeps looking at the sheet of music. His teacher whispers, \"Breathe, and just play.\""
+  },
+  {
+    "id": "g7-u2-m2-explorer",
+    "sheet": 17,
+    "cell": 8,
+    "scene": "a girl holds a red bag, and her older sister smiles and points to it as her own",
+    "passage": "Lia has a red bag. She likes the bag. It belongs to her sister."
+  },
+  {
+    "id": "g7-u2-m2-master",
+    "sheet": 18,
+    "cell": 0,
+    "scene": "in a school yard a girl crouches by a bench and holds up a small shiny silver ring she has just found",
+    "passage": "Yael found a silver ring under the bench in the school yard. She believed it belonged to someone in her class, because it had a small letter inside. She remembered that Dana wore a similar ring last winter, but Dana said it was not hers. On Friday, Yael put a note on the board. Before the lesson ended, a quiet boy from the next class came and described the ring perfectly."
+  },
+  {
+    "id": "g7-u2-m3-explorer",
+    "sheet": 18,
+    "cell": 1,
+    "scene": "a band plays on a stage while a crowd of fans sing with their arms up",
+    "passage": "The band is on stage. The fans are singing. Everyone is happy."
+  },
+  {
+    "id": "g7-u2-m3-master",
+    "sheet": 18,
+    "cell": 2,
+    "scene": "backstage a nervous girl singer stands with her eyes closed while a friend holds out a cup of water; bright stage light comes through the curtain",
+    "passage": "Backstage, Roni was walking in circles. Her song was next, and the audience was louder than she expected. Her friend handed her a cup of water and said nothing. Roni closed her eyes, counted to ten, and remembered her first concert in the school hall, when only twelve people clapped. Then the announcer called her name, and she walked toward the light with a small smile."
+  },
+  {
+    "id": "g7-u3-m1-explorer",
+    "sheet": 18,
+    "cell": 3,
+    "scene": "a boy in a museum takes a photo of a big old map in a frame, the map showing only shapes of land and sea",
+    "passage": "Last Sunday, Eli went to a museum. He saw an old map. He took a photo of it."
+  },
+  {
+    "id": "g7-u3-m1-master",
+    "sheet": 18,
+    "cell": 4,
+    "scene": "a boy stands outside an old library with an open door and a broken window, talking on his phone and keeping his distance",
+    "passage": "Noam arrived at the old library early in the morning. The door was open, which was strange because the guard always came at nine. Inside, a book lay on the floor and a window was broken. Noam did not touch anything. He took out his phone, called his uncle who works with the police, and waited outside. When the officers arrived, they asked him only one question."
+  },
+  {
+    "id": "g7-u3-m2-explorer",
+    "sheet": 18,
+    "cell": 5,
+    "scene": "a girl finds a small closed box in a garden and calls someone on her phone",
+    "passage": "Mia saw a small box in the garden. She did not open it. She called her dad."
+  },
+  {
+    "id": "g7-u3-m2-master",
+    "sheet": 18,
+    "cell": 6,
+    "scene": "a girl in a school kitchen bends down to look at a trail of crumbs on the floor; an empty cake plate and a glass of milk stand nearby",
+    "passage": "Dana noticed that the cake in the school kitchen was missing. She asked the cook, but he was in the yard all morning. Then she saw tiny crumbs on the floor, leading all the way to the lowest shelf, and a small paw print next to a glass of milk. Dana laughed and called the caretaker, who whispered that the new school cat loved to visit that kitchen."
+  },
+  {
+    "id": "g7-u3-m3-explorer",
+    "sheet": 18,
+    "cell": 7,
+    "scene": "a girl opens an old wooden box with a big old key",
+    "passage": "Sara found a key in the garden. She took it home. It opened an old box."
+  },
+  {
+    "id": "g7-u3-m3-master",
+    "sheet": 35,
+    "cell": 4,
+    "scene": "at night three friends stand on a dark shore and look up at an old abandoned lighthouse; its big lamp at the top is broken and completely dark, with no light beam; only one small dusty window halfway up glows weakly yellow",
+    "passage": "The old lighthouse at the end of the road was closed for years. One night, three friends noticed a small yellow light moving behind its dusty window. Nobody answered when they knocked, but the next morning they found fresh footprints near the door and a warm cup on the step. The oldest friend smiled and said that ghosts do not drink tea."
+  },
+  {
+    "id": "g7-u4-m1-explorer",
+    "sheet": 19,
+    "cell": 0,
+    "scene": "a boy in a kitchen mixes cake batter in a bowl, with eggs, flour and a cake tin on the table",
+    "passage": "Ben has a plan. He is going to bake a cake on Friday. The cake is for his mom."
+  },
+  {
+    "id": "g7-u4-m1-master",
+    "sheet": 19,
+    "cell": 1,
+    "scene": "in the evening a girl builds a small robot from simple parts at her desk, an open notebook with blank pages beside her",
+    "passage": "Gal wants to join the school robotics team next year, but the test is hard. Every evening she practices with a friend who is already in the team. Tonight her friend told her that the final test will include a surprise task. Gal did not worry. She opened her notebook and started building a robot from simple parts, just to be ready for anything."
+  },
+  {
+    "id": "g7-u4-m2-explorer",
+    "sheet": 19,
+    "cell": 2,
+    "scene": "a girl studies at her desk with open books and a lamp",
+    "passage": "Tal has a test on Monday. She should study today. She studies for one hour."
+  },
+  {
+    "id": "g7-u4-m2-master",
+    "sheet": 19,
+    "cell": 3,
+    "scene": "a girl sits at a desk in a school newspaper room writing on a sheet of paper, with a pile of letters in envelopes beside her",
+    "passage": "Maya writes a teen advice column for her school newspaper. Last week a boy asked how to stop feeling nervous before speeches. Maya answered that he should not try to remember every word. Instead, he can write three short points and practice them with a friend. She also told him he does not have to be perfect, because the audience wants to hear a real person."
+  },
+  {
+    "id": "g7-u4-m3-explorer",
+    "sheet": 19,
+    "cell": 4,
+    "scene": "a proud boy holds up a closed thick book he has finished, with another new book waiting on the table",
+    "passage": "Tom is proud. He finished his book. Next week, he will start a new one."
+  },
+  {
+    "id": "g7-u4-m3-master",
+    "sheet": 19,
+    "cell": 5,
+    "scene": "a boy stands at a microphone on a school stage, hands in his pockets, speaking calmly to the audience; a teacher sits in the front row",
+    "passage": "At the closing assembly, Itay was asked to speak for one minute about the year. He walked to the microphone and noticed that his notes were still in his bag. Instead of panicking, he put his hands in his pockets and told the story of his first day in seventh grade, when he got lost and arrived late to English. The hall laughed warmly, and the teacher in the front row wiped her eyes."
+  },
+  {
+    "id": "g8-u1-m1-explorer",
+    "sheet": 19,
+    "cell": 6,
+    "scene": "a boy on a station platform eats an apple while a train arrives",
+    "passage": "Dan was at the station. He was eating an apple. A train came."
+  },
+  {
+    "id": "g8-u1-m1-master",
+    "sheet": 35,
+    "cell": 5,
+    "scene": "just before sunset beside a small mountain station, a girl and her father run across an empty road with heavy travel bags, the father holding a folded map; mountains behind them, no signs and no clock",
+    "passage": "Mina and her father arrived at the small mountain station just before sunset. While they were buying tickets, the speaker announced that the last train to the lake had left ten minutes earlier. Mina looked at her father and smiled. They took out their map, found a bus that went to the lake, and ran across the road with their heavy bags."
+  },
+  {
+    "id": "g8-u1-m2-explorer",
+    "sheet": 19,
+    "cell": 8,
+    "scene": "a boy waits beside an empty airport baggage belt, and an airport worker raises his hands apologetically",
+    "passage": "Sam waited at the airport. His bag was not on the belt. The man said sorry."
+  },
+  {
+    "id": "g8-u1-m2-master",
+    "sheet": 20,
+    "cell": 0,
+    "scene": "in an airport at night a teenage girl with a suitcase stands at a service desk talking to an attendant; a plane takes off behind the window",
+    "passage": "Tali missed her connecting flight in Rome because her first plane landed late. At the desk, an attendant apologized and explained that the next flight to Tel Aviv was full until the morning. Tali called her mother, then asked for a hotel voucher and a blanket. In the waiting area, she met a boy who also lost his connection, and they decided to share a taxi."
+  },
+  {
+    "id": "g8-u1-m3-explorer",
+    "sheet": 20,
+    "cell": 1,
+    "scene": "a detective with a magnifying glass sees a man in a black coat running away down the street",
+    "passage": "Ken is a detective. He saw a man in a black coat. The man ran away."
+  },
+  {
+    "id": "g8-u1-m3-master",
+    "sheet": 20,
+    "cell": 2,
+    "scene": "in a dim museum a detective watches a cleaner push a trolley covered with a cloth past an empty display stand; wet wheel marks on the floor",
+    "passage": "The museum guard noticed that the golden mask had disappeared at nine in the evening. The cameras showed only a cleaner who was pushing a trolley past the room. Detective Ken looked at the trolley again. It was much heavier than before, and one wheel left wet marks on the floor. He quietly followed the marks to the storage room."
+  },
+  {
+    "id": "g8-u2-m1-explorer",
+    "sheet": 35,
+    "cell": 6,
+    "scene": "in a classroom a girl kneels and reaches under a chair for one golden key that lies on the floor between the legs of the chair; the seat of the chair is empty",
+    "passage": "Mia found a key. It was under a chair. She gave it to her teacher."
+  },
+  {
+    "id": "g8-u2-m1-master",
+    "sheet": 20,
+    "cell": 4,
+    "scene": "a detective at a desk studies a photo of a woman in a green coat standing outside a building with columns",
+    "passage": "Detective Lee looked at the photo carefully. A woman in a green coat was standing outside the bank, but the clock behind her showed ten past three. The robbery happened at two thirty, and the woman had told the police she was at home all afternoon. Lee closed the folder and said, \"I am going to visit her house today.\""
+  },
+  {
+    "id": "g8-u2-m2-explorer",
+    "sheet": 20,
+    "cell": 5,
+    "scene": "two boys share one umbrella on a rainy old city street with tall brick houses",
+    "passage": "It was raining in London. Dan had no umbrella. His friend said, \"I will share mine.\""
+  },
+  {
+    "id": "g8-u2-m2-master",
+    "sheet": 20,
+    "cell": 6,
+    "scene": "a boy and a girl with small backpacks stand in a busy street market; the boy looks at his phone and points to an information stand marked only with a round lamp",
+    "passage": "Eli and Dana planned to meet their guide at the Soho market at noon. They had bought tickets for a walking tour, so they were sure about the plan. Just before noon, a message arrived: the guide was sick. Eli smiled and said, \"I will find another guide,\" and he walked to the information desk."
+  },
+  {
+    "id": "g8-u2-m3-explorer",
+    "sheet": 35,
+    "cell": 7,
+    "scene": "a plain table-like desk without drawers; under it on the floor stands an open brown bag, and one golden key lies inside the open bag; a girl bends down and looks into the bag",
+    "passage": "The key was in the bag. The bag was under the desk. Lia found it."
+  },
+  {
+    "id": "g8-u2-m3-master",
+    "sheet": 35,
+    "cell": 8,
+    "scene": "in a museum at night an inspector with a notebook faces three people in a row: a cleaner with a ring of keys, a guard in uniform and a student with a backpack; behind them an open and completely empty glass display case under a spotlight",
+    "passage": "After the museum closed, three people were still inside: a cleaner, a guard and a student. The clock was stolen from a locked room, and only one key opened that door. The cleaner had a ring of keys, but she was on the phone with her son all evening, and the phone company later confirmed the call. The student had no key at all. Inspector Reed turned to the guard."
+  },
+  {
+    "id": "g8-u3-m1-explorer",
+    "sheet": 21,
+    "cell": 0,
+    "scene": "a boy with a backpack looks at a big smoking volcano",
+    "passage": "Omer went to Italy. He saw a big volcano. It was very hot."
+  },
+  {
+    "id": "g8-u3-m1-master",
+    "sheet": 21,
+    "cell": 1,
+    "scene": "at sunrise a teenage girl and her uncle hike up a volcano's black rocky slope with walking sticks, thin smoke rising from the top far above",
+    "passage": "Last summer, Roni climbed Mount Etna with her uncle. They started before sunrise because the afternoon sun is very hot on the black rocks. After four hours, Roni felt tired and her uncle offered to turn back. She drank some water, looked at the smoke far above, and kept walking. At the top, she took a photo and said it was the best day of her life."
+  },
+  {
+    "id": "g8-u3-m2-explorer",
+    "sheet": 21,
+    "cell": 2,
+    "scene": "a happy girl runner with a gold medal around her neck",
+    "passage": "Ella runs every day. She won a gold medal. She is very happy."
+  },
+  {
+    "id": "g8-u3-m2-master",
+    "sheet": 21,
+    "cell": 3,
+    "scene": "early in the morning a teenage boy swims alone in a long pool while his coach watches with a whistle",
+    "passage": "Yoav joined the swimming team two years ago. At first he came last in every race, and some boys laughed at him. He did not stop. Every morning at six he was at the pool, long before the others arrived. This year Yoav has already won two local races, and his coach has chosen him for the national finals."
+  },
+  {
+    "id": "g8-u3-m3-explorer",
+    "sheet": 21,
+    "cell": 4,
+    "scene": "a teenage boy in a thick coat stands on snow and ice in the Arctic, a polar bear far away",
+    "passage": "Tom is fifteen. He went to the Arctic last year. It was very cold."
+  },
+  {
+    "id": "g8-u3-m3-master",
+    "sheet": 21,
+    "cell": 5,
+    "scene": "a teenage girl writes a page at her desk, a framed photo of her grandmother in work clothes beside her, a calm salt sea with white salt shores seen through the window",
+    "passage": "Noa wanted to join the school science expedition to the Dead Sea, but only ten students could go. She had never been on a trip without her parents, and she felt nervous. Her teacher asked every student to explain why they wanted to participate. Noa wrote about her grandmother, who had worked in a salt factory by the sea for thirty years. The next morning the teacher read the list of names aloud, and Noa was the first."
+  },
+  {
+    "id": "g8-u4-m1-explorer",
+    "sheet": 21,
+    "cell": 6,
+    "scene": "a girl on a clean beach puts a plastic bottle into a bin",
+    "passage": "Sara picked up plastic on the beach. She put it in a bin. The beach was clean."
+  },
+  {
+    "id": "g8-u4-m1-master",
+    "sheet": 21,
+    "cell": 7,
+    "scene": "a group of three students on a beach sort collected plastic bottles into rows, one of them making tally marks on a clipboard",
+    "passage": "Every Saturday, a group of students visits a small beach near Haifa. At first they only collected bottles, but then they counted what they found: more than two hundred pieces of plastic in one morning. They showed the numbers to the city council and asked for more bins and a ban on plastic straws. A month later, new bins appeared on the beach, and fewer straws were found each week."
+  },
+  {
+    "id": "g8-u4-m2-explorer",
+    "sheet": 21,
+    "cell": 8,
+    "scene": "solar panels on the roof of a school under a bright desert sun",
+    "passage": "The sun shines in Eilat. Solar panels make electricity. The school uses it."
+  },
+  {
+    "id": "g8-u4-m2-master",
+    "sheet": 22,
+    "cell": 0,
+    "scene": "villagers stand on a green hill above a small school beside a tall new wind turbine, dark winter clouds in the sky",
+    "passage": "A small village in the north had no electricity during the winter storms. The villagers decided to build a wind turbine on the hill above the school. It cost a lot of money, so every family gave a little, and the school sold handmade candles. Two years later, the village has light even in storms, and nobody pays a bill to a power company."
+  },
+  {
+    "id": "g8-u4-m3-explorer",
+    "sheet": 22,
+    "cell": 1,
+    "scene": "a boy plants colourful flowers in a small garden while bees fly around them",
+    "passage": "Ben has a small garden. He plants flowers. The bees come."
+  },
+  {
+    "id": "g8-u4-m3-master",
+    "sheet": 22,
+    "cell": 2,
+    "scene": "a teenage boy, a woman mayor and a farmer look together over a large empty field behind a school, the boy holding a tree seedling",
+    "passage": "At the youth summit, Adam listened to a speaker who said that cities in the north were already planting forests on empty land. Adam lives in a town with a large empty field behind the school. After the summit he asked his classmates, the mayor and a local farmer for help. Within a year, three hundred young trees were growing there, and the town council named the field after the summit."
+  },
+  {
+    "id": "g9-u1-m1-explorer",
+    "sheet": 22,
+    "cell": 3,
+    "scene": "a girl with headphones at a radio microphone interviews a singer who sits across the table",
+    "passage": "Noga has a small radio show. She has already talked to two singers. Today she meets a third one."
+  },
+  {
+    "id": "g9-u1-m1-master",
+    "sheet": 22,
+    "cell": 4,
+    "scene": "a teenage boy sits alone in his bedroom with headphones and a microphone, recording a podcast on a laptop",
+    "passage": "Last month, Eitan was too nervous to speak in front of the class. His sister suggested that he start a small podcast from his bedroom. At first, only his grandmother listened. Since then, he has recorded forty episodes, and his school friends now ask him for advice before their presentations. Yesterday, he volunteered to lead the school assembly."
+  },
+  {
+    "id": "g9-u1-m2-explorer",
+    "sheet": 22,
+    "cell": 5,
+    "scene": "a young woman with headphones speaks into a big microphone in a radio studio",
+    "passage": "Roni has a radio show. She has worked at the station for two years. Her show starts at eight."
+  },
+  {
+    "id": "g9-u1-m2-master",
+    "sheet": 22,
+    "cell": 6,
+    "scene": "in a school radio room two teenagers sit at an old, patched-up microphone while a principal carries in a box with a shiny new microphone",
+    "passage": "The school radio team started broadcasting in September. For the first month, they used an old microphone that often broke. Then the principal bought new equipment, and the sound became clear. Since that day, more students have joined the team, and some teachers even listen during lunch. Next week, the team will interview a famous author."
+  },
+  {
+    "id": "g9-u1-m3-explorer",
+    "sheet": 22,
+    "cell": 7,
+    "scene": "a happy teenage boy looks at his phone, small heart and thumbs-up shapes floating around it",
+    "passage": "Tomer made a video last night. Fifty people have watched it already. He is very happy."
+  },
+  {
+    "id": "g9-u1-m3-master",
+    "sheet": 22,
+    "cell": 8,
+    "scene": "a teenage girl sits at a desk with a camera and a laptop, surrounded by floating speech-bubble shapes that are empty, with a pile of plastic bottles for recycling behind her",
+    "passage": "Karen started her channel two years ago with only five viewers. Last summer she published a video about recycling, and a famous magazine shared it. Since then, thousands of people have subscribed. She still answers every comment herself, although her schedule has become very busy. Yesterday she announced that she wanted two students to help her edit."
+  },
+  {
+    "id": "g9-u2-m1-explorer",
+    "sheet": 23,
+    "cell": 0,
+    "scene": "a friendly home robot sits next to a boy at a desk and points at his homework",
+    "passage": "Lior likes robots. He would like one at home. The robot would help him with his homework."
+  },
+  {
+    "id": "g9-u2-m1-master",
+    "sheet": 36,
+    "cell": 0,
+    "scene": "a teenage boy sits at a desk with a sheet of paper and listens thoughtfully to a teenage girl who is speaking to him with a serious face; behind them a robot stands in front of an empty green board; no speech bubbles",
+    "passage": "Noam is the captain of the debate team. Tomorrow he must argue that robots should not replace teachers. He prepared a strong speech, but his friend Shir disagrees. \"If a robot taught our class, nobody would notice when a student feels sad,\" she said. Noam thought about her words for a long time and added a new paragraph to his speech."
+  },
+  {
+    "id": "g9-u2-m2-explorer",
+    "sheet": 23,
+    "cell": 2,
+    "scene": "a girl in a phone shop holds a shiny new phone and looks into her nearly empty purse",
+    "passage": "Maya has a new phone. It is fast. However, it is expensive."
+  },
+  {
+    "id": "g9-u2-m2-master",
+    "sheet": 23,
+    "cell": 3,
+    "scene": "an old grandfather in an armchair with a book in his lap looks at a smartphone at arm's length; a folded paper map lies on the table",
+    "passage": "Grandfather refused to use a smartphone for years. He said that a paper map and a telephone were enough. Last winter, however, he got lost on the way to a clinic, and his neighbor helped him install a navigation app. Now he still prefers books to screens, although he checks the weather on his phone every morning with a proud smile."
+  },
+  {
+    "id": "g9-u2-m3-explorer",
+    "sheet": 23,
+    "cell": 4,
+    "scene": "a girl speaks at a debate stand while her friends listen and clap",
+    "passage": "Yael is in the debate club. She has a good argument. Her friends listen and clap."
+  },
+  {
+    "id": "g9-u2-m3-master",
+    "sheet": 23,
+    "cell": 5,
+    "scene": "backstage at a debate a coach talks calmly to a nervous teenage girl who holds small blank cards; two judges sit at a table in the distance",
+    "passage": "Before the final round, Maya felt nervous because the other team had more experience. Her coach did not tell her to relax. Instead, he asked her to imagine the worst question the judges could ask, and to prepare one calm answer for it. When the round began, Maya recognized the first question at once and spoke clearly. The judges nodded and wrote notes."
+  },
+  {
+    "id": "g9-u3-m1-explorer",
+    "sheet": 23,
+    "cell": 6,
+    "scene": "early in the morning a printing machine prints newspapers with plain grey lines, and a worker stacks bundles of them",
+    "passage": "A newspaper is printed every morning. The papers are sent to shops. People buy them on their way to work."
+  },
+  {
+    "id": "g9-u3-m1-master",
+    "sheet": 23,
+    "cell": 7,
+    "scene": "in a small newspaper office an editor reads a page with a pencil in hand while a reporter with a notepad waits; a stack of papers with plain grey lines on the desk",
+    "passage": "At a small local newspaper, every story goes through three steps. First, a reporter is sent to gather facts and speak to witnesses. Then an editor reads the text and removes anything that cannot be proved. Finally, the story is published only after the lawyer has approved it. Readers often complain that the paper is slow, but its articles are rarely wrong."
+  },
+  {
+    "id": "g9-u3-m2-explorer",
+    "sheet": 23,
+    "cell": 8,
+    "scene": "two brothers in old-fashioned caps watch the first simple wooden plane with cloth wings fly just above the sand",
+    "passage": "The first plane was built in 1903. Two brothers made it. It flew for only a few seconds."
+  },
+  {
+    "id": "g9-u3-m2-master",
+    "sheet": 24,
+    "cell": 0,
+    "scene": "a medieval workshop: an old scribe copies a book by hand with a feather on one side, and a printer works a big wooden printing press on the other side",
+    "passage": "For centuries, scribes copied books by hand, so only rich families could afford them. Then, in the fifteenth century, movable metal letters were used to print pages quickly. Within fifty years, millions of books were produced across Europe. Ordinary people began to learn to read, and new ideas traveled faster than ever before."
+  },
+  {
+    "id": "g9-u3-m3-explorer",
+    "sheet": 24,
+    "cell": 1,
+    "scene": "a man reads a newspaper with a drawing of a school building and plain grey lines",
+    "passage": "A reporter wrote a story about our school. It was printed in the newspaper. Many people read it."
+  },
+  {
+    "id": "g9-u3-m3-master",
+    "sheet": 24,
+    "cell": 2,
+    "scene": "a crowd of excited tourists with spades and suitcases arrive by boat at a small island with palm trees, one holding a newspaper with a drawing of a treasure chest",
+    "passage": "A famous newspaper once printed a dramatic headline about a missing treasure. Thousands of readers were excited, and tourists were sent to the island by travel agencies. Weeks later, a small local paper checked the original document and found that it was misread. The editor of the famous paper wrote a short apology, but many readers had already lost money."
+  },
+  {
+    "id": "g9-u4-m1-explorer",
+    "sheet": 24,
+    "cell": 3,
+    "scene": "a cheerful science teacher in a lab full of green plants shows a plant to two students",
+    "passage": "Mr Levi is a teacher who loves science. He has a lab that is full of plants. Students love his lessons."
+  },
+  {
+    "id": "g9-u4-m1-master",
+    "sheet": 24,
+    "cell": 4,
+    "scene": "a girl of twelve arranges old books on shelves in a small spare room while two younger children sit on the floor reading",
+    "passage": "When Hana was twelve, her village had no library. She collected old books that her neighbors no longer needed and kept them in a spare room. Soon children who had never enjoyed reading came every afternoon. Today the room has three hundred books, and Hana, who is now a teacher, says that one small idea can change a whole community."
+  },
+  {
+    "id": "g9-u4-m2-explorer",
+    "sheet": 24,
+    "cell": 5,
+    "scene": "a teenage girl studies hard at a desk, with a toy stethoscope and a model of a heart beside her books",
+    "passage": "Tamar wants to be a doctor. She studies hard every day. If she gets good grades, she will go to medical school."
+  },
+  {
+    "id": "g9-u4-m2-master",
+    "sheet": 24,
+    "cell": 6,
+    "scene": "a teenage girl visits an architect's office, looking at a small house model on the table with rulers and drawings, her aunt beside her",
+    "passage": "Eden loves both painting and mathematics, and she cannot decide which major to choose. Her father says that art is only a hobby. Her aunt, an architect, tells a different story: if Eden studies design, she will use drawing and geometry every single day. After visiting the office, Eden stopped worrying and began to collect information about architecture programs."
+  },
+  {
+    "id": "g9-u4-m3-explorer",
+    "sheet": 24,
+    "cell": 7,
+    "scene": "teenage students in nice clothes eat cake and take a photo together at a school party",
+    "passage": "Today is the last day of school. The students wear nice clothes. They take photos and eat cake."
+  },
+  {
+    "id": "g9-u4-m3-master",
+    "sheet": 24,
+    "cell": 8,
+    "scene": "a teenage boy stands by his school locker reading an old folded letter",
+    "passage": "On the last day of ninth grade, Itay found a letter that he had written to himself in seventh grade. He had promised to join the football team and to stop being shy. He read it twice and smiled, because he had done both things, and he had also made friends who would be with him next year at the same high school. He put the letter in his bag to keep for the future."
+  },
+  {
+    "id": "g10-u1-m1-explorer",
+    "sheet": 25,
+    "cell": 0,
+    "scene": "a girl puts a bundle of old paper outside her house for a collection truck in a green town",
+    "passage": "Dana lives in a green town. Paper is collected from every house on Monday. The paper is then made into new notebooks."
+  },
+  {
+    "id": "g10-u1-m1-master",
+    "sheet": 36,
+    "cell": 1,
+    "scene": "a teenage girl holds up her phone and films a beach covered with plastic bottles, bags and cans; the phone screen shows the same dirty beach; a small house stands behind the beach",
+    "passage": "Every spring, the town of Eilot holds a clean-up day. Residents are asked to bring their own gloves and bags, and the collected rubbish is sorted in the town square. Last year, however, fewer people than expected arrived, and the mayor was disappointed. A week later, a local teenager posted a short video that showed the polluted beach next to her home. Within two days, hundreds of volunteers had signed up for the next event, and the mayor thanked the teenager in public."
+  },
+  {
+    "id": "g10-u1-m2-explorer",
+    "sheet": 36,
+    "cell": 2,
+    "scene": "a bright modern building with very big windows, behind which tall shelves full of books and reading children are visible; three children with school bags walk to the entrance; the front of the building is plain, without any sign",
+    "passage": "A new library was opened in our town. It was built last year. Many children visit it after school."
+  },
+  {
+    "id": "g10-u1-m2-master",
+    "sheet": 25,
+    "cell": 3,
+    "scene": "workers fit new windows in an old school building while an engineer with a clipboard looks at a light bulb in her hand",
+    "passage": "When the city of Karmiel decided to cut its electricity costs, engineers first measured how much energy each building used. The results were surprising: the oldest school wasted almost twice as much power as the newest one. Instead of rebuilding it, the council chose to install better windows and LED lights. After one winter, the bill was reduced by a third, and the savings were spent on new laboratory equipment."
+  },
+  {
+    "id": "g10-u1-m3-explorer",
+    "sheet": 25,
+    "cell": 4,
+    "scene": "students with gloves and rubbish bags clean a beach together",
+    "passage": "The students planned a clean beach day. Bags and gloves were given to everyone. Forty students came to help."
+  },
+  {
+    "id": "g10-u1-m3-master",
+    "sheet": 25,
+    "cell": 5,
+    "scene": "beside a bus station a teenage girl kneels in a neglected garden plot, pulling weeds, with a few green herbs already growing",
+    "passage": "Maya had always believed that one person could not change a whole city. Then her class joined a project in which each student adopted a neglected public garden. Maya received a plot beside the bus station, where nothing but weeds and broken glass had been seen for years. She worked there every afternoon for a month. When a journalist visited, the garden was full of herbs, and neighbors had begun to leave their own gifts of plants at the gate."
+  },
+  {
+    "id": "g10-u2-m1-explorer",
+    "sheet": 25,
+    "cell": 6,
+    "scene": "a girl shows her phone, with a picture of a pizza on the screen, to her teacher at a computer",
+    "passage": "Yael read a message about free pizza. She asked her teacher, who checked it online. The message was fake."
+  },
+  {
+    "id": "g10-u2-m1-master",
+    "sheet": 25,
+    "cell": 7,
+    "scene": "a teenage boy at home looks doubtfully at his phone with a storm-cloud picture on it; an open laptop beside him, and a calm sunny sky in the window",
+    "passage": "Tomer received a message that said his school would close for a week because of a storm. Several classmates who read it immediately shared it with their friends. Tomer, however, noticed that the message had no name and no date. He opened the official school website, which showed a normal schedule. By the evening, the false message had reached hundreds of students, and the principal had to send an email to calm everyone."
+  },
+  {
+    "id": "g10-u2-m2-explorer",
+    "sheet": 25,
+    "cell": 8,
+    "scene": "a boy takes a photo of his dog with a new phone",
+    "passage": "Ben has a new phone. His phone, which is very fast, has a good camera. Ben takes photos of his dog every day."
+  },
+  {
+    "id": "g10-u2-m2-master",
+    "sheet": 26,
+    "cell": 0,
+    "scene": "a teenage girl stares in surprise at a laptop showing a grid of old photos, her older brother leaning over to help",
+    "passage": "When Lior turned sixteen, she decided to look herself up online, expecting to find nothing. To her surprise, the first page of results showed a photograph from a school trip, a comment she had written at the age of twelve, and the name of her street. Her older brother, who works in technology, helped her delete what she could and change her settings. Lior now says she would think twice before posting anything, because removing something completely is much harder than posting it."
+  },
+  {
+    "id": "g10-u2-m3-explorer",
+    "sheet": 26,
+    "cell": 1,
+    "scene": "a boy compares two open newspapers with plain grey lines, one with a picture of two football teams and one with a picture of a single team",
+    "passage": "Noam read two articles about the same match. The first article gave facts about both teams. The second article only praised one team."
+  },
+  {
+    "id": "g10-u2-m3-master",
+    "sheet": 26,
+    "cell": 2,
+    "scene": "in a news office a young woman argues politely with her manager in front of a computer screen that shows a picture of a slightly cracked road",
+    "passage": "Karin works for a news website whose editors want as many clicks as possible. Last month her manager asked her to publish a calm report about a small earthquake under the headline \"Disaster Strikes: Thousands Panic!\" Karin knew that nobody was injured and that nobody had panicked. She argued with the manager for an hour, and finally they agreed on a headline that was dramatic but true. She admitted afterwards that it was not an easy choice, because her job depended on the popularity of the website."
+  },
+  {
+    "id": "g10-u3-m1-explorer",
+    "sheet": 26,
+    "cell": 3,
+    "scene": "a girl in the hallway at night looks towards the dark kitchen, while her cat sleeps on her bed in the room behind her",
+    "passage": "Tal heard a noise in the kitchen. Her cat was asleep on her bed. So it was not the cat."
+  },
+  {
+    "id": "g10-u3-m1-master",
+    "sheet": 36,
+    "cell": 3,
+    "scene": "a woman scientist with white gloves sits at a table with an open old wooden box; on the table in front of her lie an old notebook, a pair of glasses and a rusty compass",
+    "passage": "Dr. Navon opened the old sealed box and found a notebook, a pair of glasses and a rusty compass. The dates in the notebook were all from 1912. Strangely, the final page described a storm that happened in 1925. Dr. Navon first thought that the date must be a mistake, but the paper and ink looked exactly the same as on the earlier pages. She finally decided that the writer had probably continued to use the notebook for many years."
+  },
+  {
+    "id": "g10-u3-m2-explorer",
+    "sheet": 26,
+    "cell": 5,
+    "scene": "a boy at night looks up at one strange light in the sky",
+    "passage": "Dan saw a strange light in the sky. He thinks it could be a plane. He is not sure, so he looks again."
+  },
+  {
+    "id": "g10-u3-m2-master",
+    "sheet": 26,
+    "cell": 6,
+    "scene": "fishermen in a small boat at night look at a faint blue glow under the water",
+    "passage": "For three nights, fishermen near Eilat reported a faint blue glow under the water. A university team collected samples and put them under a microscope. Inside, they found millions of tiny organisms that produce light when the water moves. The scientists admitted that this could not be the only explanation, because the glow also appeared on calm nights. They plan to return with special cameras next summer."
+  },
+  {
+    "id": "g10-u3-m3-explorer",
+    "sheet": 26,
+    "cell": 7,
+    "scene": "a woman diver under the sea photographs a strange shell that is bigger than a plate",
+    "passage": "A diver found a strange shell on the sea floor. It was bigger than a plate. She took a photo and sent it to a scientist."
+  },
+  {
+    "id": "g10-u3-m3-master",
+    "sheet": 26,
+    "cell": 8,
+    "scene": "a research camera with two lamps hangs in a dark deep-sea cave and lights up a cluster of long white worms around a stream of hot cloudy water",
+    "passage": "In 2019, a research ship lowered a camera into a deep cave in the ocean floor. The footage showed white worms, each as long as a pencil, clustered around a hot stream of water. There were no plants, no algae and no light at all. Biologists were amazed, because they had assumed that nothing larger than bacteria could live there. After studying the worms, they concluded that the animals feed on bacteria that turn chemicals from the hot water into food."
+  },
+  {
+    "id": "g10-u4-m1-explorer",
+    "sheet": 27,
+    "cell": 0,
+    "scene": "a friendly robot teacher stands in front of a class of students",
+    "passage": "The school has a new robot teacher. If it works well, other classes will get one too. The students test it every day."
+  },
+  {
+    "id": "g10-u4-m1-master",
+    "sheet": 27,
+    "cell": 1,
+    "scene": "a small delivery robot rolls along a narrow pavement past an old woman with a walking stick, small shops behind them",
+    "passage": "The city of Haifa is considering a ban on delivery robots on narrow pavements. Supporters say that if the robots stay, accidents will become more common, especially for elderly walkers. The companies disagree. They claim that if the city introduces a ban, hundreds of small shops will lose customers who depend on quick deliveries. The mayor has promised to decide only after a three-month trial in two neighborhoods, in which both sides will present their data."
+  },
+  {
+    "id": "g10-u4-m2-explorer",
+    "sheet": 27,
+    "cell": 2,
+    "scene": "a girl paints a colourful picture with a brush, imagining a drawing tablet in a small cloud above her head",
+    "passage": "Mia loves to paint. If she had a tablet, she would draw on it. Her birthday is next week."
+  },
+  {
+    "id": "g10-u4-m2-master",
+    "sheet": 27,
+    "cell": 3,
+    "scene": "a teenage boy sits at a piano with a laptop on top of it, and three judges look at him doubtfully from a table",
+    "passage": "Last year, a young composer named Eli used a program to create a short piece of piano music in seconds. He entered it into a school competition and won second place. When the judges discovered that a computer had written most of the notes, some of them demanded that the prize be taken back. Eli argued that he had chosen the style, the speed and the final version himself. The argument continued for weeks. In the end, the school decided to add a new category for music created with technology."
+  },
+  {
+    "id": "g10-u4-m3-explorer",
+    "sheet": 27,
+    "cell": 4,
+    "scene": "a girl at school holds a reusable water bottle and a cloth bag",
+    "passage": "Lina wants to use less plastic. If she brings a bottle to school, she will save money. She also brings her own bag."
+  },
+  {
+    "id": "g10-u4-m3-master",
+    "sheet": 27,
+    "cell": 5,
+    "scene": "a classroom split in two halves: on one side teenagers learn with phones, on the other side teenagers learn with textbooks; a researcher with a clipboard watches",
+    "passage": "A group of researchers followed two hundred teenagers for a year. One half used a language-learning app every day, while the other half studied only with their regular textbooks. At the end of the year, the app users had improved their speaking scores by fifteen percent, but the textbook group had improved by only four percent. Interestingly, the students who combined the app with weekly conversations with a teacher achieved the highest scores of all."
+  },
+  {
+    "id": "g11-u1-m1-explorer",
+    "sheet": 27,
+    "cell": 6,
+    "scene": "a boy with a school bag runs after a bus that is driving away",
+    "passage": "Tom missed the bus. He was late for school. His teacher was not happy."
+  },
+  {
+    "id": "g11-u1-m1-master",
+    "sheet": 27,
+    "cell": 7,
+    "scene": "on a debate stage a teenage girl at a stand looks worried at her notes while her opponent raises a hand and the judges look on",
+    "passage": "Nora had spent months preparing for the national debate final. On the morning of the contest, she noticed that her main argument rested on a statistic from an unreliable website. She considered removing it but decided there was no time to check another source. Her opponent immediately challenged the figure, and the judges frowned. Afterwards, Nora admitted to her coach that a single hour of research earlier in the week would have saved her speech."
+  },
+  {
+    "id": "g11-u1-m2-explorer",
+    "sheet": 27,
+    "cell": 8,
+    "scene": "a boy walks in heavy rain without an umbrella, completely wet",
+    "passage": "Dan forgot his umbrella. It rained all afternoon. As a result, he got very wet."
+  },
+  {
+    "id": "g11-u1-m2-master",
+    "sheet": 28,
+    "cell": 0,
+    "scene": "a small town street with a closed factory at the end, a nearly empty café on the corner, and a young person leaving with a suitcase",
+    "passage": "When the factory closed, nearly two hundred workers lost their jobs. Local shops soon noticed fewer customers, and the cafe on the corner reduced its opening hours. Young people began leaving town to find work in the city, and the primary school was left with half its classes. The mayor admitted that no single decision had caused the decline, but that the closure had set everything else in motion. Years later, a small technology park finally opened."
+  },
+  {
+    "id": "g11-u1-m3-explorer",
+    "sheet": 28,
+    "cell": 1,
+    "scene": "a boy stands where two paths part in a green park, stepping onto the short one",
+    "passage": "Sam saw two paths in the park. He took the short one. It was quiet and green."
+  },
+  {
+    "id": "g11-u1-m3-master",
+    "sheet": 28,
+    "cell": 2,
+    "scene": "a teenage girl stands alone at a fork in a forest path: a wide trail with friends walking away towards a lake, and a narrow muddy path among the trees",
+    "passage": "Maya stood at the fork in the path for a long time. Her friends had already chosen the wide, busy trail that led to the lake, and their laughter faded slowly behind the trees. The narrow path looked muddy and uncertain, yet something about it made her curious. Eventually she stepped forward alone. Years later she still described that afternoon as the moment she stopped asking others what she should do."
+  },
+  {
+    "id": "g11-u2-m1-explorer",
+    "sheet": 28,
+    "cell": 3,
+    "scene": "a boy with a football and his sister with a book sit side by side",
+    "passage": "Ben likes football. His sister likes books. They never choose the same game."
+  },
+  {
+    "id": "g11-u2-m1-master",
+    "sheet": 28,
+    "cell": 4,
+    "scene": "at a town council table an old teacher holding a book and a sports coach holding a basketball face each other, with an empty lot seen through the window",
+    "passage": "The town council argued for weeks about a vacant lot. Mr Cohen, a retired teacher, wanted a library, noting that half the children in his neighborhood had no quiet place to study. The coach of the youth team disagreed. In his view, teenagers needed a gym to release energy, and books could wait. A student named Lior finally proposed a building that offered both, with a reading room above the courts. Both men, surprisingly, nodded."
+  },
+  {
+    "id": "g11-u2-m2-explorer",
+    "sheet": 28,
+    "cell": 5,
+    "scene": "a cat and a dog asleep side by side on a rug, a girl and a boy smiling at them",
+    "passage": "Ana has a cat. Dan has a dog. Both pets like to sleep."
+  },
+  {
+    "id": "g11-u2-m2-master",
+    "sheet": 28,
+    "cell": 6,
+    "scene": "one city street shown in two halves: on the left a sunny crowded market, on the right the same street at night during a power cut, with candles in the windows",
+    "passage": "Two memoirs describe growing up in the same city during the nineties. The first, written by a banker, remembers crowded markets and a sense of endless opportunity. The second, by a nurse, recalls long power cuts and her mother working two jobs. Readers often assume the authors are describing different places. In fact, both books mention the same street, and each author stresses how much the neighbors helped one another. Perhaps the contrast says more about the writers than about the city."
+  },
+  {
+    "id": "g11-u2-m3-explorer",
+    "sheet": 28,
+    "cell": 7,
+    "scene": "a girl draws a white dove with an olive branch on a big sheet of paper",
+    "passage": "The dove is white. In many stories, it means peace. Lena draws a dove for the class."
+  },
+  {
+    "id": "g11-u2-m3-master",
+    "sheet": 28,
+    "cell": 8,
+    "scene": "an old lighthouse on a cliff in the evening with its lamp shining over the sea, and an old fisherman with his grandchild looking up at it",
+    "passage": "For decades the lighthouse on the cliff had guided fishing boats safely home. When a modern navigation system replaced it, the council planned to demolish the empty tower. Residents protested, arguing that it was more than a building. Old fishermen told their grandchildren that the beam had meant someone was always watching over them. In the end the council turned the tower into a small museum, keeping the lamp lit every evening. Tourists now climb the stairs to see it."
+  },
+  {
+    "id": "g11-u3-m1-explorer",
+    "sheet": 29,
+    "cell": 0,
+    "scene": "a sad girl at her desk looks at a test page covered with red cross marks",
+    "passage": "Dina did not study for the test. She got a low grade. Now she feels sad."
+  },
+  {
+    "id": "g11-u3-m1-master",
+    "sheet": 29,
+    "cell": 1,
+    "scene": "a line of hikers holding one rope walk slowly down a mountain path in thick white fog",
+    "passage": "The hikers had been warned about afternoon fog, yet the group leader, eager to reach the summit, ignored the advice. By three o'clock, the path had vanished into white mist and two members began to panic. The leader finally admitted that turning back at noon would have kept everyone safe. They descended slowly, holding a rope between them, and reached the car park after dark. No one was hurt, but nobody spoke about the summit again."
+  },
+  {
+    "id": "g11-u3-m2-explorer",
+    "sheet": 29,
+    "cell": 2,
+    "scene": "an empty cake plate on a table, crumbs on the floor, and a very happy dog sitting beside them",
+    "passage": "The cake is gone. There are crumbs on the floor. The dog looks very happy."
+  },
+  {
+    "id": "g11-u3-m2-master",
+    "sheet": 29,
+    "cell": 3,
+    "scene": "an archaeologist brushes earth from a decorated bronze bowl beside an ancient stone road",
+    "passage": "Archaeologists found a bronze bowl beside the ancient road, but no tools for making it were nearby. The clay beneath the bowl came from a region three hundred kilometers away. Scholars noticed that the bowl's decoration matched jewelry from distant ports. A few experts suggested that local craftsmen had simply invented the style. However, the shape of the handles was unknown in the area before that century. The debate continues."
+  },
+  {
+    "id": "g11-u3-m3-explorer",
+    "sheet": 29,
+    "cell": 4,
+    "scene": "long ago, a man works a big wooden printing press while a woman and a child look at the new books",
+    "passage": "Long ago, people copied books by hand. Then printing machines came. Books became cheaper, and more people could read."
+  },
+  {
+    "id": "g11-u3-m3-master",
+    "sheet": 29,
+    "cell": 5,
+    "scene": "a family about a hundred years ago gathers around a new wall telephone in their hall, the father holding the earpiece",
+    "passage": "When the first telephones appeared, many newspapers dismissed them as noisy toys that would never replace the letter. Within two decades, however, businesses were hiring operators, and families were paying for a line to be installed in the hall. Historians now point out that the early critics judged the invention by what it was, not by what it allowed people to do. The telephone's real effect was to shrink distances between towns. Today the same pattern repeats with new technology."
+  },
+  {
+    "id": "g11-u4-m1-explorer",
+    "sheet": 36,
+    "cell": 4,
+    "scene": "a girl sits at a table and looks at one open magazine lying flat in front of her, with a big picture of a whale on the left page and grey lines on the right page",
+    "passage": "Yael reads the title first. Then she looks at the pictures. Now she knows what the text is about."
+  },
+  {
+    "id": "g11-u4-m1-master",
+    "sheet": 29,
+    "cell": 7,
+    "scene": "two students study in a library: one rereads a notebook with a relaxed smile, the other tests herself with blank flash cards and thinks hard",
+    "passage": "A recent survey asked three hundred students how they prepare for exams. Most reported that they reread their notes several times, yet those who tested themselves with practice questions scored noticeably higher. The researchers explained that rereading feels comfortable because the material looks familiar, but familiarity is not the same as understanding. Teachers who read the findings began to replace some lecture time with short quizzes. Students complained at first, then admitted the quizzes helped. One teacher said the change surprised her."
+  },
+  {
+    "id": "g11-u4-m2-explorer",
+    "sheet": 36,
+    "cell": 5,
+    "scene": "in a school canteen six happy students sit at a long table: five of them hold a slice of pizza, and only one at the end has a plate with a fish",
+    "passage": "In a class survey, 20 students like pizza. Only 5 like fish. Pizza is the most popular food."
+  },
+  {
+    "id": "g11-u4-m2-master",
+    "sheet": 30,
+    "cell": 0,
+    "scene": "a city street with a protected bike lane full of cyclists beside a road still full of cars",
+    "passage": "A city council published a chart showing that bicycle use had doubled since the opening of protected bike lanes, while car traffic in the center dropped by only five percent. Supporters celebrated the result. A transport analyst, however, warned that the chart said nothing about why the drivers stayed: many commuters from distant suburbs had no safe alternative. She suggested that new bus routes might reveal a bigger change than lanes alone. The council promised to study the question."
+  },
+  {
+    "id": "g11-u4-m3-explorer",
+    "sheet": 30,
+    "cell": 1,
+    "scene": "a boy talks happily with his grandmother on a sofa, a television showing a film scene in the background",
+    "passage": "Omer speaks Hebrew and English. He talks to his grandmother in Hebrew. He watches films in English."
+  },
+  {
+    "id": "g11-u4-m3-master",
+    "sheet": 30,
+    "cell": 2,
+    "scene": "a small group of adults chat happily around a café table in a conversation club, one of them holding a phone with a plain speech-bubble shape on it",
+    "passage": "A language school compared two groups of adults who began Spanish together. One group attended three long lessons a week; the other studied twenty minutes every day using an app and a weekly conversation club. After six months the second group could hold longer conversations and forgot fewer words. The director noticed that the daily group also reported feeling less anxious about speaking. She decided to redesign the schedule for all new classes. Some teachers worried about losing lesson time."
+  },
+  {
+    "id": "g12-u1-m1-explorer",
+    "sheet": 30,
+    "cell": 3,
+    "scene": "a girl reads in a quiet library room with full bookshelves",
+    "passage": "Noa loves her town library. It has free books. Moreover, it has quiet rooms for study."
+  },
+  {
+    "id": "g12-u1-m1-master",
+    "sheet": 30,
+    "cell": 4,
+    "scene": "a teenage girl reads a thick book in a silent library reading hall, a picture of an ancient harbour city with stone columns on the open page",
+    "passage": "Every spring Dana visits the small library near her school. Her friends prefer the new shopping mall, because it has a cinema and many cafes. Dana, in contrast, enjoys the silence of the reading hall. Last month she borrowed a thick book about ancient cities, and she finished it in three days. The next week her history teacher asked who could describe the old harbor of Caesarea. Dana raised her hand before anyone else, and her classmates turned to look at her in surprise."
+  },
+  {
+    "id": "g12-u1-m2-explorer",
+    "sheet": 30,
+    "cell": 5,
+    "scene": "a proud mother and father hug their daughter, who holds a certificate with plain lines",
+    "passage": "Yael studied every night. She passed the exam. Therefore, her parents were proud."
+  },
+  {
+    "id": "g12-u1-m2-master",
+    "sheet": 36,
+    "cell": 6,
+    "scene": "a closed small shop with its grey shutter half down and a plain striped awning without any sign; three young bakers in aprons stand in front of it, holding a bag of flour, a rolling pin and a basket of bread",
+    "passage": "The small town of Neve Ilan relied on a single bakery. When the owner fell ill the shop closed for two months. Many residents began buying bread from a supermarket twenty kilometers away. Meanwhile, the local council received dozens of letters from worried families. In the end, three young bakers from the city offered to run the shop together, and the council agreed to lower their rent for the first year."
+  },
+  {
+    "id": "g12-u1-m3-explorer",
+    "sheet": 30,
+    "cell": 7,
+    "scene": "a teenage boy speaks with confidence at a debate stand",
+    "passage": "Tom joined the school debate team. First, he felt nervous. Then he practiced every day, and now he speaks well."
+  },
+  {
+    "id": "g12-u1-m3-master",
+    "sheet": 30,
+    "cell": 8,
+    "scene": "a teenage girl speaks at a debate stand, holding up a phone in one hand; two judges write notes",
+    "passage": "Maya was chosen to argue for a phone ban in her school. Her teacher expected a long list of screen dangers, since Maya often complained about the gaming of her brother. Instead, she opened with a surprising sentence: phones can be useful tools. She admitted that students sometimes research and learn with them. Nevertheless, she argued, a full day without notifications would improve concentration far more. The judges wrote down her opening remark and later gave her the highest score for balance."
+  },
+  {
+    "id": "g12-u2-m1-explorer",
+    "sheet": 31,
+    "cell": 0,
+    "scene": "a boy writes an essay at his desk, with a recycling bin full of paper and bottles beside him",
+    "passage": "Eli wrote an essay about recycling. His first sentence said that all schools should recycle. Then he gave three reasons."
+  },
+  {
+    "id": "g12-u2-m1-master",
+    "sheet": 31,
+    "cell": 1,
+    "scene": "a teenage girl in an exam room looks at a blank page and thinks, a soft-drink can crossed out in a small thought cloud above her",
+    "passage": "Noga stared at the blank page for ten minutes. The exam question asked whether schools should ban sweet drinks, and her mind was full of ideas but none seemed organized. Then she remembered the advice of her teacher and wrote one sentence: schools should ban sweet drinks because they harm health, concentration and the budget. Suddenly, her three paragraphs almost wrote themselves, and she finished with five minutes to spare."
+  },
+  {
+    "id": "g12-u2-m2-explorer",
+    "sheet": 31,
+    "cell": 2,
+    "scene": "a group of students in plain school uniforms, one girl imagining the same uniform in many bright colours",
+    "passage": "Some students like uniforms. Others do not. Dina thinks uniforms are fine, although she wants more colors."
+  },
+  {
+    "id": "g12-u2-m2-master",
+    "sheet": 31,
+    "cell": 3,
+    "scene": "at a student council meeting a teenage boy stands and speaks, a plate of sugary snacks on the table, while a classmate across the table listens with crossed arms",
+    "passage": "Itay wanted the cafeteria to stop selling sugary snacks. At the council meeting, a classmate answered that students would simply buy sweets outside the school gates. Itay nodded and replied that this might happen at first. However, he pointed out that a nearby school had tried the same plan and, after one year, fewer students bought sweets at all. Even the classmate who disagreed asked to see the figures."
+  },
+  {
+    "id": "g12-u2-m3-explorer",
+    "sheet": 36,
+    "cell": 7,
+    "scene": "a girl sits at a desk and writes the last line at the bottom of one page of grey lines, smiling; one hand holds the only pen, the other hand lies flat on the paper",
+    "passage": "Roni wrote a short essay. First she gave her opinion. At the end, she wrote one sentence to sum it up."
+  },
+  {
+    "id": "g12-u2-m3-master",
+    "sheet": 31,
+    "cell": 5,
+    "scene": "a teacher at his desk in the evening smiles as he lays one sheet on top of a pile of essays, all with plain grey lines",
+    "passage": "Mr Cohen collected the essays on Sunday. Most students ended with the same sentence: there are many opinions about this topic. Only Yarden wrote that schools should add an hour of art every week and that this small change would help students think more freely. Mr Cohen smiled, put her essay on top of the pile, and wrote the word Convincing next to the final paragraph."
+  },
+  {
+    "id": "g12-u3-m1-explorer",
+    "sheet": 31,
+    "cell": 6,
+    "scene": "a boy laughs at a poster that shows a pill with rays around it and a glowing brain",
+    "passage": "The ad says that a pill makes you smart in one day. Ben reads it and laughs. He does not believe it."
+  },
+  {
+    "id": "g12-u3-m1-master",
+    "sheet": 36,
+    "cell": 8,
+    "scene": "a film critic sits in a dark cinema writing in a notebook; the screen shows a simple rounded blue cartoon car without any badge, plugged into a charging post beside a mountain road",
+    "passage": "Dr Rosen wrote a review of a new documentary about electric cars. She praised the beautiful photography and admitted the director had worked hard. Yet she noted that the film never mentions the cost of batteries, the mining needed to make them, or the electricity that comes from coal. Her final line read: it is an excellent advertisement, but we should not mistake an advertisement for an investigation."
+  },
+  {
+    "id": "g12-u3-m2-explorer",
+    "sheet": 31,
+    "cell": 8,
+    "scene": "farmers lead their sheep up a hill away from a wide, swollen river in the rain",
+    "passage": "Rain fell in the hills. Then the river grew big. The farmers moved their sheep away."
+  },
+  {
+    "id": "g12-u3-m2-master",
+    "sheet": 32,
+    "cell": 0,
+    "scene": "a café owner stands outside an almost empty café beside a parking lot, holding a clipboard, a single heron flying away in the sky",
+    "passage": "When the city council closed the old canal to build a parking lot, nobody worried about the fish. A year later the herons that fed on those fish had moved to a park three kilometers away. Residents who used to photograph the birds from the bridge stopped visiting, and the small cafe beside the canal lost half of its customers. This spring, the owner started a petition asking the council to reopen the water."
+  },
+  {
+    "id": "g12-u3-m3-explorer",
+    "sheet": 32,
+    "cell": 1,
+    "scene": "people walk calmly through a new green city park in the evening",
+    "passage": "A new park opened in the city. Many people walk there after work. They say they feel calm."
+  },
+  {
+    "id": "g12-u3-m3-master",
+    "sheet": 32,
+    "cell": 2,
+    "scene": "a long shaded city promenade with trees, many people walking, small shops on both sides and a bus passing at the end",
+    "passage": "A metropolitan council in northern Europe replaced a noisy motorway with a long, shaded promenade. Critics warned that traffic would collapse and that shops would lose customers. Two years later, bus journeys took only five minutes longer, while the number of pedestrians had tripled. The local newspaper reported that rents on the promenade had risen, and that a chain of supermarkets had asked to open three new branches there."
+  },
+  {
+    "id": "g12-u4-m1-explorer",
+    "sheet": 32,
+    "cell": 3,
+    "scene": "a young woman studies languages at her desk in the evening, with a globe and two books beside her",
+    "passage": "Lia studies English and Spanish. She wants to work in other countries. She practices every evening."
+  },
+  {
+    "id": "g12-u4-m1-master",
+    "sheet": 32,
+    "cell": 4,
+    "scene": "at night a woman of thirty-five in a café apron studies at a laptop that shows a simple layout of coloured blocks",
+    "passage": "At the age of thirty-five, Hadas lost her job when the printing company she worked for closed. Her friends advised her to look for another printing company, but she signed up for an evening course in web design instead. For a year she worked in a cafe during the day and studied at night. Now she designs websites for three international firms, and last month she was invited to train new employees at one of them."
+  },
+  {
+    "id": "g12-u4-m2-explorer",
+    "sheet": 32,
+    "cell": 5,
+    "scene": "a girl on a bus gives a wallet to the bus driver",
+    "passage": "Mia found a wallet on the bus. She did not keep the money. She gave it to the driver."
+  },
+  {
+    "id": "g12-u4-m2-master",
+    "sheet": 32,
+    "cell": 6,
+    "scene": "in a small office a company director hands a document back to his assistant, shaking his head kindly",
+    "passage": "Before the contract signing, the director of a small software firm discovered that the offer of a rival company was ten percent lower than his own. His assistant suggested quietly raising the quality claims in the proposal to compensate. The director thought for a moment, then asked her to delete the idea and to print the original document. He lost the contract, but three months later the same client returned, saying it had heard that his firm never exaggerated."
+  },
+  {
+    "id": "g12-u4-m3-explorer",
+    "sheet": 32,
+    "cell": 7,
+    "scene": "a happy graduate in a cap hugs his family at a school ceremony",
+    "passage": "Tomer finished school today. His family came to the ceremony. He felt proud and happy."
+  },
+  {
+    "id": "g12-u4-m3-master",
+    "sheet": 32,
+    "cell": 8,
+    "scene": "a teenage boy stands at his open school locker reading an old notebook with a quiet smile, a suitcase beside him",
+    "passage": "On the last day of school, Oren found an old notebook in his locker. On the first page, written in twelve-year-old handwriting, was a list titled Things I Will Never Do. The list included speaking in front of the class, learning English properly, and leaving home to study. Oren smiled quietly, because that morning he had given the farewell speech in English, and next month he would fly abroad for university."
+  }
+]
