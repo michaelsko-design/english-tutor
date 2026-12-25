@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe: Facebook page cover (parents)</title>
+<!-- 1640x720 (820x360 at 2x). Desktop trims the top and bottom (middle ~612px stays), phones trim the
+     sides (middle 1280px stays): text and the mascot's face must stay inside both. Rendered by renderCover.mjs. -->
+<style>
+  @font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+    src: url('../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+  @font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+    src: url('../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+  :root { --ink: #22183a; --brand: #5d489c; --brand-deep: #44327d; --sun: #f7c948; --paper: #fdf8f1; --frame: #1c1430; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow: hidden; } /* keeps the clipping on body: the circle must not scroll the RTL page */
+  body { width: 1640px; height: 720px; overflow: hidden; position: relative; color: var(--paper);
+    font-family: 'Rubik Variable', sans-serif; background: var(--brand); }
+  .dots { position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.11) 2.4px, transparent 3px) 0 0 / 38px 38px; }
+  .hill { position: absolute; left: -120px; top: 230px; width: 1080px; height: 1080px; border-radius: 50%; background: var(--brand-deep); }
+  .copy { position: absolute; right: 210px; top: 112px; width: 800px; }
+  h1 { font-size: 78px; font-weight: 900; line-height: 1.12; letter-spacing: -1.5px; }
+  h1 span { display: block; white-space: nowrap; }
+  mark { background: var(--sun); color: var(--ink); padding: 0 16px 4px; border-radius: 16px; display: inline-block; line-height: 1.04; }
+  .line { margin-top: 26px; font-size: 44px; font-weight: 600; line-height: 1.3; }
+  .phone { position: absolute; padding: 9px; border-radius: 42px; background: var(--frame);
+    box-shadow: 0 34px 60px -18px rgba(20,8,50,.65); }
+  .phone img { display: block; width: 100%; border-radius: 34px; }
+  .map { width: 280px; left: 356px; top: 92px; transform: rotate(4deg); }
+  .win { width: 256px; left: 140px; top: 154px; transform: rotate(-7deg); }
+  .cat { position: absolute; width: 220px; left: 545px; top: 400px; filter: drop-shadow(0 14px 14px rgba(20,8,50,.4)); }
+  .star { position: absolute; fill: var(--sun); }
+</style>
+</head>
+<body>
+  <div class="dots"></div><div class="hill"></div>
+  <svg class="star" style="left:262px;top:74px;width:58px;transform:rotate(-14deg)" viewBox="0 0 24 24"><path id="s" stroke="#f7c948" stroke-width="2.5" stroke-linejoin="round" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+  <svg class="star" style="left:62px;top:282px;width:44px;transform:rotate(12deg)" viewBox="0 0 24 24"><use href="#s"/></svg>
+  <svg class="star" style="left:1520px;top:110px;width:52px;transform:rotate(10deg)" viewBox="0 0 24 24"><use href="#s"/></svg>
+  <svg class="star" style="left:1500px;top:560px;width:44px;transform:rotate(-10deg)" viewBox="0 0 24 24"><use href="#s"/></svg>
+  <div class="phone win"><img src="../../public/site/screens/victory.webp" alt=""></div>
+  <div class="phone map"><img src="../../public/site/screens/map.webp" alt=""></div>
+  <img class="cat" src="../ad/young/assets/companion-wave.webp" alt="">
+  <div class="copy">
+    <h1><span class="say">רואים את <mark>ההתקדמות</mark></span><span class="say">באנגלית, בלי לעמוד</span><span class="say">מעל הראש</span></h1>
+    <p class="line"><span class="say">דוח שבועי להורים, בלי פרסומות.</span><br><span class="say">לכיתות א׳–י״ב, בנוי כמו משחק.</span></p>
+  </div>
+</body>
+</html>

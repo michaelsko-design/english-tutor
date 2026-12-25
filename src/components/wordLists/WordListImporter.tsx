@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MAX_ITEMS_PER_LIST,
   MAX_TITLE_LENGTH,
@@ -24,6 +24,12 @@ const ALL_GRADE_IDS = SUPPORTED_GRADES.map((grade) => grade.id);
 
 const PLACEHOLDER = ['1. window - חלון', '2. blanket - שמיכה', '3. pillow', 'I sleep in my bed every night.'].join('\n');
 
+/**
+ * The preview's fixed height. The window is centred, so anything that grew with the text would move the
+ * box the learner is typing in; the words, the note and the left-out lines scroll inside it instead.
+ */
+const PREVIEW_HEIGHT_CLASS = 'h-[clamp(5.5rem,22dvh,12rem)]';
+
 /** Paste a school worksheet word list, preview how it was read, and save it. */
 export const WordListImporter: React.FC<WordListImporterProps> = ({ gender, theme, onSave, onClose }) => {
   const isGirl = gender === 'girl';
@@ -36,6 +42,15 @@ export const WordListImporter: React.FC<WordListImporterProps> = ({ gender, them
   const wordCount = parsed.items.filter((i) => i.kind === 'word').length;
   const sentenceCount = parsed.items.length - wordCount;
   const canSave = parsed.items.length >= MIN_ITEMS_PER_LIST;
+
+  const previewRef = useRef<HTMLDivElement>(null);
+  const itemCount = parsed.items.length;
+  const hasSkippedLines = parsed.skipped.length > 0;
+  // Keep the newest word in view; the left-out lines open the preview, so they win while there are any
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (preview) preview.scrollTop = hasSkippedLines ? 0 : preview.scrollHeight;
+  }, [itemCount, hasSkippedLines]);
 
   const handleSave = () => {
     if (!canSave) return;
@@ -78,11 +93,32 @@ export const WordListImporter: React.FC<WordListImporterProps> = ({ gender, them
           />
         </label>
 
-        {parsed.items.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs font-extrabold">
-              נמצאו {parsed.items.length} פריטים ({wordCount} מילים, {sentenceCount} משפטים) · עד {MAX_ITEMS_PER_LIST}
-            </p>
+        <div className="space-y-2">
+          <p className="text-xs font-extrabold">
+            נמצאו {parsed.items.length} פריטים ({wordCount} מילים, {sentenceCount} משפטים) · עד {MAX_ITEMS_PER_LIST}
+          </p>
+          <div
+            ref={previewRef}
+            role="region"
+            aria-label="המילים שזוהו"
+            tabIndex={0}
+            className={`${PREVIEW_HEIGHT_CLASS} overflow-y-auto overscroll-contain rounded-xl space-y-2 outline-none focus-visible:ring-2 focus-visible:ring-purple-400`}
+          >
+            {hasSkippedLines && (
+              <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-1">
+                <p className="text-xs font-extrabold">שורות שלא נכנסו לרשימה:</p>
+                <ul className="space-y-0.5 text-xs">
+                  {parsed.skipped.map((s, idx) => (
+                    <li key={`${s.line}-${idx}`}>
+                      <span dir="auto" className="font-bold">
+                        {s.line}
+                      </span>{' '}
+                      — {s.reasonHe}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <ul className="flex flex-wrap gap-2" aria-label="תצוגה מקדימה">
               {parsed.items.map((item) => (
                 <li
@@ -106,23 +142,7 @@ export const WordListImporter: React.FC<WordListImporterProps> = ({ gender, them
               <p className={`text-xs ${theme.mutedTextClass}`}>📚 = תרגום ממאגר המילים לפי רשימות משרד החינוך</p>
             )}
           </div>
-        )}
-
-        {parsed.skipped.length > 0 && (
-          <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-1">
-            <p className="text-xs font-extrabold">שורות שלא נכנסו לרשימה:</p>
-            <ul className="space-y-0.5 text-xs">
-              {parsed.skipped.map((s, idx) => (
-                <li key={`${s.line}-${idx}`}>
-                  <span dir="auto" className="font-bold">
-                    {s.line}
-                  </span>{' '}
-                  — {s.reasonHe}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        </div>
 
         <Button theme={theme} size="lg" className="w-full" disabled={!canSave} onClick={handleSave}>
           {canSave ? 'שמירת הרשימה ✓' : `צריך לפחות ${MIN_ITEMS_PER_LIST} מילים או משפטים`}
