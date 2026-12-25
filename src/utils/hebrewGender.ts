@@ -82,6 +82,8 @@ export function inflectHebrew(text: string, gender: LearnerGender): string {
     [/היעזרי ברמז/g, 'היעזר ברמז'],
     [/האזנה בלבד/g, 'האזנה בלבד'],
     [/אשרי גישה/g, 'אשר גישה'],
+    // A whole word only: as a word pair with prefixes it would also turn מחשבי (computers of) into מחשוב
+    [/(?<![א-ת])וחשבי(?![א-ת])/g, 'וחשוב'],
     [/את אלופה/g, 'אתה אלוף'],
     [/למי שצוברת כוכבים ומתמידה/g, 'למי שצובר כוכבים ומתמיד'],
   ];

@@ -43,6 +43,13 @@ describe('inflectHebrew', () => {
     expect(inflectHebrew('הקליטי את עצמך קוראת אותו בקול', 'boy')).toBe('הקלט את עצמך קורא אותו בקול');
   });
 
+  it('turns "וחשבי" into "וחשוב" and leaves "מחשבי" (computers of) alone', () => {
+    expect(inflectHebrew('קראי את הסיפור וחשבי: מה התשובה הנכונה?', 'boy')).toBe(
+      'קרא את הסיפור וחשוב: מה התשובה הנכונה?'
+    );
+    expect(inflectHebrew('מחשבי הכיתה', 'boy')).toBe('מחשבי הכיתה');
+  });
+
   it('keeps the text unchanged for a girl', () => {
     expect(inflectHebrew('בחרי את התשובה הנכונה:', 'girl')).toBe('בחרי את התשובה הנכונה:');
   });
