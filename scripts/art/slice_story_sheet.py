@@ -1,7 +1,7 @@
 """Cut the story sheets (scripts/art/renderStoryPictures.mjs) into one 16:9 WebP per story.
 
 Reads   <sheets>/sheet-<n>.png and scripts/art/storyPictureList.json (which story is in which cell)
-Writes  <out>/<mission id>-<level>.webp, 960 x 540, plus <out>/contact-<n>.png with --contact
+Writes  <out>/<id>.webp, 960 x 540, plus <out>/contact-<n>.png with --contact
 
 A sheet is a 3 x 3 grid of full scenes with white gutters. Each cut is looked for near its third:
 the white gutter there is measured, and the panel is what lies between two gutters. A cell without a

@@ -91,16 +91,6 @@ export const OWNER_ACTION_ITEMS: ReadonlyArray<OwnerActionItem> = [
   },
 
   // --- PRODUCT: Dev & UX fixes identified from Week 1 data ---
-  {
-    id: 'prod-story-pictures',
-    title: 'תמונות הסיפור במשימות: ציור מחדש של 18 תמונות של "רמת כיתה מלאה"',
-    detail:
-      'לכל רמה יש עכשיו תמונה לסיפור שלה: כל 288 התמונות החדשות מוכנות (עדיין לא שוחרר). כל 144 התמונות הישנות של רמת כיתה מלאה נבדקו מול הסיפורים: 126 תקינות, 18 כדאי לצייר מחדש (שני גיליונות, מחכה לאישור). הרשימה ב-backlog.',
-    bucket: 'product',
-    category: 'product',
-    priority: 'low',
-    sourceRef: 'backlog.md',
-  },
 
   // --- GATED: Wait until product/funnel gates pass ---
   {

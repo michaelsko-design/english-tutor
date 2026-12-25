@@ -16,7 +16,7 @@ const SEEDED_MISSIONS: MissionNode[] = Object.values(CURRICULUM_BY_GRADE)
 const ILLUSTRATED_MISSIONS = SEEDED_MISSIONS.filter((mission) => /^g\d+-u[1-4]-m[1-3]$/.test(mission.id));
 const TIERS: ProficiencyTier[] = ['explorer', 'challenger', 'master'];
 
-/** What each Explorer and Master picture was drawn for */
+/** What each picture was drawn for: all Explorer and Master ones, and the redrawn Challenger ones (ids without a level) */
 const DRAWN: { id: string; passage: string }[] = JSON.parse(
   readFileSync(join(process.cwd(), 'scripts/art/storyPictureList.json'), 'utf8')
 );
@@ -54,13 +54,16 @@ describe('getStepStoryArt', () => {
   it('shows a picture only with the story it was drawn for (a rewritten story needs a new picture)', () => {
     const stories = new Map(
       ILLUSTRATED_MISSIONS.flatMap((mission) =>
-        (['explorer', 'master'] as const).map((tier) => [
-          `${mission.id}-${tier}`,
-          mission.drillSeed?.tiers?.[tier].story.passageEn,
-        ])
+        [
+          [mission.id, mission.drillSeed?.story.passageEn],
+          [`${mission.id}-explorer`, mission.drillSeed?.tiers?.explorer.story.passageEn],
+          [`${mission.id}-master`, mission.drillSeed?.tiers?.master.story.passageEn],
+        ] as const
       )
     );
-    expect(DRAWN).toHaveLength(stories.size);
+    const drawnIds = new Set(DRAWN.map(({ id }) => id));
+    expect(drawnIds.size).toBe(DRAWN.length);
+    expect([...stories.keys()].filter((id) => /-(explorer|master)$/.test(id) && !drawnIds.has(id))).toEqual([]);
     expect(DRAWN.filter(({ id, passage }) => stories.get(id) !== passage).map(({ id }) => id)).toEqual([]);
   });
 });

@@ -1,8 +1,9 @@
 /**
- * Pictures for the Explorer and Master stories of a mission's story step: one picture per story in
+ * Pictures for the stories of a mission's story step (all Explorer and Master ones, and the Challenger
+ * ones redrawn since; an id without a level is Challenger's): one picture per story in
  * scripts/art/storyPictureList.json, drawn nine to a sheet (3 x 3 wide panels on a 16:9 page at 2K,
  * so a panel is about 900 px wide), all sheets in ONE batch (half price). scripts/art/slice_story_sheet.py
- * cuts the sheets into public/art/stories/<mission id>-<level>.webp.
+ * cuts the sheets into public/art/stories/<id>.webp.
  *
  * The scene never quotes the story: given the passage, the model letters its sentences into the
  * picture (that happened to the October 2026 pictures of the Challenger stories).
@@ -14,7 +15,7 @@
  *   node scripts/art/renderStoryPictures.mjs collect
  * Sheets land in art-src/story-sheets/ (or the folder after --out) as sheet-<n>.png. To redraw
  * pictures, move their entries in storyPictureList.json to a new sheet number (cells 0 to 8) and
- * submit that sheet.
+ * submit that sheet by its number (a sheet whose pictures already exist is not "missing").
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,7 +33,7 @@ const state = stateStore(join(process.cwd(), '.art-gemini-story-batches.json'));
 
 const STYLE = [
   'Cute 2.5D game illustrations for a children’s English-learning app (ages 6–17). Soft rounded shapes, thick clean dark outlines, simple cel shading with one soft highlight, warm friendly lighting.',
-  'Outline colour: dark plum (#3B2A5A). Colour palette: peach #FFD9C7, rose #F27BA4, lavender #B39DDB, violet #9B5CF6, butter yellow #FFD66B, mint #8FDDB8, cream #FFF6EC, plus the natural colours a scene names.',
+  'Outline colour: dark plum (#3B2A5A). Colour palette: peach #FFD9C7, rose #F27BA4, lavender #B39DDB, violet #9B5CF6, butter yellow #FFD66B, mint #8FDDB8, cream #FFF6EC, plus the natural colours a scene names. People always have natural human skin tones, never pink, purple or grey.',
   'The images contain no writing at all: no letters, no words, no numbers, no captions, no logos, no watermark, no signature. Books, papers, screens, maps, calendars and shop fronts show only plain shapes, pictures or blank lines. No clock faces.',
 ].join('\n');
 

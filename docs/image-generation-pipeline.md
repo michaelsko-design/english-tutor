@@ -45,7 +45,7 @@ Combined, a picture costs roughly **1/18 of the naive "one picture per instant r
 | Model ID | Used for | Resolution / aspect |
 |---|---|---|
 | `gemini-3.1-flash-lite-image` | Icons, room furniture, story illustrations (simple art, cheapest) | 1K only (the lite model cannot draw larger); icons and furniture 1:1 sheets, stories 16:9 |
-| `gemini-3.1-flash-image` | Mission art / landmarks, themed scenes (map, home, room backgrounds), Explorer and Master story pictures | Supports `imageSize` `2K` (sheets 1:1; story sheets 16:9; scenes 9:16, 16:9, 4:3) |
+| `gemini-3.1-flash-image` | Mission art / landmarks, themed scenes (map, home, room backgrounds), story pictures (all levels) | Supports `imageSize` `2K` (sheets 1:1; story sheets 16:9; scenes 9:16, 16:9, 4:3) |
 
 The model is a single `MODEL` constant at the top of each render script, so it is easy to swap. Pick the cheapest model whose maximum resolution still gives enough pixels per cell: 1K sheet → cells ≈ 340 px (fine for icons shown ≤ 128 px); 2K sheet → cells ≈ 680 px (needed for landmarks and backgrounds). Model IDs, prices and supported sizes change over time, so check the current Gemini model list and pricing page before you start.
 
