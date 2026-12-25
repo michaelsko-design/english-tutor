@@ -26,7 +26,7 @@ const practiceDay = plan.days.find((d) => d.kind === 'practice')!;
 const mockDay = plan.days.find((d) => d.kind === 'mock')!;
 
 function renderSession(day: ExamPlanDay) {
-  const handlers = { onFinish: vi.fn(), onClose: vi.fn() };
+  const handlers = { onFinish: vi.fn(), onLeave: vi.fn(), onClose: vi.fn() };
   render(
     <ExamSessionRunner plan={plan} day={day} profile={profile} theme={TEST_THEME} onSpeakEnglish={() => {}} {...handlers} />
   );
@@ -46,20 +46,25 @@ describe('ExamSessionRunner', () => {
     const user = userEvent.setup();
     const bank = await loadExamBank(plan.gradeId);
     const steps = buildSessionSteps(plan, practiceDay, profile.preferredTier, profile.gender, 0, bank);
-    const { onFinish } = renderSession(practiceDay);
+    const { onFinish, onLeave } = renderSession(practiceDay);
     await screen.findByRole('dialog', { name: 'תרגול למבחן' });
 
     for (const step of steps) {
       await answerCorrectly(user, step);
       await user.click(screen.getByRole('button', { name: /לשאלה הבאה|לתוצאות/ }));
     }
-    await user.click(await screen.findByRole('button', { name: 'שמירה וחזרה לתוכנית' }));
+    const leave = await screen.findByRole('button', { name: 'שמירה וחזרה לתוכנית' });
 
+    // Saved as the result opens, before any button: a reload there keeps the day
     expect(onFinish).toHaveBeenCalledTimes(1);
-    const [answers, next] = onFinish.mock.calls[0];
-    expect(next).toBe('plan');
+    expect(onLeave).not.toHaveBeenCalled();
+    const [answers] = onFinish.mock.calls[0];
     expect(answers).toHaveLength(steps.length);
     expect(answers.every((a: { isCorrect: boolean }) => a.isCorrect)).toBe(true);
+
+    await user.click(leave);
+    expect(onLeave.mock.calls).toEqual([['plan']]);
+    expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
   it('the mock exam locks a wrong answer and shows the right one', async () => {

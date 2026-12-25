@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { isolateLtr } from '../../utils/bidi';
 import { celebrate } from '../../utils/celebrate';
 import { MagnetChange } from '../../utils/magnetOrder';
@@ -29,7 +29,7 @@ import { useGradeCurriculum } from '../../hooks/useGradeCurricula';
 import { ScreenLoading } from '../ScreenLoading';
 import { normalizeSentence, useDrillSession } from '../../hooks/useDrillSession';
 
-export type ExamSessionNext = 'plan' | 'retry';
+export type ExamSessionNext = 'plan' | 'retry' | 'certificate';
 
 interface ExamSessionRunnerProps {
   plan: ExamPrepPlan;
@@ -37,7 +37,14 @@ interface ExamSessionRunnerProps {
   profile: LearnerProfile;
   theme: ThemeDefinition;
   onSpeakEnglish: (text: string, rate?: number) => void;
-  onFinish: (answers: ExamAnswer[], next: ExamSessionNext) => void;
+  /**
+   * Records the finished session, once, as the result screen opens: it is saved even if the
+   * learner reloads or closes the app without pressing a result button.
+   */
+  onFinish: (answers: ExamAnswer[]) => void;
+  /** A result button was pressed; the session is already saved */
+  onLeave: (next: ExamSessionNext) => void;
+  /** Left before the result: nothing is saved */
   onClose: () => void;
 }
 
@@ -55,6 +62,7 @@ export const ExamSessionRunner: React.FC<ExamSessionRunnerProps> = ({
   theme,
   onSpeakEnglish,
   onFinish,
+  onLeave,
   onClose,
 }) => {
   useStopSpeechOnLeave();
@@ -85,6 +93,15 @@ export const ExamSessionRunner: React.FC<ExamSessionRunnerProps> = ({
   useEffect(() => {
     setShowHint(false);
   }, [stepIdx]);
+
+  const hasRecordedRef = useRef(false);
+  useLayoutEffect(() => {
+    if (!isFinished || hasRecordedRef.current) return;
+    hasRecordedRef.current = true;
+    onFinish(answers);
+    // Once, when the session finishes; the values are read as they are at that moment
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFinished]);
 
   /** Records the answer once: practice scores the first try, the mock exam the only try. */
   const resolveStep = (isCorrect: boolean, text: string) => {
@@ -178,8 +195,7 @@ export const ExamSessionRunner: React.FC<ExamSessionRunnerProps> = ({
           gender={profile.gender}
           learnerName={profile.name}
           theme={theme}
-          onSave={() => onFinish(answers, 'plan')}
-          onSaveAndRetry={() => onFinish(answers, 'retry')}
+          onLeave={onLeave}
         />
       </ExamModalShell>
     );

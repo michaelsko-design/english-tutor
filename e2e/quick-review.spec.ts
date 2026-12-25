@@ -1,7 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
 import { EMULATOR_PROJECT_ID, findUid, readDocument } from './support/emulator';
 import { expect, test } from './support/test';
 import { expectDashboard, startAsNewLearner } from './support/app';
+import { answerWordStep } from './support/wordSession';
 
 const WORDS: Record<string, string> = { apple: 'תפוח', bread: 'לחם', milk: 'חלב', tiger: 'נמר' };
 const YESTERDAY = '2026-01-01';
@@ -31,32 +31,6 @@ async function seedMissedWords(uid: string): Promise<void> {
   expect(response.ok, await response.text()).toBe(true);
 }
 
-/** Answers the review step on screen the right way: a meaning match or letter magnets. */
-async function answerReviewStep(page: Page, session: Locator): Promise<void> {
-  const meaning = session.getByText(/איזו מילה באנגלית פירושה/);
-  const bank = session.getByLabel('האותיות');
-  await expect(meaning.or(bank)).toBeVisible();
-  if (await meaning.isVisible()) {
-    const prompt = (await meaning.textContent()) ?? '';
-    const translation = prompt.match(/"(.+)"/)?.[1];
-    const wordEn = Object.keys(WORDS).find((word) => WORDS[word] === translation);
-    if (!wordEn) throw new Error(`unknown meaning prompt: ${prompt}`);
-    await session.getByRole('button', { name: wordEn, exact: true }).click();
-    return;
-  }
-  const tiles = bank.getByRole('button');
-  const letters = (await tiles.allTextContents()).map((text) => text.trim().toLowerCase());
-  const wordEn = Object.keys(WORDS).find((word) => [...word].sort().join('') === [...letters].sort().join(''));
-  if (!wordEn) throw new Error(`no word for the letters ${letters.join('')}`);
-  const used = new Set<number>();
-  for (const letter of wordEn) {
-    const idx = letters.findIndex((tile, i) => !used.has(i) && tile === letter);
-    used.add(idx);
-    await tiles.nth(idx).click();
-  }
-  await session.getByRole('button', { name: /בדיקת איות/ }).click();
-}
-
 test.describe('the 1-minute review', () => {
   test('offers missed words on the home screen, reviews them, and rests until tomorrow', async ({ page, learner }) => {
     await startAsNewLearner(page, learner, { name: 'נועה', age: 10 });
@@ -77,12 +51,13 @@ test.describe('the 1-minute review', () => {
     // 4 words: a meaning match and letter magnets each, no voice round
     for (let step = 0; step < 8; step++) {
       await expect(session.getByText(`${step + 1}/8`)).toBeVisible();
-      await answerReviewStep(page, session);
+      await answerWordStep(session, WORDS);
       await expect(page.getByRole('alert')).toContainText('נכון');
       await next.click();
     }
     await expect(page.getByRole('heading', { name: /המילים האלה כבר יושבות טוב יותר/ })).toBeVisible();
-    await page.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }).click();
+    // Saved as the result opened: a reload there, with no button pressed, keeps the review
+    await page.reload();
 
     await expectDashboard(page);
     await expect(card).toBeHidden();

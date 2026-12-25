@@ -82,6 +82,15 @@ export async function setLearnerGrade(uid: string, gradeId: string): Promise<voi
   });
 }
 
+/** Sets one top-level profile field, leaving the rest of the profile as it is. */
+export async function setLearnerField(uid: string, field: string, value: PlainField): Promise<void> {
+  await request(`${DOCUMENTS}/learners/${uid}?updateMask.fieldPaths=${field}`, {
+    method: 'PATCH',
+    headers: OWNER_HEADERS,
+    body: JSON.stringify({ fields: { [field]: toFirestore(value) } }),
+  });
+}
+
 /** Sets one number in a learner's `stats` (e.g. totalActiveDays), leaving the rest of the profile as it is. */
 export async function setLearnerStat(uid: string, stat: string, value: number): Promise<void> {
   await request(`${DOCUMENTS}/learners/${uid}?updateMask.fieldPaths=stats.${stat}`, {

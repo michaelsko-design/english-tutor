@@ -23,7 +23,7 @@ const list = createWordList(
 const steps = buildWordListSteps(list, profile.gender, 0);
 
 function renderSession() {
-  const handlers = { onFinish: vi.fn(), onClose: vi.fn() };
+  const handlers = { onFinish: vi.fn(), onLeave: vi.fn(), onClose: vi.fn() };
   render(
     <WordListSessionRunner list={list} profile={profile} theme={TEST_THEME} onSpeakEnglish={() => {}} {...handlers} />
   );
@@ -53,22 +53,26 @@ describe('WordListSessionRunner', () => {
 
   it('practices the whole list and saves the result', async () => {
     const user = userEvent.setup();
-    const { onFinish } = renderSession();
+    const { onFinish, onLeave } = renderSession();
 
     for (const step of steps) {
       await answerCorrectly(user, step);
       await user.click(screen.getByRole('button', { name: /לשלב הבא|לתוצאות/ }));
     }
-    await user.click(screen.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }));
 
+    // Saved as the result opens, before any button: a reload there keeps the session
     expect(onFinish).toHaveBeenCalledTimes(1);
-    const [answers, next] = onFinish.mock.calls[0];
-    expect(next).toBe('lists');
+    expect(onLeave).not.toHaveBeenCalled();
+    const [answers] = onFinish.mock.calls[0];
     expect(answers).toHaveLength(steps.length);
     expect(answers.filter((a: { isSkipped: boolean }) => !a.isSkipped).every((a: { isCorrect: boolean }) => a.isCorrect)).toBe(true);
     expect(answers.filter((a: { isSkipped: boolean }) => a.isSkipped)).toHaveLength(
       steps.filter((s) => s.type === 'voice-speak').length
     );
+
+    await user.click(screen.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }));
+    expect(onLeave.mock.calls).toEqual([['lists']]);
+    expect(onFinish).toHaveBeenCalledTimes(1);
   }, SESSION_TEST_TIMEOUT_MS);
 
   it('a wrong first try is not scored as correct even after fixing it', async () => {
@@ -83,7 +87,6 @@ describe('WordListSessionRunner', () => {
       await answerCorrectly(user, step);
       await user.click(screen.getByRole('button', { name: /לשלב הבא|לתוצאות/ }));
     }
-    await user.click(screen.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }));
 
     expect(onFinish.mock.calls[0][0][0]).toMatchObject({ type: first.type, isCorrect: false });
   });
@@ -98,7 +101,6 @@ describe('WordListSessionRunner', () => {
       await answerCorrectly(user, step);
       await user.click(screen.getByRole('button', { name: /לשלב הבא|לתוצאות/ }));
     }
-    await user.click(screen.getByRole('button', { name: 'שמירה וחזרה לדשבורד' }));
 
     expect(onFinish).toHaveBeenCalledTimes(1);
     const [answers] = onFinish.mock.calls[0];

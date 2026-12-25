@@ -22,6 +22,8 @@ interface ExamPrepHubProps {
   profile: LearnerProfile;
   theme: ThemeDefinition;
   onUpdateProfile: (updated: LearnerProfile) => void;
+  /** Sends the waiting cloud save now: the result screen may be the last thing seen before a reload */
+  onSaveNow?: () => void;
   onSpeakEnglish: (text: string, rate?: number) => void;
 }
 
@@ -41,6 +43,7 @@ export const ExamPrepHub: React.FC<ExamPrepHubProps> = ({
   profile,
   theme,
   onUpdateProfile,
+  onSaveNow,
   onSpeakEnglish,
 }) => {
   const [view, setView] = useState<HubView>({ kind: 'none' });
@@ -74,13 +77,14 @@ export const ExamPrepHub: React.FC<ExamPrepHubProps> = ({
     close();
   };
 
-  const handleFinishSession = (dayIndex: number, answers: ExamAnswer[], next: ExamSessionNext) => {
-    const updated = applyExamResultToProfile(profile, dayIndex, answers, new Date());
-    onUpdateProfile(updated);
-    const earnedCertificate = !plan?.certificateEarnedAt && Boolean(updated.examPrep?.certificateEarnedAt);
-    if (earnedCertificate) setView({ kind: 'certificate' });
-    else if (next === 'retry') startDay(dayIndex);
-    else setView({ kind: 'plan' });
+  const handleFinishSession = (dayIndex: number, answers: ExamAnswer[]) => {
+    onUpdateProfile(applyExamResultToProfile(profile, dayIndex, answers, new Date()));
+    onSaveNow?.();
+  };
+
+  const handleLeaveResult = (dayIndex: number, next: ExamSessionNext) => {
+    if (next === 'retry') startDay(dayIndex);
+    else setView({ kind: next });
   };
 
   const hasSessionWaiting = Boolean(plan && !isExamPast(plan, todayStr) && getNextSession(plan, todayStr));
@@ -147,7 +151,8 @@ export const ExamPrepHub: React.FC<ExamPrepHubProps> = ({
             profile={profile}
             theme={theme}
             onSpeakEnglish={onSpeakEnglish}
-            onFinish={(answers, next) => handleFinishSession(sessionDay.dayIndex, answers, next)}
+            onFinish={(answers) => handleFinishSession(sessionDay.dayIndex, answers)}
+            onLeave={(next) => handleLeaveResult(sessionDay.dayIndex, next)}
             onClose={() => setView({ kind: 'plan' })}
           />
         </Suspense>
