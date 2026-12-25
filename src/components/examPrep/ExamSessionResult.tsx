@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { getElementCenter, launchDiamondFlight } from '../../services/diamondFlight';
 import {
   EXAM_READY_SCORE,
@@ -18,6 +18,7 @@ import { ExamPlanDay, ExamPrepPlan, LearnerGender } from '../../types/learner';
 import { ThemeDefinition } from '../../themes/themeRegistry';
 import { Button } from '../ui/Button';
 import { VibeAmount } from '../ui/VibeAmount';
+import type { ExamSessionNext } from './ExamSessionRunner';
 
 interface ExamSessionResultProps {
   plan: ExamPrepPlan;
@@ -26,11 +27,10 @@ interface ExamSessionResultProps {
   gender: LearnerGender;
   learnerName: string;
   theme: ThemeDefinition;
-  onSave: () => void;
-  onSaveAndRetry: () => void;
+  onLeave: (next: ExamSessionNext) => void;
 }
 
-/** Score, per-skill breakdown, rewards and confidence tips at the end of a session. */
+/** Score, per-skill breakdown, rewards and confidence tips at the end of a session. The runner saves them as this opens; the buttons only leave. */
 export const ExamSessionResult: React.FC<ExamSessionResultProps> = ({
   plan,
   day,
@@ -38,16 +38,16 @@ export const ExamSessionResult: React.FC<ExamSessionResultProps> = ({
   gender,
   learnerName,
   theme,
-  onSave,
-  onSaveAndRetry,
+  onLeave,
 }) => {
   const isGirl = gender === 'girl';
   const isMock = day.kind === 'mock';
   const summary = summarizeAnswers(answers);
   const weakSkills = getWeakSkills(summary);
   const isReady = summary.scorePercent >= EXAM_READY_SCORE;
-  const isFirst = !day.completedAt;
-  const earnsCertificate = isMock && isReady && !plan.certificateEarnedAt;
+  // Frozen as the screen opens: the save that follows marks the day done and the certificate earned
+  const [isFirst] = useState(() => !day.completedAt);
+  const [earnsCertificate] = useState(() => isMock && isReady && !plan.certificateEarnedAt);
   const xp = isFirst ? (isMock ? MOCK_EXAM_REWARD_XP : EXAM_SESSION_REWARD_XP) : EXAM_REPEAT_REWARD_XP;
   const diamonds = isFirst ? (isMock ? MOCK_EXAM_REWARD_DIAMONDS : EXAM_SESSION_REWARD_DIAMONDS) : 0;
   const tips = getConfidenceTips(plan.skills, weakSkills, gender);
@@ -65,10 +65,10 @@ export const ExamSessionResult: React.FC<ExamSessionResultProps> = ({
     : `כל הכבוד, ${learnerName}! עוד יום של הכנה מאחוריך ✅`;
 
   const gemAmountRef = useRef<HTMLSpanElement>(null);
-  // The diamonds fly from the reward line to the HUD as the result is saved
-  const saveWithFlight = (save: () => void) => {
+  // The diamonds fly from the reward line to the HUD as the screen is left
+  const leaveWithFlight = (next: ExamSessionNext) => {
     launchDiamondFlight(diamonds, getElementCenter(gemAmountRef.current));
-    save();
+    onLeave(next);
   };
 
   return (
@@ -133,11 +133,11 @@ export const ExamSessionResult: React.FC<ExamSessionResultProps> = ({
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2.5">
-        <Button theme={theme} size="lg" className="flex-1" onClick={() => saveWithFlight(onSave)}>
+        <Button theme={theme} size="lg" className="flex-1" onClick={() => leaveWithFlight(earnsCertificate ? 'certificate' : 'plan')}>
           {earnsCertificate ? 'לתעודה שלי 🏅' : 'שמירה וחזרה לתוכנית'}
         </Button>
         {isMock && !isReady && (
-          <Button theme={theme} variant="secondary" size="lg" onClick={() => saveWithFlight(onSaveAndRetry)}>
+          <Button theme={theme} variant="secondary" size="lg" onClick={() => leaveWithFlight('retry')}>
             {isGirl ? 'נסי סימולציה חדשה 🔄' : 'נסה סימולציה חדשה 🔄'}
           </Button>
         )}
