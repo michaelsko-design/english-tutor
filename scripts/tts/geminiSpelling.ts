@@ -246,6 +246,8 @@ const LINE_SPELLINGS: Readonly<Record<string, string>> = {
   // The letter's name in Hebrew letters, as "אֵיי" above: split into English pieces it did not sound natural
   'זו האות Z. Z כמו zebra': 'זוֹ האות זֶד. זֶד כמו zebra.',
   'קרא את הסיפור הקצר. מה גדול?': 'קְרָא את הסיפור הקצר. מה גדול?',
+  // Bare, "וחשוב" is also "and important" (ve-chashuv); here it is "and think" (va-chashov)
+  'קרא את הסיפור וחשוב: מה התשובה הנכונה?': 'קְרָא את הסיפור וַחֲשׁוֹב: מה התשובה הנכונה?',
   // Parent (horeh), voweled at the owner's request after the 2026-12-01 listen (onboarding step 8)
   'קוראים להורה! את התיבה הזאת הורה קורא ומסמן.': 'קוראים לְהוֹרֶה! את התיבה הזאת הוֹרֶה קורא ומסמן.',
   // 2026-12-09 compare: "a" by the letter's name; "(אח)" at the end came out as a sigh, so it is not said
