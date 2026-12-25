@@ -16,8 +16,8 @@ const renderResult = (greatHeadlineHe?: string) =>
       answers={allRight}
       theme={TEST_THEME}
       greatHeadlineHe={greatHeadlineHe}
-      onSave={() => {}}
-      onSaveAndRetry={() => {}}
+      onLeave={() => {}}
+      onRetry={() => {}}
     />
   );
 

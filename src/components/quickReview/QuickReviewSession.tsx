@@ -21,6 +21,8 @@ interface QuickReviewSessionProps {
   onSpeakEnglish: (text: string, rate?: number) => void;
   /** `App.handleUpdateProfile`, which also records the activity log and the diamond ledger */
   onUpdateProfile: (updated: LearnerProfile) => void;
+  /** Sends the waiting cloud save now: the result screen may be the last thing seen before a reload */
+  onSaveNow?: () => void;
   onRetry: () => void;
   onClose: () => void;
 }
@@ -32,13 +34,18 @@ export const QuickReviewSession: React.FC<QuickReviewSessionProps> = ({
   theme,
   onSpeakEnglish,
   onUpdateProfile,
+  onSaveNow,
   onRetry,
   onClose,
 }) => {
   const list = useMemo(() => buildQuickReviewList(words), [words]);
 
-  const handleFinish = (answers: WordListAnswer[], next: WordListSessionNext) => {
+  const handleFinish = (answers: WordListAnswer[]) => {
     onUpdateProfile(applyQuickReviewResult(profile, answers, new Date()).profile);
+    onSaveNow?.();
+  };
+
+  const handleLeaveResult = (next: WordListSessionNext) => {
     if (next === 'retry') onRetry();
     else onClose();
   };
@@ -54,6 +61,7 @@ export const QuickReviewSession: React.FC<QuickReviewSessionProps> = ({
       buildSteps={buildQuickReviewSteps}
       onSpeakEnglish={onSpeakEnglish}
       onFinish={handleFinish}
+      onLeave={handleLeaveResult}
       onClose={onClose}
     />
   );

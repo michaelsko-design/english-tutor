@@ -109,7 +109,7 @@ interface DashboardViewProps {
   authUser: AuthUserSummary | null;
   syncStatus: CloudSyncStatus;
   onUpdateProfile: (updated: LearnerProfile) => void;
-  /** Sends the waiting cloud save now, not after its short wait (a finished mission) */
+  /** Sends the waiting cloud save now, not after its short wait (a finished mission, word practice or exam day) */
   onSaveNow?: () => void;
   onEditOnboarding: () => void;
   /** Signs out after the waiting cloud save (App) */
@@ -701,11 +701,18 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             onOpenShop={() => setIsRewardShopOpen(true)}
             hint={pointerFor('room', 'above', 'start')}
           />
-          <ExamPrepHub profile={profile} theme={theme} onUpdateProfile={onUpdateProfile} onSpeakEnglish={speakEnglish} />
+          <ExamPrepHub
+            profile={profile}
+            theme={theme}
+            onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
+            onSpeakEnglish={speakEnglish}
+          />
           <WordListsHub
             profile={profile}
             theme={theme}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onSpeakEnglish={speakEnglish}
             openTrigger={wordListsOpenTrigger}
           />
@@ -1082,6 +1089,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             theme={theme}
             onSpeakEnglish={speakEnglish}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onRetry={() => startDeckSession(deckRun.deck)}
             onClose={closeDeckSession}
           />
@@ -1097,6 +1105,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             theme={theme}
             onSpeakEnglish={speakEnglish}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onRetry={() => setQuickReviewRun({ words: quickReviewRun.words, runId: Date.now() })}
             onClose={() => setQuickReviewRun(null)}
           />

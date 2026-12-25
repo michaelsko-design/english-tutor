@@ -27,6 +27,8 @@ interface WordListsHubProps {
   profile: LearnerProfile;
   theme: ThemeDefinition;
   onUpdateProfile: (updated: LearnerProfile) => void;
+  /** Sends the waiting cloud save now: the result screen may be the last thing seen before a reload */
+  onSaveNow?: () => void;
   onSpeakEnglish: (text: string, rate?: number) => void;
   /** External request to open the lists card or directly open the importer */
   openTrigger?: { kind: 'card' | 'import'; requestId: number } | null;
@@ -35,7 +37,7 @@ interface WordListsHubProps {
 type HubView = { kind: 'none' } | { kind: 'card' } | { kind: 'import' } | { kind: 'session'; listId: string; runId: number };
 
 /** Feature 10: the home dock tile (Feature 27), the lists card in a sheet, plus the import and practice overlays. */
-export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUpdateProfile, onSpeakEnglish, openTrigger }) => {
+export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUpdateProfile, onSaveNow, onSpeakEnglish, openTrigger }) => {
   const [view, setView] = useState<HubView>({ kind: 'none' });
   useTrackFeature('feature_word_lists', view.kind !== 'none');
   const proAccess = useProAccess();
@@ -66,8 +68,12 @@ export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUp
     startSession(list.id);
   };
 
-  const handleFinish = (listId: string, answers: WordListAnswer[], next: WordListSessionNext) => {
+  const handleFinish = (listId: string, answers: WordListAnswer[]) => {
     onUpdateProfile(applyWordListResultToProfile(profile, listId, answers, new Date()).profile);
+    onSaveNow?.();
+  };
+
+  const handleLeaveResult = (listId: string, next: WordListSessionNext) => {
     if (next === 'retry') startSession(listId);
     else setView({ kind: 'card' });
   };
@@ -115,7 +121,8 @@ export const WordListsHub: React.FC<WordListsHubProps> = ({ profile, theme, onUp
             profile={profile}
             theme={theme}
             onSpeakEnglish={onSpeakEnglish}
-            onFinish={(answers, next) => handleFinish(sessionList.id, answers, next)}
+            onFinish={(answers) => handleFinish(sessionList.id, answers)}
+            onLeave={(next) => handleLeaveResult(sessionList.id, next)}
             onClose={() => setView({ kind: 'card' })}
           />
         </Suspense>

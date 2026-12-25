@@ -6,7 +6,7 @@
  * a launch review is run, or marketing/market-research decisions change.
  */
 
-export const COMMAND_CENTER_UPDATED_AT = '2026-12-21';
+export const COMMAND_CENTER_UPDATED_AT = '2026-12-25';
 
 export type ActionBucket = 'now' | 'product' | 'gated';
 export type ActionCategory = 'marketing' | 'product' | 'ops' | 'gated';

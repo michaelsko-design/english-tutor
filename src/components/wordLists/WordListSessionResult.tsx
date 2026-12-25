@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { getElementCenter, launchDiamondFlight } from '../../services/diamondFlight';
 import {
   WORD_LIST_DAILY_REWARD_LIMIT,
@@ -19,8 +19,8 @@ interface WordListSessionResultProps {
   profile: LearnerProfile;
   answers: readonly WordListAnswer[];
   theme: ThemeDefinition;
-  onSave: () => void;
-  onSaveAndRetry: () => void;
+  onLeave: () => void;
+  onRetry: () => void;
   /** Another reward rule than a school list's (a Ministry deck's) */
   getReward?: (scorePercent: number) => WordListReward;
   repeatRewardNoteHe?: string;
@@ -28,23 +28,26 @@ interface WordListSessionResultProps {
   greatHeadlineHe?: string;
 }
 
-/** Score and rewards at the end of a word-list session; saving applies them. */
+/** Score and rewards at the end of a word-list session. The runner saves them as this opens; the buttons only leave. */
 export const WordListSessionResult: React.FC<WordListSessionResultProps> = ({
   list,
   profile,
   answers,
   theme,
-  onSave,
-  onSaveAndRetry,
+  onLeave,
+  onRetry,
   getReward,
   greatHeadlineHe,
   repeatRewardNoteHe = `הפרס המלא ניתן פעם ביום לכל רשימה (עד ${WORD_LIST_DAILY_REWARD_LIMIT} רשימות ביום)`,
 }) => {
   const isGirl = profile.gender === 'girl';
   const score = scoreWordListAnswers(answers);
-  const reward = getReward
-    ? getReward(score.scorePercent)
-    : getWordListReward(profile, list.id, score.scorePercent, toLocalDateStr(new Date()));
+  // Frozen as the screen opens: the save that follows marks today's reward as given in the profile
+  const [reward] = useState(() =>
+    getReward
+      ? getReward(score.scorePercent)
+      : getWordListReward(profile, list.id, score.scorePercent, toLocalDateStr(new Date()))
+  );
   const isGreat = score.scorePercent >= WORD_LIST_HIGH_SCORE;
   const skippedCount = answers.filter((a) => a.isSkipped).length;
 
@@ -57,10 +60,10 @@ export const WordListSessionResult: React.FC<WordListSessionResultProps> = ({
     : 'עוד סיבוב אחד ואתה שם 💪';
 
   const gemAmountRef = useRef<HTMLSpanElement>(null);
-  // The diamonds fly from the reward line to the HUD as the result is saved
-  const saveWithFlight = (save: () => void) => {
+  // The diamonds fly from the reward line to the HUD as the screen is left
+  const leaveWithFlight = (leave: () => void) => {
     launchDiamondFlight(reward.diamonds, getElementCenter(gemAmountRef.current));
-    save();
+    leave();
   };
 
   return (
@@ -91,10 +94,10 @@ export const WordListSessionResult: React.FC<WordListSessionResultProps> = ({
       </div>
 
       <div className="flex flex-col sm:flex-row gap-2.5">
-        <Button theme={theme} size="lg" className="flex-1" onClick={() => saveWithFlight(onSave)}>
+        <Button theme={theme} size="lg" className="flex-1" onClick={() => leaveWithFlight(onLeave)}>
           שמירה וחזרה לדשבורד
         </Button>
-        <Button theme={theme} variant="secondary" size="lg" onClick={() => saveWithFlight(onSaveAndRetry)}>
+        <Button theme={theme} variant="secondary" size="lg" onClick={() => leaveWithFlight(onRetry)}>
           {isGirl ? 'תרגלי שוב 🔄' : 'תרגל שוב 🔄'}
         </Button>
       </div>
