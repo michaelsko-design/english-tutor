@@ -53,6 +53,18 @@ describe('WordListImporter', () => {
     expect(screen.getByText('שורות שלא נכנסו לרשימה:')).toBeInTheDocument();
   });
 
+  it('keeps everything that changes while typing inside one preview area, so the window never moves', async () => {
+    const user = setup();
+    const preview = screen.getByRole('region', { name: 'המילים שזוהו' });
+    const form = preview.parentElement?.parentElement as HTMLElement;
+    const partsBefore = form.childElementCount;
+    expect(screen.getByText(/נמצאו 0 פריטים/)).toBeInTheDocument();
+    await paste(user, 'window\nwindow\nblanket\npillow');
+    expect(form.childElementCount).toBe(partsBefore);
+    expect(preview).toContainElement(screen.getByRole('list', { name: 'תצוגה מקדימה' }));
+    expect(preview).toContainElement(screen.getByText('שורות שלא נכנסו לרשימה:'));
+  });
+
   it('saves the list with the typed title', async () => {
     const user = setup();
     await user.type(screen.getByRole('textbox', { name: /שם הרשימה/ }), 'מבחן פרקים');
