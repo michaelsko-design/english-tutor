@@ -109,7 +109,7 @@ interface DashboardViewProps {
   authUser: AuthUserSummary | null;
   syncStatus: CloudSyncStatus;
   onUpdateProfile: (updated: LearnerProfile) => void;
-  /** Sends the waiting cloud save now, not after its short wait (a finished mission) */
+  /** Sends the waiting cloud save now, not after its short wait (a finished mission or word practice) */
   onSaveNow?: () => void;
   onEditOnboarding: () => void;
   /** Signs out after the waiting cloud save (App) */
@@ -706,6 +706,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             profile={profile}
             theme={theme}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onSpeakEnglish={speakEnglish}
             openTrigger={wordListsOpenTrigger}
           />
@@ -1082,6 +1083,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             theme={theme}
             onSpeakEnglish={speakEnglish}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onRetry={() => startDeckSession(deckRun.deck)}
             onClose={closeDeckSession}
           />
@@ -1097,6 +1099,7 @@ const LoadedDashboardView: React.FC<LoadedDashboardViewProps> = ({
             theme={theme}
             onSpeakEnglish={speakEnglish}
             onUpdateProfile={onUpdateProfile}
+            onSaveNow={onSaveNow}
             onRetry={() => setQuickReviewRun({ words: quickReviewRun.words, runId: Date.now() })}
             onClose={() => setQuickReviewRun(null)}
           />

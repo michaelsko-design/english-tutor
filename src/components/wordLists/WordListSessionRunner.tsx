@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { celebrate } from '../../utils/celebrate';
 import { spellSlots } from '../../utils/letterSlots';
 import { MagnetChange } from '../../utils/magnetOrder';
@@ -39,7 +39,14 @@ interface WordListSessionRunnerProps {
   profile: LearnerProfile;
   theme: ThemeDefinition;
   onSpeakEnglish: (text: string, rate?: number) => void;
-  onFinish: (answers: WordListAnswer[], next: WordListSessionNext) => void;
+  /**
+   * Records the finished session, once, as the result screen opens: it is saved even if the
+   * learner reloads or closes the app without pressing a result button.
+   */
+  onFinish: (answers: WordListAnswer[]) => void;
+  /** A result button was pressed; the session is already saved */
+  onLeave: (next: WordListSessionNext) => void;
+  /** Left before the result: nothing is saved */
   onClose: () => void;
   /** A fixed session (a Ministry deck's bounded salt); a random one when left out */
   salt?: number;
@@ -71,6 +78,7 @@ export const WordListSessionRunner: React.FC<WordListSessionRunnerProps> = ({
   theme,
   onSpeakEnglish,
   onFinish,
+  onLeave,
   onClose,
   salt: fixedSalt,
   getReward,
@@ -114,6 +122,15 @@ export const WordListSessionRunner: React.FC<WordListSessionRunnerProps> = ({
     if (step?.type === 'spelling-magnet') onSpeakEnglish(step.textEn, 0.85);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx]);
+
+  const hasRecordedRef = useRef(false);
+  useLayoutEffect(() => {
+    if (!isFinished || hasRecordedRef.current) return;
+    hasRecordedRef.current = true;
+    onFinish(answers);
+    // Once, when the session finishes; the values are read as they are at that moment
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFinished]);
 
   /** Records the step once; only a first-try answer counts as correct. */
   const resolveStep = (isCorrect: boolean, text: string, isSkipped = false) => {
@@ -208,8 +225,8 @@ export const WordListSessionRunner: React.FC<WordListSessionRunnerProps> = ({
           getReward={getReward}
           repeatRewardNoteHe={repeatRewardNoteHe}
           greatHeadlineHe={greatHeadlineHe}
-          onSave={() => onFinish(answers, 'lists')}
-          onSaveAndRetry={() => onFinish(answers, 'retry')}
+          onLeave={() => onLeave('lists')}
+          onRetry={() => onLeave('retry')}
         />
       </ExamModalShell>
     );
