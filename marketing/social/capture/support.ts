@@ -90,7 +90,11 @@ export async function scriptMicrophone(page: Page): Promise<void> {
 
 export async function hear(page: Page, transcript: string): Promise<void> {
   await page.evaluate((text) => {
-    const mic = (window as unknown as Record<string, any>).demoMic;
+    interface DemoMic {
+      onresult?: (event: { results: { transcript: string }[][] }) => void;
+      onend?: () => void;
+    }
+    const mic = (window as unknown as { demoMic: DemoMic }).demoMic;
     mic.onresult?.({ results: [[{ transcript: text }]] });
     mic.onend?.();
   }, transcript);
