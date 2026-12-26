@@ -1,0 +1,239 @@
+<title>Reward Shop Before & After</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one review sheet per screen; each redesigned element is a row of before | after shots with its notes beside them. */
+:root {
+  --bg: #f7f4fb;
+  --surface: #ffffff;
+  --ink: #221a33;
+  --muted: #625a73;
+  --line: #e4ddef;
+  --gem: #c026d3;
+  --gem-soft: #f6e4fa;
+  --before: #8a8296;
+  --after: #a21caf;
+  --font: "Rubik", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15111d; --surface: #1f1929; --ink: #f1ecf8; --muted: #b3a9c4; --line: #352c44;
+    --gem: #e879f9; --gem-soft: #3a1f45; --before: #9d94ad; --after: #f0abfc; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15111d; --surface: #1f1929; --ink: #f1ecf8; --muted: #b3a9c4; --line: #352c44;
+  --gem: #e879f9; --gem-soft: #3a1f45; --before: #9d94ad; --after: #f0abfc; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); font-weight: 800; }
+h2 { font-size: 1.35rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 68ch; }
+.gem { color: var(--gem); }
+
+.controls {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button {
+  font: inherit; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; min-height: 40px; border: 0; cursor: pointer;
+  background: transparent; color: var(--muted);
+}
+.seg button[aria-pressed="true"] { background: var(--gem-soft); color: var(--ink); }
+.seg button:focus-visible, summary:focus-visible { outline: 3px solid var(--gem); outline-offset: 2px; }
+.controls .label { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: 0; }
+td.step { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+.screen { display: grid; gap: 22px; }
+.element {
+  display: grid; gap: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+}
+.notes { display: grid; gap: 6px; max-width: 75ch; }
+.notes p { color: var(--muted); }
+.notes b { color: var(--ink); font-weight: 700; }
+.pairs { display: grid; gap: 18px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pair.desktop-vp { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .pair.desktop-vp { grid-template-columns: 1fr 1fr; } }
+figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+figcaption { font-size: 0.8rem; font-weight: 700; }
+figcaption.before { color: var(--before); }
+figcaption.after { color: var(--after); }
+.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.pair.phone-vp .shot { max-width: 380px; }
+.state-name { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+
+.deferred { display: grid; gap: 10px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.deferred ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 80ch; }
+.deferred li span { color: var(--muted); }
+.method { font-size: 0.85rem; color: var(--muted); max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <header style="display:grid; gap:10px">
+    <h1>Reward shop: before and after</h1>
+    <p class="lede">The shop was redesigned through the five-step design ladder (design system, direction, critique and polish, guidelines audit, screenshot testing). Every pair below is the same screen with the same learner data: 120 <span class="gem">💎</span>, owns the K-Pop bunny avatar (equipped) and one sticker, girl, Hebrew RTL.</p>
+  </header>
+
+  <div class="controls" role="toolbar" aria-label="Screenshot options">
+    <span class="label">Screen</span>
+    <div class="seg" id="vp">
+      <button type="button" data-value="phone" aria-pressed="true">Phone 375px</button>
+      <button type="button" data-value="desktop" aria-pressed="false">Desktop 1440px</button>
+    </div>
+    <span class="label">Theme</span>
+    <div class="seg" id="theme">
+      <button type="button" data-value="cozy-studio" aria-pressed="true">Light (Cozy Studio)</button>
+      <button type="button" data-value="neon-pop" aria-pressed="false">Dark (Neon Pop)</button>
+    </div>
+  </div>
+
+  <section style="display:grid; gap:12px" aria-labelledby="summary-h">
+    <h2 id="summary-h">Summary</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Element</th><th>Problem before</th><th>Change</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td>Whole screen</td><td>On a phone, 8 category pills wrapped onto 4 rows and each item took a full-width card, so about 2 items fit on screen.</td><td>Tabs in one swipeable row; a 2-column shelf on phones; descriptions appear from tablet width up.</td><td class="step">2, 3</td></tr>
+          <tr><td>Header and wallet</td><td>The diamond balance was a small chip; nothing showed the price leaving it.</td><td>A large wallet that counts down after a purchase (instant under reduced motion); 44px close button.</td><td class="step">2, 3</td></tr>
+          <tr><td>Next goal</td><td>One muted line of text.</td><td>A "savings jar" card: the item's picture, a bar of diamonds saved toward it, and how many are missing.</td><td class="step">2</td></tr>
+          <tr><td>Category tabs</td><td>A wrapping pile; screen readers read the emoji and heard no selected state.</td><td>One row on phones, one line on desktop; <code>aria-pressed</code>; emoji hidden from screen readers; 44px tall.</td><td class="step">2, 4</td></tr>
+          <tr><td>Item cards</td><td>Locked items were greyed out and desaturated; "common" was printed on most cards; the price showed twice.</td><td>Locked items stay in full colour with a progress bar toward the price; a coloured top edge and badge only for rare and up; box tiles tinted bronze, silver and gold.</td><td class="step">1, 2, 3</td></tr>
+          <tr><td>Order on the shelf</td><td>Mystery boxes were always first, and free avatars the learner already owned filled the top rows.</td><td>Cheapest item for sale first, owned items last; boxes take their place by price.</td><td class="step">3</td></tr>
+          <tr><td>Feedback</td><td>Messages appeared at the top of the list, out of view after buying something lower down, and were not announced.</td><td>A sticky bar at the bottom, next to the thumb, inside a polite live region; the reveal no longer opens with "common".</td><td class="step">3, 4</td></tr>
+          <tr><td>Empty seasonal tab</td><td>No problem found.</td><td>Same text, with balanced line breaks.</td><td class="step">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="screen" aria-labelledby="shop-h">
+    <h2 id="shop-h">Reward shop (RewardShopModal)</h2>
+    <div id="elements"></div>
+  </section>
+
+  <section class="deferred" aria-labelledby="def-h">
+    <h2 id="def-h">Deferred</h2>
+    <ul>
+      <li><b>White text on the theme's gradient buttons</b> <span>measured 3.3 to 4.0:1 against the 4.5:1 minimum in these shots. It has since been fixed app-wide in the theme registry (commit 8d725fb2, 4.5:1 or more on every stop), so the live buttons are darker than the "after" shots here.</span></li>
+      <li><b>Mystery-box odds, and whether chance boxes suit a children's app</b> <span>is a product and legal question (consumer protection for children). The boxes are no longer pushed first; adding an odds line is a factual claim that needs the owner's and the lawyer's decision.</span></li>
+      <li><b>A confirm step before large spends</b> <span>(for example the 350-diamond gold box) is a product decision.</span></li>
+      <li><b>Read-aloud in the shop for grades 1–2</b> <span>needs new fixed Hebrew text in the speech corpus, new clips rendered, and an upload. That is a separate feature.</span></li>
+      <li><b>An "I can afford this" filter, and the subtitle on phones</b> <span>are low-priority ideas from the critique.</span></li>
+      <li><b>Detector findings judged false positives</b> <span>are the "purple AI palette" and "neon glow" findings. They are the themes' own brand colours, repeated on about 100 cards. Straight quotes in Hebrew messages were also left as they are, following Hebrew convention.</span></li>
+    </ul>
+  </section>
+
+  <p class="method">How the shots were made: a dev-only harness page (<code>shop-preview.html</code>) renders the real shop component with fixed data, and one Playwright script captures the same states before and after the change. The real app's own shop flow was also checked end to end against the Firebase emulators on desktop and phone.</p>
+</div>
+
+<script>
+const ELEMENTS = [
+  { title: 'Whole screen', shots: [['1-full', 'Opened on "All"']],
+    what: 'Tabs collapse to one swipeable row, the next goal becomes a card, and the shelf goes to two columns on phones.',
+    why: 'Critique: only about 2 items fit on a phone screen, and the tab pile pushed everything below the fold (cognitive load: 8 options in 4 rows).',
+    tradeoff: 'Item descriptions are hidden on phones; the name, English word, price and picture stay.' },
+  { title: 'Header and wallet', shots: [['2-header', 'Header']],
+    what: 'The diamond balance is the largest number on screen and counts down after a purchase. The close button is 44px.',
+    why: 'Design system: the wallet is the hero of a toy-shop shelf; touch targets of at least 44px.',
+    tradeoff: 'The count-down is skipped under reduced motion.' },
+  { title: 'Category tabs', shots: [['3-tabs', 'Tab row']],
+    what: 'One row with no wrap on phones (swipe for more), a single line on desktop, and a pressed state that screen readers announce.',
+    why: 'Guidelines audit: a toggle needs aria-pressed; decorative emoji are hidden from assistive tech.',
+    tradeoff: 'On phones the later tabs are reached by swiping; the cut-off tab at the edge shows there is more.' },
+  { title: 'Item cards', shots: [['4-card-affordable', 'Can afford'], ['4-card-locked', 'Locked (not enough diamonds)'], ['4-card-owned', 'Owned sticker'], ['4-card-equipped', 'Equipped avatar'], ['4-card-mystery', 'Mystery box']],
+    what: 'Locked items keep their colour and show a bar of diamonds saved toward the price. Rare and up get a coloured top edge and a badge. Box tiles are tinted by their metal.',
+    why: 'Design system anti-pattern: grey as "locked" reads as punishment. Critique: "common" on a prize only tells a child it is ordinary.',
+    tradeoff: 'With 0 diamonds the bar is hidden, since an empty bar says nothing.' },
+  { title: 'Feedback: not enough diamonds', shots: [['5-msg-cant-afford', 'After tapping a locked item']],
+    what: 'The message sits in a sticky bar at the bottom of the shop.',
+    why: 'Critique P1: messages appeared at the top, out of view. Guidelines audit: async updates need aria-live.',
+    tradeoff: 'The bar covers the bottom edge of the list until the next action replaces it.' },
+  { title: 'Feedback: bought', shots: [['6-msg-bought', 'After a purchase']],
+    what: 'The purchase message appears next to the thumb, and the wallet counts down to the new balance.',
+    why: 'Critique P1: the payoff of buying was out of view.',
+    tradeoff: '' },
+  { title: 'Mystery box reveal', shots: [['7-mystery-reveal', 'After opening the bronze box']],
+    what: 'The prize pops in at the bottom; the headline names the rarity only when it is rare or better.',
+    why: 'Critique P2: the reveal opened with "common", an anticlimax.',
+    tradeoff: '' },
+  { title: 'Empty seasonal tab', shots: [['8-seasonal', 'Seasonal tab, no season open']],
+    what: 'Same copy, balanced line breaks.',
+    why: 'No problem found; kept as it was.',
+    tradeoff: '' },
+];
+
+const state = { vp: 'phone', theme: 'cozy-studio' };
+try {
+  const saved = JSON.parse(localStorage.getItem('shop-compare') || '{}');
+  if (saved.vp) state.vp = saved.vp;
+  if (saved.theme) state.theme = saved.theme;
+} catch (error) { /* storage unavailable: defaults stay */ }
+
+function shotPath(set, name) { return `${set}/${state.vp}-${state.theme}/${name}.png`; }
+
+function renderElements() {
+  const root = document.getElementById('elements');
+  root.replaceChildren(...ELEMENTS.map((el) => {
+    const card = document.createElement('article');
+    card.className = 'element';
+    const pairs = el.shots.map(([name, label]) => `
+      <div style="display:grid; gap:8px">
+        ${el.shots.length > 1 ? `<p class="state-name">${label}</p>` : ''}
+        <div class="pair ${state.vp}-vp">
+          <figure><figcaption class="before">Before</figcaption>
+            <img class="shot" loading="lazy" alt="Before: ${label}" src="${shotPath('before', name)}"></figure>
+          <figure><figcaption class="after">After</figcaption>
+            <img class="shot" loading="lazy" alt="After: ${label}" src="${shotPath('after', name)}"></figure>
+        </div>
+      </div>`).join('');
+    card.innerHTML = `
+      <h3>${el.title}</h3>
+      <div class="notes">
+        <p><b>What changed.</b> ${el.what}</p>
+        <p><b>Why.</b> ${el.why}</p>
+        ${el.tradeoff ? `<p><b>Trade-off.</b> ${el.tradeoff}</p>` : ''}
+      </div>
+      <div class="pairs">${pairs}</div>`;
+    return card;
+  }));
+}
+
+function bindSeg(id, key) {
+  const seg = document.getElementById(id);
+  const sync = () => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state[key])));
+  seg.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    state[key] = button.dataset.value;
+    try { localStorage.setItem('shop-compare', JSON.stringify(state)); } catch (error) { /* not saved */ }
+    sync();
+    renderElements();
+  });
+  sync();
+}
+
+bindSeg('vp', 'vp');
+bindSeg('theme', 'theme');
+renderElements();
+</script>

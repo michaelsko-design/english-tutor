@@ -1,0 +1,272 @@
+[
+  {
+    "h": "d45d22781503",
+    "where": "g12 · u1 · m2 · Explorer rule hint",
+    "en": "Which sentence is punctuated correctly?  →  The road was closed; consequently, we stayed home.",
+    "currentHe": "איזה סימן מפריד בין שני משפטים שלמים לפני מילת התוצאה?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "b073f6aa2fc6",
+    "where": "g12 · u7 · m3 · Explorer rule hint",
+    "en": "Which sentence shows a contrast?  →  Some stay home; in contrast, others travel.",
+    "currentHe": "שתי הקבוצות עושות דברים הפוכים.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "320b43a7bf41",
+    "where": "g12 · u8 · m2 · Explorer rule hint",
+    "en": "Which sentence is right?  →  It rained; therefore, we stayed inside.",
+    "currentHe": "פסיק לבדו אינו מחבר שני משפטים שלמים.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "be33af4231dd",
+    "where": "g12 · u1 · m1 · Explorer rule hint",
+    "en": "Which sentence adds one more good point? The app is free.  →  Furthermore, it is easy to use.",
+    "currentHe": "האם הרעיון השני מוסיף יתרון נוסף או מנוגד לראשון?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "1e50267e2d4a",
+    "where": "g12 · u1 · m3 · Explorer rule hint",
+    "en": "Which sentence admits a point before disagreeing?  →  Although exams are stressful, they teach discipline.",
+    "currentHe": "איזו מילה מתחילה הודאה בנקודה של הצד השני?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "a5a2794ac032",
+    "where": "g12 · u2 · m1 · Explorer rule hint",
+    "en": "Which sentence is a clear opinion?  →  I believe schools should start later.",
+    "currentHe": "איזה משפט מראה מה הכותב חושב?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "676e288b4efe",
+    "where": "g12 · u2 · m3 · Explorer rule hint",
+    "en": "Which sentence is best for a conclusion?  →  In conclusion, school sports are good for everyone.",
+    "currentHe": "איזה משפט מסכם את העמדה ואיזה נותן רק דוגמה?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "ed5c7984c07d",
+    "where": "g12 · u3 · m1 · Explorer rule hint",
+    "en": "A writer says: \"I do not believe this promise.\" What is the tone?  →  Doubtful and critical",
+    "currentHe": "מי שלא מאמין להבטחה: איזה טון הוא משמיע?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "e943547516e0",
+    "where": "g12 · u3 · m2 · Explorer rule hint",
+    "en": "To answer a question about two paragraphs, what should you do?  →  Connect ideas from both paragraphs.",
+    "currentHe": "כשיש שתי פסקאות בשאלה, כדאי להשתמש בשתיהן.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "ce86901645fa",
+    "where": "g12 · u3 · m3 · Explorer rule hint",
+    "en": "What does \"justify your answer\" ask you to do?  →  Give a reason from the text.",
+    "currentHe": "נימוק בבגרות מגיע מתוך הטקסט.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "054b7f6ca4cc",
+    "where": "g12 · u5 · m1 · Explorer rule hint",
+    "en": "Which sentence is right?  →  If she had left earlier, she would be home now.",
+    "currentHe": "החלק הראשון מדבר על עבר שלא קרה, והשני על המצב עכשיו.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "b74584fbc78d",
+    "where": "g12 · u5 · m2 · Explorer rule hint",
+    "en": "Which sentence is right?  →  If Omer were taller, he would have caught the ball.",
+    "currentHe": "התוצאה כבר קרתה (או לא קרתה) בעבר, לכן צריך would have + V3.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "a58c28233671",
+    "where": "g12 · u5 · m3 · Explorer rule hint",
+    "en": "Which sentence is about something that did not happen?  →  If I had taken that job, my life would be different.",
+    "currentHe": "חפשו את המשפט שמדבר על משהו שכבר לא אפשר לשנות.",
+    "status": "FLAGGED",
+    "reason": "שיבוש לשוני: בעברית תקנית אומרים 'אי אפשר' (או 'לא ניתן') ולא 'לא אפשר'.",
+    "suggestedFix": "חפשו את המשפט שמדבר על משהו שכבר אי אפשר לשנות."
+  },
+  {
+    "h": "0ef4c03d4ece",
+    "where": "g12 · u6 · m1 · Explorer rule hint",
+    "en": "Which sentence has the same meaning as \"The film is very long\"?  →  The movie lasts a long time.",
+    "currentHe": "חפשו משפט עם אותה משמעות ובמילים שונות.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "697872d916e8",
+    "where": "g12 · u6 · m2 · Explorer rule hint",
+    "en": "Which sentence is the main idea?  →  Exercise keeps the body and mind healthy.",
+    "currentHe": "איזה משפט כללי ואיזה פרט צדדי?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "fa23045accb0",
+    "where": "g12 · u6 · m3 · Explorer rule hint",
+    "en": "Which sentence is the best summary of a story about a lost dog?  →  A boy finds his lost dog with the help of neighbours.",
+    "currentHe": "סיכום מספר מה קרה בגדול.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "9add2d60bce0",
+    "where": "g12 · u7 · m1 · Explorer rule hint",
+    "en": "Which word adds an idea? We cooked for guests. ____ we decorated the sukkah.  →  Moreover, we decorated the sukkah.",
+    "currentHe": "האם הפעולה השנייה מוסיפה או מנוגדת לראשונה?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "470b34b207f5",
+    "where": "g12 · u8 · m3 · Explorer rule hint",
+    "en": "Which sentence is a confident guess about the past?  →  The ground is wet, so it must have rained.",
+    "currentHe": "הראיה נמצאת עכשיו והמסקנה היא על מה שכבר קרה.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "f6f037b12149",
+    "where": "g10 · u2 · m1 · Explorer rule hint",
+    "en": "Which sentence is right?  →  The girl who sings in the choir is my cousin.",
+    "currentHe": "המילה girl מתארת אדם. איזו מילת זיקה מתאימה לאדם?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "38f2f50be2b5",
+    "where": "g10 · u2 · m2 · Explorer rule hint",
+    "en": "Which sentence is right?  →  Our teacher, who lives nearby, walks to school.",
+    "currentHe": "מידע נוסף בין פסיקים לא מקבל that. מה מתאים לאדם?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "25dad8b68a08",
+    "where": "g10 · u3 · m1 · Explorer rule hint",
+    "en": "Which sentence is right?  →  He is wearing a helmet, so he must be a cyclist.",
+    "currentHe": "הראיה תומכת בכך שהוא רוכב אופניים. איזו ודאות מתאימה?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "82a093d95865",
+    "where": "g10 · u3 · m3 · Explorer rule hint",
+    "en": "Which sentence is right?  →  The lights are on, so someone must be home.",
+    "currentHe": "יש ראיה שמישהו בבית. איזו ודאות מתאימה לראיה הזאת?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "585464c28b33",
+    "where": "g9 · u2 · m3 · Explorer rule hint",
+    "en": "Which sentence is right?  →  If I were a teacher, I would give less homework.",
+    "currentHe": "מצב דמיוני: מה בא אחרי If, ומה בא אחרי would?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "2435f7dd6b12",
+    "where": "g9 · u3 · m1 · Explorer rule hint",
+    "en": "Which sentence is right?  →  The news is watched by millions of viewers.",
+    "currentHe": "news נחשב ליחיד. איזה פועל be מתאים: is או are?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "279503534ddc",
+    "where": "g9 · u4 · m2 · Explorer rule hint",
+    "en": "Which sentence is right?  →  If Dan practices daily, he will play better.",
+    "currentHe": "מצב אפשרי בעתיד: מה בא אחרי If, ומה בא אחרי will?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "f4a3d0ae6153",
+    "where": "g12 · u1 · m1 · Master error-fix explanation",
+    "en": "Which sentence has no mistake?  →  Libraries are free; furthermore, they offer quiet study rooms.",
+    "currentHe": "כששני משפטים שלמים מחוברים ב-furthermore, שמים נקודה-פסיק לפניו ופסיק אחריו. כדאי לבדוק גם את הפועל (they offer) ואת משמעות מילת הקישור: להוספה furthermore, לניגוד however.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "437906332cf4",
+    "where": "g12 · u1 · m2 · Explorer rule explanation",
+    "en": "Which sentence is punctuated correctly?  →  The road was closed; consequently, we stayed home.",
+    "currentHe": "לפני consequently בין שני משפטים שלמים באה נקודה-פסיק, ואחריו פסיק.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "e4d226a1ddf7",
+    "where": "g12 · u1 · m2 · Master error-fix explanation",
+    "en": "Which sentence has no mistake?  →  The tickets sold out; therefore, the concert was moved to a bigger hall.",
+    "currentHe": "לפני therefore בין שני משפטים שלמים באה נקודה-פסיק ואחריו פסיק. כדאי גם לוודא שמילת הקישור מתאימה: however מציג ניגוד, לא תוצאה.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "abaa07483a61",
+    "where": "g12 · u2 · m2 · Explorer rule hint",
+    "en": "Which sentence is right?  →  Despite the rain, we played outside.",
+    "currentHe": "מה בא אחרי despite: שם עצם או משפט שלם?",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  },
+  {
+    "h": "7881d6b04a0d",
+    "where": "g12 · u2 · m2 · Master error-fix explanation",
+    "en": "Which sentence has no mistake?  →  Although many people disagree, the new law is clearly beneficial.",
+    "currentHe": "Although פותח משפט שלם עם נושא ופועל ואינו מצריך but; אחרי despite בא שם עצם. כדאי לבדוק גם שיש פועל במשפט המשנה.",
+    "status": "OK",
+    "reason": "",
+    "suggestedFix": ""
+  }
+]
