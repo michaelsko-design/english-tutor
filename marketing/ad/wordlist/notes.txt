@@ -1,0 +1,82 @@
+EnglishVibe Ad 2 "Test on Thursday": notes
+
+WHAT THE FEATURE REALLY DOES (src/data/customWordLists.ts, src/components/wordLists/)
+- Home screen tile "רשימות מילים" opens "רשימות המילים שלי"; "ייבוא רשימה" opens the importer.
+- The learner (or a parent on the child's account) types or pastes the school list: one word, phrase
+  or sentence per line, a Hebrew translation optional after a dash. A live preview shows how each
+  line was read. A word typed with no translation gets one from the app's curriculum vocabulary when
+  it is there (the ad shows this for a moment: "because" alone gets "כי / בגלל ש 📚").
+- A list holds 3 to 30 items. Free accounts keep up to 2 lists (FREE_WORD_LISTS, src/config/proTier.ts),
+  Pro up to 10. The ad and the copy never state a number of lists and never say "unlimited".
+- Saving opens a practice session at once: 5 items picked from the list, in three rounds:
+  meaning match ("מה הפירוש?"), letter magnets (spelling; sentences get word magnets), and saying the
+  word aloud (can be skipped with "אני במקום שקט"). Only a first-try answer counts.
+- The result screen gives +15 Vibe and +2 diamonds, +3 more at 80% or higher (so +5), once a day per
+  list, for up to 3 lists a day. A session also counts for the daily streak.
+
+WHAT THE AD SHOWS, AND WHERE IT COMES FROM
+- Every app screen is a real capture from the Firebase emulators (demo-english-vibe), made by
+  captureWordlist.spec.ts with playwright.wordlist.config.ts: a new grade-4 learner named נועה types
+  the list key by key (81 captures), saves it, answers the first meaning-match question, spells the
+  first magnet word, skips the voice steps, and saves the result. shots/meta.json holds the tap
+  positions and the counters the app reported: 50 -> 55 diamonds, streak 0 -> 1.
+- Added by the ad on top of the captures: the pointing hand, confetti, the flying diamonds, the two
+  rings and the "+5 💎" / "🔥 +1" pills over the home screen's counters, the mascots, and the
+  captions. The numbers in the pills are the ones the app gave. The sheets are scrolled inside the
+  card to keep the tapped button in view; nothing in a capture is edited.
+- The session picks its items and shuffles at random, so a new capture run shows another word in the
+  two games (this run: kitchen in both). The timeline reads meta.json, so it follows a new run.
+- Words in the list: lion, garden, because, window, kitchen, friend. List name: "הכתבה ביום חמישי".
+- The streak goes 0 -> 1 because the learner is new: true to the app, small on screen.
+
+NARRATION, THIRD VERSION (2026-11-18, now in the videos)
+Owner: lines 2 and 3 had too long a gap and the tagline still sounded wrong. Now:
+- Lines 2 and 3 are one clip, one sentence: wn-6-2 "מַקְלִידִים אֶת הָרְשִׁימָה מִבֵּית הַסֵּפֶר, וּמְתַרְגְּלִים בְּמִשְׂחָק."
+  at 2.35 s (speech 2.4-5.8 s). Other takes: wn-6-1 (no pause at the comma), wn-6-3 (slower).
+- The tagline is the first ad's take, marketing/ad/vo/v2-5-tag-1.mp3, copied as vo/ad1-tag-1.mp3.
+- Line 1 (wn-1-2) and the name (wn-4-1) are unchanged. wn-2, wn-3 and wn-5 are no longer used.
+
+NARRATION, SECOND VERSION (2026-11-17, now in the videos)
+The first takes below were read wrongly. They were rendered again on the full model
+(gemini-3.8-flash-tts, not lite) with every Hebrew word in full niqqud, sent as written (not through
+toGeminiText), one clip per phrase so nothing is cut mid-sentence: 5 phrases x 3 takes, wn-* in vo/.
+1. הַכְתָּבָה בְּאַנְגְּלִית בְּיוֹם חֲמִישִׁי?      wn-1-2 at 0.2 s
+2. מַקְלִידִים אֶת הָרְשִׁימָה מִבֵּית הַסֵּפֶר.     wn-2-1 at 2.35 s
+3. וּמְתַרְגְּלִים בְּמִשְׂחָק.                      wn-3-1 at 6.1 s
+4. EnglishVibe.                                   wn-4-1 at 12.3 s
+5. לוֹמְדִים אַנְגְּלִית בְּכֵיף!                   wn-5-1 at 13.2 s
+Picked on timing only. All 15 takes play in order (1-1, 1-2, 1-3, 2-1 ...) in
+vo/takes-compare-niqqud.mp3. To change one, edit NARRATION in renderWordlistAd.mjs and run --mux-only
+(the frames folders are kept this time).
+
+NARRATION, FIRST VERSION (replaced; Gemini batch, gemini-3.8-flash-tts, 9 requests: 3 lines x 3 takes)
+1. "הכתבה באנגלית ביום חמישי?"                         picked wl-1-2
+2. "מקלידים את הרשימה מבית הספר, ומתרגלים במשחק."        picked wl-2-1, cut at the comma: first half
+                                                        over the typing (2.35 s), second over the games (6.1 s)
+3. "EnglishVibe. לומדים אנגלית בכיף!"                   picked wl-3-1, cut into the name (12.3 s) and
+                                                        the tagline (13.2 s)
+NOT PICKED BY EAR. The agent that built this cannot listen to audio. The takes were picked by
+measurement only: wl-1-2 is the take that fits inside the 2-second hook (1.57 s of speech); wl-2-1 has
+the clearest pause at the comma to cut on (0.26 s); wl-3-1 has a clean gap between the name and the
+tagline. Pronunciation, accent on "EnglishVibe" and tone are unchecked. Listen to
+vo/takes-compare.mp3 (all nine takes in order, 0.6 s apart) and, to change a take, edit NARRATION in
+renderWordlistAd.mjs (file, speechStart/speechEnd from a silence check) and render again. The frame
+folders were deleted after the final render, so --mux-only needs a full render first.
+A version with captions and sound effects only: node marketing/ad/wordlist/renderWordlistAd.mjs --silent
+
+HOW TO RE-RENDER (from the project root)
+  npx vite --port 5183 --strictPort                      (serves the page, /art and /sfx)
+  node marketing/ad/wordlist/renderWordlistAd.mjs        (both formats; --format 9x16 | 4x5 for one)
+New captures (emulators only, never the live project):
+  npx firebase emulators:exec --only auth,firestore --project demo-english-vibe "npx playwright test -c marketing/ad/wordlist/playwright.wordlist.config.ts"
+
+UNVERIFIED / OPEN
+- Sound: nothing was listened to (narration takes, the cuts inside lines 2 and 3, the mix level).
+- The hook screen carries a small chip "📝 רשימת מילים חדשה" above the brief's caption; remove the
+  #hook-day element in wordlistAd.html if the hook should be the caption alone.
+- The mascot beside the screens is the neon-pop companion, while the captured screens use the
+  new learner's default theme (the cat); the end card shows three companions as the first ad does.
+- In 9:16 the captions sit between 15% and 26% of the height and the end card's text between 35% and
+  59%; the bottom 20% holds only the mascot and the lower edge of the app screen. The captured app
+  screen itself has small text (it is a real phone screen); the ad's own captions carry the message.
+- Not tested inside Meta's ad preview (their own safe-zone overlay).

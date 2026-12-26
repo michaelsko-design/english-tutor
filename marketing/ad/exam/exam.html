@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe ad 5: exam prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Rubik:wght@500;700;800;900&display=block" rel="stylesheet">
+<!--
+  Ad 5, "Not a kids' app": exam prep for grades 9-12, in the Urban Night ("Street") theme with Kai.
+  Opened by renderExam.mjs, which serves the art from public/ (/art, /sfx). ?format=45 gives the 4:5 layout.
+  The screens are rebuilt from the app's own components and Urban Night classes (themeRegistry.ts):
+  ExamPrepPlanView, ExamSessionRunner + MultipleChoiceOptions, ExamReadyCertificate.
+-->
+<style>
+  /* Urban Night, from src/themes/themeRegistry.ts (Tailwind zinc / lime) */
+  :root {
+    --page: #16181d; --card: #18181b; --card-line: rgba(63,63,70,.8); --hud: rgba(22,24,29,.92);
+    --zinc-100: #f4f4f5; --zinc-300: #d4d4d8; --zinc-400: #a1a1aa; --zinc-600: #52525b; --zinc-700: #3f3f46; --zinc-800: #27272a; --zinc-950: #09090b;
+    --lime: #a3e635; --lime-300: #bef264; --amber: #fbbf24; --emerald: #10b981; --emerald-300: #6ee7b7; --purple: #a855f7; --violet: #8b5cf6;
+    --stage-h: 1920px;
+  }
+  .r45 { --stage-h: 1350px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: var(--stage-h); overflow: hidden; background: var(--page); }
+  body { font-family: 'Plus Jakarta Sans', 'Rubik', sans-serif; color: var(--zinc-100); }
+  [lang="en"] { direction: ltr; unicode-bidi: isolate; }
+  #stage { position: relative; width: 1080px; height: var(--stage-h); overflow: hidden; background: var(--page); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  #bg { position: absolute; left: 0; top: -60px; width: 1080px; height: 2060px; object-fit: cover; opacity: .9; }
+  #veil { position: absolute; inset: 0; background:
+    linear-gradient(180deg, rgba(22,24,29,.93) 0%, rgba(22,24,29,.8) 32%, rgba(22,24,29,.62) 70%, rgba(22,24,29,.86) 100%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+
+  /* Kai: grey fur on charcoal needs the light rim (LIGHT_COMPANION_RIM in companionRegistry.ts) */
+  .kai-slot { position: absolute; left: 10px; top: 1490px; width: 400px; height: 400px; z-index: 4; }
+  .r45 .kai-slot { left: -22px; top: 1066px; width: 270px; height: 270px; }
+  .kai { position: absolute; inset: 0; transform-origin: 50% 100%; opacity: 0; }
+  .kai img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 0 2px rgba(255,255,255,.7)) drop-shadow(0 0 10px rgba(127,214,255,.35)) drop-shadow(0 16px 18px rgba(0,0,0,.5)); }
+
+  /* Captions: inside the safe area (below the top 14% of 9:16) */
+  #caption { position: absolute; left: 50px; right: 50px; top: 284px; height: 250px; z-index: 5; }
+  .r45 #caption { top: 44px; height: 236px; }
+  .cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  .cap h1, #hook-line { font-family: 'Rubik', sans-serif; font-weight: 800; line-height: 1.16; text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+  .cap h1 { font-size: 84px; }
+  .r45 .cap h1 { font-size: 78px; }
+  em { font-style: normal; color: var(--lime); }
+
+  /* The app screen (a modal: ExamModalShell). Design size 940 x 960; the 4:5 layout scales it. */
+  .panel-slot { position: absolute; left: 70px; top: 556px; width: 940px; height: 960px; z-index: 2; }
+  .r45 .panel-slot { left: 110px; top: 292px; transform: scale(.9); transform-origin: 100% 0; }
+  .panel { position: absolute; inset: 0; border-radius: 44px; overflow: hidden; background: var(--page); border: 2px solid rgba(244,244,245,.15);
+    box-shadow: 0 40px 90px rgba(0,0,0,.6); opacity: 0; }
+  .hud { position: absolute; left: 0; right: 0; top: 0; height: 104px; padding: 0 30px; display: flex; align-items: center; gap: 22px;
+    background: var(--hud); border-bottom: 2px solid var(--zinc-800); z-index: 2; }
+  .hud .close { width: 68px; height: 68px; border-radius: 18px; background: var(--zinc-800); border: 2px solid var(--zinc-600); flex: none;
+    display: flex; align-items: center; justify-content: center; font-size: 34px; color: var(--zinc-100); }
+  .hud .track { flex: 1; height: 16px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .hud .fill { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(to left, #a855f7, #ec4899, #fbbf24); transform-origin: 100% 50%; }
+  .hud .count { font-size: 30px; font-weight: 800; flex: none; min-width: 84px; text-align: left; }
+  .body { position: absolute; left: 0; right: 0; top: 104px; bottom: 0; padding: 34px 38px; }
+  .chip { display: inline-block; padding: 5px 20px; border-radius: 99px; font-size: 27px; font-weight: 700; white-space: nowrap;
+    background: rgba(163,230,53,.15); border: 2px solid rgba(163,230,53,.4); color: var(--lime-300); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Plan (ExamPrepPlanView) */
+  #plan .when { font-size: 30px; font-weight: 700; color: var(--lime); }
+  #plan h2 { margin: 8px 0 14px; font-size: 54px; font-weight: 800; }
+  #plan-list { position: absolute; left: 38px; right: 38px; top: 290px; bottom: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%); }
+  #plan-rows { position: absolute; left: 4px; right: 4px; top: 6px; }
+  .row { position: relative; height: 128px; margin-bottom: 14px; padding: 0 24px; border-radius: 28px; display: flex; align-items: center; gap: 18px;
+    background: var(--card); border: 2px solid var(--card-line); box-shadow: 0 6px 10px rgba(0,0,0,.3); }
+  .row .ring { position: absolute; inset: -4px; border-radius: 30px; border: 4px solid var(--purple); opacity: 0; }
+  .row .text { flex: 1; min-width: 0; }
+  .row .top { display: flex; align-items: center; gap: 12px; }
+  .row .date { font-size: 27px; font-weight: 800; }
+  .row .badge { padding: 2px 16px; border-radius: 99px; font-size: 25px; font-weight: 800; }
+  .row .badge.upcoming { background: rgba(255,255,255,.1); }
+  .row .badge.today { background: var(--amber); color: #020617; }
+  .row .badge.done { background: rgba(16,185,129,.2); color: var(--emerald-300); }
+  .row .score { font-size: 25px; font-weight: 700; opacity: .8; }
+  .row .focus { margin-top: 8px; font-size: 30px; font-weight: 700; }
+  .row .act { flex: none; position: relative; width: 236px; height: 68px; }
+  .row .act > span { position: absolute; left: 0; top: 0; height: 68px; padding: 0 24px; border-radius: 18px; display: flex; align-items: center; gap: 8px;
+    font-size: 26px; font-weight: 800; white-space: nowrap; opacity: 0; }
+  .row .act .soon { color: var(--zinc-400); font-weight: 700; padding: 0 8px; }
+  .row .act .start { background: var(--lime); color: var(--zinc-950); }
+  .row .act .again { background: var(--zinc-800); color: var(--zinc-100); border: 2px solid var(--zinc-600); }
+
+  /* Practice test question (ExamSessionRunner, mock: 12 questions, the answer locks) */
+  #quiz .inst { margin-top: 22px; font-size: 34px; font-weight: 800; }
+  #quiz .bubble { margin-top: 22px; padding: 34px 36px; border-radius: 32px; background: var(--card); border: 2px solid rgba(163,230,53,.7);
+    box-shadow: 0 10px 20px rgba(0,0,0,.4); font-size: 42px; font-weight: 800; line-height: 1.35; text-align: left; }
+  .blank { display: inline-block; vertical-align: middle; width: 3.5em; height: 1.15em; margin: 0 6px; border-radius: 12px;
+    border: 3px dashed rgba(192,132,252,.8); background: rgba(192,132,252,.1); }
+  #quiz .opts { margin-top: 26px; display: grid; gap: 18px; }
+  .opt-row { display: flex; gap: 14px; align-items: stretch; height: 96px; }
+  .opt-row .say { width: 96px; border-radius: 24px; background: var(--zinc-800); border: 2px solid var(--zinc-600); flex: none;
+    display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .opt { position: relative; flex: 1; border-radius: 28px; padding: 0 34px; display: flex; align-items: center; justify-content: space-between; direction: ltr;
+    background: var(--card); border: 2px solid var(--card-line); box-shadow: 0 6px 0 0 rgba(0,0,0,.35); font-size: 40px; font-weight: 800; }
+  .opt .ok { position: absolute; inset: -2px; border-radius: 28px; background: rgba(16,185,129,.2); border: 4px solid var(--emerald);
+    box-shadow: 0 6px 0 0 rgb(5,150,105); opacity: 0; }
+  .opt .tick { position: relative; width: 54px; height: 54px; border-radius: 50%; background: var(--emerald); color: #fff; font-size: 34px;
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .opt b { position: relative; font-weight: 800; }
+  #tap { left: 0; top: 0; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 5px solid rgba(255,255,255,.85);
+    background: rgba(255,255,255,.18); opacity: 0; z-index: 3; }
+
+  /* Readiness certificate (ExamReadyCertificate) */
+  #cert .body { top: 0; padding: 30px 34px; }
+  #cert .frame { border-radius: 40px; border: 8px double var(--amber); background: rgba(251,191,36,.1); padding: 26px 30px 28px; text-align: center; }
+  #cert .medal { font-size: 84px; line-height: 1; }
+  #cert .en { margin-top: 12px; font-size: 24px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+  #cert h2 { margin-top: 6px; font-size: 54px; font-weight: 800; }
+  #cert .to { margin-top: 16px; font-size: 30px; line-height: 1.5; }
+  #cert .to b { display: block; font-size: 52px; font-weight: 800; line-height: 1.3; }
+  #cert .chips { margin-top: 18px; justify-content: center; }
+  #cert .chip { font-size: 24px; padding: 4px 16px; }
+  #cert .tiles { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #cert .tile { padding: 14px 10px; border-radius: 26px; background: rgba(255,255,255,.05); font-size: 26px; font-weight: 700; }
+  #cert .tile div { font-size: 40px; font-weight: 800; margin-top: 2px; }
+  #cert .luck { margin-top: 18px; font-size: 32px; font-weight: 800; color: var(--lime); }
+  #cert .go { margin-top: 22px; height: 92px; border-radius: 26px; background: var(--lime); color: var(--zinc-950); font-size: 36px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; }
+
+  /* Scene 1: the hook */
+  .col { position: absolute; left: 60px; right: 60px; top: 290px; bottom: 400px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .r45 .col { top: 50px; bottom: 44px; }
+  #hook-line { font-size: 116px; text-align: center; }
+  .r45 #hook-line { font-size: 104px; }
+  #hook-card { width: 760px; padding: 34px 44px; border-radius: 40px; background: var(--card); border: 4px solid rgba(163,230,53,.7); box-shadow: 0 24px 50px rgba(0,0,0,.55); text-align: center; }
+  #hook-card .when { font-size: 40px; font-weight: 700; color: var(--lime); }
+  #hook-card .left { margin-top: 6px; font-size: 76px; font-weight: 800; }
+  #hook-kai { position: relative; width: 600px; height: 600px; }
+  .r45 #hook-kai { width: 520px; height: 520px; }
+
+  /* Scene 4: end card */
+  #end-name { font-size: 150px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+  .r45 #end-name { font-size: 136px; }
+  #end-bar { width: 220px; height: 10px; border-radius: 99px; background: var(--lime); margin-top: -10px; transform-origin: 50% 50%; }
+  #end-sub { font-family: 'Rubik', sans-serif; font-size: 84px; font-weight: 800; color: var(--lime); text-shadow: 0 4px 22px rgba(0,0,0,.7); }
+  #end-kai { position: relative; width: 430px; height: 430px; }
+  .r45 #end-kai { width: 400px; height: 400px; }
+  #end-free { padding: 24px 44px; border-radius: 99px; background: var(--card); border: 3px solid rgba(163,230,53,.7); font-family: 'Rubik', sans-serif;
+    font-size: 46px; font-weight: 700; white-space: nowrap; box-shadow: 0 16px 34px rgba(0,0,0,.5); }
+  #end-tag { font-family: 'Rubik', sans-serif; font-size: 50px; font-weight: 700; color: var(--zinc-300); text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+</style>
+<script>if (new URLSearchParams(location.search).get('format') === '45') document.documentElement.classList.add('r45');</script>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" src="/art/urban-night/map-bg.webp" alt="">
+  <div id="veil"></div>
+
+  <!-- Beat 1 (0-2 s): the hook -->
+  <section class="scene" id="s1">
+    <div class="col">
+      <h1 class="abs" id="hook-line" style="position:relative">מבחן באנגלית<br><em>בעוד שבועיים?</em></h1>
+      <div class="abs" id="hook-card" style="position:relative">
+        <div class="when">מבחן ביום ד׳, 2.12</div>
+        <div class="left">עוד 14 ימים למבחן</div>
+      </div>
+      <div id="hook-kai"><div class="kai" id="kai-hook"><img src="/art/companions/kai/companion-think.webp" alt=""></div></div>
+    </div>
+  </section>
+
+  <!-- Beat 2 (2-7 s): the plan, days ticked off -->
+  <section class="scene" id="s2">
+    <div class="panel-slot"><div class="panel" id="plan">
+      <div class="hud"><div class="close">✕</div><div class="track"><div class="fill" id="plan-fill"></div></div><div class="count" lang="en" id="plan-count">0/14</div></div>
+      <div class="body">
+        <p class="when">מבחן ביום ד׳, 2.12</p>
+        <h2 id="plan-left">עוד 14 ימים למבחן</h2>
+        <div class="chips">
+          <span class="chip">יחידה 1</span><span class="chip">יחידה 2</span><span class="chip">🔤 אוצר מילים</span><span class="chip">📝 דקדוק</span>
+          <span class="chip">🧩 בניית משפטים</span><span class="chip">📖 הבנת הנקרא</span>
+        </div>
+      </div>
+      <div id="plan-list"><div id="plan-rows"></div></div>
+    </div></div>
+  </section>
+
+  <!-- Beat 3 (7-12 s): a practice-test question, then the certificate -->
+  <section class="scene" id="s3">
+    <div class="panel-slot"><div class="panel" id="quiz">
+      <div class="hud"><div class="close">✕</div><div class="track"><div class="fill" id="quiz-fill"></div></div><div class="count" lang="en">7/12</div></div>
+      <div class="body">
+        <span class="chip">📝 דקדוק · יחידה 1</span>
+        <p class="inst">בחר את התשובה הנכונה:</p>
+        <div class="bubble" lang="en">Choose the correct connector: “<span class="blank"></span> the main character lost his job, he moved back to his village.”</div>
+        <div class="opts">
+          <div class="opt-row"><div class="say">🔊</div><div class="opt" lang="en"><b>Due to</b></div></div>
+          <div class="opt-row"><div class="say">🔊</div><div class="opt" lang="en" id="opt-ok"><div class="ok"></div><b>Because</b><span class="tick">✓</span></div></div>
+          <div class="opt-row"><div class="say">🔊</div><div class="opt" lang="en"><b>Despite</b></div></div>
+        </div>
+      </div>
+      <div class="abs" id="tap"></div>
+    </div></div>
+    <div class="panel-slot"><div class="panel" id="cert">
+      <div class="body">
+        <div class="frame">
+          <div class="medal">🏅</div>
+          <p class="en" lang="en">Exam Ready Certificate</p>
+          <h2>תעודת "מוכנים למבחן"</h2>
+          <p class="to">מוענקת בגאווה ל<b>עומר</b>כיתה י״א · על הכנה מצוינת למבחן באנגלית</p>
+          <div class="chips"><span class="chip">🔤 אוצר מילים</span><span class="chip">📝 דקדוק</span><span class="chip">🧩 בניית משפטים</span><span class="chip">📖 הבנת הנקרא</span></div>
+          <div class="tiles">
+            <div class="tile">ציון בסימולציה<div lang="en">83%</div></div>
+            <div class="tile">תאריך המבחן<div>יום ד׳, 2.12</div></div>
+          </div>
+          <p class="luck">בהצלחה במבחן! אתה מוכן 💪🍀</p>
+        </div>
+        <div class="go">יאללה, אני מוכן! 🚀</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Kai beside the screens in beats 2 and 3 -->
+  <div class="kai-slot"><div class="kai" id="kai-side">
+    <img id="kai-idle" src="/art/companions/kai/companion-idle.webp" alt="">
+    <img id="kai-think" src="/art/companions/kai/companion-think.webp" alt="">
+    <img id="kai-cheer" src="/art/companions/kai/companion-cheer.webp" alt="">
+  </div></div>
+
+  <!-- Beat 4 (12-15 s): end card -->
+  <section class="scene" id="s4">
+    <div class="col">
+      <div class="abs" id="end-name" style="position:relative" lang="en">EnglishVibe</div>
+      <div class="abs" id="end-bar" style="position:relative"></div>
+      <div class="abs" id="end-sub" style="position:relative">גם לחטיבה ולתיכון</div>
+      <div id="end-kai"><div class="kai" id="kai-end"><img src="/art/companions/kai/companion-wave.webp" alt=""></div></div>
+      <div class="abs" id="end-free" style="position:relative">מתחילים חינם, ללא צורך בכרטיס אשראי</div>
+      <div class="abs" id="end-tag" style="position:relative">לומדים אנגלית בכיף!</div>
+    </div>
+  </section>
+
+  <div id="caption">
+    <div class="cap" data-in="2.3" data-out="7.05"><h1>תוכנית תרגול יומית<br><em>עד המבחן</em></h1></div>
+    <div class="cap" data-in="7.25" data-out="12.05"><h1><em>מבחן תרגול</em><br>ותעודת מוכנות</h1></div>
+  </div>
+</div>
+<script src="examTimeline.js"></script>
+</body>
+</html>

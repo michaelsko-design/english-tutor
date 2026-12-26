@@ -1,0 +1,265 @@
+<!doctype html>
+<!--
+  Ad 3, "One lesson or a whole month": a still image, rendered to PNG by renderTutor.mjs.
+  Opened straight from disk (file://), so no dev server is needed.
+    ?v=A|B|C            which headline
+    ?size=square|portrait   1080x1080 or 1080x1350
+  Colours, font and the phone frame follow the landing site (src/site/site.css).
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe ad: tutor</title>
+<style>
+  @font-face {
+    font-family: 'Rubik Variable';
+    font-weight: 300 900;
+    font-display: block;
+    src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'Rubik Variable';
+    font-weight: 300 900;
+    font-display: block;
+    src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+  }
+
+  :root {
+    /* The landing site's tokens (src/site/site.css) */
+    --ev-bg: #fdf8f1;
+    --ev-ink: #22183a;
+    --ev-dot: rgba(93, 72, 156, 0.13);
+    --ev-grad: linear-gradient(120deg, #9b5cf6 0%, #d946ef 52%, #fb7185 100%);
+    --ev-sun: #f7c948;
+    --ev-sun-ink: #2a2140;
+    --ev-deep: #251944;
+    --ev-deep-2: #3a2470;
+    --ev-frame: #1c1430;
+    /* The muted half */
+    --muted-bg: #e7e4ec;
+    --muted-label: #5f596c;
+    --muted-price: #45404f;
+
+    --ad-width: 1080px;
+    --ad-height: 1080px;
+    --side: 36px;
+    --headline-height: 214px;
+    --headline-size: 74px;
+    --strip-height: 132px;
+    --label-size: 56px;
+    --phone-width: 286px;
+    --mascot-size: 250px;
+  }
+  body.portrait {
+    --ad-height: 1350px;
+    --headline-height: 290px;
+    --headline-size: 84px;
+    --strip-height: 150px;
+    --label-size: 60px;
+    --phone-width: 316px;
+    --mascot-size: 290px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: var(--ad-width); height: var(--ad-height); overflow: hidden; }
+  body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Rubik Variable', sans-serif;
+    color: var(--ev-ink);
+    background-color: var(--ev-bg);
+    background-image: radial-gradient(var(--ev-dot) 2.4px, transparent 3px);
+    background-size: 34px 34px;
+    -webkit-font-smoothing: antialiased;
+  }
+  bdi { unicode-bidi: isolate; }
+
+  /* ───────── Headline ───────── */
+  .headline {
+    flex: none;
+    height: var(--headline-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 56px;
+    font-size: var(--headline-size);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  body[data-version='B'] .headline { font-size: calc(var(--headline-size) * 0.9); }
+
+  /* ───────── The two halves ───────── */
+  .compare {
+    flex: 1;
+    min-height: 0;
+    display: flex; /* rtl: the first child sits on the right and is read first */
+    margin: 0 var(--side);
+    border-radius: 48px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(52, 28, 110, 0.55);
+  }
+
+  .half-lesson {
+    flex: none;
+    width: 392px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 0 20px;
+    background: var(--muted-bg);
+    text-align: center;
+  }
+  .half-lesson .label {
+    font-size: var(--label-size);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--muted-label);
+  }
+  .half-lesson .price {
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--muted-price);
+    white-space: nowrap;
+  }
+
+  .half-month {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: var(--ev-grad);
+    overflow: hidden;
+  }
+  .half-month::before { /* a soft glow behind the phone */
+    content: '';
+    position: absolute;
+    left: -80px;
+    bottom: -120px;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(rgba(255, 255, 255, 0.34), transparent 68%);
+  }
+  .half-month .label {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    left: 0;
+    padding: 0 24px;
+    font-size: var(--label-size);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 3px 14px rgba(70, 20, 110, 0.45);
+  }
+  .price-sticker {
+    position: absolute;
+    top: calc(40px + var(--label-size) * 2.24 + 30px);
+    right: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 26px 18px;
+    border-radius: 34px;
+    background: #fff;
+    color: var(--ev-ink);
+    box-shadow: 0 10px 0 rgba(37, 25, 68, 0.28), 0 26px 40px -18px rgba(37, 25, 68, 0.6);
+    transform: rotate(-4deg);
+    white-space: nowrap;
+  }
+  .price-sticker .amount { font-size: 104px; font-weight: 900; line-height: 1; letter-spacing: 2px; }
+  .price-sticker .per { font-size: 44px; font-weight: 700; line-height: 1.1; }
+
+  /* The landing site's phone frame, scaled up for a 1080px canvas */
+  .phone {
+    position: absolute;
+    left: 30px;
+    top: calc(40px + var(--label-size) * 2.24 + 40px);
+    width: var(--phone-width);
+    padding: 9px;
+    border-radius: 44px;
+    background: var(--ev-frame);
+    box-shadow: 0 40px 70px -30px rgba(52, 28, 110, 0.7), 0 14px 26px -14px rgba(52, 28, 110, 0.5);
+    transform: rotate(-3deg);
+    transform-origin: top left;
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 36px; background: #fff; }
+
+  .mascot {
+    position: absolute;
+    right: 26px;
+    bottom: -14px;
+    width: var(--mascot-size);
+    height: auto;
+    filter: drop-shadow(0 14px 18px rgba(60, 20, 100, 0.4));
+  }
+
+  /* ───────── Bottom strip ───────── */
+  .strip {
+    flex: none;
+    height: var(--strip-height);
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 36px;
+    background: linear-gradient(120deg, var(--ev-deep) 0%, var(--ev-deep-2) 100%);
+    color: #fff;
+  }
+  .brand { font-size: 54px; font-weight: 800; letter-spacing: -0.5px; }
+  .free {
+    padding: 14px 24px 16px;
+    border-radius: 99px;
+    background: var(--ev-sun);
+    color: var(--ev-sun-ink);
+    font-size: 33px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <h1 class="headline" id="headline"></h1>
+
+  <main class="compare">
+    <section class="half-lesson">
+      <p class="label">שיעור פרטי<br>אחד</p>
+      <p class="price">כ-<bdi dir="ltr">₪150</bdi></p>
+    </section>
+    <section class="half-month">
+      <p class="label">חודש שלם<br>של תרגול יומי</p>
+      <figure class="phone"><img src="../../../public/site/screens/home.webp" alt=""></figure>
+      <p class="price-sticker"><bdi dir="ltr" class="amount">₪39</bdi><span class="per">לחודש</span></p>
+      <img class="mascot" src="../../../public/art/cozy-studio/companion-wave.webp" alt="">
+    </section>
+  </main>
+
+  <footer class="strip">
+    <bdi dir="ltr" lang="en" class="brand">EnglishVibe</bdi>
+    <span class="free">מתחילים חינם, ללא צורך בכרטיס אשראי</span>
+  </footer>
+
+  <script>
+    const HEADLINES = {
+      A: 'שיעור פרטי אחד, או חודש שלם?',
+      B: 'תרגול אנגלית כל יום, במחיר של רבע שיעור',
+      C: 'בין שיעור לשיעור, מי מתרגל איתם?',
+    };
+    const params = new URLSearchParams(location.search);
+    const version = params.get('v') in HEADLINES ? params.get('v') : 'A';
+    document.body.dataset.version = version;
+    document.body.classList.toggle('portrait', params.get('size') === 'portrait');
+    document.getElementById('headline').textContent = HEADLINES[version];
+  </script>
+</body>
+</html>

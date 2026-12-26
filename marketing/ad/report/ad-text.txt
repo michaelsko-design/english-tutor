@@ -1,0 +1,59 @@
+EnglishVibe: Ad 4, "What did they do this week?" (carousel, 4 cards, 1:1)
+Campaign tag: report
+Link (all cards): https://englishvibe.co.il/home/?src=ad&c=report
+Button: למידע נוסף   (alternative: הרשמה)
+
+Cards, in order
+1. englishvibe-report-1-hook.png
+2. englishvibe-report-2-weekly-report.png
+3. englishvibe-report-3-safety.png
+4. englishvibe-report-4-end.png
+
+------------------------------------------------------------
+PRIMARY TEXT (2 versions; the first line is under 125 characters)
+
+Version A
+מה הילדים עשו השבוע באנגלית? ב-EnglishVibe מחכה לכם דוח שבועי להורים.
+ימי התרגול, המשימות החדשות והכוכבים של השבוע, במסך אחד.
+אין פרסומות, אין צ׳אט פתוח ואין טקסט חופשי בין ילדים.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+Version B
+אנגלית במשחק, ואתם יודעים בדיוק מה קורה שם: דוח שבועי להורים, בלי פרסומות ובלי צ׳אט פתוח.
+מתחת לגיל 13 מרכז החברים כבוי עד שהורה מפעיל אותו.
+מכיתה א׳ ועד י״ב, בדפדפן, בלי להוריד אפליקציה.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+------------------------------------------------------------
+HEADLINE PER CARD (40 characters at most)
+
+Card 1: מה הילדים עשו השבוע באנגלית?
+Card 2: דוח שבועי להורים
+Card 3: בלי פרסומות. בלי צ׳אט פתוח.
+Card 4: מתחילים חינם, ללא צורך בכרטיס אשראי
+
+HEADLINE FOR THE AD AS A WHOLE (3 versions, where the placement shows one headline)
+
+1. דוח שבועי להורים, בלי פרסומות
+2. מה הילדים עשו השבוע באנגלית?
+3. EnglishVibe: לומדים אנגלית בכיף!
+
+------------------------------------------------------------
+DESCRIPTION
+
+אנגלית לכיתות א׳ עד י״ב. מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+Description per card (optional, shown under the card headline)
+Card 1: דוח שבועי להורים
+Card 2: ימי תרגול, משימות חדשות וכוכבים
+Card 3: מתחת לגיל 13: חברים רק באישור הורה
+Card 4: לומדים אנגלית בכיף!
+
+------------------------------------------------------------
+TEXT ON THE CARDS (for reference; word counts as the render script counts them)
+
+Card 1 (5):  מה הילדים עשו השבוע באנגלית?
+Card 2 (10): דוח שבועי להורים / ימי תרגול, משימות חדשות וכוכבים, במבט אחד
+Card 3 (12): בלי פרסומות. בלי צ׳אט פתוח. / מתחת לגיל 13: חברים רק באישור הורה
+Card 4 (11): EnglishVibe / מכיתה א׳ ועד י״ב / מתחילים חינם, ללא צורך בכרטיס אשראי
+The bottom strip (the EnglishVibe wordmark, "n / 4", and englishvibe.co.il on the last card) is not counted.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe: Ad 4, the weekly parent report (carousel)</title>
+<!-- Open from disk with ?card=1..4 (renderReport.mjs does). Without ?card all four show side by side.
+     The screen is the landing site's own capture of the weekly report (a seeded emulator learner). -->
+<style>
+  @font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+    src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+  @font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+    src: url('../../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+
+  /* The landing page's tokens (src/site/site.css) */
+  :root {
+    --ev-bg: #fdf8f1; --ev-surface: #ffffff; --ev-ink: #22183a; --ev-muted: #5c536f; --ev-line: #e8def3;
+    --ev-dot: rgba(93, 72, 156, 0.13); --ev-brand: #5d489c; --ev-brand-soft: #ece4fb;
+    --ev-grad: linear-gradient(120deg, #9b5cf6 0%, #d946ef 52%, #fb7185 100%);
+    --ev-sun: #f7c948; --ev-mint: #12805f; --ev-pink-soft: #ffe1ec; --ev-deep: #251944; --ev-frame: #1c1430;
+    --ev-shadow: 0 18px 40px -18px rgba(61, 42, 120, 0.35);
+    --ev-shadow-phone: 0 40px 70px -30px rgba(52, 28, 110, 0.55), 0 14px 26px -14px rgba(52, 28, 110, 0.4);
+    --card: 1080px; --strip: 92px; --side: 76px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #777; }
+  body { display: flex; direction: rtl; font-family: 'Rubik Variable', system-ui, sans-serif; color: var(--ev-ink); }
+  body[data-card] .card { display: none; }
+  body[data-card='1'] #card-1, body[data-card='2'] #card-2, body[data-card='3'] #card-3, body[data-card='4'] #card-4 { display: block; }
+
+  /* One background and one bottom strip on every card, so the four read as one strip when swiped */
+  .card { position: relative; flex: none; width: var(--card); height: var(--card); overflow: hidden;
+    background-color: var(--ev-bg);
+    background-image: radial-gradient(var(--ev-dot) 2.6px, transparent 3.1px); background-size: 40px 40px; }
+  .strip { position: absolute; inset: auto 0 0 0; height: var(--strip); z-index: 5; background: var(--ev-deep);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 var(--side); }
+  .strip::before { content: ''; position: absolute; inset: -8px 0 auto 0; height: 8px; background: var(--ev-grad); }
+  .wordmark { font-size: 38px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .count { font-size: 34px; font-weight: 700; color: var(--ev-sun); letter-spacing: 1px; }
+
+  .copy { position: absolute; inset: 64px var(--side) auto var(--side); text-align: center; }
+  .headline { font-size: 98px; font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; }
+  .line { margin-top: 22px; font-size: 50px; font-weight: 600; line-height: 1.25; color: var(--ev-muted); }
+  .mark { background: linear-gradient(transparent 58%, var(--ev-sun) 58%, var(--ev-sun) 92%, transparent 92%); padding: 0 8px; }
+  .grad { background: var(--ev-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Card 1: the report in the landing page's phone frame, running under the strip */
+  .phone { position: absolute; top: 322px; left: 50%; width: 700px; margin-left: -350px; padding: 13px;
+    border-radius: 66px 66px 0 0; background: var(--ev-frame); box-shadow: var(--ev-shadow-phone); transform: rotate(-1.5deg); transform-origin: 50% 0; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 54px 54px 0 0; background: var(--ev-surface); }
+
+  /* Card 2: the same capture, enlarged on the week's four numbers (a crop, nothing redrawn) */
+  .zoom { position: absolute; top: 440px; left: 50%; width: 944px; height: 420px; margin-left: -472px; overflow: hidden;
+    border-radius: 44px; border: 6px solid var(--ev-surface); background: var(--ev-surface);
+    box-shadow: var(--ev-shadow-phone); transform: rotate(-1.5deg); }
+  /* The capture is 600 units wide in these numbers; the crop starts at (52, 446) and is 496 wide */
+  .zoom img { position: absolute; width: calc(932px * 600 / 496); height: auto;
+    left: calc(-52 * 932px / 496); top: calc(-446 * 932px / 496); }
+  .sticker { position: absolute; z-index: 2; padding: 12px 30px; border-radius: 99px; font-size: 38px; font-weight: 800;
+    background: var(--ev-sun); color: var(--ev-ink); box-shadow: var(--ev-shadow); }
+  #card-2 .sticker { top: 846px; left: 50%; transform: translateX(-50%) rotate(2deg); white-space: nowrap; }
+
+  /* Card 3: two "not here" tiles */
+  .nots { position: absolute; top: 470px; left: 0; right: 0; display: flex; justify-content: center; gap: 70px; }
+  .not { position: relative; width: 300px; height: 300px; border-radius: 70px; background: var(--ev-surface);
+    border: 5px solid var(--ev-line); box-shadow: var(--ev-shadow); display: grid; place-items: center; }
+  .not:first-child { transform: rotate(3deg); }
+  .not:last-child { transform: rotate(-3deg); }
+  .not svg { width: 170px; height: 170px; }
+  .not::after { content: ''; position: absolute; left: 50%; top: 50%; width: 330px; height: 26px; margin: -13px 0 0 -165px;
+    border-radius: 99px; background: #e5484d; border: 5px solid var(--ev-surface); transform: rotate(-45deg); }
+  #card-3 .headline { font-size: 104px; }
+
+  /* Card 4: end card */
+  .mascot { position: absolute; top: 56px; left: 50%; width: 400px; height: 400px; margin-left: -200px; object-fit: contain;
+    filter: drop-shadow(0 24px 26px rgba(52, 28, 110, 0.3)); }
+  .end { position: absolute; top: 452px; left: var(--side); right: var(--side); text-align: center; }
+  .brand { display: inline-block; font-size: 150px; font-weight: 900; letter-spacing: -4px; line-height: 1.1; }
+  .grades { margin-top: 6px; font-size: 76px; font-weight: 800; }
+  .free { display: inline-block; margin-top: 44px; padding: 26px 46px; border-radius: 99px; font-size: 48px; font-weight: 800;
+    background: var(--ev-sun); color: var(--ev-ink); box-shadow: var(--ev-shadow); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="card" id="card-1">
+  <div class="copy say">
+    <h1 class="headline">מה הילדים עשו <span class="mark">השבוע</span> באנגלית?</h1>
+  </div>
+  <figure class="phone"><img src="../../../public/site/screens/parent-report.webp" alt=""></figure>
+  <footer class="strip"><bdi class="wordmark" dir="ltr" lang="en">EnglishVibe</bdi><bdi class="count" dir="ltr">1 / 4</bdi></footer>
+</section>
+
+<section class="card" id="card-2">
+  <div class="copy say">
+    <h1 class="headline">דוח <span class="mark">שבועי</span> להורים</h1>
+    <p class="line" style="font-size:44px;white-space:nowrap">ימי תרגול, משימות חדשות וכוכבים, במבט אחד</p>
+  </div>
+  <div class="zoom"><img src="../../../public/site/screens/parent-report.webp" alt=""></div>
+  <footer class="strip"><bdi class="wordmark" dir="ltr" lang="en">EnglishVibe</bdi><bdi class="count" dir="ltr">2 / 4</bdi></footer>
+</section>
+
+<section class="card" id="card-3">
+  <div class="copy say">
+    <h1 class="headline">בלי פרסומות.<br>בלי צ׳אט פתוח.</h1>
+  </div>
+  <div class="nots" aria-hidden="true">
+    <div class="not"><svg viewBox="0 0 100 100" fill="none" stroke="#5d489c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40v20h16l28 20V20L30 40H14z" fill="#ece4fb"/><path d="M72 36c6 8 6 20 0 28M82 26c11 14 11 34 0 48"/></svg></div>
+    <div class="not"><svg viewBox="0 0 100 100" fill="none" stroke="#5d489c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h72v48H46L26 84V68H14V20z" fill="#ece4fb"/><path d="M32 38h36M32 52h22"/></svg></div>
+  </div>
+  <div class="copy say" style="top: 828px"><p class="line" style="margin-top:0">מתחת לגיל 13: חברים רק באישור הורה</p></div>
+  <footer class="strip"><bdi class="wordmark" dir="ltr" lang="en">EnglishVibe</bdi><bdi class="count" dir="ltr">3 / 4</bdi></footer>
+</section>
+
+<section class="card" id="card-4">
+  <img class="mascot" src="../../../public/art/cozy-studio/companion-wave.webp" alt="">
+  <div class="end say">
+    <bdi class="brand grad" dir="ltr" lang="en">EnglishVibe</bdi>
+    <p class="grades">מכיתה א׳ ועד י״ב</p>
+    <p class="free">מתחילים חינם, ללא צורך בכרטיס אשראי</p>
+  </div>
+  <footer class="strip"><span class="wordmark" style="font-size:34px;font-weight:700">englishvibe.co.il</span><bdi class="count" dir="ltr">4 / 4</bdi></footer>
+</section>
+
+<script>
+  const card = new URLSearchParams(location.search).get('card');
+  if (card) document.body.dataset.card = card;
+</script>
+</body>
+</html>

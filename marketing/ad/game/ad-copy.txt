@@ -1,0 +1,35 @@
+EnglishVibe · Ad 1: The game · campaign tag: game
+Videos: englishvibe-ad-game-20s-9x16.mp4, englishvibe-ad-game-20s-4x5.mp4,
+        englishvibe-ad-game-10s-9x16.mp4, englishvibe-ad-game-10s-4x5.mp4
+
+LINK
+https://englishvibe.co.il/home/?src=ad&c=game
+
+BUTTON
+למידע נוסף
+(second choice: הרשמה)
+
+PRIMARY TEXT, version 1
+הילדים רוצים מסך. אתם רוצים שילמדו אנגלית. אפשר גם וגם.
+EnglishVibe הופכת את האנגלית למשחק: משימות קצרות, יהלומים, רצף יומי וחדר אישי שמעצבים לבד.
+בנוי על נושאי הלימוד וסדר הדקדוק של משרד החינוך, לכיתות א׳–י״ב, ואתם מקבלים דוח שבועי.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+PRIMARY TEXT, version 2
+זמן מסך שהילדים מבקשים בעצמם, ושאתם שמחים לתת: אנגלית שמרגישה כמו משחק.
+ב-EnglishVibe משחקים במשימות, אוספים יהלומים ושומרים על הרצף היומי. בלי הורדה, ישר בדפדפן.
+לכיתות א׳–י״ב, כולל הכנה למבחנים ולבגרות.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+HEADLINE (3 versions, 40 characters at most)
+1. אנגלית? הכי כיף כשזה משחק!
+2. זמן מסך שגם אתם תשמחו לתת
+3. לומדים אנגלית בכיף, מתחילים חינם
+
+DESCRIPTION
+משחק לימוד אנגלית לכיתות א׳–י״ב. מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+NOTES
+- First lines: version 1 is 55 characters, version 2 is 71 (the limit is 125).
+- "EnglishVibe" stays in Latin letters; Meta's text fields handle the direction by themselves.
+- No prices, discounts, quotes, user counts or results appear in the copy or in the videos.

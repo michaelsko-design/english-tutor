@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe ad v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=block" rel="stylesheet">
+<!-- Open through the dev server (http://localhost:5173/marketing/ad/ad-v3.html): the art is served from /art. -->
+<style>
+  :root { --pink: #f472b6; --cyan: #22d3ee; --gold: #fbbf24; --violet: #a78bfa; --mint: #34d399; --ink: #1e0a3c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a0633; }
+  body { font-family: 'Rubik', sans-serif; color: #fff; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(900px 800px at 85% 8%, #86198f 0%, transparent 60%),
+                radial-gradient(900px 900px at 0% 95%, #3730a3 0%, transparent 60%),
+                linear-gradient(165deg, #2e0a4f 0%, #4a044e 50%, #1e0a3c 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .center { transform-origin: 50% 50%; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .fill-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,10,60,.92) 0%, rgba(30,10,60,.55) 35%, rgba(30,10,60,.75) 100%); }
+  .glass { background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.22); border-radius: 48px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.15); backdrop-filter: blur(14px); }
+  .mascot { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  .ico { display: inline-block; width: 1.15em; height: 1.15em; object-fit: contain; vertical-align: -0.18em; flex-shrink: 0; }
+  .ico-lg { display: inline-block; width: 1.05em; height: 1.05em; object-fit: contain; flex-shrink: 0; }
+  .ico-star { display: inline-block; width: 82px; height: 82px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
+
+  #caption { position: absolute; top: 110px; left: 50px; right: 50px; height: 340px; z-index: 5; }
+  .cap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+  .cap h1 { font-size: 86px; font-weight: 900; line-height: 1.12; text-shadow: 0 6px 26px rgba(0,0,0,.5); }
+  .cap h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Scene 1: a quiz question */
+  #word { left: 110px; top: 560px; width: 860px; height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #word .en { font-size: 160px; font-weight: 900; direction: ltr; line-height: 1.1; }
+  #word .apple { position: absolute; top: -60px; right: -30px; width: 170px; height: 170px; border-radius: 44px;
+    display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--pink), #8b5cf6); box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  #word .apple img { width: 130px; height: 130px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); }
+  .opt { left: 110px; width: 860px; height: 150px; display: flex; align-items: center; padding: 0 56px; font-size: 62px; font-weight: 800; border-radius: 40px; }
+  .opt .tick { margin-right: auto; width: 96px; height: 96px; border-radius: 50%; background: var(--mint); color: #064e3b; font-size: 60px;
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .opt-ok { position: absolute; inset: 0; border-radius: 40px; background: rgba(52,211,153,.28); border: 5px solid var(--mint); opacity: 0; }
+  #hand { left: 600px; top: 1400px; width: 130px; height: 130px; }
+  #hand img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
+  #vibe { left: 640px; top: 1540px; padding: 18px 40px; border-radius: 999px; background: var(--gold); color: #422006; font-size: 58px; font-weight: 900; direction: ltr; }
+
+  /* Cover (frame 0 is the thumbnail WhatsApp shows) */
+  #s0 { z-index: 6; }
+  #s0 .fill-bg { filter: saturate(1.15) brightness(1.05); }
+  #s0 .veil { position: absolute; inset: 0; background: radial-gradient(800px 700px at 50% 38%, rgba(30,10,60,.15) 0%, rgba(30,10,60,.7) 100%); }
+  #cover-icon { left: 290px; top: 330px; width: 500px; height: 500px; border-radius: 50%; box-shadow: 0 30px 100px rgba(244,114,182,.65), 0 0 0 10px rgba(255,255,255,.18); }
+  #cover-name { left: 0; right: 0; top: 880px; text-align: center; font-size: 140px; font-weight: 900; direction: ltr;
+    background: linear-gradient(90deg, #fde68a, #f9a8d4, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,.55)); }
+  #cover-tag { left: 0; right: 0; top: 1075px; text-align: center; font-size: 72px; font-weight: 900; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+  #cover-sub { left: 130px; width: 820px; top: 1200px; height: 96px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    font-size: 46px; font-weight: 800; background: rgba(255,255,255,.14); border: 3px solid rgba(255,255,255,.35); }
+  #cover-dj { left: 340px; top: 1360px; width: 400px; height: 400px; }
+
+  /* Scene 2a: the spelling magnet game */
+  #spell-card { left: 70px; top: 500px; width: 940px; height: 1180px; padding: 44px 48px; }
+  #spell-card .chip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 28px; border-radius: 999px; font-size: 40px; font-weight: 800;
+    background: rgba(244,114,182,.22); border: 3px solid rgba(244,114,182,.6); }
+  #spell-card h2 { margin-top: 18px; font-size: 64px; font-weight: 900; }
+  #lion { left: 345px; top: 230px; width: 250px; height: 250px; border-radius: 60px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fbbf24, #f472b6); box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+  #lion img { width: 210px; height: 210px; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,.25)); }
+  #spell-tools { left: 48px; right: 48px; top: 520px; display: flex; justify-content: center; gap: 22px; }
+  #spell-tools span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px; border-radius: 28px; font-size: 40px; font-weight: 800; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.22); }
+  #slots { left: 48px; right: 48px; top: 660px; height: 210px; border-radius: 40px; background: rgba(0,0,0,.22); display: flex; direction: ltr;
+    justify-content: center; align-items: center; gap: 26px; }
+  .slot { width: 160px; height: 160px; border-radius: 34px; border: 5px dashed rgba(255,255,255,.4); position: relative; }
+  .slot .ok { position: absolute; inset: -5px; border-radius: 34px; background: rgba(52,211,153,.35); border: 5px solid var(--mint); opacity: 0; }
+  #bank-label { left: 0; right: 0; top: 905px; text-align: center; font-size: 40px; font-weight: 700; color: #e9d5ff; }
+  .tile-l { left: 0; top: 0; width: 160px; height: 160px; border-radius: 34px; display: flex; align-items: center; justify-content: center; font-size: 100px; font-weight: 900;
+    direction: ltr; color: #fff; background: linear-gradient(160deg, #a855f7, #ec4899); box-shadow: 0 14px 0 #6b21a8, 0 26px 40px rgba(0,0,0,.35); }
+  #spell-dj { left: 10px; top: 1640px; width: 260px; height: 260px; }
+  #spell-stars { left: 0; right: 0; top: 430px; display: flex; justify-content: center; gap: 10px; }
+  #spell-stars span { display: inline-flex; opacity: 0; }
+
+  /* Scene 2: the chest, diamonds and streak */
+  #counter { left: 330px; top: 500px; width: 420px; height: 130px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 18px;
+    font-size: 76px; font-weight: 900; direction: ltr; }
+  #chest { left: 270px; top: 860px; width: 540px; height: 540px; }
+  #chest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+  #chest-glow { left: 140px; top: 760px; width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,191,36,.55) 0%, rgba(244,114,182,.25) 40%, transparent 70%); }
+  .gem { width: 84px; height: 84px; left: 0; top: 0; }
+  .gem img { width: 100%; height: 100%; object-fit: contain; }
+  #days { left: 60px; top: 1470px; width: 960px; display: flex; gap: 14px; }
+  .day { flex: 1; height: 190px; border-radius: 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; position: relative;
+    background: rgba(255,255,255,.08); border: 3px dashed rgba(255,255,255,.3); }
+  .day b { font-size: 44px; }
+  .day .flame { width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .day .flame img { width: 100%; height: 100%; object-fit: contain; }
+  .day .lit { position: absolute; inset: -3px; border-radius: 34px; border: 4px solid #fb923c; background: rgba(251,146,60,.22); opacity: 0; }
+  #streak { left: 250px; top: 1700px; width: 580px; height: 120px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 14px;
+    background: linear-gradient(90deg, #f97316, #f43f5e); font-size: 58px; font-weight: 900; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+
+  /* Scene 2b: the customizable room */
+  #room-card { left: 60px; top: 500px; width: 960px; padding: 36px 36px 40px; }
+  #room-card .chip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 28px; border-radius: 999px; font-size: 40px; font-weight: 800;
+    background: rgba(34,211,238,.2); border: 3px solid rgba(34,211,238,.6); }
+  #room-card h2 { margin-top: 16px; font-size: 58px; font-weight: 900; }
+  #room-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 34px; overflow: hidden; margin-top: 24px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.45); border: 3px solid rgba(255,255,255,.22); background: #160933; }
+  #room-stage img.room-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .room-item { position: absolute; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
+  .room-item img { width: 100%; height: auto; display: block; }
+  #room-dj { position: absolute; left: 42%; top: 56%; width: 24%; transform-origin: 50% 100%; }
+  #room-dj img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 24px rgba(0,0,0,.5)); }
+
+  /* Scene 3: the world map and the grades */
+  #mapwrap { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #map { left: 0; top: 0; width: 1080px; height: 2350px; }
+  #map img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .landmark { width: 330px; height: 330px; }
+  .landmark img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 26px rgba(0,0,0,.55)); }
+  .landmark .stars { position: absolute; top: -46px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+  .landmark .stars span { display: inline-flex; opacity: 0; }
+  .landmark .stars img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+  .landmark .pill { position: absolute; bottom: -30px; left: 50%; margin-left: -95px; width: 190px; text-align: center; padding: 8px 0; border-radius: 999px;
+    background: #0b0618; border: 3px solid var(--cyan); font-size: 40px; font-weight: 800; }
+  #grades { left: 60px; top: 1330px; width: 960px; height: 520px; padding: 40px 40px 30px; }
+  #grades h2 { font-size: 60px; font-weight: 900; text-align: center; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  #grades .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .grade { height: 150px; border-radius: 34px; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 900; opacity: 0;
+    background: linear-gradient(160deg, rgba(167,139,250,.55), rgba(244,114,182,.45)); border: 3px solid rgba(255,255,255,.35); }
+
+  /* Scene 4: exam prep, then the parents' report */
+  #exam { left: 90px; top: 520px; width: 900px; height: 880px; padding: 50px 56px; transform-origin: 50% 50%; }
+  #exam h2 { font-size: 66px; font-weight: 900; display: flex; align-items: center; gap: 18px; }
+  #exam .sub { margin-top: 10px; font-size: 44px; font-weight: 700; color: #fbcfe8; }
+  .todo { margin-top: 30px; height: 120px; border-radius: 32px; display: flex; align-items: center; gap: 26px; padding: 0 36px; font-size: 52px; font-weight: 800;
+    background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.16); }
+  .todo .box { margin-right: auto; width: 84px; height: 84px; border-radius: 26px; border: 4px solid rgba(255,255,255,.45); position: relative; }
+  .todo .check { position: absolute; inset: -4px; border-radius: 26px; background: var(--mint); color: #064e3b; font-size: 56px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; opacity: 0; }
+  #bagrut { left: 300px; top: 1440px; width: 480px; height: 140px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    background: linear-gradient(90deg, var(--gold), #f59e0b); color: #422006; font-size: 62px; font-weight: 900; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  #report { left: 70px; top: 500px; width: 940px; height: 1080px; padding: 46px 50px; }
+  #report h2 { font-size: 62px; font-weight: 900; display: flex; align-items: center; gap: 18px; }
+  #report .who { margin-top: 6px; font-size: 44px; font-weight: 700; color: #e9d5ff; }
+  #bars { margin-top: 36px; height: 430px; display: flex; gap: 18px; align-items: flex-end; padding: 0 10px; border-bottom: 3px solid rgba(255,255,255,.25); }
+  .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bar .col { width: 100%; border-radius: 22px 22px 8px 8px; background: linear-gradient(180deg, var(--pink), #8b5cf6); transform-origin: 50% 100%; }
+  .bar .fl { width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .bar .fl img { width: 100%; height: 100%; object-fit: contain; }
+  .bar .d { margin-top: 10px; font-size: 38px; font-weight: 800; color: #e9d5ff; }
+  #tiles { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tile { height: 220px; border-radius: 34px; padding: 22px; background: rgba(255,255,255,.09); border: 3px solid rgba(255,255,255,.16);
+    display: flex; flex-direction: column; justify-content: space-between; opacity: 0; }
+  .tile span { font-size: 38px; font-weight: 700; color: #f5e9ff; display: flex; align-items: center; gap: 10px; }
+  .tile b { font-size: 84px; font-weight: 900; direction: ltr; text-align: right; }
+
+  /* Scene 5: end card */
+  #icon { left: 360px; top: 300px; width: 360px; height: 360px; border-radius: 50%; box-shadow: 0 30px 90px rgba(167,139,250,.7); }
+  #name { left: 0; right: 0; top: 700px; text-align: center; font-size: 132px; font-weight: 900; direction: ltr;
+    background: linear-gradient(90deg, #fde68a, #f9a8d4, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #tag { left: 0; right: 0; top: 870px; text-align: center; font-size: 80px; font-weight: 900; }
+  .badge { left: 90px; width: 900px; height: 116px; padding: 0 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 42px; font-weight: 800; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.28); }
+  .badge b { color: var(--mint); }
+  .friend { width: 280px; height: 280px; top: 1560px; }
+  #confetti { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" id="orb1" style="width:520px;height:520px;background:#f472b6;left:-120px;top:300px"></div>
+  <div class="orb" id="orb2" style="width:600px;height:600px;background:#22d3ee;left:620px;top:1300px;opacity:.25"></div>
+
+  <!-- Cover: the first frame, so a shared clip's thumbnail shows the app -->
+  <section class="scene" id="s0" style="opacity:1">
+    <img class="fill-bg" src="/art/neon-pop/home-scene.webp" alt=""><div class="veil"></div>
+    <img class="abs center" id="cover-icon" src="/icon-512.png" alt="">
+    <div class="abs center" id="cover-name">EnglishVibe</div>
+    <div class="abs center" id="cover-tag">לומדים אנגלית בכיף!</div>
+    <div class="abs center" id="cover-sub">כיתות א׳–י״ב · משחקים ותרגול</div>
+    <div class="abs center" id="cover-dj"><img class="mascot" src="/art/neon-pop/companion-wave.webp" alt=""></div>
+  </section>
+
+  <!-- Scene 1 -->
+  <section class="scene" id="s1">
+    <img class="fill-bg" src="/art/neon-pop/home-scene.webp" alt=""><div class="shade"></div>
+    <div class="abs glass center" id="word"><div class="apple"><img src="/art/icons/vocab-apple.webp" alt=""></div><div class="en">apple</div></div>
+    <div class="abs glass opt center" style="top:960px"><span>נעל</span></div>
+    <div class="abs glass opt center" style="top:1140px"><span>כיסא</span></div>
+    <div class="abs glass opt center" id="opt-ok" style="top:1320px"><div class="opt-ok"></div><span style="position:relative">תפוח</span><span class="tick" style="position:relative">✓</span></div>
+    <div class="abs center" id="dj1" style="left:40px;top:1480px;width:380px;height:380px"><img class="mascot" id="dj1-img" src="/art/neon-pop/companion-think.webp" alt=""></div>
+    <div class="abs" id="hand"><img src="/art/icons/ui-point-up.webp" alt=""></div>
+    <div class="abs center" id="vibe">Vibe +23</div>
+  </section>
+
+  <!-- Scene 2a: spelling magnet -->
+  <section class="scene" id="s2a">
+    <div class="abs glass" id="spell-card">
+      <span class="chip"><img class="ico" src="/art/icons/ui-magnet.webp" alt="">מגנט אותיות</span>
+      <h2>בונים את המילה!</h2>
+      <div class="abs center" id="lion"><img src="/art/icons/vocab-lion.webp" alt=""></div>
+      <div class="abs" id="spell-stars"><span><img class="ico-star" src="/art/icons/ui-glowing-star.webp" alt=""></span><span><img class="ico-star" src="/art/icons/ui-glowing-star.webp" alt=""></span><span><img class="ico-star" src="/art/icons/ui-glowing-star.webp" alt=""></span></div>
+      <div class="abs" id="spell-tools"><span><img class="ico" src="/art/icons/word-loudspeaker.webp" alt="">האזנה למילה</span><span>פירוש: "אריה"</span></div>
+      <div class="abs" id="slots"><div class="slot"><div class="ok"></div></div><div class="slot"><div class="ok"></div></div><div class="slot"><div class="ok"></div></div><div class="slot"><div class="ok"></div></div></div>
+      <div class="abs" id="bank-label">האותיות</div>
+    </div>
+    <div id="tiles-l"></div>
+    <div class="abs center" id="spell-dj"><img class="mascot" id="spell-dj-img" src="/art/neon-pop/companion-think.webp" alt=""></div>
+  </section>
+
+  <!-- Scene 2 -->
+  <section class="scene" id="s2">
+    <div class="abs glass center" id="counter"><img class="ico-lg" src="/art/icons/ui-gem.webp" alt=""><span id="gems">0</span></div>
+    <div class="abs center" id="chest-glow"></div>
+    <div class="abs center" id="chest"><img id="chest-closed" src="/art/common/neon-pop/chest-closed.webp" alt=""><img id="chest-open" src="/art/common/neon-pop/chest-open.webp" alt=""></div>
+    <div class="abs center" id="dj2" style="left:30px;top:620px;width:340px;height:340px"><img class="mascot" id="dj2-img" src="/art/neon-pop/companion-wave.webp" alt=""></div>
+    <div id="gems-fly"></div>
+    <div class="abs" id="days"></div>
+    <div class="abs center" id="streak"><img class="ico" src="/art/icons/ui-flame.webp" alt="">12 ימים ברצף!</div>
+  </section>
+
+  <!-- Scene 2b: customizable room -->
+  <section class="scene" id="s2b">
+    <div class="abs glass center" id="room-card">
+      <span class="chip"><img class="ico" src="/art/icons/dock-room.webp" alt="">החדר שלי</span>
+      <h2>מקשטים את החדר ביהלומים!</h2>
+      <div id="room-stage">
+        <img class="room-bg" src="/art/neon-pop/room-baked.webp" alt="">
+        <div class="room-item" id="ri-trophy" style="left:68%;top:10%;width:13%"><img src="/art/room/neon-pop/room-trophy.webp" alt=""></div>
+        <div class="room-item" id="ri-books" style="left:81%;top:24%;width:14%"><img src="/art/room/neon-pop/room-books.webp" alt=""></div>
+        <div class="room-item" id="ri-globe" style="left:29%;top:30%;width:12%"><img src="/art/room/neon-pop/room-globe.webp" alt=""></div>
+        <div class="room-item" id="ri-lamp" style="left:76%;top:38%;width:16%"><img src="/art/room/neon-pop/decor-neon-lamp.webp" alt=""></div>
+        <div class="room-item" id="ri-teddy" style="left:23%;top:61%;width:15%"><img src="/art/room/neon-pop/room-teddy.webp" alt=""></div>
+        <div id="room-dj"><img src="/art/neon-pop/companion-cheer.webp" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 3 -->
+  <section class="scene" id="s3">
+    <div class="abs" id="mapwrap"><div class="abs" id="map"><img class="bg" src="/art/neon-pop/map-bg.webp" alt=""></div><div class="shade" style="opacity:.55"></div></div>
+    <div class="abs glass center" id="grades"><h2><img class="ico" src="/art/icons/room-books.webp" alt="">כל הכיתות, כל היחידות</h2><div class="grid" id="grade-grid"></div></div>
+    <div class="abs center" id="dj3" style="left:720px;top:1120px;width:300px;height:300px"><img class="mascot" src="/art/neon-pop/companion-cheer.webp" alt=""></div>
+  </section>
+
+  <!-- Scene 4 -->
+  <section class="scene" id="s4">
+    <div class="abs glass" id="exam">
+      <h2><img class="ico" src="/art/icons/dock-exam-prep.webp" alt="">יש מבחן באנגלית!</h2>
+      <div class="sub">יום חמישי · תוכנית תרגול ל־3 ימים</div>
+      <div class="todo"><img class="ico" src="/art/icons/room-books.webp" alt=""><span>אוצר מילים</span><div class="box"><div class="check">✓</div></div></div>
+      <div class="todo"><img class="ico" src="/art/icons/ui-writing.webp" alt=""><span>דקדוק</span><div class="box"><div class="check">✓</div></div></div>
+      <div class="todo"><img class="ico" src="/art/icons/games-book.webp" alt=""><span>הבנת הנקרא</span><div class="box"><div class="check">✓</div></div></div>
+      <div class="todo"><img class="ico" src="/art/icons/ui-target.webp" alt=""><span>סימולציית מבחן</span><div class="box"><div class="check">✓</div></div></div>
+    </div>
+    <div class="abs center" id="bagrut"><img class="ico" src="/art/icons/wear-graduation-cap.webp" alt="">גם לבגרות!</div>
+    <div class="abs center" id="dj4" style="left:40px;top:1560px;width:320px;height:320px"><img class="mascot" src="/art/neon-pop/companion-think.webp" alt=""></div>
+    <div class="abs glass" id="report">
+      <h2><img class="ico" src="/art/icons/dock-report.webp" alt="">דוח שבועי להורים</h2>
+      <div class="who">נועה · כיתה ד׳ · השבוע</div>
+      <div id="bars"></div>
+      <div id="tiles">
+        <div class="tile"><span><img class="ico" src="/art/icons/ui-flame.webp" alt="">ימי תרגול</span><b data-to="5" data-suffix="/7">0</b></div>
+        <div class="tile"><span><img class="ico" src="/art/icons/ui-glowing-star.webp" alt="">כוכבים חדשים</span><b data-to="15">0</b></div>
+        <div class="tile"><span><img class="ico" src="/art/icons/ui-microphone.webp" alt="">מילים בקול</span><b data-to="19">0</b></div>
+      </div>
+    </div>
+    <div class="abs center" id="dj4b" style="left:720px;top:1580px;width:320px;height:320px"><img class="mascot" src="/art/neon-pop/companion-cheer.webp" alt=""></div>
+  </section>
+
+  <!-- Scene 5 -->
+  <section class="scene" id="s5">
+    <img class="abs center" id="icon" src="/icon-512.png" alt="">
+    <div class="abs" id="name">EnglishVibe</div>
+    <div class="abs" id="tag">לומדים אנגלית בכיף!</div>
+    <div class="abs badge center" style="top:1050px"><b>✓</b>בנויה על נושאים ודקדוק של משרד החינוך</div>
+    <div class="abs badge center" style="top:1190px"><b>✓</b>הכנה למבחנים ולבגרות</div>
+    <div class="abs badge center" style="top:1330px"><b>✓</b>משחקים, יהלומים וכיף</div>
+    <div class="abs friend center" style="left:760px"><img class="mascot" src="/art/neon-pop/companion-cheer.webp" alt=""></div>
+    <div class="abs friend center" style="left:400px"><img class="mascot" src="/art/cozy-studio/companion-cheer.webp" alt=""></div>
+    <div class="abs friend center" style="left:40px"><img class="mascot" src="/art/starlight-rpg/companion-cheer.webp" alt=""></div>
+  </section>
+
+  <div id="caption">
+    <div class="cap" data-in="0.7" data-out="2.95"><h1>אנגלית?<br><em>הכי כיף כשזה משחק!</em></h1></div>
+    <div class="cap" data-in="3.1" data-out="9.85"><h1>משחקים, אוספים<br><em>יהלומים</em> ושומרים<br>על <em>הרצף</em></h1></div>
+    <div class="cap" data-in="10.0" data-out="12.65"><h1>בנוי על נושאי הלימוד<br>וסדר הדקדוק<br>של <em>משרד החינוך</em></h1></div>
+    <div class="cap" data-in="12.85" data-out="14.65"><h1>הכנה <em>למבחנים</em><br>ולבגרות</h1></div>
+    <div class="cap" data-in="14.8" data-out="16.7"><h1>מעקב התקדמות<br><em>להורים</em></h1></div>
+  </div>
+  <canvas id="confetti" width="1080" height="1920"></canvas>
+</div>
+<script src="adTimeline-v3.js"></script>
+</body>
+</html>

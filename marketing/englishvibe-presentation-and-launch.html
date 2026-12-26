@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnglishVibe — מסמך הצגת מוצר ואסטרטגיית השקה ויראלית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #eef2ff;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --highlight: #38bdf8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      direction: rtl;
+      text-align: right;
+      padding-bottom: 80px;
+    }
+
+    .en {
+      font-family: 'Outfit', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-brand span.tag {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 70%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin: 0 auto 30px;
+      font-weight: 400;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tag-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-top: 8px;
+      max-width: 850px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Highlight Feature Box */
+    .feature-highlight-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-highlight-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .check-icon {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .cross-icon {
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    /* WhatsApp Templates & Copy Tool */
+    .template-box {
+      background: #0b1329;
+      border: 1px solid #1e293b;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .template-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+    }
+
+    .template-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    pre.template-content {
+      font-family: 'Heebo', sans-serif;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-right: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 11px;
+      width: 2px;
+      background: var(--card-border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      right: -25px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-week {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .sticky-nav, .copy-btn {
+        display: none !important;
+      }
+      .card, .table-responsive, .template-box {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+      }
+      .card-title, .section-title, .hero-title {
+        color: #000 !important;
+      }
+      .card-text, pre.template-content {
+        color: #333 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <nav class="sticky-nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <span>EnglishVibe</span>
+        <span class="tag">אינגליש וייב</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="nav-link">תעודת זהות</a>
+        <a href="#features" class="nav-link">פיצ'רים ויתרונות</a>
+        <a href="#comparison" class="nav-link">השוואה למתחרים</a>
+        <a href="#loops" class="nav-link">מנועי ויראליות</a>
+        <a href="#templates" class="nav-link">תבניות ווטסאפ</a>
+        <a href="#roadmap" class="nav-link">תוכנית ההשקה</a>
+        <a href="#pricing" class="nav-link">מודל עסקי ו-KPIs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge-pill">
+        <span>✨</span>
+        <span>מסמך מוצר שיווקי + תוכנית השקה אורגנית</span>
+      </div>
+      <h1 class="hero-title">EnglishVibe — לומדים אנגלית בכיף!</h1>
+      <p class="hero-subtitle">
+        פלטפורמת לימוד אנגלית עברית-ראשונה, מותאמת אישית ומשחקית לתלמידי ישראל מכיתה א׳ ועד י״ב, בנויה על נושאי הלימוד וסדר הדקדוק של משרד החינוך.
+      </p>
+      <div class="hero-tags">
+        <div class="tag-item"><span>🎓</span> כיתות א׳ עד י״ב מלאות</div>
+        <div class="tag-item"><span>🔊</span> הקראת עברית ואנגלית ב-AI</div>
+        <div class="tag-item"><span>🇮🇱</span> בנוי על נושאי משרד החינוך (Bands I–III)</div>
+        <div class="tag-item"><span>🛡️</span> מנוחה בשישי-שבת</div>
+        <div class="tag-item"><span>📋</span> יבואן רשימות מילים בית-ספריות</div>
+        <div class="tag-item"><span>🔒</span> סביבה מוגנת ללא פרסומות</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: Overview & Value Proposition -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-tag">01 / תעודת זהות ופתרון הבעיה</div>
+        <h2 class="section-title">למה תלמידים בישראל צריכים את EnglishVibe?</h2>
+        <p class="section-desc">
+          אפליקציות גלובליות כמו דואולינגו מתעלמות מתוכנית הלימודים הישראלית, בעוד ששיעורים פרטיים עולים מאות שקלים בחודש. EnglishVibe מגשרת על הפער בדיוק בנקודות הכואבות להורים ולילדים בישראל.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🇮🇱</div>
+          <h3 class="card-title">עברית-ראשונה ופנייה מגדרית</h3>
+          <p class="card-text">
+            האפליקציה פונה ללומד/ת בלשון טבעית ("השלימי" / "השלם"), ומקריאה בעברית מנוקדת וטבעית (Gemini TTS) את ההוראות לתלמידי כיתות א'–ב' שעדיין מתקשים בקריאה עצמאית.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3 class="card-title">סילבוס ישראלי (א׳ עד י״ב)</h3>
+          <p class="card-text">
+            החל מלימוד אותיות ה-A-B-C ו-Phonics ביסודי, דרך Band I ו-Band II, ועד מודולים C, E, G, אנסינים עם HOTS ומבנה כתיבת חיבור דעה (Opinion Essay) לבגרות.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🕯️</div>
+          <h3 class="card-title">מנוחה בסוף השבוע (Weekend Rest)</h3>
+          <p class="card-text">
+            מי שמפעילים את הגדרת המנוחה בסוף השבוע: בימי שישי ושבת רצף הלמידה היומי (Streak) מוגן והתזכורות שקטות, כך שלא מפסידים הישגים בגלל שבת.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Deep-Dive Features -->
+    <section id="features">
+      <div class="section-header">
+        <div class="section-tag">02 / מפת יכולות ופיצ'רים</div>
+        <h2 class="section-title">הפיצ'רים שגורמים לילדים להתאהב באנגלית</h2>
+        <p class="section-desc">
+          ארכיטקטורה פדגוגית עשירה שמחברת אימון מוכח, תרגול דיבור חופשי ועולם משחק מעורר מוטיבציה.
+        </p>
+      </div>
+
+      <!-- Feature 1: Word List Importer -->
+      <div class="feature-highlight-box">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+          <div style="max-width: 700px;">
+            <div style="color: var(--secondary); font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">פיצ'ר הדגל להורים ולמורים</div>
+            <h3 style="font-size: 1.6rem; color: #fff; margin-bottom: 12px; font-family: 'Rubik', sans-serif;">
+              📋 יבואן רשימות המילים הבית-ספריות (Word List Importer)
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">
+              המורה שלחה רשימת מילים להכתבה ביום חמישי? מעתיקים את ההודעה מהווטסאפ או מקלידים את המילים, והמערכת מייצרת אוטומטית אימון ב-3 סבבים:
+            </p>
+            <ul style="color: var(--text-main); margin-right: 20px; font-size: 0.92rem; line-height: 1.8;">
+              <li><strong>סבב 1 — התאמת משמעויות:</strong> שאלות ברירה מרובה עם תרגומים מדויקים לעברית.</li>
+              <li><strong>סבב 2 — איות ומגנטים:</strong> הרכבת המילים במגנטים אינטראקטיביים עם פידבק מידי.</li>
+              <li><strong>סבב 3 — אימון הגייה קולי:</strong> דיבור המילים לתוך המיקרופון עם ציון דיוק באנגלית שוטפת!</li>
+            </ul>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--card-border); padding: 18px; border-radius: var(--radius-md); min-width: 260px;">
+            <div style="font-size: 0.85rem; color: #a5b4fc; font-weight: 700; margin-bottom: 8px;">למה זה גאוני?</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+              פותר את הוויכוח והלחץ השבועי של "איך מתכוננים להכתבה?", וחוסך למשפחה שעות של תסכול.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 class="card-title">מנוע משימות ב-5 שלבים</h3>
+          <p class="card-text">
+            כל משימה משלבת: סימולציית צ'אט, בונה משפטים במגנטים, אולפן הקלטת קול, בלש חוקי דקדוק, וקטע קריאה (Unseen) מותאם שכבת גיל.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <h3 class="card-title">הכנה ממוקדת למבחנים</h3>
+          <p class="card-text">
+            מזינים תאריך מבחן (עד 21 יום קדימה), והאפליקציה בונה תוכנית אימונים יומית, כולל בנק שאלות ייעודי, מבחן סימולציה ותעודת מוכנות.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3 class="card-title">החדר שלי (My English Room)</h3>
+          <p class="card-text">
+            עולם וירטואלי אישי: הלבשת אווטאר (Wardrobe), הודעות קוליות לתרגול (עונים בקול באנגלית), יומן חלומות יצירתי, 4 משחקי מילים (תפזורת, תשבץ) וסטודיו מדבקות.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👥</div>
+          <h3 class="card-title">מועדון חברים מוגן (Contests)</h3>
+          <p class="card-text">
+            אתגרים יומיים 1-על-1 בין חברי כיתה ללא חשיפה לסכנות רשת. אין צ'אט פתוח, אין שיח חופשי, רק תחרויות ידע בריאות ואיסוף יהלומים.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3 class="card-title">דוח שבועי להורים בווטסאפ</h3>
+          <p class="card-text">
+            בלחיצת כפתור אחת מופקת הודעת סיכום מעוצבת המציגה ימי פעילות, רצף, משימות שבוצעו ומילים חדשות שנלמדו — מושלם לשיתוף משפחתי.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3 class="card-title">מבחן רמה מסתגל (Placement Test)</h3>
+          <p class="card-text">
+            אלגוריתם מדרגות חכם שמתאים תוך 10 שאלות את הרמה המדויקת של התלמיד וממליץ על מסלול (Explorer / Challenger / Master).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Competitive Matrix -->
+    <section id="comparison">
+      <div class="section-header">
+        <div class="section-tag">03 / השוואה תחרותית</div>
+        <h2 class="section-title">איך EnglishVibe מנצחת את החלופות בשוק?</h2>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>תכונה ומאפיין</th>
+              <th style="color: var(--highlight);">EnglishVibe</th>
+              <th>Duolingo</th>
+              <th>Lingokids / אפליקציות גלובליות</th>
+              <th>מורה פרטי לאנגלית</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>התאמה לסילבוס משרד החינוך</strong></td>
+              <td><span class="check-icon">✓ בנויה על נושאי הלימוד וסדר הדקדוק (א'–י"ב)</span></td>
+              <td><span class="cross-icon">✗ כללית בלבד</span></td>
+              <td><span class="cross-icon">✗ ללא קשר לישראל</span></td>
+              <td><span class="check-icon">✓ מותאם</span></td>
+            </tr>
+            <tr>
+              <td><strong>הקראה והסברים בעברית (כיתות א'–ב')</strong></td>
+              <td><span class="check-icon">✓ AI מנוקד וטבעי</span></td>
+              <td><span class="cross-icon">✗ אין הקראת עברית</span></td>
+              <td><span class="cross-icon">✗ אנגלית בלבד</span></td>
+              <td><span class="check-icon">✓ יש</span></td>
+            </tr>
+            <tr>
+              <td><strong>יבואן רשימות מילים להכתבה כיתתית</strong></td>
+              <td><span class="check-icon">✓ העתק-הדבק מיידי</span></td>
+              <td><span class="cross-icon">✗ בלתי אפשרי</span></td>
+              <td><span class="cross-icon">✗ בלתי אפשרי</span></td>
+              <td><span class="cross-icon">✗ דורש הכנת דפים ידנית</span></td>
+            </tr>
+            <tr>
+              <td><strong>מנוחה בשישי-שבת בלי לשבור את הרצף</strong></td>
+              <td><span class="check-icon">✓ מובנה ואוטומטי</span></td>
+              <td><span class="cross-icon">✗ הרצף נשבר</span></td>
+              <td><span class="cross-icon">✗ אין</span></td>
+              <td><span class="check-icon">— לא רלוונטי</span></td>
+            </tr>
+            <tr>
+              <td><strong>בטיחות ילדים והגנה מוחלטת</strong></td>
+              <td><span class="check-icon">✓ ללא פרסומות וצ'אט פתוח</span></td>
+              <td><span class="cross-icon">✗ פרסומות במסלול החינם</span></td>
+              <td><span class="check-icon">✓ בטוח</span></td>
+              <td><span class="check-icon">✓ בטוח</span></td>
+            </tr>
+            <tr>
+              <td><strong>עלות חודשית ממוצעת</strong></td>
+              <td><strong style="color: var(--success);">חינם / ₪39 לחודש לילד (₪349 לשנה)</strong></td>
+              <td>חינם עם פרסומות / ₪50+</td>
+              <td>₪60–₪90 לחודש</td>
+              <td>₪400–₪800 לחודש</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Organic Viral Loops -->
+    <section id="loops">
+      <div class="section-header">
+        <div class="section-tag">04 / אסטרטגיית צמיחה ויראלית</div>
+        <h2 class="section-title">ארבעת מנועי ההפצה בחינם (Zero-Budget Engines)</h2>
+        <p class="section-desc">
+          איך לגרום לאפליקציה להתפשט כאש בשדה קוצים דרך ווטסאפ וקהילות קיימות ללא תקציב שיווק ממומן.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">👨‍👩‍👧‍👦</div>
+          <h3 class="card-title">1. לופ הווטסאפ הכיתתי (הערוץ החזק בישראל)</h3>
+          <p class="card-text">
+            קבוצות הורים כיתתיות בישראל פעילות סביב כל אירוע לימודי. הודעת ההשקה (בסוף המסמך) כתובה כך שכל אחד יכול להעביר אותה הלאה בלי שינוי, עם הסרטון, לקבוצות הורים. בלי המלצות מומצאות: ציטוטים של משפחות אמיתיות רק ברשותן.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧑‍🏫</div>
+          <h3 class="card-title">2. מורים פרטיים כסוכני שגרירות</h3>
+          <p class="card-text">
+            מורים פרטיים נאבקים לגרום לתלמידים לתרגל בין מפגשים. המורה שולח את רשימת המילים מהשיעור, התלמיד מכניס אותה לאפליקציה ומתרגל במשחקים ובהגייה מול המיקרופון. פונים אישית, מציגים את זה בשקיפות כאפליקציה שלנו, ומבקשים משוב מקצועי.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">3. חברים בתוך האפליקציה (רק בפנים)</h3>
+          <p class="card-text">
+            קוד חבר ותחרויות יומיות קיימים בתוך האפליקציה בלבד. לא פונים לילדים בשיווק מחוץ לאפליקציה ולא מתגמלים אותם ביהלומים על הפצה (תקנות הגנת הצרכן, שיווק לקטינים). כל השיווק החיצוני מופנה להורים ולמורים.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3 class="card-title">4. קמפיין הצלה לפני בגרויות ומבחנים</h3>
+          <p class="card-text">
+            בשבועיים שלפני מועדי הבגרות באנגלית (חורף וקיץ) ההורים של תלמידי י״א–י״ב מחפשים תרגול. הודעה להורים: יחידות לפי מודולי הבגרות, מתחילים חינם, ומי שרוצה הכנה מלאה פותח שבוע Pro חינם מאזור ההורים. הפנייה להורים, לא ישירות לתלמידים.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Ready-to-Send WhatsApp Templates -->
+    <section id="templates">
+      <div class="section-header">
+        <div class="section-tag">05 / ארגז כלים להפצה מיידית</div>
+        <h2 class="section-title">תבניות הודעות ווטסאפ מוכנות להעתקה</h2>
+        <p class="section-desc">
+          ההודעה הראשונה (⭐) היא ההודעה להשקה. הקישור englishvibe.co.il/go מוביל ל-?src=wa-parents&amp;c=launch.
+        </p>
+      </div>
+
+      <!-- Template 0: the one forwardable launch message (2026-12-09) -->
+      <div class="template-box">
+        <div class="template-header">
+          <div class="template-title">
+            <span>⭐</span>
+            <span>ההודעה להשקה (9.12.2026): לכל אחד, להעברה בלי שינוי. לשלוח ככיתוב על הסרטון englishvibe-ad-20s-he-v2.mp4</span>
+          </div>
+          <button class="copy-btn" onclick="copyTemplate('t0', this)">העתק הודעה 📋</button>
+        </div>
+        <pre class="template-content" id="t0">אפליקציה ישראלית חדשה לתרגול אנגלית, לכיתות א׳ עד י״ב: EnglishVibe 🎮📚
+
+✔️ המון משימות כיפיות, ומספיקות 5 דקות ביום
+✔️ הכול בעברית ולפי הכיתה, בנויה על נושאי הלימוד וסדר הדקדוק של משרד החינוך
+✔️ תרגול שמרגיש כמו משחק: משימות, יהלומים וחדר שמעצבים
+✔️ אפשר להכניס את רשימת המילים מבית הספר ולתרגל לקראת הכתבה
+✔️ תרגול הגייה מול המיקרופון, ובכיתות א׳–ב׳ גם ההסברים בעברית מוקראים בקול
+✔️ דוח שבועי להורים
+📱 עובדת בדפדפן, בטלפון או במחשב, בלי להוריד כלום
+🆓 מתחילים חינם, ללא צורך בכרטיס אשראי
+
+לכניסה: 👈 https://englishvibe.co.il/go
+
+מוזמנים להעביר הלאה 🙏</pre>
+      </div>
+
+    </section>
+
+    <!-- Section 6: 30-Day Launch Roadmap -->
+    <section id="roadmap">
+      <div class="section-header">
+        <div class="section-tag">06 / תוכנית פעולה שלב-אחר-שלב</div>
+        <h2 class="section-title">תוכנית ההשקה (מעודכן 9.12.2026)</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">דצמבר: השקה שקטה (נפתח 9.12.2026)</div>
+          <h4 class="timeline-title">הגישה פתוחה לכולם, Pro פעיל</h4>
+          <p class="card-text">
+            • הודעת ההשקה עם הסרטון במעגל הקרוב: משפחה, חברים, קבוצות הורים שאנחנו חברים בהן.<br>
+            • פנייה אישית ל-10 מורים פרטיים לאנגלית.<br>
+            • עדיין בלי פרסום ממומן ובלי חיפוש בגוגל (noindex נשאר עד ינואר).
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">שבועיים אחרי הפתיחה: בדיקת המשפך</div>
+          <h4 class="timeline-title">מודדים ומתקנים</h4>
+          <p class="card-text">
+            • מעקב יומי בלוח הבעלים (/?owner) וביומני השגיאות בשבוע הראשון.<br>
+            • סקירה שבועית מול יעדי ההצלחה: הפעלה, הגעה לקיר החינמי, שבוע Pro חינם, המרה.<br>
+            • תרחיש בסיס לחודש הראשון: 100 עד 300 ילדים פעילים. שופטים לפי אחוזים, לא לפי מספרים.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">אמצע ינואר: הדחיפה המרכזית</div>
+          <h4 class="timeline-title">מבחני סמסטר ובגרות חורף</h4>
+          <p class="card-text">
+            • פתיחה לחיפוש (הסרת noindex), עונה 2 ו-holidays-spring.<br>
+            • מבחן פרסום קטן (₪1,000–₪2,000 בפייסבוק/אינסטגרם להורים), יעד עד ₪100–₪150 למשפחה משלמת.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">אחרי כ-100 משפחות משלמות</div>
+          <h4 class="timeline-title">הרחבה</h4>
+          <p class="card-text">
+            • הפניות הורה-להורה, החלטה על חנויות האפליקציות, חשבון בנק עסקי ומספר וואטסאפ עסקי.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Pricing & KPIs -->
+    <section id="pricing">
+      <div class="section-header">
+        <div class="section-tag">07 / מודל עסקי ומדדי ביצוע</div>
+        <h2 class="section-title">גבולות Freemium ו-KPIs למעקב במערכת</h2>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 30px;">
+        <div class="card">
+          <h3 class="card-title" style="color: var(--highlight);">מסלול חינם (Free Tier)</h3>
+          <ul style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-right: 20px;">
+            <li>יחידות 1–2 בכל שכבות הגיל (בכיתה א': יחידות 1–5, כולל כל האותיות).</li>
+            <li>מבחן רמה מלא (Placement Test).</li>
+            <li>יום ראשון של הכנה לכל מבחן כטעימה.</li>
+            <li>מועדון חברים ואתגרים יומיים ללא הגבלה.</li>
+            <li>החדר שלי, סטודיו להלבשה וחנות היהלומים.</li>
+            <li>עד 2 רשימות מילים פעילות בהכתבה הבית-ספרית.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-color: rgba(236, 72, 153, 0.4);">
+          <h3 class="card-title" style="color: var(--secondary);">מנוי EnglishVibe Pro (לכל ילד)</h3>
+          <ul style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-right: 20px;">
+            <li>פתיחת כל היחידות, המשימות והבוסים בכל הכיתות (א'–י"ב).</li>
+            <li>תוכניות הכנה מלאות למבחנים ובגרויות עם מבחני סימולציה.</li>
+            <li>עד 10 רשימות מילים פעילות במקביל.</li>
+            <li>כל 6 ערכות העיצוב (Themes) וכל 6 הקמעות.</li>
+            <li>מחיר אחד לכולם: ₪39 לחודש לילד ראשון (₪25 לכל ילד נוסף), או ₪349 לשנה לילד. הורה מקושר יכול לפתוח שבוע Pro חינם, פעם אחת לכל ילד.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-highlight-box">
+        <h3 style="font-size: 1.3rem; color: #fff; margin-bottom: 14px; font-family: 'Rubik', sans-serif;">
+          📊 מדדי הצלחה מרכזיים (KPIs) למעקב ב-Owner Dashboard המובנה (`/?owner`)
+        </h3>
+        <div class="grid-4">
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: var(--radius-sm);">
+            <div style="color: var(--accent); font-weight: 800; font-size: 1.1rem;">DAU / WAU</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">יחס החזרה היומי בזכות הרצף והתזכורות.</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: var(--radius-sm);">
+            <div style="color: var(--success); font-weight: 800; font-size: 1.1rem;">מקורות הרשמה</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">כמה הרשמות מגיעות מכל ערוץ (?src=) ומכל הודעה (?c=), למשל הודעת ההשקה ב-/go.</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: var(--radius-sm);">
+            <div style="color: var(--secondary); font-weight: 800; font-size: 1.1rem;">דוחות הורים מופקים</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">כמות הפעמים שהופק ונשלח דוח שבועי לווטסאפ.</div>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: var(--radius-sm);">
+            <div style="color: var(--warning); font-weight: 800; font-size: 1.1rem;">שימוש ביבואן מילים</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">מספר רשימות ההכתבה שנוצרו על ידי תלמידים והורים.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function copyTemplate(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.innerText || el.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const oldText = btn.innerHTML;
+        btn.innerHTML = 'הועתק בהצלחה! ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerHTML = oldText;
+          btn.classList.remove('copied');
+        }, 2200);
+      }).catch(err => {
+        alert('לא ניתן היה להעתיק אוטומטית. אנא העתק ידנית.');
+      });
+    }
+  </script>
+</body>
+</html>

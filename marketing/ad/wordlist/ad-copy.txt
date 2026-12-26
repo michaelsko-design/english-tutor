@@ -1,0 +1,37 @@
+EnglishVibe: Ad 2 "Test on Thursday" (campaign tag: wordlist)
+Media: englishvibe-ad-wordlist-15s-9x16.mp4 (Reels, Stories), englishvibe-ad-wordlist-15s-4x5.mp4 (feed)
+Link: https://englishvibe.co.il/home/?src=ad&c=wordlist
+Button: למידע נוסף   (alternative: הרשמה)
+
+PRIMARY TEXT, version 1
+במקום לריב על תרגול המילים, תנו להם לשחק איתן.
+מקלידים ב־EnglishVibe את רשימת המילים מבית הספר, והיא הופכת לתרגול במשחק: התאמת פירוש, איות עם מגנטי אותיות ואמירה בקול. על כל תרגול אוספים יהלומים ושומרים על הרצף היומי.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+PRIMARY TEXT, version 2
+הכתבה באנגלית ביום חמישי? הרשימה מהמורה הופכת למשחק.
+מקלידים את המילים מהדף, עם תרגום או בלי, והילדים מתרגלים אותן ב־EnglishVibe: פירוש, איות ואמירה בקול, עם יהלומים ורצף יומי.
+מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+HEADLINE (3 versions)
+1. רשימת המילים מבית הספר הופכת למשחק
+2. הכתבה באנגלית? מתרגלים במשחק
+3. מקלידים את הרשימה, מתרגלים במשחק
+
+DESCRIPTION
+EnglishVibe: לומדים אנגלית בכיף! מתחילים חינם, ללא צורך בכרטיס אשראי.
+
+NARRATION (as spoken in the video)
+1. הכתבה באנגלית ביום חמישי?
+2. מקלידים את הרשימה מבית הספר, ומתרגלים במשחק.
+3. EnglishVibe. לומדים אנגלית בכיף!
+
+ON-SCREEN CAPTIONS
+0-2s    הכתבה באנגלית ביום חמישי?
+2-12s   מקלידים את הרשימה מבית הספר. / מתרגלים במשחק.
+12-15s  EnglishVibe / לומדים אנגלית בכיף! / מתחילים חינם, ללא צורך בכרטיס אשראי
+
+Notes for whoever posts it
+- First lines are under 125 characters (46 and 52); headlines are under 40 (34, 28, 32).
+- Nothing here says how many lists an account can hold: a free account keeps 2 word lists, so do not add "unlimited" or "כמה שרוצים".
+- "EnglishVibe" stays in Latin letters; after a Hebrew prefix it is joined with a maqaf (ב־EnglishVibe).

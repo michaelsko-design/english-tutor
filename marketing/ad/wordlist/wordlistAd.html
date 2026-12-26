@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EnglishVibe ad: test on Thursday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=block" rel="stylesheet">
+<!--
+  Open through a dev server: http://localhost:5183/marketing/ad/wordlist/wordlistAd.html (9:16)
+  or ...wordlistAd.html?fmt=45 (4:5). The art is served from /art; the app screens are the real
+  captures in shots/ (captureWordlist.spec.ts, emulators only).
+-->
+<script>
+  // 9:16 (1080x1920) by default; ?fmt=45 lays the same ad out for 4:5 (1080x1350)
+  if (new URLSearchParams(location.search).get('fmt') === '45') document.documentElement.classList.add('fmt45');
+</script>
+<style>
+  :root { --pink: #f472b6; --cyan: #22d3ee; --gold: #fbbf24; --violet: #a78bfa; --mint: #34d399; --ink: #1e0a3c;
+    --h: 1920px;
+    --hook-top: 470px; --hook-size: 128px; --hook-dj-top: 1010px;
+    --cap-top: 285px; --cap-h: 215px; --card-top: 520px;
+    --dj-left: 40px; --dj-top: 1575px; --dj-size: 320px;
+    --icon-top: 320px; --icon-size: 320px; --name-top: 670px; --name-size: 132px; --tag-top: 840px; --tag-size: 80px;
+    --free-top: 1000px; --friend-top: 1190px; --friend-size: 300px; }
+  :root.fmt45 { --h: 1350px;
+    --hook-top: 150px; --hook-size: 124px; --hook-dj-top: 690px;
+    --cap-top: 28px; --cap-h: 196px; --card-top: 236px;
+    --dj-left: -10px; --dj-top: 1125px; --dj-size: 220px;
+    --icon-top: 70px; --icon-size: 250px; --name-top: 340px; --name-size: 124px; --tag-top: 500px; --tag-size: 76px;
+    --free-top: 650px; --friend-top: 830px; --friend-size: 380px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: var(--h); overflow: hidden; background: #1a0633; }
+  body { font-family: 'Rubik', sans-serif; color: #fff; }
+  #stage { position: relative; width: 1080px; height: var(--h); overflow: hidden;
+    background: radial-gradient(900px 800px at 85% 8%, #86198f 0%, transparent 60%),
+                radial-gradient(900px 900px at 0% 95%, #3730a3 0%, transparent 60%),
+                linear-gradient(165deg, #2e0a4f 0%, #4a044e 50%, #1e0a3c 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .center { transform-origin: 50% 50%; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .mascot { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Beat 1: the hook */
+  #hook { left: 40px; right: 40px; top: var(--hook-top); height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #hook h1 { font-size: var(--hook-size); font-weight: 900; line-height: 1.14; text-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #hook h1 em { display: inline-block; text-shadow: none; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+  #hook-day { margin-bottom: 34px; padding: 14px 40px; border-radius: 999px; font-size: 50px; font-weight: 800;
+    background: rgba(255,255,255,.12); border: 3px solid rgba(255,255,255,.3); }
+  #hook-dj { left: 330px; top: var(--hook-dj-top); width: 420px; height: 420px; }
+
+  /* Beats 2 and 3: the real screens in a phone-like card */
+  #caption { left: 40px; right: 40px; top: var(--cap-top); height: var(--cap-h); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #caption .l1 { font-size: 62px; font-weight: 900; line-height: 1.15; text-shadow: 0 6px 22px rgba(0,0,0,.55); }
+  #caption .l2 { font-size: 92px; font-weight: 900; line-height: 1.15; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+  #card { left: 132px; top: var(--card-top); width: 816px; height: 1056px; border-radius: 64px; background: #0b0618; padding: 8px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 3px rgba(255,255,255,.22), 0 0 120px rgba(244,114,182,.35); }
+  #screen { position: relative; width: 800px; height: 1040px; border-radius: 56px; overflow: hidden; background: #f6efff; }
+  #screen img { position: absolute; left: 0; top: 0; width: 800px; opacity: 0; will-change: transform, opacity; }
+  .ring { border-radius: 999px; border: 7px solid var(--gold); box-shadow: 0 0 34px rgba(251,191,36,.9); left: 0; top: 0; }
+  #ring-streak { border-color: #fb923c; box-shadow: 0 0 34px rgba(251,146,60,.9); }
+  .plus { left: 0; top: 0; padding: 8px 26px; border-radius: 999px; font-size: 48px; font-weight: 900; direction: ltr; white-space: nowrap;
+    box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  #plus-gems { background: var(--gold); color: #422006; }
+  #plus-streak { background: linear-gradient(90deg, #f97316, #f43f5e); }
+  .gem { font-size: 70px; left: 0; top: 0; }
+  #hand { font-size: 120px; left: 0; top: 0; line-height: 1; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  #dj { left: var(--dj-left); top: var(--dj-top); width: var(--dj-size); height: var(--dj-size); }
+
+  /* Beat 4: end card */
+  #icon { left: calc(540px - var(--icon-size) / 2); top: var(--icon-top); width: var(--icon-size); height: var(--icon-size); border-radius: 50%; box-shadow: 0 30px 90px rgba(167,139,250,.7); }
+  #name { left: 0; right: 0; top: var(--name-top); text-align: center; font-size: var(--name-size); font-weight: 900; direction: ltr;
+    background: linear-gradient(90deg, #fde68a, #f9a8d4, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #tag { left: 0; right: 0; top: var(--tag-top); text-align: center; font-size: var(--tag-size); font-weight: 900; text-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  #free { left: 60px; width: 960px; top: var(--free-top); height: 124px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 46px; font-weight: 800; background: rgba(255,255,255,.12); border: 3px solid rgba(255,255,255,.32); }
+  #free b { color: var(--mint); }
+  .friend { width: var(--friend-size); height: var(--friend-size); top: var(--friend-top); }
+  #confetti { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" id="orb1" style="width:520px;height:520px;background:#f472b6;left:-120px;top:300px"></div>
+  <div class="orb" id="orb2" style="width:600px;height:600px;background:#22d3ee;left:620px;top:900px;opacity:.25"></div>
+
+  <!-- Beat 1: the hook, whole on frame 0 -->
+  <section class="scene" id="s1" style="opacity:1">
+    <div class="abs center" id="hook">
+      <div id="hook-day">📝 רשימת מילים חדשה</div>
+      <h1>הכתבה באנגלית<br><em>ביום חמישי?</em></h1>
+    </div>
+    <div class="abs center" id="hook-dj"><img class="mascot" src="/art/neon-pop/companion-think.webp" alt=""></div>
+  </section>
+
+  <!-- Beats 2 and 3: the importer, two practice games, the reward -->
+  <section class="scene" id="s2">
+    <div class="abs center" id="caption">
+      <div class="l1">מקלידים את הרשימה מבית הספר.</div>
+      <div class="l2" id="cap-play"><em>מתרגלים במשחק.</em></div>
+    </div>
+    <div class="abs center" id="card"><div id="screen"></div></div>
+    <div class="abs center" id="dj"><img class="mascot" id="dj-img" src="/art/neon-pop/companion-think.webp" alt=""></div>
+    <div class="abs center ring" id="ring-gems"></div>
+    <div class="abs center ring" id="ring-streak"></div>
+    <div id="gems-fly"></div>
+    <div class="abs center plus" id="plus-gems">+5 💎</div>
+    <div class="abs center plus" id="plus-streak">🔥 +1</div>
+    <div class="abs" id="hand">👆</div>
+  </section>
+
+  <!-- Beat 4: end card -->
+  <section class="scene" id="s3">
+    <img class="abs center" id="icon" src="/icon-512.png" alt="">
+    <div class="abs" id="name">EnglishVibe</div>
+    <div class="abs" id="tag">לומדים אנגלית בכיף!</div>
+    <div class="abs center" id="free"><b>✓</b>מתחילים חינם, ללא צורך בכרטיס אשראי</div>
+    <div class="abs friend center" style="left:calc(810px - var(--friend-size) / 2)"><img class="mascot" src="/art/neon-pop/companion-cheer.webp" alt=""></div>
+    <div class="abs friend center" style="left:calc(540px - var(--friend-size) / 2)"><img class="mascot" src="/art/cozy-studio/companion-cheer.webp" alt=""></div>
+    <div class="abs friend center" style="left:calc(270px - var(--friend-size) / 2)"><img class="mascot" src="/art/starlight-rpg/companion-cheer.webp" alt=""></div>
+  </section>
+
+  <canvas id="confetti" width="1080" height="1920"></canvas>
+</div>
+<script src="wordlistTimeline.js"></script>
+</body>
+</html>
