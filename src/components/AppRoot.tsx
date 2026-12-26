@@ -10,6 +10,7 @@ import { getAccountKind } from '../services/accountService';
 import { readAccountRole, writeAccountRole } from '../services/accountRole';
 import { hasLearnerProfile, isParentAccount } from '../services/parentService';
 import { lazyNamed } from '../utils/lazyNamed';
+import { isOwnerRoute } from '../utils/ownerRoute';
 import { retryOnDenied } from '../utils/retryOnDenied';
 import { ScreenLoading } from './ScreenLoading';
 
@@ -18,9 +19,6 @@ const ParentPortal = lazyNamed(() => import('./parent/ParentPortal'), 'ParentPor
 
 // The owner's stats page (`?owner`): lazy, separate from the learner app; the server checks the owner
 const OwnerDashboard = lazyNamed(() => import('./owner/OwnerDashboard'), 'OwnerDashboard');
-// Two doors to the same page: `/?owner` (browser) and `/owner/` (the installable mini-app, owner/index.html)
-export const isOwnerRoute = (pathname: string, search: string): boolean =>
-  /^\/owner\/?$/.test(pathname) || new URLSearchParams(search).has('owner');
 
 type Screen = 'checking' | 'app' | 'parent';
 

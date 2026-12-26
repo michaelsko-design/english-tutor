@@ -2,6 +2,7 @@ import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { User, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import { Crown, RefreshCw, LogOut, TrendingUp } from 'lucide-react';
 import { auth, googleProvider } from '../../services/firebase';
+import { isStandalone } from '../../utils/ownerRoute';
 import { fetchOwnerStats, type OwnerCohort, type OwnerStats } from '../../services/ownerStatsService';
 import { OWNER_ACTION_ITEMS } from '../../data/ownerCommandCenter';
 import { CohortSwitch, readSavedCohort, saveCohort } from './CohortSwitch';
@@ -17,11 +18,6 @@ import { OverviewPanel } from './cards/OverviewPanel';
 import { ReminderEngineCard } from './cards/ReminderEngineCard';
 import { GradeDistributionCard } from './cards/GradeDistributionCard';
 import { ParentEcosystemCard } from './cards/ParentEcosystemCard';
-
-/** Running as the installed app (home-screen icon), not in a browser tab */
-const isStandalone = (): boolean =>
-  window.matchMedia?.('(display-mode: standalone)').matches === true ||
-  (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 type Load =
   | { status: 'idle' }
@@ -263,7 +259,8 @@ export const OwnerDashboard: React.FC = () => {
     try {
       // The installed owner app (/owner/, standalone) opens a popup in a separate browser context on
       // phones, so the Google handler finds no sign-in state ("missing initial state"). Redirect keeps
-      // it in the app's own window; the handler is on our origin (/__/auth proxy).
+      // it in the app's own window; the handler is on our origin (/__/auth proxy). In a browser tab the
+      // popup's handler is on Firebase's own domain instead (services/authDomain.ts).
       if (isStandalone()) {
         await signInWithRedirect(auth, googleProvider);
         return;

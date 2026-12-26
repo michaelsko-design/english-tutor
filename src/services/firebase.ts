@@ -10,6 +10,8 @@ import {
   memoryLocalCache,
   Firestore,
 } from 'firebase/firestore';
+import { isOwnerRoute, isStandalone } from '../utils/ownerRoute';
+import { resolveAuthDomain } from './authDomain';
 
 /**
  * `npm run dev:emu` runs Vite in "emulator" mode: Auth and Firestore talk to the local Firebase
@@ -55,7 +57,15 @@ const firebaseConfig = isEmulatorMode
       projectId: 'demo-english-vibe',
       storageBucket: 'demo-english-vibe.appspot.com',
     }
-  : liveFirebaseConfig;
+  : {
+      ...liveFirebaseConfig,
+      authDomain: resolveAuthDomain({
+        configuredDomain: liveFirebaseConfig.authDomain,
+        projectId: liveFirebaseConfig.projectId,
+        isOwnerPage: typeof window !== 'undefined' && isOwnerRoute(window.location.pathname, window.location.search),
+        isInstalledApp: typeof window !== 'undefined' && isStandalone(),
+      }),
+    };
 
 /**
  * Checks whether valid Firebase environment variables have been provided.
