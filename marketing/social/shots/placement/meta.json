@@ -1,0 +1,456 @@
+{
+  "testStartBox": {
+    "x": 29,
+    "y": 552,
+    "width": 332,
+    "height": 48
+  },
+  "questions": [
+    {
+      "question": "What does \"advice\" mean?",
+      "texts": [
+        "לכפות / להכריח",
+        "עצה (שם עצם בלתי ספיר)",
+        "חסר חשיבות"
+      ],
+      "right": 1,
+      "isKnown": true,
+      "tap": {
+        "x": 25,
+        "y": 410.875,
+        "width": 340,
+        "height": 54
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 581.875,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "Which sentence correctly expresses a realistic future choice?",
+      "texts": [
+        "If I study physics, I prepared for university engineering.",
+        "If I study physics, I will prepare for university engineering.",
+        "If I will study physics, I will prepare for university engineering."
+      ],
+      "right": 1,
+      "isKnown": false,
+      "tap": {
+        "x": 277.1875,
+        "y": 624.25,
+        "width": 87.8125,
+        "height": 38
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 634.25,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "What does \"proud\" mean?",
+      "texts": [
+        "מבודד",
+        "גאה",
+        "מתבייש / מבויש"
+      ],
+      "right": 1,
+      "isKnown": true,
+      "tap": {
+        "x": 25,
+        "y": 410.875,
+        "width": 340,
+        "height": 54
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 581.875,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "Choose the correct connector: \"It was freezing outside. _______, we ate our doughnuts in the garden.\"",
+      "texts": [
+        "However",
+        "Although",
+        "Because"
+      ],
+      "right": 0,
+      "isKnown": false,
+      "tap": {
+        "x": 277.1875,
+        "y": 606.625,
+        "width": 87.8125,
+        "height": 38
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 606.625,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "What does \"investigate\" mean?",
+      "texts": [
+        "לחקור / לברר",
+        "חשוד",
+        "פתרון"
+      ],
+      "right": 0,
+      "isKnown": false,
+      "tap": {
+        "x": 277.1875,
+        "y": 581.875,
+        "width": 87.8125,
+        "height": 38
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 581.875,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "Which sentence with a Stative Verb is grammatically correct?",
+      "texts": [
+        "I am knowing the secret instructions now.",
+        "I understand the secret instructions now.",
+        "I am understanding the secret instructions now."
+      ],
+      "right": 1,
+      "isKnown": true,
+      "tap": {
+        "x": 25,
+        "y": 413.25,
+        "width": 284,
+        "height": 74
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 624.25,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "What does \"electricity\" mean?",
+      "texts": [
+        "יקר",
+        "חשמל",
+        "מסוכן"
+      ],
+      "right": 1,
+      "isKnown": false,
+      "tap": {
+        "x": 277.1875,
+        "y": 581.875,
+        "width": 87.8125,
+        "height": 38
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 581.875,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "Which sentence correctly shows an action happening RIGHT NOW?",
+      "texts": [
+        "Look! The guitarist is tune his instrument right now.",
+        "Look! The guitarist is tuning his instrument right now.",
+        "Look! The guitarist tunes his instrument right now."
+      ],
+      "right": 1,
+      "isKnown": true,
+      "tap": {
+        "x": 25,
+        "y": 413.25,
+        "width": 284,
+        "height": 74
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 624.25,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "What does \"achievement\" mean?",
+      "texts": [
+        "גביע",
+        "הישג",
+        "חגיגה"
+      ],
+      "right": 1,
+      "isKnown": false,
+      "tap": {
+        "x": 277.1875,
+        "y": 581.875,
+        "width": 87.8125,
+        "height": 38
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 581.875,
+        "width": 96.5625,
+        "height": 40
+      }
+    },
+    {
+      "question": "Complete the sentence: \"Look! The children ____ the candles now.\"",
+      "texts": [
+        "is lighting",
+        "are lighting",
+        "light"
+      ],
+      "right": 1,
+      "isKnown": true,
+      "tap": {
+        "x": 25,
+        "y": 423.25,
+        "width": 284,
+        "height": 54
+      },
+      "nextBox": {
+        "x": 25,
+        "y": 594.25,
+        "width": 121.5,
+        "height": 40
+      }
+    }
+  ],
+  "resultText": "סיימת את מבחן הרמה, איתי! \n\nענית נכון על 5/10 שאלות\n\nהרמה שלך באנגלית\nכיתה ז׳\nBand II (Intermediate Entry)\nההמלצה שלנו\nשכבת לימוד\nכיתה ז׳\n(במקום כיתה ח׳)\nרמת קושי\n רמת כיתה מלאה\nChallenger\n\nשאלות חדשות: משלימים משפטים, בונים משפט שלם ועונים על סיפור (1.5x נקודות)\n\n קיבלת +30 Vibe ו-10 \n על השלמת המבחן!\nלהראות להורים את הרמה שלי\nעדכן לפי ההמלצה\nהשאר את ההגדרות שלי",
+  "acceptBox": {
+    "x": 29,
+    "y": 687,
+    "width": 332,
+    "height": 48
+  },
+  "playBox": {
+    "x": 43,
+    "y": 376,
+    "width": 304,
+    "height": 52
+  },
+  "ridesBox": {
+    "x": 16,
+    "y": 428,
+    "width": 302,
+    "height": 48
+  },
+  "steps": [
+    {
+      "text": "רמז\n שלב 1/5: השלם את המשפט\n\nבחר את המילה שמשלימה את המשפט:\n\nLet me \n____\n my new friend from London.\n\ncomplain\nintroduce\narrive",
+      "taps": [
+        {
+          "x": 12,
+          "y": 234.296875,
+          "width": 310,
+          "height": 48
+        },
+        {
+          "x": 12,
+          "y": 294.296875,
+          "width": 310,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "text": "רמז\n שלב 2/5: הרכבת משפט\n\nהרכב את המשפט:\n\nהחבר הכי טוב שלי בדרך כלל מעצב מדבקות דיגיטליות אחרי בית הספר.\n\nכאן ייבנה המשפט באנגלית…\nschool\nMy\ndesigns\nstickers\nfriend\nafter\nbest\nusually\ndigital\nבדיקת משפט \nאיפוס מילים",
+      "taps": []
+    },
+    {
+      "text": "2x\nרצף תשובות נכונות\nרמז\n שלב 3/5: אימון קריאה ודיבור\n\nהקשב וחזור על המשפט:\n\nMy best friend usually designs digital stickers after school.\n\nהחבר הכי טוב שלי בדרך כלל מעצב מדבקות דיגיטליות אחרי בית הספר.\n\n איטי\nרגיל\n\nעכשיו נדבר באנגלית! הדפדפן ישאל אם מותר להשתמש במיקרופון - לחצו 'אישור' \n\nהבנתי, בואו נדבר! \nאני במקום שקט ולא יכול לדבר כרגע (מעבר להאזנה בלבד)",
+      "taps": []
+    },
+    {
+      "text": "2x\nרצף תשובות נכונות\nרמז\n שלב 4/5: בלש הדקדוק\n\nבחר את התשובה הנכונה:\n\nComplete the sentence: \"Mina usually \n_______\n in her studio after school.\"\n\ndraws\nis drawing\ndraw",
+      "taps": [
+        {
+          "x": 12,
+          "y": 261.796875,
+          "width": 310,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "text": "3x\nרצף תשובות נכונות\nרמז\n שלב 5/5: סיפור קצר והבנת הנקרא\n\nקרא את הסיפור ובחר את התשובה הנכונה:\n\n READING PASSAGE · קטע קריאה\nListen to Story\n\nMina lives in Seoul and attends middle school. Every afternoon, she connects with young creators in an international chat group. Her friends share digital artwork and discuss their daily schedules. Mina usually shares creative sticker packs that inspire students around the world.\n\nקראתי, לשאלה",
+      "taps": [
+        {
+          "x": 12,
+          "y": 286,
+          "width": 310,
+          "height": 66
+        },
+        {
+          "x": 12,
+          "y": 362,
+          "width": 310,
+          "height": 66
+        },
+        {
+          "x": 12,
+          "y": 436,
+          "width": 310,
+          "height": 66
+        }
+      ]
+    }
+  ],
+  "sheets": {
+    "test-intro": {
+      "x": 8,
+      "y": 163,
+      "width": 374,
+      "height": 518
+    },
+    "test1-0": {
+      "x": 8,
+      "y": 206.125,
+      "width": 374,
+      "height": 431.75
+    },
+    "test1-ok": {
+      "x": 8,
+      "y": 205.125,
+      "width": 374,
+      "height": 433.75
+    },
+    "test2-0": {
+      "x": 8,
+      "y": 163.75,
+      "width": 374,
+      "height": 516.5
+    },
+    "test2-ok": {
+      "x": 8,
+      "y": 152.75,
+      "width": 374,
+      "height": 538.5
+    },
+    "test3-0": {
+      "x": 8,
+      "y": 206.125,
+      "width": 374,
+      "height": 431.75
+    },
+    "test3-ok": {
+      "x": 8,
+      "y": 205.125,
+      "width": 374,
+      "height": 433.75
+    },
+    "test4-0": {
+      "x": 8,
+      "y": 181.375,
+      "width": 374,
+      "height": 481.25
+    },
+    "test4-ok": {
+      "x": 8,
+      "y": 180.375,
+      "width": 374,
+      "height": 483.25
+    },
+    "test5-0": {
+      "x": 8,
+      "y": 206.125,
+      "width": 374,
+      "height": 431.75
+    },
+    "test5-ok": {
+      "x": 8,
+      "y": 205.125,
+      "width": 374,
+      "height": 433.75
+    },
+    "test6-0": {
+      "x": 8,
+      "y": 163.75,
+      "width": 374,
+      "height": 516.5
+    },
+    "test6-ok": {
+      "x": 8,
+      "y": 162.75,
+      "width": 374,
+      "height": 518.5
+    },
+    "test7-0": {
+      "x": 8,
+      "y": 206.125,
+      "width": 374,
+      "height": 431.75
+    },
+    "test7-ok": {
+      "x": 8,
+      "y": 205.125,
+      "width": 374,
+      "height": 433.75
+    },
+    "test8-0": {
+      "x": 8,
+      "y": 163.75,
+      "width": 374,
+      "height": 516.5
+    },
+    "test8-ok": {
+      "x": 8,
+      "y": 162.75,
+      "width": 374,
+      "height": 518.5
+    },
+    "test9-0": {
+      "x": 8,
+      "y": 206.125,
+      "width": 374,
+      "height": 431.75
+    },
+    "test9-ok": {
+      "x": 8,
+      "y": 205.125,
+      "width": 374,
+      "height": 433.75
+    },
+    "test10-0": {
+      "x": 8,
+      "y": 193.75,
+      "width": 374,
+      "height": 456.5
+    },
+    "test10-ok": {
+      "x": 8,
+      "y": 192.75,
+      "width": 374,
+      "height": 458.5
+    },
+    "result": {
+      "x": 8,
+      "y": 28,
+      "width": 374,
+      "height": 788
+    },
+    "result-end": {
+      "x": 8,
+      "y": 28,
+      "width": 374,
+      "height": 788
+    },
+    "victory": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 886
+    }
+  }
+}

@@ -1,0 +1,20 @@
+/* The Facebook cover's look (marketing/facebook/cover.html), shared by the social videos and images */
+@font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+  src: url('../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Rubik Variable'; font-weight: 300 900; font-display: block;
+  src: url('../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+:root { --ink: #22183a; --brand: #5d489c; --brand-deep: #44327d; --sun: #f7c948; --paper: #fdf8f1; --frame: #1c1430; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow: hidden; }
+body { position: relative; width: 1080px; overflow: hidden; color: var(--paper); background: var(--brand); font-family: 'Rubik Variable', sans-serif; }
+.dots { position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.11) 3px, transparent 3.6px) 0 0 / 50px 50px; }
+.hill { position: absolute; border-radius: 50%; background: var(--brand-deep); }
+.abs { position: absolute; }
+mark { background: var(--sun); color: var(--ink); padding: 0 .2em .05em; border-radius: .2em; display: inline-block; line-height: 1.08; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.card { position: absolute; overflow: hidden; border-radius: 58px; background: #fff; box-shadow: 0 0 0 10px var(--frame), 0 40px 70px -10px rgba(20,8,50,.6); }
+.card img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cat { position: absolute; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(20,8,50,.4)); }
+.star { position: absolute; fill: var(--sun); }

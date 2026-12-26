@@ -1,0 +1,136 @@
+{
+  "bikeCardBox": {
+    "x": 201,
+    "y": 624.5625,
+    "width": 168,
+    "height": 193.25
+  },
+  "bikeBuyBox": {
+    "x": 214,
+    "y": 760.8125,
+    "width": 142,
+    "height": 44
+  },
+  "itemBox": {
+    "x": 252.671875,
+    "y": 755,
+    "width": 99.328125,
+    "height": 80
+  },
+  "sceneBox": {
+    "x": 22,
+    "y": 32,
+    "width": 346,
+    "height": 259
+  },
+  "spotBox": {
+    "x": 115.8,
+    "y": 255.10000000000002,
+    "width": 20,
+    "height": 20
+  },
+  "sayBox": {
+    "x": 155,
+    "y": 608,
+    "width": 80,
+    "height": 80
+  },
+  "putBox": {
+    "x": 56,
+    "y": 746,
+    "width": 278,
+    "height": 44
+  },
+  "foxCardBox": {
+    "x": 21,
+    "y": 624.3125,
+    "width": 168,
+    "height": 193.25
+  },
+  "foxBuyBox": {
+    "x": 34,
+    "y": 760.5625,
+    "width": 142,
+    "height": 44
+  },
+  "sheets": {
+    "room-0": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "shop-bike": {
+      "x": 8,
+      "y": 25.3125,
+      "width": 374,
+      "height": 793.359375
+    },
+    "shop-bike-ok": {
+      "x": 8,
+      "y": 25.3125,
+      "width": 374,
+      "height": 793.359375
+    },
+    "room-items": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "room-spots": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "say-0": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "say-1": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "say-ok": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "room-1-named": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "room-1": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    },
+    "shop-fox": {
+      "x": 8,
+      "y": 25.3125,
+      "width": 374,
+      "height": 793.359375
+    },
+    "shop-fox-ok": {
+      "x": 8,
+      "y": 25.3125,
+      "width": 374,
+      "height": 793.359375
+    },
+    "room-2": {
+      "x": 8,
+      "y": 8,
+      "width": 374,
+      "height": 828
+    }
+  }
+}

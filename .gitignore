@@ -58,3 +58,9 @@ scripts/tts/hebrewReview.before-sync.json.bak
 
 # Azure's raw English clips (scripts/tts/englishSound.ts), kept so the mastering can change without new Azure characters
 .tts-raw/
+
+# Marketing videos: numbered frame sequences (gigabytes; the render scripts make them again)
+marketing/ad/wordlist/frames-*/
+marketing/map3d/out/frames/
+marketing/social/hooks/*/[0-9]*.jpg
+marketing/social/hooks/*/[0-9]*.png

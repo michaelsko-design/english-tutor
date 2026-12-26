@@ -318,6 +318,12 @@ export const AD_CREATIVES: ReadonlyArray<AdCreativeInfo> = [
   { id: 5, name: 'Not a kids app (15s)', tag: 'exam', format: 'Video 9:16 + 4:5', audience: 'חטיבה עליונה ותיכון (ט׳–י״ב)', path: 'marketing/ad/exam/' },
   { id: 6, name: 'Before they can read (15s)', tag: 'young', format: 'Video 9:16 + 4:5', audience: 'הורי כיתות א׳–ב׳', path: 'marketing/ad/young/' },
   { id: 7, name: 'Google Search Text Ads', tag: 'search-*', format: 'RSA Text', audience: 'חיפוש כוונה גבוהה (ינואר)', path: 'marketing/ad/search/' },
+  { id: 8, name: 'Social pilot: dictation (V1 + P2)', tag: 'v1-dictation / p2-dictation', format: 'Reel 9:16 + Still 4:5', audience: 'הורי כיתות ג׳–ו׳', path: 'marketing/social/out/' },
+  { id: 9, name: 'Social pilot: weekly report (V3 + P1)', tag: 'v3-report / p1-report', format: 'Reel 9:16 + Still 4:5', audience: 'הורי כיתות ג׳–ו׳', path: 'marketing/social/out/' },
+  { id: 10, name: 'Social: daily mission (V2 + P3 + P7)', tag: 'v2-daily / p3-mission / p7-home', format: 'Reel 9:16 + Still 4:5', audience: 'הורי כיתות ג׳–ו׳', path: 'marketing/social/approved/' },
+  { id: 11, name: 'Social: closing gaps in middle school (V4 + P5)', tag: 'v4-gaps / p5-level', format: 'Reel 9:16 + Still 4:5', audience: 'הורי חטיבה', path: 'marketing/social/approved/' },
+  { id: 12, name: 'Social: my room (V8 + P4)', tag: 'v8-room / p4-room', format: 'Reel 9:16 + Still 4:5', audience: 'הורי כיתות ג׳–ו׳', path: 'marketing/social/approved/' },
+  { id: 13, name: 'Social: exam prep (P6; V5 video in progress)', tag: 'p6-certificate', format: 'Still 4:5', audience: 'הורי חטיבה', path: 'marketing/social/approved/' },
 ];
 
 export const BRAND_HARD_RULES: ReadonlyArray<string> = [

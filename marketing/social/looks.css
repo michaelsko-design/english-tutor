@@ -1,0 +1,42 @@
+/* The looks of the earlier clips (marketing/ad/wordlist): `night` is the WhatsApp clip, `cream` its later light version.
+   Chosen with window.LOOK (renderSocial.mjs --look). */
+.dots, .hill, .star { display: none; }
+mark { padding: 0; border-radius: 0; background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.16; }
+.glow { position: absolute; border-radius: 50%; filter: blur(70px); }
+.cat { filter: drop-shadow(0 18px 24px rgba(20,8,40,.35)); }
+.pill { display: inline-block; padding: 14px 42px; border-radius: 999px; font-weight: 800; }
+#confetti { position: absolute; inset: 0; pointer-events: none; }
+
+[data-look='night'] { --accent: linear-gradient(90deg, #fbbf24, #f472b6); }
+[data-look='night'] body { color: #fff;
+  background: radial-gradient(900px 800px at 85% 8%, #86198f 0%, transparent 60%), radial-gradient(900px 900px at 0% 95%, #3730a3 0%, transparent 60%), linear-gradient(165deg, #2e0a4f 0%, #4a044e 50%, #1e0a3c 100%); }
+[data-look='night'] .glow.one { background: #f472b6; opacity: .45; }
+[data-look='night'] .glow.two { background: #22d3ee; opacity: .25; }
+[data-look='night'] .pill { background: rgba(255,255,255,.12); border: 3px solid rgba(255,255,255,.3); }
+[data-look='night'] .card { box-shadow: 0 0 0 8px #0b0618, 0 0 0 11px rgba(255,255,255,.22), 0 40px 90px rgba(0,0,0,.55), 0 0 120px rgba(244,114,182,.35); }
+[data-look='night'] .name-text { background: linear-gradient(90deg, #fde68a, #f9a8d4, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-look='night'] .foot { background: rgba(11,6,24,.85); }
+
+[data-look='cream'] { --accent: linear-gradient(90deg, #d97706, #ea580c); }
+[data-look='cream'] body { color: #1e1b2e;
+  background: radial-gradient(900px 800px at 85% 8%, rgba(255,255,255,.75) 0%, transparent 60%), radial-gradient(900px 900px at 5% 95%, rgba(226,219,207,.7) 0%, transparent 60%), linear-gradient(170deg, #fbf9f5 0%, #f4efe6 55%, #ebe5db 100%); }
+[data-look='cream'] .glow.one { background: #e7dfd3; opacity: .45; }
+[data-look='cream'] .glow.two { background: #dbe4ee; opacity: .4; }
+[data-look='cream'] .pill { background: #fff; border: 2px solid #d6cfc4; box-shadow: 0 12px 28px rgba(30,27,46,.08); }
+[data-look='cream'] .card { box-shadow: 0 0 0 12px #1c1430, 0 32px 70px rgba(28,20,48,.28); }
+[data-look='cream'] .foot { background: #1c1430; color: #fff; }
+
+/* A real phone's frame; the screen (.card) lies on it */
+.phone { position: absolute; background: #14101c; box-shadow: inset 0 0 0 3px #57505f, inset 0 0 0 6px #241f2c, 0 34px 60px rgba(28,20,48,.32), 0 8px 18px rgba(28,20,48,.2); }
+.phone i { position: absolute; width: 7px; background: linear-gradient(90deg, #4b4553, #1c1823); }
+.phone i:nth-child(1) { left: -5px; top: 17%; height: 6.5%; border-radius: 4px 0 0 4px; }
+.phone i:nth-child(2) { left: -5px; top: 25%; height: 6.5%; border-radius: 4px 0 0 4px; }
+.phone i:nth-child(3) { right: -5px; top: 21%; height: 9.5%; border-radius: 0 4px 4px 0; }
+
+#hook .small { font-size: 50px; }
+#end .icon { left: 400px; top: 290px; width: 280px; height: 280px; border-radius: 50%; box-shadow: 0 24px 70px rgba(80,40,160,.4); }
+#end .name { top: 600px; }
+#end .tag { top: 775px; }
+#end .free { left: 60px; right: 60px; top: 915px; padding: 28px 0; border-radius: 999px; font-size: 47px; background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #422006; }
+#end .link { top: 1060px; font-size: 48px; }
+#end .cat { left: 390px; top: 1215px; width: 300px; height: 330px; }

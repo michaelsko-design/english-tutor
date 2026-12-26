@@ -1,0 +1,6 @@
+{
+  "name": "englishvibe-social-hook3d",
+  "private": true,
+  "description": "3D openings of the social videos (marketing only; not part of the app)",
+  "dependencies": { "cannon-es": "^0.20.0", "three": "^0.170.0" }
+}
